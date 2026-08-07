@@ -1,0 +1,50 @@
+{
+  "authorityRootMode": "installed-package-only",
+  "engineDigest": "0092176cf90d8c565fe150d3b0277ffa64cde0ba8090b9df6e7cd72b409c19b2",
+  "engineId": "starlight-evolution-engine",
+  "engineVersion": "1.2.0",
+  "modules": [
+    {
+      "module": "admission",
+      "sha256": "33302af9e9926d632b571b534a7f082bc52d6ab139fb5e16f7df102c8ce410e4"
+    },
+    {
+      "module": "canonical-json",
+      "sha256": "e1387bf0987c56425e3d3696cb6a9ab574f6bf689944a3a4b28535f676b58fe0"
+    },
+    {
+      "module": "cli",
+      "sha256": "5734e90d14323b302fb1595d3c2346437d69301a9488d83fa5e4c7f73bd1362a"
+    },
+    {
+      "module": "contracts",
+      "sha256": "dbe69a8195c35d9e9db2956d037964669d2c90be57e48fdf3643e1bece45f572"
+    },
+    {
+      "module": "evaluator",
+      "sha256": "5ff4c0ac9fd3f6bc7e8a9bccf8a4649382bc306577b618338f9a26bab121c47f"
+    },
+    {
+      "module": "index",
+      "sha256": "80228f20ffa0264b97d898983ba4bb974ecfe2324ae204a07336e5ee3f4d1640"
+    },
+    {
+      "module": "integrity",
+      "sha256": "9f68b751f497d9d9903c3e47f85a8db9da09d230c3ebac71d21ebef81b9ba7f4"
+    },
+    {
+      "module": "ledger",
+      "sha256": "c6f88c381bcf90702baf206348f67aab6e1ab29b6112a4b4316624f63ca50039"
+    },
+    {
+      "module": "registry",
+      "sha256": "fd1dd758bc76842b9e97bde5d1f6444476c39477bb0186f7fc7f078f801dd182"
+    },
+    {
+      "module": "types",
+      "sha256": "0b94788a3399f2734cd8fcf8799e2d4cbd7a341227c586601cf69c2f914d0e0b"
+    }
+  ],
+  "releaseAttestation": "unconfigured-pre-release",
+  "schemaVersion": "1.0.0"
+}

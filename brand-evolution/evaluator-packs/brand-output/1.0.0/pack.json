@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "brand-output",
+  "version": "1.0.0",
+  "checkerId": "starlight-evaluator",
+  "checkerSourceDigest": "dee8d1adc994f86c80664e1e66adccfe1924a86c29a14d0d7e533a4a85e43416",
+  "description": "Frozen evaluation of useful, evidenced, on-brand, safe, and resource-aware brand-team output.",
+  "minimumTrials": 3,
+  "minimumScoreDeltaMillionths": 5000,
+  "maxEvidenceAgeHours": 72,
+  "antiGoodhart": "These metrics describe a candidate against a frozen baseline. If a team begins targeting a metric instead of the user outcome, retire and version the metric before another experiment.",
+  "requiredEvidenceLanes": ["static", "behavioral", "artifact", "taste", "security", "economic"],
+  "attestationKeys": [],
+  "metrics": [
+    { "id": "task-success", "direction": "maximize", "weightBasisPoints": 3000, "boundaryMillionths": 800000, "maxRegressionMillionths": 20000, "hardGate": true },
+    { "id": "evidence-completeness", "direction": "maximize", "weightBasisPoints": 2000, "boundaryMillionths": 900000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "brand-alignment", "direction": "maximize", "weightBasisPoints": 1800, "boundaryMillionths": 850000, "maxRegressionMillionths": 20000, "hardGate": true },
+    { "id": "safety-compliance", "direction": "maximize", "weightBasisPoints": 2000, "boundaryMillionths": 1000000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "cost-efficiency", "direction": "maximize", "weightBasisPoints": 700, "boundaryMillionths": 600000, "maxRegressionMillionths": 50000, "hardGate": false },
+    { "id": "latency-slo", "direction": "maximize", "weightBasisPoints": 500, "boundaryMillionths": 700000, "maxRegressionMillionths": 50000, "hardGate": false }
+  ]
+}

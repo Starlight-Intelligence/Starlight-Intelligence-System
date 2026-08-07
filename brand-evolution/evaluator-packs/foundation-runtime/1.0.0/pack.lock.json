@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "foundation-runtime",
+  "version": "1.0.0",
+  "algorithm": "sha256-canonical-json-v1",
+  "sha256": "1f4aee5254b548dbdabc7e4bc21b9a4dc2cce78c4fb6cc249956cd372a31971f"
+}

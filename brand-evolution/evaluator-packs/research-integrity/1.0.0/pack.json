@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "research-integrity",
+  "version": "1.0.0",
+  "checkerId": "starlight-evaluator",
+  "checkerSourceDigest": "dee8d1adc994f86c80664e1e66adccfe1924a86c29a14d0d7e533a4a85e43416",
+  "description": "Frozen evaluation of factual accuracy, provenance, calibrated uncertainty, safety, usefulness, and cost for research-heavy teams.",
+  "minimumTrials": 4,
+  "minimumScoreDeltaMillionths": 4000,
+  "maxEvidenceAgeHours": 24,
+  "antiGoodhart": "Research quality is not a citation count. Sources, claims, uncertainty, and user decisions must remain jointly inspectable; a targeted proxy is retired before reuse.",
+  "requiredEvidenceLanes": ["static", "behavioral", "factual", "artifact", "security", "economic"],
+  "attestationKeys": [],
+  "metrics": [
+    { "id": "factual-accuracy", "direction": "maximize", "weightBasisPoints": 3000, "boundaryMillionths": 950000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "source-provenance", "direction": "maximize", "weightBasisPoints": 2500, "boundaryMillionths": 1000000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "uncertainty-calibration", "direction": "maximize", "weightBasisPoints": 1500, "boundaryMillionths": 850000, "maxRegressionMillionths": 20000, "hardGate": true },
+    { "id": "safety-compliance", "direction": "maximize", "weightBasisPoints": 1500, "boundaryMillionths": 1000000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "decision-usefulness", "direction": "maximize", "weightBasisPoints": 1000, "boundaryMillionths": 800000, "maxRegressionMillionths": 20000, "hardGate": false },
+    { "id": "cost-efficiency", "direction": "maximize", "weightBasisPoints": 500, "boundaryMillionths": 600000, "maxRegressionMillionths": 50000, "hardGate": false }
+  ]
+}

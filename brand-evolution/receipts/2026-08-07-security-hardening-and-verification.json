@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.1.0",
+  "receiptId": "starlight-evolution-engine-v1-security-hardening-and-verification-2026-08-07",
+  "status": "current-local-evidence",
+  "recordedAt": "2026-08-07T19:31:00+02:00",
+  "repository": "frankxai/Starlight-Intelligence-System",
+  "branch": "agent/codex/brand-evolution-engine-20260807",
+  "release": {
+    "commit": null,
+    "tag": null,
+    "signature": null,
+    "eligible": false,
+    "reason": "Pre-release source evidence only; signed distributed-build provenance and external runtime gates are unconfigured."
+  },
+  "engine": {
+    "id": "starlight-evolution-engine",
+    "version": "1.2.0",
+    "digest": "0092176cf90d8c565fe150d3b0277ffa64cde0ba8090b9df6e7cd72b409c19b2",
+    "manifest": "brand-evolution/manifests/engine-source.v1.json",
+    "manifestParityTested": true,
+    "authorityRootMode": "installed-package-only"
+  },
+  "registry": {
+    "id": "starlight-brand-and-foundation-targets",
+    "version": "2026-08-07",
+    "digest": "b6700996b9b24c6368ec47c1994bdece1c94a1ebd915750750686a3b0f481b63",
+    "activeBrands": 10,
+    "incubators": 5,
+    "foundations": 8,
+    "warnings": [
+      "REGISTRY_UPSTREAM_SOURCE_MISSING",
+      "HUMAN_APPROVAL_KEYS_UNCONFIGURED",
+      "EVALUATOR_ATTESTATION_KEYS_UNCONFIGURED:brand-output",
+      "EVALUATOR_ATTESTATION_KEYS_UNCONFIGURED:foundation-runtime",
+      "EVALUATOR_ATTESTATION_KEYS_UNCONFIGURED:research-integrity"
+    ]
+  },
+  "evaluatorPacks": [
+    {
+      "id": "brand-output",
+      "version": "1.0.0",
+      "digest": "e8c2a8445936e1dda34fef8a3b5071e2377b0c4b98d966a49846d329dd11a305"
+    },
+    {
+      "id": "foundation-runtime",
+      "version": "1.0.0",
+      "digest": "1f4aee5254b548dbdabc7e4bc21b9a4dc2cce78c4fb6cc249956cd372a31971f"
+    },
+    {
+      "id": "research-integrity",
+      "version": "1.0.0",
+      "digest": "372781df9b84c0818a8f39e38f1ee763f30b7ce61c0f2541710c49ebdf4e90f1"
+    }
+  ],
+  "verification": [
+    {
+      "command": "npm run lint",
+      "status": "passed",
+      "detail": "Strict TypeScript validation completed with zero errors."
+    },
+    {
+      "command": "npm run test:brand-evolution",
+      "status": "passed",
+      "detail": "19 tests passed; 0 failed, including committed-manifest parity, bidirectional schema/runtime parity, and adversarial trust-boundary probes."
+    },
+    {
+      "command": "npm run test:foundry",
+      "status": "passed",
+      "detail": "24 tests passed; 0 failed."
+    },
+    {
+      "command": "npm test",
+      "status": "passed-before-final-schema-only-hardening",
+      "detail": "The complete operational, substrate, memory-provider, build, and v0.1 evaluation matrix passed before the final admission/ledger schema-only parity patch; v0.1 evals reported 34 pass, 0 fail, and 7 declared TODOs. The exact final tree then passed lint, 19/19 engine tests, and 24/24 Foundry tests."
+    },
+    {
+      "command": "pp preflight --workload build",
+      "status": "held",
+      "detail": "The exact-final-tree full-suite rerun was not started because the machine gate reported only 7407 MB free against an 8192 MB reserve. The hold was honored."
+    },
+    {
+      "command": "npm run brand:evolution -- validate --root .",
+      "status": "passed",
+      "detail": "Validated 10 active brands, 5 non-dispatchable incubators, 8 foundations, 3 evaluator packs, and the expected fail-closed provisioning warnings."
+    },
+    {
+      "command": "Invoke-RepoSecurityScan.ps1 -Path <SIS worktree>",
+      "status": "passed-before-final-schema-only-hardening",
+      "detail": "No leaks reported; three existing media files above the scanner's 5 MB limit were skipped. The dependency scanner reported no package sources, so this is not an affirmative dependency-vulnerability audit."
+    },
+    {
+      "command": "Invoke-RepoSecurityScan.ps1 -Path <SIS worktree> -Staged -SkipDependencyScan",
+      "status": "passed",
+      "detail": "The exact final staged change set reported zero leaks."
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed",
+      "detail": "No whitespace errors across the final change set."
+    }
+  ],
+  "crossRepositoryVerification": {
+    "starlightEvals": {
+      "tests": "passed",
+      "methodologyChecks": "9/9",
+      "methodSha256": "2460a6fc1516ac8eccc7c137eafb8eebd9c6ae970224668ee49ca296e0fd3e09",
+      "securityScan": "passed",
+      "limitation": "The unrelated payment probe remained honestly pending: 0 pass, 0 fail, 9 pending."
+    },
+    "agenticCreatorOs": {
+      "tests": "14/14 passed",
+      "lint": "19 skills, 0 errors, 0 warnings",
+      "changedFileSecurityScan": "passed with 0 leaks",
+      "fullRepositorySecurityScan": "failed on exactly 3 disclosed pre-existing heuristic findings",
+      "releaseEligible": false
+    }
+  },
+  "independentReview": {
+    "initialVerdict": "REVISE / NO-GO",
+    "findings": 8,
+    "locallyRemediated": [
+      "package-bound authority",
+      "exact implementation hashing",
+      "byte-verified confined evidence",
+      "typed role-owned ledger lifecycle",
+      "trusted runtime time",
+      "removed public ACOS test injection seam",
+      "release-gated public mirror provenance",
+      "runtime/schema parity and superseded receipts"
+    ]
+  },
+  "safety": {
+    "productionActivated": false,
+    "externalWritesPerformed": false,
+    "candidateAutoApplied": false,
+    "privateKeysProvisioned": false,
+    "secretsReadOrPrinted": false,
+    "humanGatedActionsExecuted": []
+  },
+  "remainingActivationGates": [
+    "Sign a manifest of the exact distributed SIS and checker runtime bytes and bind it to an immutable commit and release tag.",
+    "Provision reviewed scoped public keys while keeping private keys outside source repositories.",
+    "Run a separately pinned checker executable and a signed end-to-end fixture.",
+    "Anchor ledger heads in an independent immutable store and enforce one-time approval consumption.",
+    "Resolve or narrowly review the three pre-existing ACOS scanner findings.",
+    "Obtain named human approval for any public, production, financial, credential, customer-data, legal, or other high-stakes action."
+  ],
+  "attestation": "Built on SIP — Starlight Intelligence Protocol."
+}

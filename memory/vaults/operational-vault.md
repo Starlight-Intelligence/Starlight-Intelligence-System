@@ -743,3 +743,34 @@ Honesty decision recorded: both source repos are MIT-licensed and public, so eve
 Coordination note: website + SIS film/foundry lanes are actively stewarded by sibling sessions with their own check-in loops and pending Frank decisions (taste.md, review approvals, VERCEL_AUTOMATION_BYPASS_SECRET for arcanea #222) — this session stayed off those lanes per the multi-agent protocol. Activation levers all Frank's: LEMON_SQUEEZY_* env vars (frankx.ai), POLAR_* env vars + catalog flips + product zips (income cluster).
 
 **Built on SIP — Starlight Intelligence Protocol**
+
+## 2026-08-07 - Portfolio evolution substrate packaged, activation deliberately withheld
+
+**Category:** portfolio-ops / evaluation-governance
+**Confidence:** 0.98
+**Source:** Codex implementation across Starlight Intelligence System, Starlight Evals, and Agentic Creator OS
+**Related:** `docs/boards/2026-08-07-brand-evolution-engine-v1.md`, `brand-evolution/receipts/2026-08-07-security-hardening-and-verification.json`
+
+The estate now has one proposal-only evolution substrate for exactly 10 active brand
+operating units and 8 foundations, plus 5 incubators that cannot dispatch. SIS owns
+typed missions, deterministic admission, frozen evaluator packs, signed evidence,
+keep/discard decisions, promotion proposals, and a hash-chained lifecycle ledger.
+Starlight Evals mirrors only the sanitized public method. ACOS consumes SIS through
+a thin four-operation adapter and keeps its maker and evidence roles separate.
+
+The rollout is intentionally pre-release. Authority is package-bound; engine identity
+is derived from exact implementation bytes; evidence is re-hashed from confined files;
+expiry uses trusted runtime time; and the typed ledger requires the caller's expected
+external head. Canonical checker and human-approval keyrings are empty, so dispatch
+and promotion fail closed until reviewed public keys are provisioned and artifacts are
+re-locked. No candidate was auto-applied, no production or public action was activated,
+and no external write was performed.
+
+Release still requires signed exact-package provenance, a separately pinned checker
+runtime, an immutable external ledger-head store, one-time approval-consumption state,
+a signed end-to-end fixture, human key onboarding, and resolution or narrow reviewed
+suppression of ACOS's three pre-existing secret-scan findings. This boundary is a
+feature: portfolio learning is now implementable without granting portfolio-wide
+authority to any agent.
+
+**Built on SIP — Starlight Intelligence Protocol**

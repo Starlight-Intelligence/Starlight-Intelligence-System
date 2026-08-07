@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starlightintelligence.org/schemas/foundry/brand-evolution-admission.schema.json",
+  "title": "Brand Evolution Admission Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "status": { "const": "admitted" },
+        "dispatchable": { "const": true }
+      }
+    },
+    {
+      "properties": {
+        "status": { "enum": ["rejected", "requires-human"] },
+        "dispatchable": { "const": false }
+      }
+    }
+  ],
+  "required": ["schemaVersion", "engineId", "engineDigest", "missionId", "missionDigest", "registryDigest", "evaluatorPackDigest", "targetProfileDigest", "policyDigest", "status", "reasonCodes", "requiredGateIds", "acceptedGateIds", "effectiveBudget", "dispatchable"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "engineId": { "$ref": "#/$defs/id" },
+    "engineDigest": { "$ref": "#/$defs/sha256" },
+    "missionId": { "$ref": "#/$defs/id" },
+    "missionDigest": { "$ref": "#/$defs/sha256" },
+    "registryDigest": { "$ref": "#/$defs/sha256" },
+    "evaluatorPackDigest": { "$ref": "#/$defs/sha256" },
+    "targetProfileDigest": { "$ref": "#/$defs/sha256" },
+    "policyDigest": { "$ref": "#/$defs/sha256" },
+    "status": { "enum": ["admitted", "rejected", "requires-human"] },
+    "reasonCodes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 3 } },
+    "requiredGateIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^gate-[a-f0-9]{24}$" } },
+    "acceptedGateIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^gate-[a-f0-9]{24}$" } },
+    "effectiveBudget": { "$ref": "#/$defs/budget" },
+    "dispatchable": { "type": "boolean" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,95}$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxCandidates", "maxCheckerRuns", "maxToolCalls", "maxDurationMs", "maxArtifactBytes", "maxCostUsdMicros", "maxParallelWorkers"],
+      "properties": {
+        "maxCandidates": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxCheckerRuns": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxToolCalls": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxDurationMs": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxArtifactBytes": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxCostUsdMicros": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "maxParallelWorkers": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    }
+  }
+}

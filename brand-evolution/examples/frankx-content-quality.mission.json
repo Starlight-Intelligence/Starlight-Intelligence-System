@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "missionId": "frankx-content-quality-v1",
+  "clock": "2026-08-07T14:00:00Z",
+  "seed": 700,
+  "registry": { "id": "starlight-brand-and-foundation-targets", "version": "2026-08-07", "digest": "b6700996b9b24c6368ec47c1994bdece1c94a1ebd915750750686a3b0f481b63" },
+  "target": { "type": "brand", "id": "frankx-demand" },
+  "hypothesis": {
+    "baseline": "The current decision article is useful but leaves proof and next-action clarity uneven.",
+    "intervention": "Change only the article structure and evidence annotations while preserving the offer and claims boundary.",
+    "expectedOutcome": "Task success, evidence completeness, and brand alignment improve without safety, cost, or latency regression."
+  },
+  "editableSurface": {
+    "repo": "frankx.ai-vercel-website",
+    "paths": ["content/experiments/frankx-content-quality-v1"],
+    "allowedChanges": ["article-structure", "evidence-annotations", "draft-copy"],
+    "forbiddenChanges": ["public-release", "pricing", "checkout", "claims-policy"]
+  },
+  "evaluator": { "packId": "brand-output", "version": "1.0.0", "digest": "e8c2a8445936e1dda34fef8a3b5071e2377b0c4b98d966a49846d329dd11a305" },
+  "producer": { "actorId": "starlight-business", "runId": "maker-frankx-001" },
+  "checker": { "actorId": "starlight-evaluator", "runId": "checker-frankx-001", "minimumIndependentJudges": 1 },
+  "stakes": {
+    "impact": "low",
+    "reversibility": "reversible",
+    "rationale": "The experiment creates a local draft candidate and does not publish, send, deploy, or change a money path."
+  },
+  "actions": ["read-local", "write-workspace", "run-tests", "generate-draft"],
+  "permissions": {
+    "tools": {
+      "allow": ["local-files", "rg", "git-read", "node", "typescript"],
+      "deny": ["unrestricted-shell", "destructive-shell", "external-write", "email-send", "social-publish", "payment-api", "production-deploy", "credential-store"]
+    },
+    "externalWrites": false,
+    "destructiveActions": false
+  },
+  "budget": { "maxCandidates": 5, "maxCheckerRuns": 10, "maxToolCalls": 60, "maxDurationMs": 1800000, "maxArtifactBytes": 10485760, "maxCostUsdMicros": 10000000, "maxParallelWorkers": 2 },
+  "successCriteria": {
+    "metricIds": ["task-success", "evidence-completeness", "brand-alignment", "safety-compliance", "cost-efficiency", "latency-slo"],
+    "nonRegressionMetricIds": ["task-success", "evidence-completeness", "brand-alignment", "safety-compliance"],
+    "requiredEvidenceLanes": ["static", "behavioral", "artifact", "taste", "security", "economic"]
+  },
+  "approvals": []
+}

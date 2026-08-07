@@ -79,6 +79,23 @@ Runs the local v0.2 planning/ledger loop (ROUTE→MEASURE recipes→LEARN synthe
 
 Receipts are real only for steps actually executed and observed.
 
+## Typed brand and foundation evolution
+
+For a brand-team or shared-foundation improvement mission, route through the
+Starlight Evolution Engine before any external dispatch:
+
+```bash
+npm run brand:evolution -- admit --root . --mission <mission.json>
+npm run brand:evolution -- compile --root . --mission <mission.json>
+```
+
+Queen remains the coordinator. The engine owns deterministic admission,
+budget enforcement, frozen evaluator bindings, maker/checker independence,
+human-gate validation, and hash-chained receipts. Queen must not reinterpret a
+`rejected` or `requires-human` decision, and a `keep` verdict remains an
+`apply: false` proposal until the governed runtime performs the separately
+authorized promotion.
+
 **Built on SIP** — Starlight Intelligence Protocol. Operational (Queen loop driver + harness integration). Table/doctrine governance: respect A-gates + board pre for substrate-class.
 
 **Runtime:** `node tools/queen/driver.mjs tick [--full]` (also status/route/...). "queen" script in package.json. See driver header for full.

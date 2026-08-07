@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "receiptId": "starlight-evolution-engine-v1-implementation-2026-08-07",
+  "status": "superseded",
+  "supersededBy": "starlight-evolution-engine-v1-security-hardening-and-verification-2026-08-07",
+  "scope": "Historical pre-hardening snapshot only; not current release evidence.",
+  "recordedAt": "2026-08-07T16:18:34.4161106+02:00",
+  "repository": "frankxai/Starlight-Intelligence-System",
+  "branch": "agent/codex/brand-evolution-engine-20260807",
+  "engine": {
+    "id": "starlight-evolution-engine",
+    "version": "1.0.0",
+    "digest": "c091c237247f367beea19c08f7a1e537e95170c490b773b24deb6ec708dba04b"
+  },
+  "registry": {
+    "id": "starlight-brand-and-foundation-targets",
+    "version": "2026-08-07",
+    "digest": "f16086b0c716c8539616e6ba394719efad0e8b38efad6925c3ecac4559bb0642",
+    "activeBrands": 10,
+    "incubators": 5,
+    "foundations": 8,
+    "warning": "REGISTRY_UPSTREAM_SOURCE_MISSING"
+  },
+  "evaluatorPacks": [
+    { "id": "brand-output", "version": "1.0.0", "digest": "4e6bd1106203be5c2a54b7d125a740736d99d3a2a5711a2c24fc9040ce97d9b5" },
+    { "id": "foundation-runtime", "version": "1.0.0", "digest": "b1b537562a9899b625a8b799f96e58cbd08f1ef8bf78f05531575de317088af7" },
+    { "id": "research-integrity", "version": "1.0.0", "digest": "540aa09ec599848c7a38ce73a1bf24edbfef72080b04f3ae8958e91842fd2e38" }
+  ],
+  "verification": [
+    { "command": "npm run lint", "status": "passed", "detail": "Strict TypeScript tsc --noEmit completed with zero errors." },
+    { "command": "npm run test:brand-evolution", "status": "passed", "detail": "12 tests passed; 0 failed." },
+    { "command": "npm run test:foundry", "status": "passed", "detail": "24 tests passed; 0 failed." },
+    { "command": "npm run brand:evolution -- validate --root .", "status": "passed", "detail": "10 active brands, 5 incubators, 8 foundations, 3 evaluator packs." },
+    { "command": "npm run brand:evolution -- compile --root . --mission brand-evolution/examples/frankx-content-quality.mission.json", "status": "passed", "detail": "Admitted deterministic plan plan-d31aa2f08da333d3b96973b53851c7c2." },
+    { "command": "git diff --check", "status": "passed", "detail": "No whitespace errors." }
+  ],
+  "improvementsDiscoveredByTests": [
+    {
+      "issue": "The substrate policy allowed four candidates while its frozen evaluator required five trials.",
+      "correction": "Raised the bounded substrate candidate ceiling to six and re-locked the registry."
+    },
+    {
+      "issue": "The Proving Ground target assigned a checker that did not match the frozen foundation evaluator pack.",
+      "correction": "Separated starlight-sentinel as maker from starlight-evaluator as checker and re-locked the registry."
+    }
+  ],
+  "safety": {
+    "productionActivated": false,
+    "externalWritesPerformed": false,
+    "candidateAutoApplied": false,
+    "secretsReadOrPrinted": false,
+    "humanGatedActionsExecuted": []
+  },
+  "remainingGates": [
+    "Repository security rescan",
+    "SIS governance board review because new Foundry file contracts were added",
+    "Independent read-only implementation review",
+    "Cross-repository mirror and ACOS adapter after SIS ratification"
+  ],
+  "attestation": "Built on SIP — Starlight Intelligence Protocol."
+}

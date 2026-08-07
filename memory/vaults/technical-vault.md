@@ -280,5 +280,42 @@ When developing autonomous client bridges to JSON-RPC tools and services (such a
 
 **Built on SIP — Starlight Intelligence Protocol**
 
+## 2026-08-07 - Digest-Locked, Signed Evolution Boundary
 
+**Category:** architecture-pattern / security-pattern / evaluation-pattern
+**Confidence:** 0.98
+**Source:** Codex implementation and adversarial verification, `src/brand-evolution/`
+**Related:** `brand-evolution/README.md`, `tools/proving-ground/BRAND_EVOLUTION_METHOD.md`, `foundry/contracts/brand-evolution-*.schema.json`
+
+**Pattern:** Treat self-improvement as a proposal protocol, not as an agent privilege.
+Load authority only from the installed package, freeze the target registry, evaluator
+version, exact engine-module bytes, checker source, mission, budgets, and evidence
+lanes before candidate work begins. Authenticate human gates and checker results with
+scoped Ed25519 public keys. Keep production keyrings empty in source control so an
+unprovisioned installation cannot dispatch or promote.
+
+**Required boundaries:**
+
+1. Makers can produce bounded candidates but cannot evaluate, approve, or apply them.
+2. Checkers must be pack-authorized, cryptographically attest the exact result, and
+   use identities distinct from both producer and independent judges.
+3. Human approvals bind the exact mission digest, target, action, approver, decision
+   time, expiry, and scoped public key; prose never grants authority.
+4. Promotion reruns the frozen evaluator and always returns an `apply: false` proposal.
+5. The append-only experiment ledger rejects malformed lines, drift, reordering,
+   duplicate lifecycle events, invalid role/state transitions, clock reversal,
+   symlinks, post-closure writes, and appends made against a stale expected head.
+6. Canonical contexts are deeply frozen and module-authenticated; copied or forged
+   objects cannot cross the runtime trust boundary.
+7. Security expiry uses a package-owned runtime clock, and evaluators resolve confined
+   evidence files, read their bytes, and recompute every declared digest.
+8. A local hash chain is not an authority anchor. Activation additionally requires a
+   signed or immutable external head, one-time approval consumption, and signed build
+   provenance for a separately pinned checker runtime.
+
+**Operational consequence:** Speed comes from running many small, comparable,
+reversible trials. Safety and compounding quality come from making every authority,
+measurement, and state transition explicit and independently verifiable.
+
+**Built on SIP — Starlight Intelligence Protocol**
 

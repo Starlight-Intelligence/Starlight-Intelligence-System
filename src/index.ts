@@ -409,3 +409,6 @@ export type { DaemonOptions, DaemonInfo } from './gateway/daemon.js';
 // v8.8 — SAGE Autonomous Goal Execution (Autonomous Loops)
 export { GoalOrchestrator } from './goal.js';
 export type { GoalTask, GoalLog, GoalState, AuditResult } from './goal.js';
+
+// v9.3 — Typed, receipt-driven evolution for brand and foundational agent teams
+export * from './brand-evolution/index.js';

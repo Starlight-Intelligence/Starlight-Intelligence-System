@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "research-integrity",
+  "version": "1.0.0",
+  "algorithm": "sha256-canonical-json-v1",
+  "sha256": "372781df9b84c0818a8f39e38f1ee763f30b7ce61c0f2541710c49ebdf4e90f1"
+}

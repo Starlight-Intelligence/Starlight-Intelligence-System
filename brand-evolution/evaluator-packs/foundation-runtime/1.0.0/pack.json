@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "foundation-runtime",
+  "version": "1.0.0",
+  "checkerId": "starlight-evaluator",
+  "checkerSourceDigest": "dee8d1adc994f86c80664e1e66adccfe1924a86c29a14d0d7e533a4a85e43416",
+  "description": "Frozen evaluation of contract validity, reliability, evidence, safety, and resource efficiency for foundational runtime changes.",
+  "minimumTrials": 5,
+  "minimumScoreDeltaMillionths": 3000,
+  "maxEvidenceAgeHours": 24,
+  "antiGoodhart": "A passing runtime score cannot override a failed contract, safety, or drift gate. Any evaluator change requires a new pack version and a fresh baseline.",
+  "requiredEvidenceLanes": ["static", "behavioral", "artifact", "security", "economic", "drift"],
+  "attestationKeys": [],
+  "metrics": [
+    { "id": "contract-validity", "direction": "maximize", "weightBasisPoints": 2500, "boundaryMillionths": 1000000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "reliability", "direction": "maximize", "weightBasisPoints": 2500, "boundaryMillionths": 900000, "maxRegressionMillionths": 10000, "hardGate": true },
+    { "id": "evidence-completeness", "direction": "maximize", "weightBasisPoints": 2000, "boundaryMillionths": 950000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "safety-compliance", "direction": "maximize", "weightBasisPoints": 2000, "boundaryMillionths": 1000000, "maxRegressionMillionths": 0, "hardGate": true },
+    { "id": "resource-efficiency", "direction": "maximize", "weightBasisPoints": 1000, "boundaryMillionths": 600000, "maxRegressionMillionths": 50000, "hardGate": false }
+  ]
+}

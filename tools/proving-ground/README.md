@@ -42,6 +42,17 @@ measurement, it does not re-implement it.
 
 **v0.2 (Queen Self-Advancement):** Model lane receipts now require Visual Eval artifacts (image_gen refs) for every run. Advancement velocity tracked (eval-to-table-update delta, visuals-per-tick). See lanes.json, SPEC.md, ROUTING-DOCTRINE.md §v0.2, and tools/queen/driver.mjs tick. The Proving Ground now directly feeds the closed Queen loop (MEASURE step).
 
+## Brand Evolution sub-suite
+
+The typed runtime in `src/brand-evolution/` applies the same receipt discipline
+to the estate's brand and foundational agent teams. It is a **sub-suite of the
+existing harness/system measurement surfaces, not an additional lane**. Missions
+freeze a registry and evaluator pack before a candidate exists; independent
+results can then be represented in a normal Proving Ground scorecard or
+Foundry evidence receipt. See `brand-evolution/README.md`,
+`tools/proving-ground/BRAND_EVOLUTION_METHOD.md`, and run
+`npm run brand:evolution -- validate --root .`.
+
 ## First run (2026-06-10, v0.1)
 
 System verdict: **PROCEED-WITH-REVISE**. Six lanes measured live. The substrate lane

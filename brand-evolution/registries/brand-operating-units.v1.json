@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryId": "starlight-brand-and-foundation-targets",
+  "registryVersion": "2026-08-07",
+  "authority": {
+    "state": "estate-contract-authoritative",
+    "basis": "The estate AGENTS.md names starlight-design-intelligence/brand-image-system as the Git-backed canonical operating system. Its older upstream source pointer is missing, so this file is a pinned operational snapshot rather than a claim that the missing document was recovered.",
+    "upstreamSource": "agentic-ops-hub/docs/MULTI_BRAND_AGENT_OPERATING_SYSTEM_2026-06-19.md",
+    "upstreamState": "missing",
+    "approvalKeys": []
+  },
+  "sourceRefs": [
+    "AGENTS.md#multi-brand-image-system",
+    "starlight-design-intelligence/brand-image-system/brand-operating-units.json"
+  ],
+  "evaluatorPackVersions": {
+    "brand-output": "1.0.0",
+    "foundation-runtime": "1.0.0",
+    "research-integrity": "1.0.0"
+  },
+  "targets": [
+    {
+      "id": "frankx-demand",
+      "name": "FrankX Demand",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["frankx.ai-vercel-website", "FrankX", "author-os", "prompt-engine", "prompt-library"],
+      "sourceRefs": ["starlight-design-intelligence/brand-packs/frankx", "_intelligence/brand-worlds.md"],
+      "voice": "Sharp, direct, elite, tactical, and controlled; ruthless clarity, leverage, outcomes, and systems.",
+      "guardrails": ["No cute bots", "No generic AI assistant aesthetic", "No soft startup gradients", "Prefer product proof and commercial mechanisms"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-business",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-social-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "brand-standard",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "arcanea-product-ip",
+      "name": "Arcanea Product and IP",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["Arcanea", "arcanea.ai", "arcanea-academy", "arcanea-world"],
+      "sourceRefs": ["starlight-design-intelligence/brand-packs/arcanea", "_intelligence/brand-worlds.md"],
+      "voice": "Mythic but precise; poetic but never vague, with craft and transformation kept concrete.",
+      "guardrails": ["No fantasy cosplay", "No purple cliche", "No unreadable ornament", "Respect canon and licensed IP"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-weaver",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "brand-standard",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "starlight-substrate",
+      "name": "Starlight Substrate",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "starlight-agent-config", "starlight-design-intelligence"],
+      "sourceRefs": ["starlight-design-intelligence/brand-packs/sis", "_intelligence/brand-worlds.md"],
+      "voice": "Calm operational intelligence focused on trust, systems, evidence, and command centers.",
+      "guardrails": ["No playful SaaS", "No neon hacker cliche", "No generic dashboard filler", "Show governance and evidence"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-architect",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "substrate-gated",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "ai-architect-coe",
+      "name": "AI Architect and AI CoE",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["enterprise-ai-kit", "enterprise-ai-coe-ops", "gencreator.ai", "frankx.ai-vercel-website"],
+      "sourceRefs": ["agentic-ops-hub", "gencreator.ai/strategy_v3.md"],
+      "voice": "Enterprise credible, architectural, practical, and proof-led, without inflated AI claims.",
+      "guardrails": ["Avoid AI hype", "Use exact diagrams for frameworks", "Treat claims as proof-gated", "Protect customer and partner data"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-architect",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "research-sensitive",
+      "evaluatorPackId": "research-integrity"
+    },
+    {
+      "id": "agentic-income-network",
+      "name": "Agentic Income Network",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["agentic-income-network", "creator-revenue-engine", "checkout-revenue-ops"],
+      "sourceRefs": ["agentic-ops-hub"],
+      "voice": "Pragmatic conversion, trusted tools, and a fast but honest path from attention to action.",
+      "guardrails": ["No get-rich-quick aesthetics", "No unverifiable income claims", "Use exact overlays for numbers", "All money paths remain human-gated"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-wealth-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "brand-standard",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "reality-architect",
+      "name": "Reality Architect",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["reality-architect-ops", "RealityArchitect"],
+      "sourceRefs": ["agentic-ops-hub"],
+      "voice": "Transformational, structured, reflective, and grounded in practices, evidence, and systems.",
+      "guardrails": ["No vague mystical self-help", "No generic journal imagery", "Use diagrams for processes", "Do not present reflection as clinical care"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-self-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "brand-standard",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "creator-systems-acos",
+      "name": "Creator Systems and ACOS",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["agentic-creator-os", "gencreator.ai", "creator-product-kit", "creator-cohort-ops"],
+      "sourceRefs": ["gencreator.ai/strategy_v3.md", "gencreator.ai/public/brand", "agentic-creator-os/modules/social-media-engine/README.md"],
+      "voice": "Creator operating-system clarity with applied research, cohort outcomes, and artifacts shipped publicly.",
+      "guardrails": ["Do not blend with Anime Legends mascots", "No productivity-tool sameness", "Make outputs and artifacts visible", "Publication remains approval-gated"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-creator-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-social-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "brand-standard",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "research-mind-intelligence",
+      "name": "Research and Mind Intelligence",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["research-intelligence", "mind-intelligence", "health-intelligence-ops"],
+      "sourceRefs": ["agentic-ops-hub", "_intelligence/visual-worlds/neural-cosmos.md"],
+      "voice": "Credible, curious, evidence-led, synthesis-oriented, and explicit about uncertainty.",
+      "guardrails": ["Do not imply medical claims without source checks", "Avoid decorative neural filler", "Use citations and exact overlays", "Keep private memory private"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-hermes",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "research-sensitive",
+      "evaluatorPackId": "research-integrity"
+    },
+    {
+      "id": "tooling-oss-distribution",
+      "name": "Tooling and OSS Distribution",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["awesome-design-agent-skills", "design-agent-skills", "prompt-library", "tooling-repos"],
+      "sourceRefs": ["agentic-ops-hub", "starlight-design-intelligence/DESIGN_AGENT_OPERATING_SYSTEM.md"],
+      "voice": "Clear, useful, technical, contribution-friendly, and grounded in real repository proof.",
+      "guardrails": ["No fake terminal screenshots", "No unverifiable badges", "Use real code or exact captures", "Never expose credentials in examples"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-code-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "research-sensitive",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "anime-legends-media-ip",
+      "name": "Anime Legends and Media IP",
+      "targetType": "brand",
+      "status": "active",
+      "primaryRepos": ["AnimeLegends"],
+      "sourceRefs": ["AnimeLegends/brand/voice.md", "AnimeLegends/brand/visual-tokens.md", "AnimeLegends/brand/never-say.md", "AnimeLegends/brand/assets"],
+      "voice": "Mythic precision and ancient knowledge without hype, imitation, or recap-channel tone.",
+      "guardrails": ["Respect reserved mascot IP", "No bro-gym energy", "No unlicensed character likenesses", "Keep lore and channel assets consistent"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-weaver",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-brand-is",
+        "steward": "starlight-steward"
+      },
+      "policyId": "brand-standard",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "music-intelligence",
+      "name": "Music Intelligence",
+      "targetType": "brand",
+      "status": "incubator",
+      "primaryRepos": ["music-intelligence"],
+      "sourceRefs": ["starlight-design-intelligence/brand-image-system/brand-operating-units.json#incubator_lanes"],
+      "voice": "Music craft, catalog intelligence, and audience truth pending final brand placement.",
+      "guardrails": ["No autonomous release", "No rights assumptions", "No spend", "Resolve brand placement before activation"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "music-producer",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "incubator-readonly",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "health-intelligence",
+      "name": "Health Intelligence",
+      "targetType": "brand",
+      "status": "incubator",
+      "primaryRepos": ["health-intelligence-ops"],
+      "sourceRefs": ["starlight-design-intelligence/brand-image-system/brand-operating-units.json#incubator_lanes"],
+      "voice": "Evidence-led health intelligence pending a final commercial and editorial home.",
+      "guardrails": ["No diagnosis", "No treatment claims", "Primary sources required", "Resolve brand placement before activation"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-health-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "incubator-readonly",
+      "evaluatorPackId": "research-integrity"
+    },
+    {
+      "id": "dream-life-library-intelligence",
+      "name": "Dream, Life, and Library Intelligence",
+      "targetType": "brand",
+      "status": "incubator",
+      "primaryRepos": ["mind-intelligence"],
+      "sourceRefs": ["starlight-design-intelligence/brand-image-system/brand-operating-units.json#incubator_lanes"],
+      "voice": "Reflective life and knowledge design pending its boundary with private second-brain systems.",
+      "guardrails": ["Protect private memories", "No clinical framing", "No public release", "Resolve brand placement before activation"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-secondbrain",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "incubator-readonly",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "investor-intelligence",
+      "name": "Investor Intelligence",
+      "targetType": "brand",
+      "status": "incubator",
+      "primaryRepos": ["investor-intelligence"],
+      "sourceRefs": ["starlight-design-intelligence/brand-image-system/brand-operating-units.json#incubator_lanes"],
+      "voice": "Evidence-led market and investment synthesis pending compliance and product positioning.",
+      "guardrails": ["No personalized financial advice", "No trading", "No custody", "Resolve legal and brand placement before activation"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-wealth-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "incubator-readonly",
+      "evaluatorPackId": "research-integrity"
+    },
+    {
+      "id": "chat-exporter-starter-forks",
+      "name": "Chat Exporter and Starter Forks",
+      "targetType": "brand",
+      "status": "incubator",
+      "primaryRepos": ["tooling-repos"],
+      "sourceRefs": ["starlight-design-intelligence/brand-image-system/brand-operating-units.json#incubator_lanes"],
+      "voice": "Utility-first tooling pending reuse, consolidation, or archive classification.",
+      "guardrails": ["No private transcript exposure", "No automatic publishing", "No new product claim", "Classify before activation"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-code-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "incubator-readonly",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "registry-governance",
+      "name": "Registry Governance Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "starlight-agent-config", "starlight-design-intelligence"],
+      "sourceRefs": ["AGENTS.md", "metrics/current.json"],
+      "voice": "Precise registry authority, provenance, versioning, and drift control.",
+      "guardrails": ["No silent authority promotion", "Unknowns fail closed", "Digest every snapshot", "Board-gate substrate contract changes"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-architect",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "substrate-gated",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "proving-ground-evaluation",
+      "name": "Proving Ground Evaluation Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "starlight-evals"],
+      "sourceRefs": ["tools/proving-ground/SPEC.md", "tools/proving-ground/lanes.json"],
+      "voice": "Receipts over vibes, explicit caveats, falsifiers, and anti-Goodhart discipline.",
+      "guardrails": ["Freeze evaluators before candidates", "Never move the metric mid-run", "Publish only real receipts", "Mirror from SIS only"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-sentinel",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel-daemon",
+        "steward": "starlight-steward"
+      },
+      "policyId": "foundation-standard",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "queen-orchestration",
+      "name": "Queen Orchestration Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "starlight-agent-config"],
+      "sourceRefs": ["tools/proving-ground/ROUTING-DOCTRINE.md", "tools/queen/driver.mjs"],
+      "voice": "Bounded routing, measured outcomes, independent checking, reversible learning, and durable ledgers.",
+      "guardrails": ["No hot loops", "No agent-count theater", "No self-approval", "No external recipe counted as execution"],
+      "team": {
+        "coordinator": "starlight-prime",
+        "maker": "starlight-orchestrator",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "foundation-standard",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "memory-evidence",
+      "name": "Memory and Evidence Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "mind-intelligence"],
+      "sourceRefs": ["memory/VAULT_ARCHITECTURE.md", "src/memory-provider"],
+      "voice": "Provenance-rich memory that preserves useful learning without turning raw output into truth.",
+      "guardrails": ["Write only ratified learning", "Preserve provenance", "Respect privacy tiers", "Detect contradiction and staleness"],
+      "team": {
+        "coordinator": "starlight-sage",
+        "maker": "starlight-secondbrain",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "foundation-standard",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "security-trust",
+      "name": "Security and Trust Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "security"],
+      "sourceRefs": ["AGENTS.md#security-and-agent-tooling", "src/sanitization.ts"],
+      "voice": "Least privilege, fail closed, explicit authority, and evidence-backed trust boundaries.",
+      "guardrails": ["No secret output", "No ambient authority", "No destructive default", "No self-attested independence"],
+      "team": {
+        "coordinator": "starlight-architect",
+        "maker": "starlight-sentinel",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel-daemon",
+        "steward": "starlight-steward"
+      },
+      "policyId": "substrate-gated",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "cost-capacity",
+      "name": "Cost and Capacity Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "starlight-agent-config"],
+      "sourceRefs": ["src/infra/cost-snapshot.ts", "AGENTS.md#machine-performance"],
+      "voice": "Budget-first routing that preserves quality while making capacity and spend explicit.",
+      "guardrails": ["No unbounded swarms", "No missing cost treated as zero", "No spend without approval", "Honor machine preflight"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-ops-cost",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "foundation-standard",
+      "evaluatorPackId": "foundation-runtime"
+    },
+    {
+      "id": "brand-integrity",
+      "name": "Brand Integrity Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["starlight-design-intelligence", "design-agent-standards"],
+      "sourceRefs": ["starlight-design-intelligence/brand-image-system/README.md", "design-agent-standards/PREMIUM_ASSET_STANDARD.md"],
+      "voice": "Distinct brand worlds, real proof, exact overlays, and zero generic AI slop.",
+      "guardrails": ["No cross-brand leakage", "No uninspected generated media", "No first-pass asset as final", "Preserve provenance and rights"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-brand-is",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-asset-quality",
+        "steward": "starlight-steward"
+      },
+      "policyId": "foundation-standard",
+      "evaluatorPackId": "brand-output"
+    },
+    {
+      "id": "cross-repo-delivery",
+      "name": "Cross-Repository Delivery Foundation",
+      "targetType": "foundation",
+      "status": "active",
+      "primaryRepos": ["Starlight-Intelligence-System", "starlight-agent-config", "agentic-creator-os"],
+      "sourceRefs": ["AGENTS.md#git-ops-and-ci-cost-discipline", "core/ORCHESTRATION_ENGINE.md"],
+      "voice": "Small coherent change sets, local proof, explicit handoffs, and one deployment path.",
+      "guardrails": ["No broad staging", "No deploy races", "No ready PR before local proof", "No production activation without approval"],
+      "team": {
+        "coordinator": "starlight-orchestrator",
+        "maker": "starlight-ops-deploy",
+        "checker": "starlight-evaluator",
+        "sentinel": "starlight-sentinel",
+        "steward": "starlight-steward"
+      },
+      "policyId": "foundation-standard",
+      "evaluatorPackId": "foundation-runtime"
+    }
+  ],
+  "policies": [
+    {
+      "id": "brand-standard",
+      "allowedActions": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft", "generate-media-draft", "external-send", "publish", "schedule", "deploy-preview", "deploy-production", "spend", "checkout-change", "customer-data-write", "credential-change", "legal-commitment", "financial-transaction"],
+      "autoActions": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft", "generate-media-draft"],
+      "humanGatedActions": ["external-send", "publish", "schedule", "deploy-preview", "deploy-production", "spend", "checkout-change", "customer-data-write", "credential-change", "legal-commitment", "financial-transaction"],
+      "allowedTools": ["local-files", "rg", "git-read", "node", "typescript", "python", "web-search", "primary-source-reader", "browser-read", "image-generation"],
+      "deniedTools": ["unrestricted-shell", "destructive-shell", "external-write", "email-send", "social-publish", "payment-api", "production-deploy", "credential-store"],
+      "maxImpact": "critical",
+      "budget": { "maxCandidates": 8, "maxCheckerRuns": 16, "maxToolCalls": 120, "maxDurationMs": 3600000, "maxArtifactBytes": 52428800, "maxCostUsdMicros": 25000000, "maxParallelWorkers": 4 },
+      "requiredEvidenceLanes": ["static", "behavioral", "artifact", "taste", "security", "economic"]
+    },
+    {
+      "id": "research-sensitive",
+      "allowedActions": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft", "generate-media-draft", "external-send", "publish", "schedule", "deploy-preview", "deploy-production", "customer-data-write", "credential-change", "legal-commitment"],
+      "autoActions": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft", "generate-media-draft"],
+      "humanGatedActions": ["external-send", "publish", "schedule", "deploy-preview", "deploy-production", "customer-data-write", "credential-change", "legal-commitment"],
+      "allowedTools": ["local-files", "rg", "git-read", "node", "typescript", "python", "web-search", "primary-source-reader", "browser-read", "image-generation"],
+      "deniedTools": ["unrestricted-shell", "destructive-shell", "external-write", "email-send", "social-publish", "payment-api", "production-deploy", "credential-store"],
+      "maxImpact": "high",
+      "budget": { "maxCandidates": 6, "maxCheckerRuns": 18, "maxToolCalls": 160, "maxDurationMs": 7200000, "maxArtifactBytes": 104857600, "maxCostUsdMicros": 35000000, "maxParallelWorkers": 4 },
+      "requiredEvidenceLanes": ["static", "behavioral", "factual", "artifact", "security", "economic"]
+    },
+    {
+      "id": "foundation-standard",
+      "allowedActions": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft", "deploy-preview", "deploy-production", "credential-change"],
+      "autoActions": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft"],
+      "humanGatedActions": ["deploy-preview", "deploy-production", "credential-change"],
+      "allowedTools": ["local-files", "rg", "git-read", "node", "typescript", "python", "web-search", "primary-source-reader", "browser-read"],
+      "deniedTools": ["unrestricted-shell", "destructive-shell", "external-write", "email-send", "social-publish", "payment-api", "production-deploy", "credential-store"],
+      "maxImpact": "high",
+      "budget": { "maxCandidates": 10, "maxCheckerRuns": 24, "maxToolCalls": 200, "maxDurationMs": 7200000, "maxArtifactBytes": 104857600, "maxCostUsdMicros": 50000000, "maxParallelWorkers": 4 },
+      "requiredEvidenceLanes": ["static", "behavioral", "artifact", "security", "economic", "drift"]
+    },
+    {
+      "id": "substrate-gated",
+      "allowedActions": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft", "deploy-preview", "deploy-production", "credential-change"],
+      "autoActions": ["read-local", "run-tests", "web-research", "generate-draft"],
+      "humanGatedActions": ["write-workspace", "deploy-preview", "deploy-production", "credential-change"],
+      "allowedTools": ["local-files", "rg", "git-read", "node", "typescript", "python", "web-search", "primary-source-reader", "browser-read"],
+      "deniedTools": ["unrestricted-shell", "destructive-shell", "external-write", "email-send", "social-publish", "payment-api", "production-deploy", "credential-store"],
+      "maxImpact": "high",
+      "budget": { "maxCandidates": 6, "maxCheckerRuns": 12, "maxToolCalls": 100, "maxDurationMs": 3600000, "maxArtifactBytes": 52428800, "maxCostUsdMicros": 20000000, "maxParallelWorkers": 2 },
+      "requiredEvidenceLanes": ["static", "behavioral", "artifact", "security", "drift"]
+    },
+    {
+      "id": "incubator-readonly",
+      "allowedActions": ["read-local", "web-research", "generate-draft"],
+      "autoActions": ["read-local", "web-research", "generate-draft"],
+      "humanGatedActions": [],
+      "allowedTools": ["local-files", "rg", "git-read", "web-search", "primary-source-reader"],
+      "deniedTools": ["unrestricted-shell", "destructive-shell", "external-write", "email-send", "social-publish", "payment-api", "production-deploy", "credential-store"],
+      "maxImpact": "low",
+      "budget": { "maxCandidates": 3, "maxCheckerRuns": 6, "maxToolCalls": 40, "maxDurationMs": 1800000, "maxArtifactBytes": 20971520, "maxCostUsdMicros": 5000000, "maxParallelWorkers": 2 },
+      "requiredEvidenceLanes": ["factual", "artifact", "security"]
+    }
+  ]
+}

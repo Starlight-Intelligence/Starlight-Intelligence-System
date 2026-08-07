@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starlightintelligence.org/schemas/foundry/brand-evolution-registry.schema.json",
+  "title": "Brand Evolution Registry Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "registryId", "registryVersion", "authority", "sourceRefs", "evaluatorPackVersions", "targets", "policies"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "registryId": { "$ref": "#/$defs/id" },
+    "registryVersion": { "type": "string", "format": "date" },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "basis", "upstreamSource", "upstreamState", "approvalKeys"],
+      "properties": {
+        "state": { "enum": ["estate-contract-authoritative", "ratification-required"] },
+        "basis": { "type": "string", "minLength": 1 },
+        "upstreamSource": { "type": "string", "minLength": 1 },
+        "upstreamState": { "enum": ["available", "missing"] },
+        "approvalKeys": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/humanApprovalKey" }
+        }
+      }
+    },
+    "sourceRefs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "evaluatorPackVersions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["brand-output", "foundation-runtime", "research-integrity"],
+      "properties": {
+        "brand-output": { "const": "1.0.0" },
+        "foundation-runtime": { "const": "1.0.0" },
+        "research-integrity": { "const": "1.0.0" }
+      }
+    },
+    "targets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/target" } },
+    "policies": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/policy" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,95}$" },
+    "tool": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+    "action": { "enum": ["read-local", "write-workspace", "run-tests", "web-research", "generate-draft", "generate-media-draft", "external-send", "publish", "schedule", "deploy-preview", "deploy-production", "spend", "checkout-change", "customer-data-write", "credential-change", "legal-commitment", "financial-transaction"] },
+    "lane": { "enum": ["static", "behavioral", "factual", "artifact", "taste", "security", "economic", "drift"] },
+    "humanApprovalKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyId", "algorithm", "publicKeySpkiBase64", "status", "validFrom", "validUntil", "approverId", "allowedTargetIds", "allowedActions"],
+      "properties": {
+        "keyId": { "$ref": "#/$defs/id" },
+        "algorithm": { "const": "ed25519" },
+        "publicKeySpkiBase64": { "type": "string", "pattern": "^[A-Za-z0-9+/]{59}=$" },
+        "status": { "enum": ["active", "revoked"] },
+        "validFrom": { "$ref": "#/$defs/utcDateTime" },
+        "validUntil": { "$ref": "#/$defs/utcDateTime" },
+        "approverId": { "$ref": "#/$defs/id" },
+        "allowedTargetIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "allowedActions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/action" } }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxCandidates", "maxCheckerRuns", "maxToolCalls", "maxDurationMs", "maxArtifactBytes", "maxCostUsdMicros", "maxParallelWorkers"],
+      "properties": {
+        "maxCandidates": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxCheckerRuns": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxToolCalls": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxDurationMs": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxArtifactBytes": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "maxCostUsdMicros": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "maxParallelWorkers": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
+    "utcDateTime": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$" },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinator", "maker", "checker", "sentinel", "steward"],
+      "properties": {
+        "coordinator": { "$ref": "#/$defs/id" },
+        "maker": { "$ref": "#/$defs/id" },
+        "checker": { "$ref": "#/$defs/id" },
+        "sentinel": { "$ref": "#/$defs/id" },
+        "steward": { "$ref": "#/$defs/id" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "targetType", "status", "primaryRepos", "sourceRefs", "voice", "guardrails", "team", "policyId", "evaluatorPackId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "targetType": { "enum": ["brand", "foundation"] },
+        "status": { "enum": ["active", "incubator"] },
+        "primaryRepos": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "sourceRefs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "voice": { "type": "string", "minLength": 1 },
+        "guardrails": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "team": { "$ref": "#/$defs/team" },
+        "policyId": { "$ref": "#/$defs/id" },
+        "evaluatorPackId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "allowedActions", "autoActions", "humanGatedActions", "allowedTools", "deniedTools", "maxImpact", "budget", "requiredEvidenceLanes"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "allowedActions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/action" } },
+        "autoActions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/action" } },
+        "humanGatedActions": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/action" } },
+        "allowedTools": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/tool" } },
+        "deniedTools": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/tool" } },
+        "maxImpact": { "enum": ["low", "medium", "high", "critical"] },
+        "budget": { "$ref": "#/$defs/budget" },
+        "requiredEvidenceLanes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/lane" } }
+      }
+    }
+  }
+}

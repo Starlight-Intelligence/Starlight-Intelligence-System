@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starlightintelligence.org/schemas/foundry/brand-evolution-experiment-result.schema.json",
+  "title": "Brand Evolution Experiment Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "experimentId", "planId", "missionDigest", "evaluatorPackDigest", "engineDigest", "observedAt", "evaluatedAt", "producerActorId", "producerRunId", "checkerActorId", "checkerRunId", "checkerSourceDigest", "checkerAttestation", "evidenceByLane", "independentJudgeIds", "trialCount", "budgetUsed", "metrics", "candidateArtifacts"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "experimentId": { "$ref": "#/$defs/id" },
+    "planId": { "type": "string", "pattern": "^plan-[a-f0-9]{32}$" },
+    "missionDigest": { "$ref": "#/$defs/sha256" },
+    "evaluatorPackDigest": { "$ref": "#/$defs/sha256" },
+    "engineDigest": { "$ref": "#/$defs/sha256" },
+    "observedAt": { "$ref": "#/$defs/utcDateTime" },
+    "evaluatedAt": { "$ref": "#/$defs/utcDateTime" },
+    "producerActorId": { "$ref": "#/$defs/id" },
+    "producerRunId": { "$ref": "#/$defs/runId" },
+    "checkerActorId": { "$ref": "#/$defs/id" },
+    "checkerRunId": { "$ref": "#/$defs/runId" },
+    "checkerSourceDigest": { "$ref": "#/$defs/sha256" },
+    "checkerAttestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyId", "algorithm", "signature"],
+      "properties": {
+        "keyId": { "$ref": "#/$defs/id" },
+        "algorithm": { "const": "ed25519" },
+        "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      }
+    },
+    "evidenceByLane": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lane", "evidenceRefs"],
+        "properties": {
+          "lane": { "$ref": "#/$defs/lane" },
+          "evidenceRefs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/evidenceReference" } }
+        }
+      }
+    },
+    "independentJudgeIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "trialCount": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "budgetUsed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidates", "checkerRuns", "toolCalls", "durationMs", "artifactBytes", "costUsdMicros", "peakParallelWorkers"],
+      "properties": {
+        "candidates": { "$ref": "#/$defs/safeInteger" },
+        "checkerRuns": { "$ref": "#/$defs/safeInteger" },
+        "toolCalls": { "$ref": "#/$defs/safeInteger" },
+        "durationMs": { "$ref": "#/$defs/safeInteger" },
+        "artifactBytes": { "$ref": "#/$defs/safeInteger" },
+        "costUsdMicros": { "$ref": "#/$defs/safeInteger" },
+        "peakParallelWorkers": { "$ref": "#/$defs/safeInteger" }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "baselineMillionths", "candidateMillionths", "evidenceRefs"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "baselineMillionths": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+          "candidateMillionths": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+          "evidenceRefs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/evidenceReference" } }
+        }
+      }
+    },
+    "candidateArtifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": { "path": { "type": "string", "minLength": 1 }, "sha256": { "$ref": "#/$defs/sha256" } }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,95}$" },
+    "runId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "safeInteger": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "utcDateTime": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$" },
+    "evidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "lane": { "enum": ["static", "behavioral", "factual", "artifact", "taste", "security", "economic", "drift"] }
+  }
+}
