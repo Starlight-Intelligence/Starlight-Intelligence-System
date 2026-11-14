@@ -6,7 +6,7 @@ writers:
 - orchestrator
 - prime
 readers: all
-last_consolidated: '2026-11-13'
+last_consolidated: '2026-11-14'
 ---
 
 ## 2026-06-15 — Higgsfield Core Five Workspace Normalized

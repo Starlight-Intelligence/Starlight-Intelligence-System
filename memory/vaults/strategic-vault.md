@@ -6,7 +6,7 @@ writers:
 - navigator
 - prime
 readers: all
-last_consolidated: '2026-11-13'
+last_consolidated: '2026-11-14'
 ---
 
 # Strategic Vault
