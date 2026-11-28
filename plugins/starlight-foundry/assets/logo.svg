@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <title id="title">Starlight Foundry</title>
-  <defs>
-    <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#17132f"/>
-      <stop offset="1" stop-color="#090812"/>
-    </linearGradient>
-    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#67e8f9"/>
-      <stop offset="0.55" stop-color="#8b7cff"/>
-      <stop offset="1" stop-color="#c5a46e"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#space)"/>
-  <path d="M256 82 298 214 430 256 298 298 256 430 214 298 82 256 214 214Z" fill="url(#star)"/>
-  <circle cx="256" cy="256" r="40" fill="#fff" opacity=".96"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title"><title id="title">Starlight Foundry</title><rect width="48" height="48" rx="10" fill="#070A10"/><path d="M24 4C25.5 17 29 22 44 24C29 26 25.5 31 24 44C22.5 31 19 26 4 24C19 22 22.5 17 24 4Z" fill="#E8C98C"/><path d="M24 14C25 20.5 27.5 23 34 24C27.5 25 25 27.5 24 34C23 27.5 20.5 25 14 24C20.5 23 23 20.5 24 14Z" fill="#FBF6EB"/><circle cx="37" cy="11" r="2" fill="#82D8E6"/></svg>
