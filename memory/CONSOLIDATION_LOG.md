@@ -78,3 +78,4 @@
 - 2026-11-25T03:15:03.286Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
 - 2026-11-26T03:15:03.422Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
 - 2026-11-27T03:15:02.818Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-28T03:15:02.854Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
