@@ -356,11 +356,20 @@ def main():
                     if revision == wanted:
                         item['mode'] = modes.get(item['filename'])
         comments = api(f'repos/{repository}/issues/{number}/comments?per_page=100', paginate=True)
-        runs = api(f'repos/{repository}/commits/{head}/check-runs?per_page=100').get('check_runs') or []
+        # The estate lookup only matters when the estate path can apply: never
+        # for high-risk changes. A lookup failure must not block trusted-App
+        # evaluation, so it degrades to "estate unavailable" instead of failing
+        # the whole evaluation (Codex review P2, 2026-11-29).
+        risky = any(item_high_risk(item) for item in files)
+        runs = []
+        if not risky:
+            try:
+                runs = api(f'repos/{repository}/commits/{head}/check-runs?per_page=100').get('check_runs') or []
+            except Exception:
+                runs = []
         # The edit-history scan must stop only at comments evaluate() would decide
         # on, so it needs the same estate availability evaluate() computes.
-        estate_active = (not any(item_high_risk(item) for item in files)
-                         and bool(estate_check(runs, head)))
+        estate_active = (not risky and bool(estate_check(runs, head)))
         annotate_edit_history(comments, head, estate_active)
         ok, summary = evaluate(repository, number, head, files, comments, pr.get('auto_merge'), runs)
         if api(endpoint)['head']['sha'] != head:
