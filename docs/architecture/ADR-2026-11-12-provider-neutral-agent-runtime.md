@@ -106,8 +106,8 @@ export type AgentModelRoute =
   | { kind: 'explicit'; gatewayModelId: string };
 ```
 
-Resolution goes through `gateway()` from `ai`, which 7.0.133 already bundles via
-`@ai-sdk/gateway` (4.0.108 in this repo's store). One namespace covers every vendor the estate
+Resolution goes through `gateway()` from `ai`, which 7.0.170 already bundles via
+`@ai-sdk/gateway` (4.0.143 in this repo's store). One namespace covers every vendor the estate
 wants, all verified present in the Gateway catalog on 2026-11-12:
 
 | Vendor | Gateway id | Verified in catalog |
@@ -145,9 +145,11 @@ Three things the official client leaves to the application, and which the estate
    `readOnlyHint: true` AND `openWorldHint: false`; a destructive or open-world tool never runs
    unattended, whatever the hint claims. Everything else requires `toolApproval: 'user-approval'`
    with a reason that names the condition that actually triggered it. Approval lives on
-   `toolApproval` in AI SDK 7; `needsApproval` on the tool definition is deprecated.
+   `toolApproval` in AI SDK 7; `needsApproval` on the tool definition is deprecated. The policy is
+   scoped to the tools loaded from MCP servers: a caller's own `tools` are its own code, and
+   applying MCP annotation rules to them would require approval for every local tool.
 2. **Tool-definition drift.** `fingerprintTools` and `detectToolDrift` (both exported from `ai`
-   7.0.133) detect a server mutating a tool's description or schema after approval, or adding a
+   7.0.170) detect a server mutating a tool's description or schema after approval, or adding a
    tool that was not in the baseline. The runtime requires a baseline — a forgotten baseline is
    refused rather than silently skipping the guard — and refuses to pass drifted tools to the
    model. `allowUnreviewed: true` is the explicit opt-out for trusted servers.
@@ -162,8 +164,8 @@ exactly the dimensions `architecture_observability_and_cost_contract` names.
 
 `packages/core` gains the portable attribution record carrying `brand_id`, `product_id`,
 `agent_id`, `workflow_id`, `provider`, `model`, `input_tokens`, `output_tokens`, `estimated_cost`,
-`latency_ms`, `outcome_status`, plus `cost_known` so a generation the Gateway could not price is
-never read as a free one.
+`latency_ms`, `outcome_status`, plus `cost_known`, `input_tokens_known` and `output_tokens_known`
+so a figure the record cannot stand behind is never read as a measured one.
 
 Note on the existing schemas: `packages/core/schemas/cost-record.schema.json` and
 `agent-run.schema.json` describe **different** shapes — a ledger entry (`id`, `kind`, `amount`,
@@ -185,10 +187,21 @@ tools execute, so a generation that is later aborted is still attributable.
 the cache and reasoning splits.
 
 A multi-step run has one generation per model call, and the run's cost is the SUM of their costs:
-taking the last one alone understates the run. Because the Gateway ingests usage asynchronously, a
-lookup can miss a generation that did happen, so a record carries `cost_known` — a generation that
-could not be priced is never reported as a free one, and a partly priced run is a lower bound
-rather than the run's cost.
+taking the last one alone understates the run. Completeness is measured against the number of
+MODEL CALLS, not the number of captured generation ids: a call that produced no id cannot be
+priced, so the run's cost is unknown even when every captured id resolves. Because the Gateway
+ingests usage asynchronously, a lookup can miss a generation that did happen, which is the same
+outcome. A record carries `cost_known`, and `estimated_cost` is `0` whenever the cost is unknown —
+a partial sum is not the run's cost, so it is not left in the field a ledger sums.
+
+`latency_ms` is the run's elapsed duration, measured by the runtime from the run's start to its
+terminal state, so it includes tool execution, retries and queueing. It is not time-to-first-token:
+`architecture_observability_and_cost_contract` requires a `latency_ms` dimension but does not
+define it, and a TTFT summed across a multi-step run is not a duration anything can act on. The
+Gateway's `latency` (TTFT) field is therefore not read, and `generationTime` is used only as the
+fallback for a record built outside a runtime, where no duration was measured. The same
+read applies to tokens, which are complete per dimension: `input_tokens_known` and
+`output_tokens_known` say whether each count covers every model call.
 
 ### 4.4 `runtime.ts` — the composition
 
@@ -210,12 +223,23 @@ const runtime = await createAgentRuntime({
 ```
 
 The runtime returns an AI SDK 7 `ToolLoopAgent` with `stopWhen: isStepCount(n)`, the resolved
-tools, and an `attribution()` accessor that returns the record for the run that just happened.
+tools, and two ways to use it: `run(options)`, which owns the call and returns the result with the
+run's record, and `attribution()`, which returns the record for the run that just finished.
 
-Run state belongs to a **run**, not to the runtime: `onStart` fires exactly once per run and
-starts a fresh accumulator, so a second run cannot inherit the first run's tokens or its failure
-state. One runtime serves one run at a time; two overlapping runs cannot be attributed
-correctly, and the runtime says so rather than reporting a blended number.
+Run state belongs to a **run**, not to the runtime: a new run starts a fresh accumulator, so a
+second run cannot inherit the first run's tokens or its failure state.
+
+`run()` exists because the runtime must own the run's lifecycle. The SDK's non-streaming
+`generate()` does not report an abort to `onError` and does not forward `onAbort`, so a runtime
+that only exposes the agent never learns that a run ended. `run()` awaits the promise, so an
+aborted run becomes `outcome_status: 'aborted'` and a failed one `'failed'`, both with a record,
+and both leave the runtime usable. The raw agent still terminates its state through the SDK's
+`onStepError` hook, which is where `generate()` does report an abort or a timeout.
+
+One run at a time. A second `run()` while one is in flight throws `AgentConcurrencyError` ("one
+run at a time on this runtime; create a runtime per concurrent run") rather than blending two
+runs, and the guard clears when the run settles. Attribution and that guard are guaranteed only
+for runs started through `run()`.
 
 ## 5. What this deliberately does not do
 
@@ -241,12 +265,15 @@ correctly, and the runtime says so rather than reporting a blended number.
 2. `packages/core` still has **zero** dependencies and stays under the 20 kB runtime budget that
    `scripts/verify-npm-ecosystem.mjs` enforces. The new types are type-only where possible.
 3. A tier route resolves to a Gateway id that exists in the live Gateway catalog, and a malformed
-   id or an unrouted namespace throws at resolution with a named error, not at call time. The
-   estate's ids are checked against the live catalog by
-   `packages/agent-runtime/scripts/verify-gateway-models.mjs`.
-4. The vendor table is asserted by a test against the Gateway's own catalog:
-   `anthropic/*`, `openai/*`, `google/*` and `spacexai/grok-4.7` each resolve through `gateway()`
-   with no vendor-specific import anywhere in the package.
+   id or an unrouted namespace throws at resolution with a named error, not at call time. Every id
+   the estate resolves to — the vendor table AND the `balanced` and `fast` tier defaults — is
+   checked against the live catalog by `packages/agent-runtime/scripts/verify-gateway-models.mjs`,
+   which also runs in the package's `test` command.
+4. The exact model ids are asserted by a test against the Gateway's own catalog:
+   `anthropic/claude-opus-5.5`, `anthropic/claude-sonnet-5.5`, `openai/gpt-6-astra`,
+   `openai/gpt-6-luna`, `google/gemini-4-argon` and `spacexai/grok-4.7` each resolve through
+   `gateway()` with no vendor-specific import anywhere in the package. An id that merely shares a
+   namespace with a served model does not satisfy this.
 5. An MCP tool runs unattended only when it declares `readOnlyHint: true` AND
    `openWorldHint: false`; anything else requires approval, with a reason that names the
    condition that triggered it. A server that mutates a tool's description or adds a tool after
@@ -255,10 +282,14 @@ correctly, and the runtime says so rather than reporting a blended number.
 6. A completed run produces a record carrying all eleven dimensions named by
    `architecture_observability_and_cost_contract`, and the record validates against the
    `packages/core` schema for the shape it claims. A failed run produces a record too, with
-   `outcome_status: 'failed'`.
-7. Cost and latency come from the Gateway generation info, not from a locally maintained price
-   table. A multi-step run is costed as the SUM of its generations. A record carries
-   `cost_known`, so a generation the Gateway could not price is never confused with a free one.
+   `outcome_status: 'failed'`; an aborted run produces one with `'aborted'`; and the runtime
+   accepts a new run after either.
+7. Cost and timing come from the Gateway generation info, not from a locally maintained price
+   table. A multi-step run is costed as the SUM of its generations, and is `cost_known` only when
+   every model call was priced — a call that produced no generation id makes the cost unknown and
+   `estimated_cost` zero. `latency_ms` is the run's measured elapsed duration, including tool
+   execution, not time-to-first-token. Token counts are complete per dimension, and
+   `input_tokens_known` / `output_tokens_known` say so.
 8. No secret, bearer token or credential value appears in an attribution record.
 9. `pnpm run build:packages` and `pnpm run test:packages` pass, including the existing
    `ai-sdk-generation-and-streaming` and `official-mcp-client-and-stdio` consumer checks.

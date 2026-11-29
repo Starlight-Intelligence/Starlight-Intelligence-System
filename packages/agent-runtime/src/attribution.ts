@@ -37,10 +37,34 @@ export interface AttributionInput {
   /** Token usage summed across every model call in the run, when the SDK reported it. */
   usage?: LanguageModelUsage;
   /**
+   * Which token dimensions the SDK reported for EVERY model call.
+   *
+   * A run's total is complete per dimension, not per run: the SDK can report input tokens for
+   * every step and output tokens for only some of them. Absent means "assume the supplied `usage`
+   * covers the whole run", which is what a caller who computed it themselves is asserting.
+   */
+  usageCoverage?: { input: boolean; output: boolean };
+  /**
    * Every generation id in the run, in order. A multi-step run has one per model call, and the
    * run's cost is the SUM of their costs, not the last one's.
    */
   generationIds?: readonly string[];
+  /**
+   * How many model calls the run made.
+   *
+   * This is what completeness is measured against, NOT the number of captured generation ids: a
+   * model call that produced no gateway generation id cannot be priced, and the run's cost is then
+   * unknown even though every id that was captured can be looked up. Defaults to the number of
+   * generation ids, which is correct only for a caller that captured one id per call.
+   */
+  modelCalls?: number;
+  /**
+   * The run's measured wall-clock duration in milliseconds.
+   *
+   * When absent, `latency_ms` falls back to the sum of the gateway's `generationTime`, which is
+   * model time only. A runtime that times the run passes its own measurement here.
+   */
+  latencyMs?: number;
   outcomeStatus: AgentRunAttribution['outcome_status'];
   /**
    * How a generation's cost is looked up.
@@ -93,8 +117,10 @@ export async function fetchGenerationInfo(
 /**
  * Build the attribution record for a run.
  *
- * Token counts come from the SDK's own usage when available and fall back to the gateway's
- * accounting. Cost and latency come only from the gateway.
+ * Token counts come from the SDK's own usage when that usage covers every model call for the
+ * dimension, and otherwise from the gateway's per-generation accounting. Cost comes only from the
+ * gateway. Latency is the measured run duration when the caller supplies one, and the sum of the
+ * gateway's generation times otherwise.
  *
  * A multi-step run has one generation per model call. The run's cost is the SUM of their costs:
  * taking the last one alone understates the run, and a run whose steps cost USD 0.10 and USD 0.20
@@ -107,15 +133,11 @@ export async function buildAttribution(
 
   let cost = 0;
   let latency = 0;
-  let inputTokens = input.usage?.inputTokens;
-  let outputTokens = input.usage?.outputTokens;
   let provider = input.model.split('/')[0] ?? input.model;
   let model = input.model;
-  // A generation that could not be priced is NOT a zero-cost generation. The distinction is
-  // carried explicitly so a ledger reading this cannot mistake "not known yet" for "free".
-  let costKnown = false;
 
   const generationIds = input.generationIds ?? [];
+  const modelCalls = input.modelCalls ?? generationIds.length;
   const lookup = input.lookup ?? fetchGenerationInfo;
   // The Gateway's token counts are a FALLBACK for the SDK's. They are summed across every
   // generation, because a two-step run's tokens are the sum of its steps' tokens.
@@ -126,13 +148,13 @@ export async function buildAttribution(
   for (const generationId of generationIds) {
     const info = await lookup(generationId);
     if (!info) {
-      // One unpriced generation means the run's total is unpriceable. The partial figure below is
-      // a lower bound, and `cost_known: false` says so rather than letting a reader treat it as
-      // the run's cost.
+      // One unpriced generation means the run's total is unpriceable.
       continue;
     }
     pricedGenerations += 1;
     cost += info.totalCost;
+    // `generationTime` is total generation duration; `latency` is time to first token. A run's
+    // latency is a duration, so TTFT is the wrong field here.
     latency += info.generationTime;
     gatewayInputTokens += info.promptTokens;
     gatewayOutputTokens += info.completionTokens;
@@ -140,13 +162,31 @@ export async function buildAttribution(
     if (info.providerName) provider = info.providerName;
   }
 
-  // The total is known only when EVERY generation was priced. A partial sum is a lower bound, and
-  // reporting it as the run's cost would understate a real bill.
-  costKnown = pricedGenerations === generationIds.length && generationIds.length > 0;
+  // Every model call must be priced, and every call must have had an id to price. Measuring
+  // against `generationIds.length` treats a call that produced no id as a call that never
+  // happened, and reports the surviving calls' cost as the run's.
+  const gatewayComplete = modelCalls > 0 && pricedGenerations === modelCalls;
 
-  // Prefer the SDK's counts; fall back to the Gateway's sum only when the SDK reported none.
-  const resolvedInputTokens = inputTokens ?? gatewayInputTokens;
-  const resolvedOutputTokens = outputTokens ?? gatewayOutputTokens;
+  // Usage completeness is per dimension, measured against the number of model calls rather than
+  // against whether *any* call reported usage. A run whose second call reported input but not
+  // output must not report an output zero that suppresses the gateway's count.
+  const sdkInputComplete =
+    input.usage?.inputTokens !== undefined && (input.usageCoverage?.input ?? true);
+  const sdkOutputComplete =
+    input.usage?.outputTokens !== undefined && (input.usageCoverage?.output ?? true);
+  const inputKnown = sdkInputComplete || gatewayComplete;
+  const outputKnown = sdkOutputComplete || gatewayComplete;
+
+  const resolvedInputTokens = sdkInputComplete
+    ? input.usage?.inputTokens
+    : gatewayComplete
+      ? gatewayInputTokens
+      : 0;
+  const resolvedOutputTokens = sdkOutputComplete
+    ? input.usage?.outputTokens
+    : gatewayComplete
+      ? gatewayOutputTokens
+      : 0;
 
   const record: AgentRunAttribution = {
     brand_id: scope.brand_id,
@@ -157,13 +197,17 @@ export async function buildAttribution(
     model,
     input_tokens: resolvedInputTokens ?? 0,
     output_tokens: resolvedOutputTokens ?? 0,
-    estimated_cost: cost,
-    latency_ms: latency,
+    // A partial cost is not the run's cost, so it is not reported as one. `cost_known` is the
+    // only field that says whether the figure is real, and a figure it disclaims must not be read
+    // as a lower bound by a ledger that forgot to check.
+    estimated_cost: gatewayComplete ? cost : 0,
+    latency_ms: Math.round(input.latencyMs ?? latency),
     outcome_status: input.outcomeStatus,
-    // Emitted on BOTH paths. The core contract says absent or false means unknown, so a
-    // successfully priced generation must say true explicitly, otherwise a genuinely free
-    // generation is indistinguishable from an unpriced one.
-    cost_known: costKnown,
+    // Emitted on BOTH paths, like cost_known: the contract says absent or false means unknown, so
+    // a complete count must say so explicitly.
+    cost_known: gatewayComplete,
+    input_tokens_known: inputKnown,
+    output_tokens_known: outputKnown,
   };
 
   return redactAttribution(validateAttribution(record));

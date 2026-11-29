@@ -3,8 +3,9 @@
  *
  * These types exist because `registry/architecture_decisions.yaml`
  * (`architecture_observability_and_cost_contract`) requires every production agent run to be
- * attributable and costed, and the JSON Schemas in this package already described the shapes
- * without any TypeScript declaration for them. Nothing else in the estate emitted them.
+ * attributable and costed. The JSON Schemas in this package do not describe this shape: they are a
+ * ledger entry and a work-packet run, not an observability record. Nothing else in the estate
+ * emitted this one.
  *
  * The field names are snake_case on purpose: they are the registry's dimension names, and a
  * runtime that renames them on the way out makes the record unjoinable with the ledger that
@@ -32,12 +33,33 @@ export interface AgentRunAttribution {
    * Whether `estimated_cost` is a real figure.
    *
    * Absent or false means the cost could not be determined (the gateway's usage
-   * ingestion is asynchronous, so a lookup can miss a generation that did happen).
+   * ingestion is asynchronous, so a lookup can miss a generation that did happen),
+   * and `estimated_cost` is then 0 whatever the priced part of the run added up to.
+   * A partial sum is not the run's cost, so it is not reported as one.
+   *
    * A zero with `cost_known: true` is a genuinely free generation. A zero without it is
    * "unknown", and the two must never be confused in a ledger.
    */
   cost_known?: boolean;
-  /** Time to first token, in milliseconds, as reported by the gateway. */
+  /**
+   * Whether `input_tokens` covers every model call in the run.
+   *
+   * Usage completeness is per dimension. The SDK reports token counts for some model calls and not
+   * others, and the gateway's per-generation counts are the fallback. When neither source covers
+   * the whole run, the count is not the run's total: it is set to 0 and this flag is false.
+   */
+  input_tokens_known?: boolean;
+  /** Whether `output_tokens` covers every model call in the run. See `input_tokens_known`. */
+  output_tokens_known?: boolean;
+  /**
+   * Elapsed wall-clock duration of the run, in milliseconds: model time, tool execution, retries
+   * and queueing. Measured by the runtime from the start of the run to its terminal state.
+   *
+   * It is deliberately not time-to-first-token. A TTFT summed over a multi-step run measures
+   * nothing a reader can use, and run-level cost and quality questions are answered by the run's
+   * duration. When a record is built outside a runtime and no duration was measured, this is the
+   * sum of the gateway's `generationTime` — model time only, a lower bound on the run.
+   */
   latency_ms: number;
   outcome_status: 'completed' | 'failed' | 'aborted' | 'cancelled';
 }

@@ -77,7 +77,7 @@ test('an attribution record carries all eleven dimensions the registry requires'
       inputTokenDetails: { noCacheTokens: 100, cacheReadTokens: 20, cacheWriteTokens: 0 },
       outputTokenDetails: { textTokens: 40, reasoningTokens: 5 },
     },
-    generationId: undefined,
+    generationIds: [],
     outcomeStatus: 'completed',
   });
 
@@ -272,12 +272,17 @@ test('a multi-step run is costed as the SUM of its generations, not the last one
     `expected 0.3, got ${record.estimated_cost}`,
   );
   assert.equal(record.cost_known, true);
-  assert.equal(record.latency_ms, 200, 'latency is summed across the run too');
+  assert.equal(
+    record.latency_ms,
+    200,
+    'with no measured duration, latency is model time (generationTime), summed across the run',
+  );
 });
 
-test('a partially priced run is reported as unknown, because the total is a lower bound', async () => {
-  // One generation priced, one missing. The sum is a lower bound, not the run's cost, so the
-  // record must not claim to know it.
+test('a partially priced run is reported as unknown, with no partial figure as its cost', async () => {
+  // One generation priced, one missing. The sum is not the run's cost, so it is not reported as
+  // one: `cost_known: false` is the only signal a ledger gets, and a figure it disclaims must not
+  // sit in the field a ledger sums.
   const record = await buildAttribution({
     scope,
     model: 'anthropic/claude-sonnet-5.5',
@@ -296,8 +301,32 @@ test('a partially priced run is reported as unknown, because the total is a lowe
         : undefined,
     outcomeStatus: 'completed',
   });
-  assert.equal(record.estimated_cost, 0.1, 'the known part is still reported');
+  assert.equal(record.estimated_cost, 0, 'a partial figure must not be presented as the cost');
   assert.equal(record.cost_known, false, 'a partial total is not a known total');
+});
+
+test('a model call with no generation id makes the cost unknown, however many ids were captured', async () => {
+  // Completeness is measured against the number of model calls, not the number of ids that
+  // happened to be captured. Two calls, one id: the second call cannot be priced, so the run's
+  // cost is unknown and the first call's 0.10 is not it.
+  const record = await buildAttribution({
+    scope,
+    model: 'anthropic/claude-sonnet-5.5',
+    generationIds: ['gen_a'],
+    modelCalls: 2,
+    lookup: async id => ({
+      id,
+      totalCost: 0.1,
+      generationTime: 100,
+      promptTokens: 10,
+      completionTokens: 5,
+      model: 'anthropic/claude-sonnet-5.5',
+      providerName: 'anthropic',
+    }),
+    outcomeStatus: 'completed',
+  });
+  assert.equal(record.cost_known, false);
+  assert.equal(record.estimated_cost, 0);
 });
 
 test('gateway token counts are the fallback when the SDK reported none', async () => {
@@ -347,4 +376,119 @@ test('the SDK token counts win over the gateway fallback', async () => {
   });
   assert.equal(record.input_tokens, 120);
   assert.equal(record.output_tokens, 45);
+  assert.equal(record.input_tokens_known, true);
+  assert.equal(record.output_tokens_known, true);
+});
+
+test('latency_ms is the measured run duration when one is supplied', async () => {
+  // A run's latency includes tool execution, retries and everything else the run did. The
+  // gateway only knows model time, so a measured duration always wins: 250 ms here, against 100
+  // ms of generation time and 40 ms of generation latency (TTFT).
+  const record = await buildAttribution({
+    scope,
+    model: 'anthropic/claude-sonnet-5.5',
+    generationIds: ['gen_a'],
+    latencyMs: 250,
+    lookup: async id => ({
+      id,
+      totalCost: 0.1,
+      generationTime: 100,
+      latency: 40,
+      promptTokens: 10,
+      completionTokens: 5,
+      model: 'anthropic/claude-sonnet-5.5',
+      providerName: 'anthropic',
+    }),
+    outcomeStatus: 'completed',
+  });
+  assert.equal(record.latency_ms, 250);
+});
+
+test('latency_ms is generation time, not time to first token', async () => {
+  // The Gateway exposes `latency` (TTFT) and `generationTime` (whole generation). Reading the
+  // wrong one here reports 80 ms for a run whose model time was 200 ms. The two fields are set
+  // to different values so the assertion can tell them apart.
+  const record = await buildAttribution({
+    scope,
+    model: 'anthropic/claude-sonnet-5.5',
+    generationIds: ['gen_a', 'gen_b'],
+    lookup: async id => ({
+      id,
+      totalCost: 0.1,
+      generationTime: 100,
+      latency: 40,
+      promptTokens: 10,
+      completionTokens: 5,
+      model: 'anthropic/claude-sonnet-5.5',
+      providerName: 'anthropic',
+    }),
+    outcomeStatus: 'completed',
+  });
+  assert.equal(record.latency_ms, 200, 'generationTime summed, not TTFT summed');
+});
+
+test('incomplete output usage falls back to gateway output counts per dimension', async () => {
+  // Input usage covers both calls; output usage covers one. The 20 / 5 the SDK reported must not
+  // stand in for output, and the SDK's input total must still be used rather than the gateway's.
+  const record = await buildAttribution({
+    scope,
+    model: 'anthropic/claude-sonnet-5.5',
+    usage: {
+      inputTokens: 20,
+      outputTokens: 5,
+      totalTokens: 25,
+      inputTokenDetails: {},
+      outputTokenDetails: {},
+    },
+    usageCoverage: { input: true, output: false },
+    generationIds: ['gen_a', 'gen_b'],
+    modelCalls: 2,
+    lookup: async id => ({
+      id,
+      totalCost: 0.1,
+      generationTime: 100,
+      promptTokens: 30,
+      completionTokens: 7,
+      model: 'anthropic/claude-sonnet-5.5',
+      providerName: 'anthropic',
+    }),
+    outcomeStatus: 'completed',
+  });
+  assert.equal(record.input_tokens, 20, 'complete SDK input total wins');
+  assert.equal(record.output_tokens, 14, 'incomplete SDK output total loses to the gateway');
+  assert.equal(record.input_tokens_known, true);
+  assert.equal(record.output_tokens_known, true);
+});
+
+test('a token total no source covers completely is reported as unknown, not as a partial sum', async () => {
+  // The SDK did not report output for every call, and one generation could not be looked up. The
+  // record cannot state the run's output count, so it says so instead of summing what it has.
+  const record = await buildAttribution({
+    scope,
+    model: 'anthropic/claude-sonnet-5.5',
+    usage: {
+      inputTokens: 10,
+      outputTokens: 5,
+      totalTokens: 15,
+      inputTokenDetails: {},
+      outputTokenDetails: {},
+    },
+    usageCoverage: { input: true, output: false },
+    generationIds: ['gen_a'],
+    modelCalls: 2,
+    lookup: async id => ({
+      id,
+      totalCost: 0.1,
+      generationTime: 100,
+      promptTokens: 10,
+      completionTokens: 5,
+      model: 'anthropic/claude-sonnet-5.5',
+      providerName: 'anthropic',
+    }),
+    outcomeStatus: 'completed',
+  });
+  assert.equal(record.output_tokens, 0);
+  assert.equal(record.output_tokens_known, false);
+  assert.equal(record.input_tokens, 10);
+  assert.equal(record.input_tokens_known, true);
 });

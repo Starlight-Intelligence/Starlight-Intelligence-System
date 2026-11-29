@@ -26,12 +26,21 @@ export type AgentModelRoute =
  *
  * This is deliberately a small, versioned table in source rather than a config file or an env
  * var: a wrong default should be a one-line diff and a review, not a hunt through deployments.
+ *
+ * Exported because these ids are what surfaces actually resolve to. A unit test and
+ * `scripts/verify-gateway-models.mjs` check them against the live catalog, which they can only do
+ * against the same table the resolver reads.
  */
-const TIER_MODELS: Record<AgentModelTier, string> = {
+export const TIER_MODELS: Record<AgentModelTier, string> = {
   'reasoning-heavy': 'anthropic/claude-opus-5.5',
   balanced: 'anthropic/claude-sonnet-5.5',
   fast: 'openai/gpt-6-luna',
 };
+
+/** Every Gateway model id the estate resolves to: the tier defaults and the vendor table. */
+export function estateModelIds(): string[] {
+  return [...new Set([...Object.values(TIER_MODELS), ...Object.values(SUPPORTED_VENDORS)])];
+}
 
 /**
  * Vendors the estate routes to, with a verified Gateway model id each.

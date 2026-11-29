@@ -3,9 +3,9 @@
  * the application: approval and drift.
  *
  * `@ai-sdk/mcp` already handles what the estate's three hand-rolled MCP servers re-implemented
- * (2026-07-28 discovery with legacy fallback, `Mcp-Param-*` header mirroring, elicitation,
- * session reattach). What it does not do is decide whether a tool may run, or notice that a
- * server changed a tool after it was approved. Those are the estate's rules to enforce.
+ * (protocol-version negotiation between `2026-07-28` and the legacy revisions, `Mcp-Param-*`
+ * header mirroring, elicitation). What it does not do is decide whether a tool may run, or notice
+ * that a server changed a tool after it was approved. Those are the estate's rules to enforce.
  */
 
 import { detectToolDrift, fingerprintTools, type ToolSet } from 'ai';
@@ -91,9 +91,16 @@ export function requiresApproval(toolName: string, metadata: unknown): boolean {
  * Read-only tools execute immediately. Everything else requires user approval with a reason that
  * names the ACTUAL reason, so the approver sees why rather than a bare tool name. A tool that
  * claims to be read-only but is open-world is described as open-world, not as "not read-only".
+ *
+ * `mcpToolNames` bounds the policy to the tools that came from an MCP server. The caller's own
+ * tools are its own code with its own definitions, not untrusted server-supplied shapes, and
+ * holding them to the MCP annotation rules would block every local tool: a local tool carries no
+ * MCP annotations, so it would always read as "needs approval".
  */
-export function mcpToolApproval() {
+export function mcpToolApproval(mcpToolNames?: Iterable<string>) {
+  const governed = mcpToolNames ? new Set(mcpToolNames) : undefined;
   return ({ toolCall }: { toolCall: { toolName: string; toolMetadata?: unknown } }) => {
+    if (governed && !governed.has(toolCall.toolName)) return 'not-applicable' as const;
     const metadata = toolCall.toolMetadata as McpProviderMetadata | undefined;
     if (!requiresApproval(toolCall.toolName, metadata)) {
       return 'not-applicable' as const;

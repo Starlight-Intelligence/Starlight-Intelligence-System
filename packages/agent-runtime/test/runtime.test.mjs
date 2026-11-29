@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   ModelRouteError,
   SUPPORTED_VENDORS,
+  estateModelIds,
   resolveModelId,
   vendorOf,
 } from '../dist/index.js';
@@ -50,24 +51,47 @@ test('every vendor in the table is served under a namespace the table can map ba
   }
 });
 
-test('no vendor resolves to a namespace that does not exist in the Gateway catalog', async () => {
-  // The vendor table claims these four ids are served. Asserting a constant against an identical
-  // constant proves only that the file was not edited, so this asks the Gateway's own catalog.
-  // The check that these ids are PRESENT lives in scripts/verify-gateway-models.mjs, which runs
-  // against the live catalog; this asserts the namespaces the table relies on are real ones.
-  const response = await fetch('https://ai-gateway.vercel.sh/v1/models', {
-    signal: AbortSignal.timeout(30_000),
-  });
-  assert.equal(response.status, 200, 'the Gateway catalog must be readable');
-  const catalog = await response.json();
-  const ids = new Set((catalog?.data ?? []).map(entry => entry.id));
+test('the tier defaults are the ids the estate routes to', () => {
+  // These are the three models a `frontier` route actually resolves to. They are named here so a
+  // changed default is a visible test change, and so `scripts/verify-gateway-models.mjs` has the
+  // same set to check against the live catalog.
+  assert.equal(resolveModelId({ kind: 'frontier', tier: 'reasoning-heavy' }), 'anthropic/claude-opus-5.5');
+  assert.equal(resolveModelId({ kind: 'frontier', tier: 'balanced' }), 'anthropic/claude-sonnet-5.5');
+  assert.equal(resolveModelId({ kind: 'frontier', tier: 'fast' }), 'openai/gpt-6-luna');
+  assert.deepEqual(estateModelIds().sort(), [
+    'anthropic/claude-opus-5.5',
+    'anthropic/claude-sonnet-5.5',
+    'google/gemini-4-argon',
+    'openai/gpt-6-astra',
+    'openai/gpt-6-luna',
+    'spacexai/grok-4.7',
+  ]);
+});
 
-  const namespaces = new Set(
-    Object.values(SUPPORTED_VENDORS).map(modelId => modelId.split('/')[0]),
-  );
-  for (const namespace of namespaces) {
-    const served = [...ids].some(id => id.startsWith(`${namespace}/`));
-    assert.ok(served, `the Gateway serves no models under "${namespace}/"`);
+test('every model id the estate resolves to is served by the Gateway catalog', async t => {
+  // The vendor table claims these ids are served, and the tier defaults claim these are what a
+  // route resolves to. Asserting a constant against an identical constant proves only that the
+  // file was not edited, so this asks the Gateway's own catalog and checks the EXACT ids: an id
+  // that shares a namespace with a served model still fails here.
+  //
+  // Offline split: an unreachable catalog is skipped here and reported loudly, so a network
+  // outage cannot break a unit run. A reachable catalog that is missing an id always fails. The
+  // strict, non-skipping form is `node scripts/verify-gateway-models.mjs`, which the package's
+  // `test` command also runs.
+  let catalog;
+  try {
+    const response = await fetch('https://ai-gateway.vercel.sh/v1/models', {
+      signal: AbortSignal.timeout(30_000),
+    });
+    assert.equal(response.status, 200, 'the Gateway catalog must be readable');
+    catalog = await response.json();
+  } catch (error) {
+    t.skip(`Gateway catalog unreachable, ids not verified live: ${error.message}`);
+    return;
+  }
+  const ids = new Set((catalog?.data ?? []).map(entry => entry.id));
+  for (const modelId of estateModelIds()) {
+    assert.ok(ids.has(modelId), `the Gateway does not serve "${modelId}"`);
   }
 });
 

@@ -26,7 +26,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test test/*.test.mjs && node scripts/verify-gateway-models.mjs --allow-offline",
+    "test:live": "node scripts/verify-gateway-models.mjs",
     "prepack": "pnpm run build"
   },
   "devDependencies": {
