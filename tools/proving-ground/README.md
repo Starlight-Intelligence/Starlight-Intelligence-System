@@ -13,6 +13,7 @@ where is it weak?"** across eight lanes, with receipts, published, on a cadence.
 | Path | What |
 |---|---|
 | `SPEC.md` | The specification — lanes, scorecard contract, cadence, evaluator |
+| [AI App Builder Field Kit](app-builder/README.md) | Frozen workload, browser grader and independently reproducible app-builder evidence |
 | `lanes.json` | Lane registry — maps each lane to the existing eval infra it composes |
 | `scorecards/*.json` | System-eval receipts (one per `/starlight-eval` run) |
 | `../arena/` | The model lane (R1 baseline + R2 stress) |
