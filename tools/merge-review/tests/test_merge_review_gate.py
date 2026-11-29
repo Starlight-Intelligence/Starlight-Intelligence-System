@@ -31,10 +31,13 @@ ESTATE_PANEL = ['@cf/zai-org/glm-5.3', '@cf/deepseek-ai/deepseek-v4.1-flash-1017
 # include the receipt's own provider; that is the real shape of the emitter's run.
 CLAUDE_PANEL = ['@cf/anthropic/claude-sonnet-4-5', '@cf/zai-org/glm-5.3']
 CODEX_PANEL = ['@cf/openai/gpt-oss-120b', '@cf/zai-org/glm-5.3']
+ESTATE_RUN_ID = 4242
 
 
 def estate_receipt(**changes):
-    comment = receipt(**changes)
+    fields = {'reviewRunId': ESTATE_RUN_ID}
+    fields.update(changes)
+    comment = receipt(**fields)
     comment['user']['login'] = 'starlight-review[bot]'
     comment['author_association'] = 'NONE'
     comment['performed_via_github_app'] = {'slug': 'starlight-review'}
@@ -42,7 +45,8 @@ def estate_receipt(**changes):
 
 
 def estate_run(conclusion='success', annotations=0, findings=False, panel=None, sha=HEAD,
-               name='Starlight Review', slug='starlight-review', status='completed'):
+               name='Starlight Review', slug='starlight-review', status='completed',
+               run_id=ESTATE_RUN_ID, include_id=True):
     panel = ESTATE_PANEL if panel is None else panel
     lines = ['**APPROVE**: every planned reviewer approved', '', '### Findings', '']
     if findings:
@@ -53,9 +57,12 @@ def estate_run(conclusion='success', annotations=0, findings=False, panel=None, 
         lines += ['None survived evidence checks.']
     lines += ['', '### Reviewers']
     lines += [f'- `{model}`: APPROVE, 100 tokens' for model in panel]
-    return {'name': name, 'head_sha': sha, 'status': status, 'conclusion': conclusion,
-            'annotations_count': annotations, 'app': {'slug': slug},
-            'output': {'summary': '\n'.join(lines)}}
+    run = {'name': name, 'head_sha': sha, 'status': status, 'conclusion': conclusion,
+           'annotations_count': annotations, 'app': {'slug': slug},
+           'output': {'summary': '\n'.join(lines)}}
+    if include_id:
+        run['id'] = run_id
+    return run
 
 
 class MergeReviewTests(unittest.TestCase):
@@ -342,6 +349,29 @@ class EstateReviewerTests(unittest.TestCase):
         comment = estate_receipt(maker='codex', provider='claude-code')
         comment['content_edit_count'] = 1
         self.assertFalse(self.evaluate([comment]))
+
+    def test_receipt_must_name_the_green_run(self):
+        # The receipt binds to the exact green check-run: its reviewedFiles and
+        # hashes now have a run to belong to.
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        self.assertTrue(self.evaluate([comment]))
+        for change in [{'reviewRunId': ESTATE_RUN_ID + 1}, {'reviewRunId': str(ESTATE_RUN_ID)},
+                       {'reviewRunId': None}]:
+            with self.subTest(change=change):
+                self.assertFalse(self.evaluate([estate_receipt(maker='codex', provider='claude-code', **change)]))
+        # A receipt that omits the run reference entirely fails closed.
+        body = json.loads(estate_receipt(maker='codex', provider='claude-code')['body'][len(gate.MARKER):])
+        del body['reviewRunId']
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        comment['body'] = gate.MARKER + json.dumps(body)
+        self.assertFalse(self.evaluate([comment]))
+        # A green run whose GitHub check-run id cannot be read never opens the estate path.
+        self.assertFalse(self.evaluate([estate_receipt(maker='codex', provider='claude-code')],
+                                       check_runs=[estate_run(include_id=False)]))
+        # Two green runs at the same head: the receipt names one of them.
+        other = estate_run(run_id=ESTATE_RUN_ID + 7)
+        self.assertTrue(self.evaluate([estate_receipt(maker='codex', provider='claude-code')],
+                                      check_runs=[other, estate_run()]))
 
 
 class PostingAppTests(unittest.TestCase):

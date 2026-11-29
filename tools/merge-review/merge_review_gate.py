@@ -142,13 +142,16 @@ def estate_panel(run):
 
 
 def estate_check(check_runs, head):
-    """The estate reviewer's clean Starlight Review run at this head, or False.
+    """The estate reviewer's clean Starlight Review runs at this head, or [].
 
     A pass needs the same head, the reviewer App, conclusion success, no
     annotation, no surviving finding in the published summary and a published
     reviewer panel. A run that cannot be read fails closed. High-risk changes
-    never reach this path.
+    never reach this path. The passing runs themselves are returned: the
+    estate receipt must name one of these exact runs' GitHub check-run ids, so
+    a receipt from any other (non-green) run cannot satisfy the estate path.
     """
+    passing = []
     for run in check_runs or []:
         if (run.get('name') != ESTATE_CHECK_NAME
                 or run.get('head_sha') != head
@@ -164,8 +167,10 @@ def estate_check(check_runs, head):
                 or '| Severity |' in summary):
             continue
         if estate_panel(run):
-            return True
-    return False
+            if not isinstance(run.get('id'), int) or isinstance(run.get('id'), bool):
+                continue
+            passing.append(run)
+    return passing
 
 
 def edited(comment):
@@ -239,14 +244,14 @@ def evaluate(repository, number, head, files, comments, auto_merge=None, check_r
         return False, 'Missing or invalid source identity or changed files.'
     risky = any(item_high_risk(item) for item in files)
     # High-risk changes keep the stricter App receipt: the estate path is disabled.
-    estate = False if risky else estate_check(check_runs, head)
+    estate_runs = [] if risky else estate_check(check_runs, head)
     if risky and auto_merge:
         return False, 'High-risk change has auto-merge armed; disable it. High-risk PRs never auto-merge.'
     if not risky and all(routine_file(item) for item in files):
         return True, 'Routine plain-text notes only; required CI still applies.'
     expected_paths = {item['filename'] for item in files}
     for comment in reversed(comments):
-        estate_receipt = estate and estate_reviewer(comment)
+        estate_receipt = estate_runs and estate_reviewer(comment)
         if (not trusted_poster(comment) and not estate_receipt) or edited(comment):
             continue
         body = comment.get('body', '')
@@ -276,9 +281,14 @@ def evaluate(repository, number, head, files, comments, auto_merge=None, check_r
             # The estate path does not read the run's reviewer panel: that clause
             # exists to stop a maker's own panel from reviewing itself, and an
             # App-posted, exact-head, green Starlight Review run already establishes
-            # that a different system reviewed the change.
+            # that a different system reviewed the change. The receipt must name
+            # one of those exact green runs' GitHub check-run ids, so its
+            # reviewedFiles and hashes are bound to a run that actually went
+            # green — a receipt from any other run fails closed.
             if valid and estate_receipt:
-                valid = receipt['provider'] != receipt['maker']
+                valid = (receipt['provider'] != receipt['maker']
+                         and type(receipt.get('reviewRunId')) is int
+                         and receipt['reviewRunId'] in {run['id'] for run in estate_runs})
         except (KeyError, TypeError, ValueError):
             valid = False
         if valid:
