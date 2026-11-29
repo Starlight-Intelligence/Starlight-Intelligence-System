@@ -192,9 +192,16 @@ EDIT_QUERY = ('query($id: ID!) { node(id: $id) { ... on IssueComment { '
 MAX_EDIT_LOOKUPS = 5
 
 
-def receipt_candidate(comment, head):
-    """REST-only pre-check: could this comment be the receipt evaluate() decides on?"""
-    if ((not trusted_poster(comment) and not estate_reviewer(comment))
+def receipt_candidate(comment, head, estate_active=False):
+    """REST-only pre-check: could this comment be the receipt evaluate() decides on?
+
+    The candidate set must match evaluate()'s decision set exactly: a comment
+    decides when it is trusted-posted, or when it is an estate receipt AND the
+    estate path is active for this change. An estate comment on a change where
+    the estate path is disabled (high-risk) is not a candidate; stopping the
+    edit-history scan there would shadow an older valid receipt.
+    """
+    if ((not trusted_poster(comment) and not (estate_active and estate_reviewer(comment)))
             or not comment.get('created_at') or comment.get('created_at') != comment.get('updated_at')):
         return False
     body = comment.get('body', '')
@@ -207,17 +214,17 @@ def receipt_candidate(comment, head):
         return False
 
 
-def annotate_edit_history(comments, head, lookup=None):
+def annotate_edit_history(comments, head, estate_active=False, lookup=None):
     """Record GraphQL edit provenance, newest candidate first, for at most a few receipts.
 
-    Only trusted, App-posted, REST-unedited, current-head receipts are looked up, and
-    the scan stops at the first one with a clean history: that is the receipt
+    Only deciding candidates (see receipt_candidate) are looked up, and the
+    scan stops at the first one with a clean history: that is the receipt
     evaluate() decides on. Unchecked candidates stay unannotated and fail closed.
     """
     lookup = lookup or graphql_edit_history
     lookups = 0
     for comment in reversed(comments):
-        if not receipt_candidate(comment, head) or not comment.get('node_id'):
+        if not receipt_candidate(comment, head, estate_active) or not comment.get('node_id'):
             continue
         if lookups >= MAX_EDIT_LOOKUPS:
             return
@@ -349,8 +356,12 @@ def main():
                     if revision == wanted:
                         item['mode'] = modes.get(item['filename'])
         comments = api(f'repos/{repository}/issues/{number}/comments?per_page=100', paginate=True)
-        annotate_edit_history(comments, head)
         runs = api(f'repos/{repository}/commits/{head}/check-runs?per_page=100').get('check_runs') or []
+        # The edit-history scan must stop only at comments evaluate() would decide
+        # on, so it needs the same estate availability evaluate() computes.
+        estate_active = (not any(item_high_risk(item) for item in files)
+                         and bool(estate_check(runs, head)))
+        annotate_edit_history(comments, head, estate_active)
         ok, summary = evaluate(repository, number, head, files, comments, pr.get('auto_merge'), runs)
         if api(endpoint)['head']['sha'] != head:
             ok, summary = False, 'PR head changed during evaluation; rerun for the new head.'

@@ -350,6 +350,48 @@ class EstateReviewerTests(unittest.TestCase):
         comment['content_edit_count'] = 1
         self.assertFalse(self.evaluate([comment]))
 
+    def test_newer_estate_comment_does_not_shadow_a_valid_receipt_on_high_risk(self):
+        # Regression (found by the Codex independent review, 2026-11-29): the
+        # edit-history scan used to stop at a newer estate comment even when
+        # evaluate() excludes it, leaving an older valid receipt unannotated
+        # and therefore rejected on high-risk paths.
+        path = 'tools/merge-review/merge_review_gate.py'
+        files = [{'filename': path, 'status': 'modified'}]
+        cto = receipt(reviewedFiles=[path], provider='cto')
+        for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
+            cto.pop(key)
+        cto['node_id'] = 'cto-node'
+        newer_estate = estate_receipt(reviewedFiles=[path], maker='codex', provider='claude-code')
+        newer_estate['node_id'] = 'estate-node'
+        comments = [cto, newer_estate]  # oldest first; evaluate reads newest first
+
+        def fake_lookup(node_id):
+            assert node_id == 'cto-node'
+            return {'lastEditedAt': None, 'userContentEdits': {'totalCount': 0}}
+
+        gate.annotate_edit_history(comments, HEAD, estate_active=False, lookup=fake_lookup)
+        # The estate comment is not a deciding candidate on a high-risk change,
+        # so the scan must reach and annotate the older trusted receipt.
+        self.assertTrue(cto.get('edit_history_checked') is True)
+        self.assertTrue(gate.evaluate('frankxai/starlight-agent-config', 110, HEAD, files,
+                                     comments, None, [])[0])
+        # The same comments on a low-risk change with the estate path open:
+        # the newer estate receipt is the deciding candidate and the scan stops there.
+        low = receipt(reviewedFiles=['core/lib/format.js'])
+        for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
+            low.pop(key)
+        low['node_id'] = 'low-node'
+        newer_estate2 = estate_receipt(maker='codex', provider='claude-code')
+        newer_estate2['node_id'] = 'estate-node2'
+        comments2 = [low, newer_estate2]
+
+        def fake_lookup2(node_id):
+            assert node_id == 'estate-node2'
+            return {'lastEditedAt': None, 'userContentEdits': {'totalCount': 0}}
+
+        gate.annotate_edit_history(comments2, HEAD, estate_active=True, lookup=fake_lookup2)
+        self.assertNotIn('edit_history_checked', low)
+
     def test_receipt_must_name_the_green_run(self):
         # The receipt binds to the exact green check-run: its reviewedFiles and
         # hashes now have a run to belong to.
@@ -455,7 +497,7 @@ class PostingAppTests(unittest.TestCase):
         for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
             good.pop(key)
         comments = [good, stale, rawtoken] + noise
-        gate.annotate_edit_history(comments, HEAD, lookup)
+        gate.annotate_edit_history(comments, HEAD, lookup=lookup)
         self.assertEqual(calls, ['good'])
         self.assertTrue(self.evaluate(comments))
 
@@ -471,7 +513,7 @@ class PostingAppTests(unittest.TestCase):
             for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
                 c.pop(key)
             comments.append(c)
-        gate.annotate_edit_history(comments, HEAD, lookup)
+        gate.annotate_edit_history(comments, HEAD, lookup=lookup)
         self.assertEqual(len(calls), gate.MAX_EDIT_LOOKUPS)
         self.assertFalse(self.evaluate(comments))
 
