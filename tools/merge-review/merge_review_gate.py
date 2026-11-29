@@ -13,6 +13,12 @@ TRUSTED_ATTESTORS = {'frankxai'}
 # A receipt counts only if GitHub records it as posted through an allowlisted App.
 # A null performed_via_github_app means a raw token (PAT or gh CLI) and is rejected.
 TRUSTED_APPS = {'cursor', 'chatgpt-codex-connector'}
+# Codex posts its review as its own bot account, not as an attestor, so the
+# attestor rule is replaced by a strict app+login pair for this receipt format.
+CODEX_BOT = 'chatgpt-codex-connector'
+CODEX_STATE_RE = re.compile(r'<!--\s*codex-review-state:v1\s*(\{.*?\})\s*-->', re.S)
+CODEX_RECEIPT_MARKER = '<!-- codex-review-receipt:v1 -->'
+CODEX_REVIEWS = ('code_review', 'security_review')
 # Seats, models or bots that may author a change. The reviewer must be a different one.
 # dependabot and github-actions are bot makers: they are never reviewers, so their
 # high-risk changes (manifests, lockfiles, workflows) still need a CTO PASS.
@@ -126,6 +132,41 @@ EDIT_QUERY = ('query($id: ID!) { node(id: $id) { ... on IssueComment { '
 MAX_EDIT_LOOKUPS = 5
 
 
+def codex_receipt(comment, head):
+    """Read a Codex review comment at this exact head.
+
+    Returns (status, detail): status is 'pass', 'fail', or None when the comment
+    is not a Codex receipt. Both the code review and the security review must be
+    completed with no unresolved findings; a quota failure is not a pass.
+    """
+    if (comment.get('user', {}).get('login') != CODEX_BOT
+            or posting_app(comment) != CODEX_BOT
+            or not comment.get('created_at')
+            or comment.get('created_at') != comment.get('updated_at')):
+        return None, None
+    body = comment.get('body', '')
+    if CODEX_RECEIPT_MARKER not in body or len(body) > 60000:
+        return None, None
+    match = CODEX_STATE_RE.search(body)
+    if not match:
+        return None, None
+    try:
+        state = json.loads(match.group(1))
+    except ValueError:
+        return 'fail', 'Codex review state is not valid JSON.'
+    for name in CODEX_REVIEWS:
+        review = state.get(name)
+        if not isinstance(review, dict):
+            return 'fail', f'Codex {name} is missing from the receipt.'
+        if review.get('commit_sha') != head:
+            return 'fail', f'Codex {name} is not bound to the current head.'
+        if review.get('status') != 'completed':
+            return 'fail', f'Codex {name} did not complete (status {review.get("status")}).'
+        if review.get('has_unresolved_findings'):
+            return 'fail', f'Codex {name} reports unresolved findings.'
+    return 'pass', 'Codex code and security review completed at the exact head.'
+
+
 def receipt_candidate(comment, head):
     """REST-only pre-check: could this comment be the receipt evaluate() decides on?"""
     if (comment.get('user', {}).get('login') not in TRUSTED_ATTESTORS
@@ -185,6 +226,11 @@ def evaluate(repository, number, head, files, comments, auto_merge=None):
         return True, 'Routine plain-text notes only; required CI still applies.'
     expected_paths = {item['filename'] for item in files}
     for comment in reversed(comments):
+        codex_status, codex_detail = codex_receipt(comment, head)
+        if codex_status == 'pass':
+            return True, f'{codex_detail} Comment {comment["id"]}.'
+        if codex_status == 'fail':
+            return False, codex_detail
         if (comment.get('user', {}).get('login') not in TRUSTED_ATTESTORS
                 or comment.get('author_association') not in {'OWNER', 'MEMBER', 'COLLABORATOR'}
                 or posting_app(comment) not in TRUSTED_APPS

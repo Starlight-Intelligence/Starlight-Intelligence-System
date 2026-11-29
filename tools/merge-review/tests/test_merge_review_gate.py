@@ -344,6 +344,54 @@ class PostingAppTests(unittest.TestCase):
         gate.annotate_edit_history(comments, HEAD, lookup)
         self.assertEqual(len(calls), gate.MAX_EDIT_LOOKUPS)
         self.assertFalse(self.evaluate(comments))
+CODEX_BODY_OK = {
+    'code_review': {'commit_sha': HEAD, 'status': 'completed',
+                    'has_any_findings': False, 'has_unresolved_findings': False},
+    'security_review': {'commit_sha': HEAD, 'status': 'completed',
+                        'has_any_findings': False, 'has_unresolved_findings': False},
+}
+
+
+def codex_comment(state=None, head=HEAD, app='chatgpt-codex-connector'):
+    payload = json.dumps(state or CODEX_BODY_OK)
+    body = ('<!-- codex-pull-request-review-summary -->\n'
+            f'<!-- codex-review-state:v1 {payload} -->\n\n'
+            'Codex Review: no blocking issues.\n\n'
+            '<!-- codex-review-receipt:v1 -->\n\n'
+            f'**Reviewed commit:** `{head[:10]}`')
+    return {'id': 900, 'user': {'login': 'chatgpt-codex-connector'},
+            'author_association': 'NONE',
+            'performed_via_github_app': {'slug': app} if app else None,
+            'created_at': '2026-11-29T04:55:00Z', 'updated_at': '2026-11-29T04:55:00Z',
+            'body': body}
+
+
+class CodexReceiptTests(unittest.TestCase):
+    def evaluate(self, comments):
+        return gate.evaluate('frankxai/starlight-agent-config', 110, HEAD, FILES, comments)[0]
+
+    def test_clean_codex_receipt_passes(self):
+        self.assertTrue(self.evaluate([codex_comment()]))
+
+    def test_security_quota_failure_does_not_pass(self):
+        state = json.loads(json.dumps(CODEX_BODY_OK))
+        state['security_review'] = {'commit_sha': HEAD, 'status': 'failed',
+                                    'has_any_findings': True, 'has_unresolved_findings': True}
+        self.assertFalse(self.evaluate([codex_comment(state)]))
+
+    def test_wrong_head_does_not_pass(self):
+        state = json.loads(json.dumps(CODEX_BODY_OK))
+        state['code_review']['commit_sha'] = 'c' * 40
+        self.assertFalse(self.evaluate([codex_comment(state)]))
+
+    def test_raw_token_without_app_does_not_pass(self):
+        self.assertFalse(self.evaluate([codex_comment(app=None)]))
+
+    def test_unresolved_finding_does_not_pass(self):
+        state = json.loads(json.dumps(CODEX_BODY_OK))
+        state['code_review']['has_unresolved_findings'] = True
+        self.assertFalse(self.evaluate([codex_comment(state)]))
+
 
 if __name__ == '__main__':
     unittest.main()
