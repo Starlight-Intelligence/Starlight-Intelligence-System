@@ -1,0 +1,127 @@
+{
+  "packId": "workers-ai-catalog-2026-11-30-full-site-pack",
+  "generatedAt": "2026-11-30T18:07:51.359Z",
+  "agent": {
+    "harness": "opencode",
+    "model": "GLM 5.3 (@cf/zai-org/glm-5.3)",
+    "session": "site-pack-2026-11-30"
+  },
+  "sourceReceipt": "workers-ai-catalog-2026-11-30-full.json",
+  "claimSources": {
+    "catalogSize": "receipt.catalogSize",
+    "tested": "receipt.tested",
+    "passed": "receipt.byStatus.passed",
+    "partial": "receipt.byStatus.partial",
+    "blocked": "receipt.byStatus.blocked",
+    "failed": "receipt.byStatus.failed",
+    "rateLimited": "receipt.byStatus.rate-limited",
+    "formatMismatch": "receipt.byStatus.format-mismatch",
+    "emptyResult": "receipt.byStatus.empty-result",
+    "skippedWebsocket": "receipt.byStatus.skipped-websocket",
+    "arithmeticWrong": "receipt.models[].probes[id=arithmetic].verdict",
+    "p50ProbeMs": "median of receipt.models[].probes[].latencyMs"
+  },
+  "facts": {
+    "runId": "workers-ai-catalog-2026-11-30-full",
+    "ranAt": "2026-11-30T17:14:13.273Z",
+    "catalogSize": 52,
+    "tested": 52,
+    "tasks": 11,
+    "passed": 44,
+    "partial": 3,
+    "blocked": 3,
+    "failed": 0,
+    "rateLimited": 0,
+    "formatMismatch": 0,
+    "emptyResult": 1,
+    "skippedWebsocket": 1,
+    "p50ProbeMs": 770,
+    "arithmeticTested": 19,
+    "arithmeticWrong": 1,
+    "wrongMathModels": [
+      "@cf/mistral/mistral-7b-instruct-v0.2-lora: said 34,401"
+    ],
+    "blockedModels": [
+      "@cf/utter-project/eurollm-9b-it: AiError: Model @cf/utter-project/eurollm-9b-it is not available to startup accounts: Model @cf/utter-project/eurollm-9b-it is not available to Cloudflare Startup Program accounts. Contact https://support.cloudflare.com if you believe this is an error. (de9bc11",
+      "@cf/swiss-ai/apertus-v1.5-8b: AiError: Ai: This account is not allowed to access @cf/swiss-ai/apertus-v1.5-8b. (fac8a541-ddc3-4922-8df8-96e10d8c2e14)",
+      "@cf/meta/llama-3.2-11b-vision-instruct: AiError: Model Agreement: Prior to using this model, you must submit the prompt 'agree'. By submitting ‘agree’, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENS"
+    ],
+    "rateLimitedModels": [],
+    "emptyResultModels": [
+      "@cf/moondream/moondream3.1-9B-A2B"
+    ],
+    "partialModels": [
+      "@cf/mistral/mistral-7b-instruct-v0.2-lora",
+      "@cf/zai-org/glm-5.3",
+      "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+    ]
+  },
+  "copy": {
+    "headline": "44 of 52 AI models passed all tasks",
+    "subhead": "The sweep tested 52 models across 11 tasks.",
+    "sections": [
+      {
+        "heading": "Models that passed",
+        "body": "The sweep exercised 52 models. 44 models passed all tasks. 3 models returned partial results. 3 models were blocked. No models failed outright. Mistral 7b instruct v0.2 lora was one of the partial models."
+      },
+      {
+        "heading": "Decision and image models",
+        "body": "The decision models clef and clairic passed all tasks. The image models also performed well, with no models in this category failing outright. 3 models returned partial results."
+      },
+      {
+        "heading": "Gaps in the catalog",
+        "body": "Three models were blocked. The model moondream3.1-9B-A2B returned an empty result. One model, mistral-7b-instruct-v0.2-lora, missed a single arithmetic task, saying 34,401."
+      }
+    ],
+    "cta": {
+      "label": "View full report",
+      "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/tools/proving-ground/runs/workers-ai-catalog-2026-11-30-full.json"
+    },
+    "alt_text": "A dark studio bench with small precision instruments, one lit from within, and a single copper weight on a black grainy surface."
+  },
+  "copyModel": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "assets": {
+    "hero": {
+      "file": "hero.jpg",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "prompt": "Editorial hero image for a technical research page about evaluating an AI model catalog. Subject: a dark studio bench with a row of small precision instruments, one lit from within, a single copper weight on a black grainy surface, volumetric light from the left. Style: photoreal product photography, restrained, no text, no charts, no logos, no people, no UI. Palette: jet black, graphite, one warm copper accent. Square 1:1.",
+      "bytes": 502607,
+      "latencyMs": 62778
+    },
+    "narration": {
+      "file": "narration.mp3",
+      "model": "@cf/deepgram/aura-1",
+      "script": "44 of 52 AI models passed all tasks The sweep tested 52 models across 11 tasks. The sweep exercised 52 models. 44 models passed all tasks. 3 models returned partial results. 3 models were blocked. No models failed outright. Mistral 7b instruct v0.2 lora was one of the partial models. The decision models clef and clairic passed all tasks. The image models also performed well, with no models in this category failing outright. 3 models returned partial results. Three models were blocked. The model moondream3.1-9B-A2B returned an empty result. One model, mistral-7b-instruct-v0.2-lora, missed a single arithmetic task, saying 34,401.",
+      "bytes": 253596,
+      "latencyMs": 901
+    }
+  },
+  "embedding": {
+    "model": "@cf/baai/bge-m3",
+    "dims": 1024,
+    "head": [
+      -0.0247344970703125,
+      -0.031524658203125,
+      -0.0247955322265625,
+      -0.0115203857421875,
+      -0.0254058837890625,
+      -0.02496337890625,
+      -0.016998291015625,
+      0.0020427703857421875
+    ]
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "44 of 52 AI models passed all tasks",
+    "description": "The sweep tested 52 models across 11 tasks.",
+    "datePublished": "2026-11-30",
+    "about": "Cloudflare Workers AI model catalog evaluation"
+  },
+  "review": {
+    "state": "draft",
+    "humanReviewed": false,
+    "visualInspected": false,
+    "note": "Copy generated from the receipt; no vision model available to inspect hero.jpg on this harness."
+  }
+}
