@@ -103,7 +103,8 @@ function Get-StarlightCloudStatus {
 function Invoke-StarlightCloudQuery {
     param([Parameter(Mandatory=$true)][string]$Query, [string]$Tier = "technical")
     $url = if ($env:STARLIGHT_CLOUD_URL) { $env:STARLIGHT_CLOUD_URL } else { "https://starlight-cloud-worker.frankxai.workers.dev" }
-    $token = if ($env:STARLIGHT_API_KEY) { $env:STARLIGHT_API_KEY } else { "starlight_live_frank_master_001" }
+    if (-not $env:STARLIGHT_API_KEY) { throw "STARLIGHT_API_KEY is not set. Export it before calling the Starlight Cloud Worker." }
+    $token = $env:STARLIGHT_API_KEY
     $headers = @{ "Authorization" = "Bearer $token"; "Content-Type" = "application/json" }
     $body = @{ query = $Query; tier = $Tier } | ConvertTo-Json
     $res = Invoke-RestMethod -Uri "$url/v1/memory/query" -Method Post -Headers $headers -Body $body
@@ -113,7 +114,8 @@ function Invoke-StarlightCloudQuery {
 function Add-StarlightCloudMemory {
     param([Parameter(Mandatory=$true)][string]$Content, [string]$Tier = "operational")
     $url = if ($env:STARLIGHT_CLOUD_URL) { $env:STARLIGHT_CLOUD_URL } else { "https://starlight-cloud-worker.frankxai.workers.dev" }
-    $token = if ($env:STARLIGHT_API_KEY) { $env:STARLIGHT_API_KEY } else { "starlight_live_frank_master_001" }
+    if (-not $env:STARLIGHT_API_KEY) { throw "STARLIGHT_API_KEY is not set. Export it before calling the Starlight Cloud Worker." }
+    $token = $env:STARLIGHT_API_KEY
     $headers = @{ "Authorization" = "Bearer $token"; "Content-Type" = "application/json" }
     $body = @{ content = $Content; tier = $Tier } | ConvertTo-Json
     $res = Invoke-RestMethod -Uri "$url/v1/memory/append" -Method Post -Headers $headers -Body $body

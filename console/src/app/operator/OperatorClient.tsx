@@ -109,6 +109,16 @@ function fmtTime(iso?: string) {
   }
 }
 
+// Operator writes need the server's STARLIGHT_OPERATOR_TOKEN. Paste it once
+// via localStorage.setItem("starlight-operator-token", "<token>").
+function operatorToken(): string {
+  try {
+    return window.localStorage.getItem("starlight-operator-token") ?? "";
+  } catch {
+    return "";
+  }
+}
+
 function preview(text: string, n = 220) {
   const t = text.replace(/\s+/g, " ").trim();
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
@@ -212,7 +222,10 @@ export default function OperatorClient({
     try {
       const res = await fetch("/api/operator", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${operatorToken()}`,
+        },
         body: JSON.stringify({
           action: "capture",
           content: captureText,

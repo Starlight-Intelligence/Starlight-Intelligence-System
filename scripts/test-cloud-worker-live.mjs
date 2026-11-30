@@ -8,7 +8,11 @@
 import assert from 'node:assert/strict';
 
 const CLOUD_URL = process.env.STARLIGHT_CLOUD_URL || 'https://starlight-cloud-worker.frankxai.workers.dev';
-const API_KEY = process.env.STARLIGHT_API_KEY || 'starlight_live_frank_master_001';
+const API_KEY = process.env.STARLIGHT_API_KEY;
+if (!API_KEY) {
+  console.error('STARLIGHT_API_KEY is not set. Export it before running the live cloud worker suite.');
+  process.exit(1);
+}
 
 const HEADERS = {
   'Content-Type': 'application/json',

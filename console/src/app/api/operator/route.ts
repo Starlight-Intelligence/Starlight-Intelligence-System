@@ -14,6 +14,7 @@ import {
   type VaultName,
   VAULT_NAMES,
 } from "@/lib/operator-data";
+import { checkOperatorAuth } from "@/lib/operator-auth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -129,6 +130,10 @@ export async function POST(req: Request) {
   }
 
   if (action === "capture") {
+    const auth = checkOperatorAuth(req.headers.get("authorization"));
+    if (!auth.ok) {
+      return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+    }
     const content = (body.content ?? "").trim();
     if (content.length < 3) {
       return NextResponse.json(

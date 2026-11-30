@@ -424,7 +424,14 @@ function reconnectCommand(serverName) {
     : command;
 }
 
+// Server names can come from tool_input (model-controlled) and are interpolated
+// into a shell command template, so only allow a strict charset.
+const SAFE_SERVER_NAME = /^[A-Za-z0-9_.-]{1,128}$/;
+
 function attemptReconnect(serverName) {
+  if (!SAFE_SERVER_NAME.test(String(serverName))) {
+    return { attempted: false, success: false, reason: 'server name contains unsafe characters' };
+  }
   const command = reconnectCommand(serverName);
   if (!command) {
     return { attempted: false, success: false, reason: 'no reconnect command configured' };
