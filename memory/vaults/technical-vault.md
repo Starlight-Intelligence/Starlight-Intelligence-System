@@ -35,6 +35,7 @@ last_consolidated: '2026-11-14'
 | 2026-10-19 | Bitemporal Directive Ledger & Truth Federation Protocol | federation-pattern | 0.98 |
 | 2026-06-16 | Higgsfield Engineering Architecture & UI Systems Teardown | frontend-architecture | 0.95 |
 | 2026-11-11 | 3-Tier Cognitive Mesh Architecture: Sovereign Git, ruvector, and Cloudflare Vectorize + D1 | architecture-contract | 0.98 |
+| 2026-11-30 | Workers AI Live-Catalog Probe Pattern: Transport-First Classification | tool-pattern | 0.98 |
 
 ---
 
@@ -369,5 +370,27 @@ When developing autonomous client bridges to JSON-RPC tools and services (such a
 2. **Tier 1 (Local Swarm Memory):** In-process Rust `ruvector` dense similarity search ($<2$ms) + SQLite FTS5 ($<5$ms) + `AgentDB` (ReasoningBank trajectory store).
 3. **Tier 2 (Global Edge Distributed Mesh):** Cloudflare Vectorize (1024-dim cosine) + Cloudflare D1 serverless relational SQLite + Cloudflare Workers AI (`@cf/baai/bge-large-en-v1.5`).
 4. **Replication & Synchronization:** Outbox queue replicates Tier 0 mutations to Tier 1 and asynchronously synchronizes with Tier 2 edge. Fails closed on private financial and PII data (Doctrine 0).
+
+**Built on SIP — Starlight Intelligence Protocol**
+
+---
+
+### [2026-11-30] Workers AI Live-Catalog Probe Pattern: Transport-First Classification
+
+**Category:** tool-pattern / eval-infrastructure / api-integration
+**Confidence:** 0.98
+**Source:** Orchestrator (OpenCode / GLM 5.3) — Workers AI proving-ground lane, 2026-11-30
+**Related:** `tools/proving-ground/harness/workers-ai-catalog.mjs`, `tools/proving-ground/WORKERS-AI-PROVIDER.md`, receipt `tools/proving-ground/runs/workers-ai-catalog-2026-11-30-full.json`, scorecard `tools/proving-ground/scorecards/workers-ai-model-lane-2026-11-30.json`
+
+**Pattern:** Exercise a provider's live model catalog by task shape, not by model brand. One harness resolves each task to its transport (chat `messages` vs bare `prompt`, JSON vs multipart, base64 vs raw binary body) from published schemas plus validation-error feedback, probes every model, and writes a receipt the scorecard generator reduces to counts. Counts are always generated from the receipt, never typed; the generator refuses any non-full-scope receipt presented as catalog coverage.
+
+**Key mechanisms:**
+1. **HTTP-status-first classification.** Never match bare numeric substrings in error text — Cloudflare appends hex trace ids that contain `401`/`429`/`503`. Message regexes use whole words only.
+2. **Transient-retry before verdict.** Provider 5xx/429/timeout is retried on the same transport before falling through, so a gateway blip cannot be mislabeled `format-mismatch` (flux-2-klein-4b's v3/v4 false mismatch was exactly this).
+3. **Trust the published input schema over `Bad input: required properties` messages.** Those list required keys, not the failing value type — clef/clairic take object maps of typed questions/fields, and arrays are rejected with a misleading "missing keys" error.
+4. **Honest verdict taxonomy.** `capacity`, `provider-error`, `empty-result` split out of `rate-limited`/`failed`; moondream returning `200 {"result":{}}` on every documented REST shape is recorded as provider-side, not as a harness failure.
+5. **Caveats split by cause.** A partial verdict from rate-limit transients reflects account tier, not the model; a partial with a real probe miss is a capability signal. The scorecard splits them mechanically so the one real finding (mistral-7b-lora answered 17×23 as 34,401) is not erased by account-tier noise.
+
+**Measured result (2026-11-30 full sweep, 52-model catalog — counts from the receipt, see Related for sources):** 44 passed, 3 partial, 3 blocked (account-tier gates), 1 empty-result (moondream, provider-side), 1 skipped-websocket (deepgram/flux), 0 format-mismatch, 0 failed. Application harness (`site-pack.mjs`): receipt → research-page pack (hero image with `.vis.provenance.json` sidecar, receipt-grounded copy with a mechanical contradiction check, narration audio, embedding), so no copy claim can exceed what the receipt records.
 
 **Built on SIP — Starlight Intelligence Protocol**

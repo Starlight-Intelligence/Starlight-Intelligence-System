@@ -1,0 +1,81 @@
+{
+  "runId": "workers-ai-model-lane-2026-11-30",
+  "ranAt": "2026-11-30T17:14:13.273Z",
+  "nextRunDue": "2026-12-31",
+  "cadence": "monthly + on catalog change",
+  "antiGoodhart": "These numbers describe the Workers AI catalog as measured on one account, one probe per capability. Do not route production work to a model because it passed one probe.",
+  "attestation": "Built on SIP — Starlight Intelligence Protocol",
+  "lane": "model",
+  "laneVariant": "cloudflare-workers-ai-catalog",
+  "verdict": "REVISE",
+  "metrics": [
+    {
+      "name": "catalog_coverage",
+      "value": 1,
+      "unit": "fraction of catalog exercised",
+      "sourceLane": "tools/proving-ground/harness/workers-ai-catalog.mjs"
+    },
+    {
+      "name": "arithmetic_accuracy",
+      "value": 0.05263157894736842,
+      "unit": "fraction of chat models answering 17*23 wrong",
+      "sourceLane": "receipt.models[].probes[id=arithmetic]"
+    },
+    {
+      "name": "grounding_hallucination_rate",
+      "value": 0,
+      "unit": "fraction of chat models inventing an answer from a passage that lacks it",
+      "sourceLane": "receipt.models[].probes[id=grounding]"
+    },
+    {
+      "name": "median_probe_latency_ms",
+      "value": 770,
+      "unit": "median across all settled probes",
+      "sourceLane": "receipt.models[].probes[].latencyMs"
+    }
+  ],
+  "counts": {
+    "catalogSize": 52,
+    "tested": 52,
+    "passed": 44,
+    "partial": 3,
+    "blocked": 3,
+    "formatMismatch": 0,
+    "capacity": 0,
+    "providerError": 0,
+    "rateLimited": 0,
+    "emptyResult": 1,
+    "failed": 0,
+    "skippedWebsocket": 1,
+    "tasksWithProbes": 11,
+    "chatModels": 25,
+    "chatModelsAnsweringWrongArithmetic": 1,
+    "blockedModels": [
+      "@cf/utter-project/eurollm-9b-it",
+      "@cf/swiss-ai/apertus-v1.5-8b",
+      "@cf/meta/llama-3.2-11b-vision-instruct"
+    ],
+    "failedModels": [],
+    "formatMismatchModels": [],
+    "capacityModels": [],
+    "rateLimitedModels": [],
+    "emptyResultModels": [
+      "@cf/moondream/moondream3.1-9B-A2B"
+    ]
+  },
+  "caveats": [
+    "n=1 probe per capability per model — the A2 sample floor (>=2 concordant rounds) is not met; no routing rule hardens from this run alone",
+    "blocked models are account-tier or license gates on this account, not capability verdicts",
+    "rate-limited/partial models (zai-org/glm-5.3, deepseek-ai/deepseek-v4.1-flash-1017) hit account per-minute limits under sweep concurrency; verdicts reflect account tier, not model capability",
+    "partial models (mistral/mistral-7b-instruct-v0.2-lora) carry probe misses that are not rate-limit transients — capability signals, not account-tier noise",
+    "moondream3.1-9B-A2B returns HTTP 200 with an empty result on every documented REST shape — provider-side, recorded as empty-result",
+    "latency is single-shot cold, not p50 of a load profile",
+    "no streaming, tool-calling, or AI Gateway cache behavior measured"
+  ],
+  "weakness": "The harness proves liveness plus three narrow capability signals (arithmetic, strict JSON shape, grounding refusal) for chat models and one liveness probe for every other task. The decision family (clef/clairic) is exercised against its documented schema, but the decision grader only checks that an answers map came back, not that the answers are correct. There is still no vision verification loop: image outputs are byte-counted, never inspected, so an all-black render would pass. Routing on visual quality is therefore impossible from this receipt alone.",
+  "receipts": {
+    "sweep": "tools/proving-ground/runs/workers-ai-catalog-2026-11-30-full.json",
+    "transportMatrix": "tools/proving-ground/WORKERS-AI-PROVIDER.md",
+    "reproductions": "node tools/proving-ground/harness/workers-ai-catalog.mjs"
+  }
+}
