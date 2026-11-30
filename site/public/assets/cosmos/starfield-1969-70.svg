@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+<style>@keyframes p{0%,88%,100%{transform:scale(1);opacity:.55}6%{transform:scale(1.35);opacity:1}18%{transform:scale(1.1);opacity:.75}}.t{animation:p 9s ease-in-out infinite;transform-box:fill-box}@media (prefers-reduced-motion:reduce){.t{animation:none}}</style>
+<circle cx="42.27" cy="38.73" r="0.0738" fill="#fcd34d" opacity="0.38" class="t" style="animation-delay:4.7s"/>
+<circle cx="47.54" cy="57.21" r="0.108" fill="#fcd34d" opacity="0.39"/>
+<circle cx="95.94" cy="75.37" r="0.0738" fill="#e2e8f0" opacity="0.3"/>
+<circle cx="57.98" cy="82.41" r="0.0774" fill="#a78bfa" opacity="0.21" class="t" style="animation-delay:0.8s"/>
+<circle cx="73.23" cy="53.61" r="0.1422" fill="#e2e8f0" opacity="0.26"/>
+<circle cx="3.2" cy="12.18" r="0.0702" fill="#a78bfa" opacity="0.49"/>
+<circle cx="28.64" cy="21.87" r="0.1224" fill="#e2e8f0" opacity="0.25" class="t" style="animation-delay:5.5s"/>
+<circle cx="7.62" cy="18.79" r="0.0594" fill="#fcd34d" opacity="0.26"/>
+<circle cx="28.15" cy="52.35" r="0.1296" fill="#e2e8f0" opacity="0.32"/>
+<circle cx="59.67" cy="24.24" r="0.09" fill="#a78bfa" opacity="0.29" class="t" style="animation-delay:1.8s"/>
+<circle cx="5.82" cy="51.06" r="0.1008" fill="#e2e8f0" opacity="0.33"/>
+<circle cx="17.87" cy="60.59" r="0.108" fill="#67e8f9" opacity="0.42"/>
+<circle cx="11.28" cy="10.52" r="0.0576" fill="#e2e8f0" opacity="0.33" class="t" style="animation-delay:0.5s"/>
+<circle cx="42.29" cy="38.08" r="0.0828" fill="#67e8f9" opacity="0.41"/>
+<circle cx="32.78" cy="27.05" r="0.09" fill="#e2e8f0" opacity="0.29"/>
+<circle cx="28.45" cy="95.54" r="0.2664" fill="#e2e8f0" opacity="0.71" class="t" style="animation-delay:3.8s"/>
+<circle cx="38.6" cy="96.34" r="0.1386" fill="#e2e8f0" opacity="0.43"/>
+<circle cx="80.49" cy="68.69" r="0.0702" fill="#e2e8f0" opacity="0.45"/>
+<circle cx="66.53" cy="61.09" r="0.2088" fill="#a78bfa" opacity="0.91" class="t" style="animation-delay:6.1s"/>
+<circle cx="80.13" cy="69.29" r="0.0936" fill="#e2e8f0" opacity="0.27"/>
+<circle cx="17.21" cy="48.68" r="0.1422" fill="#67e8f9" opacity="0.46"/>
+<circle cx="92.32" cy="30.85" r="0.1422" fill="#e2e8f0" opacity="0.41" class="t" style="animation-delay:3.1s"/>
+<circle cx="36.22" cy="33" r="0.1206" fill="#fcd34d" opacity="0.17"/>
+<circle cx="61.77" cy="34.15" r="0.1458" fill="#e2e8f0" opacity="0.7"/>
+<circle cx="57.59" cy="20.44" r="0.1008" fill="#e2e8f0" opacity="0.35" class="t" style="animation-delay:1.5s"/>
+<circle cx="23.41" cy="7.34" r="0.1242" fill="#e2e8f0" opacity="0.19"/>
+<circle cx="12.1" cy="53.2" r="0.0684" fill="#e2e8f0" opacity="0.29"/>
+<circle cx="51.08" cy="11.28" r="0.1062" fill="#e2e8f0" opacity="0.21" class="t" style="animation-delay:7.2s"/>
+<circle cx="66.38" cy="91.55" r="0.0864" fill="#67e8f9" opacity="0.47"/>
+<circle cx="72.06" cy="20.16" r="0.2664" fill="#67e8f9" opacity="0.74"/>
+<circle cx="89.78" cy="29.05" r="0.0684" fill="#e2e8f0" opacity="0.28" class="t" style="animation-delay:6.9s"/>
+<circle cx="41.81" cy="72.44" r="0.1422" fill="#e2e8f0" opacity="0.32"/>
+<circle cx="63.64" cy="70.05" r="0.0576" fill="#e2e8f0" opacity="0.49"/>
+<circle cx="76.33" cy="0.18" r="0.0558" fill="#e2e8f0" opacity="0.39" class="t" style="animation-delay:1s"/>
+<circle cx="45.39" cy="95.67" r="0.0882" fill="#67e8f9" opacity="0.48"/>
+<circle cx="15.58" cy="68.93" r="0.279" fill="#fcd34d" opacity="0.93"/>
+<circle cx="85.46" cy="90" r="0.1368" fill="#e2e8f0" opacity="0.45" class="t" style="animation-delay:3.9s"/>
+<circle cx="61.68" cy="66.54" r="0.1224" fill="#fcd34d" opacity="0.43"/>
+<circle cx="64.94" cy="56" r="0.2736" fill="#fcd34d" opacity="0.64"/>
+<circle cx="13.07" cy="65.13" r="0.0702" fill="#a78bfa" opacity="0.44" class="t" style="animation-delay:8.6s"/>
+<circle cx="47" cy="20.04" r="0.081" fill="#67e8f9" opacity="0.48"/>
+<circle cx="69.46" cy="52.74" r="0.108" fill="#e2e8f0" opacity="0.24"/>
+<circle cx="56.42" cy="42.4" r="0.1026" fill="#e2e8f0" opacity="0.37" class="t" style="animation-delay:1.1s"/>
+<circle cx="10.6" cy="14.54" r="0.0558" fill="#e2e8f0" opacity="0.38"/>
+<circle cx="17.19" cy="10.9" r="0.072" fill="#e2e8f0" opacity="0.39"/>
+<circle cx="10.75" cy="87.28" r="0.09" fill="#67e8f9" opacity="0.24" class="t" style="animation-delay:6.2s"/>
+<circle cx="34.67" cy="0.75" r="0.1314" fill="#a78bfa" opacity="0.36"/>
+<circle cx="5.45" cy="33.54" r="0.0684" fill="#67e8f9" opacity="0.43"/>
+<circle cx="46.47" cy="1.36" r="0.0666" fill="#fcd34d" opacity="0.31" class="t" style="animation-delay:3.7s"/>
+<circle cx="23.92" cy="64.07" r="0.1368" fill="#fcd34d" opacity="0.48"/>
+<circle cx="32.52" cy="29.44" r="0.1386" fill="#e2e8f0" opacity="0.34"/>
+<circle cx="27.24" cy="70.2" r="0.1152" fill="#fcd34d" opacity="0.27" class="t" style="animation-delay:8.8s"/>
+<circle cx="74.81" cy="58.25" r="0.0882" fill="#e2e8f0" opacity="0.28"/>
+<circle cx="56.72" cy="27.29" r="0.0828" fill="#e2e8f0" opacity="0.31"/>
+<circle cx="83.08" cy="0.77" r="0.2448" fill="#e2e8f0" opacity="0.65" class="t" style="animation-delay:7.9s"/>
+<circle cx="14.25" cy="69.51" r="0.27" fill="#a78bfa" opacity="0.77"/>
+<circle cx="62.69" cy="64.24" r="0.2538" fill="#e2e8f0" opacity="0.93"/>
+<circle cx="29.13" cy="58.08" r="0.0666" fill="#e2e8f0" opacity="0.35" class="t" style="animation-delay:7.4s"/>
+<circle cx="78.78" cy="43.69" r="0.0774" fill="#e2e8f0" opacity="0.23"/>
+<circle cx="98.28" cy="33.15" r="0.0972" fill="#e2e8f0" opacity="0.44"/>
+<circle cx="97.26" cy="98.73" r="0.1404" fill="#e2e8f0" opacity="0.15" class="t" style="animation-delay:7.1s"/>
+<circle cx="21.32" cy="51.97" r="0.1458" fill="#e2e8f0" opacity="0.77"/>
+<circle cx="38.14" cy="66.92" r="0.0936" fill="#e2e8f0" opacity="0.16"/>
+<circle cx="42.9" cy="89.04" r="0.1278" fill="#a78bfa" opacity="0.48" class="t" style="animation-delay:3.5s"/>
+<circle cx="44.2" cy="97.32" r="0.2016" fill="#67e8f9" opacity="0.61"/>
+<circle cx="95.34" cy="68.53" r="0.1242" fill="#fcd34d" opacity="0.44"/>
+<circle cx="72.71" cy="23.71" r="0.1404" fill="#fcd34d" opacity="0.47" class="t" style="animation-delay:5.2s"/>
+<circle cx="30.61" cy="10.12" r="0.099" fill="#fcd34d" opacity="0.45"/>
+<circle cx="79.42" cy="6.75" r="0.1242" fill="#e2e8f0" opacity="0.48"/>
+<circle cx="44.53" cy="72.93" r="0.117" fill="#e2e8f0" opacity="0.27" class="t" style="animation-delay:7.3s"/>
+</svg>

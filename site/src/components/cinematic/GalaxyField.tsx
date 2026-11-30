@@ -1,10 +1,36 @@
 import { Starfield } from "@/components/cosmos/Starfield";
 import {
+  STATIC_STARFIELDS,
+  staticStarfieldPath,
+} from "@/components/cosmos/starfield-data.mjs";
+import {
   CINEMATIC_STILLS,
   type CinematicStill,
 } from "@/lib/cinematic";
 
 type Intensity = "wash" | "hero" | "menu";
+
+/**
+ * Default seeds come from a static SVG in public/ (one cached request, no
+ * inline markup or RSC copy); other seeds fall back to the inline Starfield.
+ */
+function StarLayer({ seed, count }: { seed: number; count: number }) {
+  const className = "pointer-events-none absolute inset-0 h-full w-full opacity-45";
+  if (STATIC_STARFIELDS.some((f) => f.seed === seed && f.count === count)) {
+    return (
+      // Static decorative SVG; next/image adds nothing for a vector file.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={staticStarfieldPath(seed, count)}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className={`${className} object-cover`}
+      />
+    );
+  }
+  return <Starfield seed={seed} count={count} className={className} />;
+}
 
 export function GalaxyField({
   still = "spiral",
@@ -38,11 +64,7 @@ export function GalaxyField({
         className={`galaxy-still absolute inset-0 h-full w-full object-cover ${imgOpacity}`}
       />
       {intensity !== "menu" ? (
-        <Starfield
-          seed={seed}
-          count={intensity === "wash" ? 70 : 130}
-          className="absolute inset-0 h-full w-full opacity-45"
-        />
+        <StarLayer seed={seed} count={intensity === "wash" ? 70 : 130} />
       ) : null}
       <div
         className={
