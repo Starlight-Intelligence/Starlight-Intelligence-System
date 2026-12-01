@@ -45,16 +45,32 @@ function isRateLimitStatus(status) {
  */
 async function fetchRawFallback(repo, path, options) {
   const { fetchImpl, revalidateSeconds, requestTimeoutMs } = options;
+  let response;
   try {
-    const response = await fetchImpl(`${GITHUB_RAW}/${repo}/HEAD/${path}`, {
+    response = await fetchImpl(`${GITHUB_RAW}/${repo}/HEAD/${path}`, {
       next: { revalidate: revalidateSeconds },
       signal: AbortSignal.timeout(requestTimeoutMs),
     });
-    if (!response.ok) return null;
-    return await response.text();
-  } catch {
-    return null;
+  } catch (cause) {
+    // A transport failure or timeout on the raw CDN is transient for this
+    // idempotent GET. Throwing a retryable error keeps the bounded retry loop
+    // alive; returning null here would surface the contents-API 403 as
+    // terminal after a single raw request.
+    throw new GitHubContentFetchError(
+      `raw CDN request failed for ${repo}/${path}`,
+      { retryable: true, cause },
+    );
   }
+  if (response.ok) return await response.text();
+  if (isTransientStatus(response.status)) {
+    throw new GitHubContentFetchError(
+      `raw CDN returned ${response.status} for ${repo}/${path}`,
+      { status: response.status, retryable: true },
+    );
+  }
+  // Not a 200 and not transient: a 404 here may mean a private repo, so it must
+  // not be mistaken for an absent optional file. Fall through to the API error.
+  return null;
 }
 
 /** @param {unknown} error */
