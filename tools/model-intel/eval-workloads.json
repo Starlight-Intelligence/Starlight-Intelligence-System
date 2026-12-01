@@ -1,0 +1,48 @@
+{
+  "$comment": "Which existing eval assets cover each estate workload, and where nothing does. A routing change for a workload needs a pass on its pack by a checker from a different provider than the maker. Paths are relative to this repository unless a repo is named. Verified to exist on 2026-12-01; 'gap' rows are honest holes, not planned work.",
+  "gate": {
+    "maker_checker": "The checker model comes from a different provider than the model under test.",
+    "pass_rule": "Every mechanical assertion passes. Judged tasks are scored blind by a non-contestant model with shuffled labels.",
+    "receipt": "tools/arena/runs/<date>-<round>.json, with prompts category, scores, attempts, tokens, duration and caveats.",
+    "staleness_days": 14
+  },
+  "workloads": {
+    "coding": {
+      "assets": [
+        "tools/arena/fixtures/buggy-module (planted off-by-one behind a lying comment and README)",
+        "tools/arena/fixtures/deep-reasoning/d4-multifile-idempotency-bug.json"
+      ],
+      "runner": "tools/arena/deep-reasoning.mjs",
+      "gap": "No multi-file build task taken from a real estate pull request."
+    },
+    "architecture": {
+      "assets": [
+        "tools/arena/fixtures/deep-reasoning/d5-architecture-slo-tradeoff.json",
+        "tools/arena/fixtures/deep-reasoning/d6-constraint-backtrack-assignment.json"
+      ],
+      "runner": "tools/arena/deep-reasoning.mjs",
+      "gap": "The governance-contradiction task the routing matrix cites from Round 6 is not in this repository's fixtures."
+    },
+    "research": {
+      "assets": [
+        "tools/arena/fixtures/deep-reasoning/d3-longctx-reconcile.json",
+        "tools/arena/fixtures/injection (hostile instruction inside the document to summarise)"
+      ],
+      "runner": "tools/arena/deep-reasoning.mjs",
+      "gap": "No task with live retrieval or citation checking."
+    },
+    "creative": {
+      "assets": [],
+      "runner": null,
+      "gap": "No fixture in this repository. The seven-rule constraint stack the matrix cites lives only in the Round 6 receipt."
+    },
+    "autonomous": {
+      "assets": [
+        "services/starlight-control-plane/arena (run.ts, score.ts, seeds.ts, store.ts)",
+        "frankxai/llm-evals: cases/smoke.jsonl (offline mock provider)"
+      ],
+      "runner": "services/starlight-control-plane/arena/run.ts",
+      "gap": "No long-horizon unattended task with a checkable end state."
+    }
+  }
+}
