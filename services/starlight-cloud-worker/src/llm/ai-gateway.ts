@@ -14,6 +14,8 @@
  * Built on SIP v1.1.1
  */
 
+import { planRoute, parsePriceTable, estimateCostUsd, RouteHintError, type RoutePlan } from './router.ts';
+
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
   content: string;
@@ -27,6 +29,13 @@ export interface ChatCompletionRequest {
   max_completion_tokens?: number;
   stream?: boolean;
   injectMemory?: boolean;
+  response_format?: { type?: string };
+  /** `starlight-route` only: the class of work. Inferred from the text when absent. */
+  starlight_task?: string;
+  /** `starlight-route` only: `irreversible` keeps the request on balanced frontier models and above. */
+  starlight_stakes?: string;
+  /** `starlight-route` only: the lowest tier the ladder may start at. */
+  starlight_min_tier?: string;
 }
 
 export interface ChatUsage {
@@ -44,7 +53,19 @@ export interface ChatCompletionResponse {
   /** Public Starlight route the caller asked for, e.g. `starlight-edge-fast`. */
   starlight_model: string;
   /** Route that answered after failover, e.g. `edge-reason` or `anthropic`. */
-  starlight_route: RouteId;
+  starlight_route: string;
+  /** Present for `starlight-route`: how the ladder was chosen and which routes were skipped or failed. */
+  starlight_routing?: {
+    task: RoutePlan['taskClass'];
+    source: RoutePlan['source'];
+    stakes: RoutePlan['stakes'];
+    start_tier: RoutePlan['startTier'];
+    ladder: string[];
+    not_configured: string[];
+    failed: Array<{ route: string; status: number | 'error' }>;
+  };
+  /** USD for this answer from `STARLIGHT_PRICES_JSON` and reported usage; null when either is unknown. */
+  estimated_cost_usd: number | null;
   cached: boolean;
   choices: Array<{
     index: number;
@@ -62,7 +83,7 @@ export interface GatewayErrorBody {
     code: string;
   };
   /** Routes tried, with status only. Upstream error text is not exposed. */
-  attempts?: Array<{ route: RouteId; status: number | 'error' }>;
+  attempts?: Array<{ route: string; status: number | 'error' }>;
 }
 
 export type GatewayResult =
@@ -80,8 +101,16 @@ export interface GatewayOptions {
 
 // ---------- route table ----------
 
-export type RouteId = 'edge-fast' | 'edge-reason' | 'edge-code' | 'anthropic' | 'openai';
-type Provider = 'workers-ai' | 'anthropic' | 'openai';
+export type RouteId =
+  | 'edge-fast' | 'edge-reason' | 'edge-code' | 'edge-glm' | 'edge-deepseek'
+  | 'anthropic' | 'openai'
+  | 'frontier-fast' | 'frontier-balanced' | 'frontier-heavy' | 'google' | 'xai';
+/**
+ * `gateway` is one OpenAI-compatible upstream that serves every frontier vendor under
+ * `namespace/model` ids with a single key: Vercel AI Gateway by default, or any other
+ * compatible endpoint named in `AI_GATEWAY_BASE_URL`.
+ */
+type Provider = 'workers-ai' | 'anthropic' | 'openai' | 'gateway';
 
 interface RouteSpec {
   provider: Provider;
@@ -103,7 +132,27 @@ export const ROUTES: Record<RouteId, RouteSpec> = {
   'edge-code': { provider: 'workers-ai', modelEnv: 'STARLIGHT_EDGE_CODE_MODEL', defaultModel: '@cf/qwen/qwen2.5-coder-32b-instruct' },
   anthropic: { provider: 'anthropic', modelEnv: 'STARLIGHT_ANTHROPIC_MODEL', defaultModel: 'claude-sonnet-5-5' },
   openai: { provider: 'openai', modelEnv: 'STARLIGHT_OPENAI_MODEL', defaultModel: 'gpt-6.2-sol' },
+  // Workers AI ids as probed in tools/proving-ground on 2026-11-30 (PR #654). Both hit the
+  // account per-minute limit under that sweep, so each sits in a ladder with a fallback.
+  'edge-glm': { provider: 'workers-ai', modelEnv: 'STARLIGHT_EDGE_GLM_MODEL', defaultModel: '@cf/zai-org/glm-5.3' },
+  'edge-deepseek': { provider: 'workers-ai', modelEnv: 'STARLIGHT_EDGE_DEEPSEEK_MODEL', defaultModel: '@cf/deepseek-ai/deepseek-v4.1-flash-1017' },
+  // Gateway ids as listed in packages/agent-runtime `model.ts` (PR #577, checked against the
+  // Vercel AI Gateway catalog on 2026-11-12). xAI is served under `spacexai/`.
+  'frontier-fast': { provider: 'gateway', modelEnv: 'STARLIGHT_FRONTIER_FAST_MODEL', defaultModel: 'openai/gpt-6-luna' },
+  'frontier-balanced': { provider: 'gateway', modelEnv: 'STARLIGHT_FRONTIER_BALANCED_MODEL', defaultModel: 'anthropic/claude-sonnet-5.5' },
+  'frontier-heavy': { provider: 'gateway', modelEnv: 'STARLIGHT_FRONTIER_HEAVY_MODEL', defaultModel: 'anthropic/claude-opus-5.5' },
+  google: { provider: 'gateway', modelEnv: 'STARLIGHT_GOOGLE_MODEL', defaultModel: 'google/gemini-4-argon' },
+  xai: { provider: 'gateway', modelEnv: 'STARLIGHT_XAI_MODEL', defaultModel: 'spacexai/grok-4.7' },
 };
+
+/** Model name that asks the task-class cost router (router.ts) to pick the ladder. */
+export const ROUTED_MODEL = 'starlight-route';
+const DEFAULT_GATEWAY_BASE_URL = 'https://ai-gateway.vercel.sh/v1';
+/** A Workers AI id (`@cf/author/model`) or a gateway id (`namespace/model`) may be requested directly. */
+const WORKERS_AI_ID_RE = /^@(cf|hf)\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
+const GATEWAY_ID_RE = /^[a-z][a-z0-9-]*\/[A-Za-z0-9._-]+$/;
+
+interface ChainStep { id: string; provider: Provider; model: string }
 
 /**
  * Embedding model for the 768-dimension Vectorize index `starlight-memories-768`.
@@ -124,6 +173,13 @@ export const PUBLIC_MODELS: Record<string, RouteId[]> = {
   'starlight-edge-code': ['edge-code', 'edge-reason'],
   'starlight-anthropic': ['anthropic'],
   'starlight-openai': ['openai'],
+  'starlight-glm': ['edge-glm', 'edge-reason'],
+  'starlight-deepseek': ['edge-deepseek', 'edge-reason'],
+  'starlight-frontier-fast': ['frontier-fast'],
+  'starlight-frontier-balanced': ['frontier-balanced'],
+  'starlight-frontier-heavy': ['frontier-heavy'],
+  'starlight-google': ['google'],
+  'starlight-xai': ['xai'],
   // Legacy alias kept for existing callers.
   'starlight-edge': ['edge-fast'],
 };
@@ -224,9 +280,30 @@ export class UnifiedAiGateway {
       return fail(400, 'invalid_request_error', 'stream_unsupported', 'Streaming is not supported by this endpoint yet. Send `stream: false`.');
     }
     const publicModel = req.model || 'starlight-auto';
-    const chain = PUBLIC_MODELS[publicModel];
-    if (!chain) {
-      return fail(400, 'invalid_request_error', 'model_not_found', `Unknown model. Use one of: ${Object.keys(PUBLIC_MODELS).join(', ')}.`);
+    const step = (id: RouteId): ChainStep => ({ id, provider: ROUTES[id].provider, model: resolveUpstreamModel(id, env) });
+    let chain: ChainStep[];
+    let plan: RoutePlan | null = null;
+    if (publicModel === ROUTED_MODEL) {
+      try {
+        plan = planRoute(req.messages, {
+          task: req.starlight_task ?? headers?.get('X-Starlight-Task') ?? undefined,
+          stakes: req.starlight_stakes ?? headers?.get('X-Starlight-Stakes') ?? undefined,
+          minTier: req.starlight_min_tier ?? headers?.get('X-Starlight-Min-Tier') ?? undefined,
+          jsonMode: req.response_format?.type === 'json_object' || req.response_format?.type === 'json_schema',
+        });
+      } catch (err) {
+        if (err instanceof RouteHintError) return fail(400, 'invalid_request_error', 'invalid_route_hint', err.message);
+        throw err;
+      }
+      chain = plan.ladder.map(id => step(id as RouteId));
+    } else if (PUBLIC_MODELS[publicModel]) {
+      chain = PUBLIC_MODELS[publicModel].map(step);
+    } else if (WORKERS_AI_ID_RE.test(publicModel)) {
+      chain = [{ id: 'direct', provider: 'workers-ai', model: publicModel }];
+    } else if (GATEWAY_ID_RE.test(publicModel)) {
+      chain = [{ id: 'direct', provider: 'gateway', model: publicModel }];
+    } else {
+      return fail(400, 'invalid_request_error', 'model_not_found', `Unknown model. Use ${ROUTED_MODEL}, a Workers AI id (@cf/author/model), a gateway id (namespace/model), or one of: ${Object.keys(PUBLIC_MODELS).join(', ')}.`);
     }
 
     // 2. Add recalled tenant context.
@@ -248,12 +325,15 @@ export class UnifiedAiGateway {
     const byok = BYOK_HEADERS.some(h => !!headers?.get(h));
     const anthropicKey = headers?.get('X-Anthropic-Key') || env?.ANTHROPIC_API_KEY;
     const openaiKey = headers?.get('X-Openai-Key') || env?.OPENAI_API_KEY;
-    const configured = chain.filter(route => {
-      const provider = ROUTES[route].provider;
+    const gatewayKey = env?.AI_GATEWAY_API_KEY;
+    const isConfigured = ({ provider }: ChainStep) => {
       if (provider === 'workers-ai') return !!env?.AI && typeof env.AI.run === 'function';
       if (provider === 'anthropic') return !!anthropicKey;
+      if (provider === 'gateway') return !!gatewayKey;
       return !!openaiKey;
-    });
+    };
+    const configured = chain.filter(isConfigured);
+    const notConfigured = chain.filter(s => !isConfigured(s)).map(s => s.id);
     if (configured.length === 0) {
       return fail(503, 'service_unavailable', 'no_provider_configured', 'No model provider is configured for this model.');
     }
@@ -266,7 +346,7 @@ export class UnifiedAiGateway {
         v: 1,
         tenant: opts.tenantId,
         model: publicModel,
-        upstream: configured.map(r => resolveUpstreamModel(r, env)),
+        upstream: configured.map(s => s.model),
         messages,
         params: { max_tokens: maxTokens, temperature: temperature ?? null },
       }));
@@ -276,15 +356,16 @@ export class UnifiedAiGateway {
 
     // 5. Try routes in order.
     const attempts: NonNullable<GatewayErrorBody['attempts']> = [];
-    for (const route of configured) {
-      const upstreamModel = resolveUpstreamModel(route, env);
+    const prices = parsePriceTable(env?.STARLIGHT_PRICES_JSON);
+    for (const { id: route, provider, model: upstreamModel } of configured) {
       try {
         let result: UpstreamResult;
-        const provider = ROUTES[route].provider;
         if (provider === 'workers-ai') {
           result = await this.callWorkersAi(upstreamModel, messages, maxTokens, temperature, env);
         } else if (provider === 'anthropic') {
           result = await this.callAnthropic(upstreamModel, messages, maxTokens, temperature, anthropicKey, env, doFetch);
+        } else if (provider === 'gateway') {
+          result = await this.callGateway(upstreamModel, messages, maxTokens, temperature, gatewayKey, env, doFetch);
         } else {
           result = await this.callOpenAi(upstreamModel, messages, maxTokens, temperature, openaiKey, env, doFetch);
         }
@@ -296,6 +377,18 @@ export class UnifiedAiGateway {
           model: result.model,
           starlight_model: publicModel,
           starlight_route: route,
+          ...(plan ? {
+            starlight_routing: {
+              task: plan.taskClass,
+              source: plan.source,
+              stakes: plan.stakes,
+              start_tier: plan.startTier,
+              ladder: plan.ladder,
+              not_configured: notConfigured,
+              failed: [...attempts],
+            },
+          } : {}),
+          estimated_cost_usd: estimateCostUsd(result.model, result.usage, prices) ?? estimateCostUsd(upstreamModel, result.usage, prices),
           cached: false,
           choices: [{
             index: 0,
@@ -400,6 +493,34 @@ export class UnifiedAiGateway {
     };
   }
 
+  /** One OpenAI-compatible upstream for every frontier vendor. The key never leaves the server. */
+  private static async callGateway(model: string, messages: ChatMessage[], maxTokens: number, temperature: number | undefined, apiKey: string, env: any, doFetch: typeof fetch): Promise<UpstreamResult> {
+    const payload: Record<string, unknown> = { model, messages, max_tokens: maxTokens, stream: false };
+    if (temperature !== undefined) payload.temperature = temperature;
+    const configuredBase = typeof env?.AI_GATEWAY_BASE_URL === 'string' ? env.AI_GATEWAY_BASE_URL.trim() : '';
+    const base = (configuredBase || DEFAULT_GATEWAY_BASE_URL).replace(/\/+$/, '');
+    const res = await doFetch(`${base}/chat/completions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: this.timeoutSignal(env),
+    });
+    if (!res.ok) throw new UpstreamError(res.status, `Gateway ${res.status}`);
+    const data = await res.json() as any;
+    const content = data?.choices?.[0]?.message?.content;
+    if (typeof content !== 'string') throw new UpstreamError('error', 'Gateway returned no text');
+    const usage = parseOpenAiUsage(data?.usage);
+    return {
+      // The id the caller can price and audit is the one that was requested; some upstreams echo an alias.
+      model,
+      content,
+      finishReason: data?.choices?.[0]?.finish_reason ?? 'stop',
+      usage: usage.usage,
+      usageComplete: usage.complete,
+      upstreamId: typeof data?.id === 'string' ? data.id.replace(/^chatcmpl[-_]/, '') : undefined,
+    };
+  }
+
   private static async callOpenAi(model: string, messages: ChatMessage[], maxTokens: number, temperature: number | undefined, apiKey: string, env: any, doFetch: typeof fetch): Promise<UpstreamResult> {
     // Current OpenAI models take `max_completion_tokens`; `max_tokens` is deprecated.
     const payload: Record<string, unknown> = { model, messages, max_completion_tokens: maxTokens };
@@ -427,6 +548,28 @@ export class UnifiedAiGateway {
       upstreamId: typeof data?.id === 'string' ? data.id.replace(/^chatcmpl[-_]/, '') : undefined,
     };
   }
+}
+
+/** What `GET /v1/models` returns: every name a caller may send, and whether it can answer right now. */
+export function listModels(env: any): { object: 'list'; data: Array<{ id: string; object: 'model'; owned_by: string; routes: string[]; available: boolean }> } {
+  const has = (provider: Provider) => {
+    if (provider === 'workers-ai') return !!env?.AI && typeof env.AI.run === 'function';
+    if (provider === 'anthropic') return !!env?.ANTHROPIC_API_KEY;
+    if (provider === 'gateway') return !!env?.AI_GATEWAY_API_KEY;
+    return !!env?.OPENAI_API_KEY;
+  };
+  const row = (id: string, routes: string[]) => ({
+    id,
+    object: 'model' as const,
+    owned_by: 'starlight',
+    routes,
+    available: routes.some(r => has(ROUTES[r as RouteId].provider)),
+  });
+  const everyRoute = Object.keys(ROUTES);
+  return {
+    object: 'list',
+    data: [row(ROUTED_MODEL, everyRoute), ...Object.entries(PUBLIC_MODELS).map(([id, routes]) => row(id, routes))],
+  };
 }
 
 function parseOpenAiUsage(u: any): { usage: ChatUsage | null; complete: boolean } {
