@@ -14,7 +14,7 @@
  * Built on SIP v1.1.1
  */
 
-import { planRoute, parsePriceTable, estimateCostUsd, RouteHintError, type RoutePlan } from './router.ts';
+import { planRoute, parsePriceTable, estimateCostUsd, RouteHintError, ROUTABLE_ROUTES, type RoutePlan } from './router.ts';
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -29,7 +29,8 @@ export interface ChatCompletionRequest {
   max_completion_tokens?: number;
   stream?: boolean;
   injectMemory?: boolean;
-  response_format?: { type?: string };
+  /** Forwarded unchanged to routes that enforce it. Routes that cannot are not tried; see `complete`. */
+  response_format?: { type?: string; [key: string]: unknown };
   /** `starlight-route` only: the class of work. Inferred from the text when absent. */
   starlight_task?: string;
   /** `starlight-route` only: `irreversible` keeps the request on balanced frontier models and above. */
@@ -306,6 +307,21 @@ export class UnifiedAiGateway {
       return fail(400, 'invalid_request_error', 'model_not_found', `Unknown model. Use ${ROUTED_MODEL}, a Workers AI id (@cf/author/model), a gateway id (namespace/model), or one of: ${Object.keys(PUBLIC_MODELS).join(', ')}.`);
     }
 
+    // A structured response format is a promise about the shape of the answer. Only the
+    // OpenAI-compatible upstreams are known to enforce it, so the other routes are left out
+    // rather than asked for prose that would come back as a 200.
+    const format = req.response_format;
+    const structured = format?.type === 'json_object' || format?.type === 'json_schema';
+    if (format !== undefined && (typeof format !== 'object' || format === null || (format.type !== 'text' && !structured))) {
+      return fail(400, 'invalid_request_error', 'invalid_response_format', '`response_format.type` must be text, json_object or json_schema.');
+    }
+    if (structured) {
+      chain = chain.filter(s => s.provider === 'gateway' || s.provider === 'openai');
+      if (chain.length === 0) {
+        return fail(400, 'invalid_request_error', 'response_format_unsupported', 'This model has no route that enforces a JSON response format. Use starlight-route, a frontier model or a gateway id.');
+      }
+    }
+
     // 2. Add recalled tenant context.
     const messages: ChatMessage[] = req.messages.map(m => ({ role: m.role, content: m.content }));
     const memories = opts.injectedMemories ?? [];
@@ -347,6 +363,10 @@ export class UnifiedAiGateway {
         tenant: opts.tenantId,
         model: publicModel,
         upstream: configured.map(s => s.model),
+        // The routing receipt is part of the answer, so two requests that differ only in how
+        // they were routed must not share one.
+        routing: plan ? { task: plan.taskClass, source: plan.source, stakes: plan.stakes, start: plan.startTier } : null,
+        format: structured ? format : null,
         messages,
         params: { max_tokens: maxTokens, temperature: temperature ?? null },
       }));
@@ -365,9 +385,9 @@ export class UnifiedAiGateway {
         } else if (provider === 'anthropic') {
           result = await this.callAnthropic(upstreamModel, messages, maxTokens, temperature, anthropicKey, env, doFetch);
         } else if (provider === 'gateway') {
-          result = await this.callGateway(upstreamModel, messages, maxTokens, temperature, gatewayKey, env, doFetch);
+          result = await this.callGateway(upstreamModel, messages, maxTokens, temperature, gatewayKey, env, doFetch, structured ? format : undefined);
         } else {
-          result = await this.callOpenAi(upstreamModel, messages, maxTokens, temperature, openaiKey, env, doFetch);
+          result = await this.callOpenAi(upstreamModel, messages, maxTokens, temperature, openaiKey, env, doFetch, structured ? format : undefined);
         }
 
         const body: ChatCompletionResponse = {
@@ -494,9 +514,10 @@ export class UnifiedAiGateway {
   }
 
   /** One OpenAI-compatible upstream for every frontier vendor. The key never leaves the server. */
-  private static async callGateway(model: string, messages: ChatMessage[], maxTokens: number, temperature: number | undefined, apiKey: string, env: any, doFetch: typeof fetch): Promise<UpstreamResult> {
+  private static async callGateway(model: string, messages: ChatMessage[], maxTokens: number, temperature: number | undefined, apiKey: string, env: any, doFetch: typeof fetch, responseFormat?: unknown): Promise<UpstreamResult> {
     const payload: Record<string, unknown> = { model, messages, max_tokens: maxTokens, stream: false };
     if (temperature !== undefined) payload.temperature = temperature;
+    if (responseFormat !== undefined) payload.response_format = responseFormat;
     const configuredBase = typeof env?.AI_GATEWAY_BASE_URL === 'string' ? env.AI_GATEWAY_BASE_URL.trim() : '';
     const base = (configuredBase || DEFAULT_GATEWAY_BASE_URL).replace(/\/+$/, '');
     const res = await doFetch(`${base}/chat/completions`, {
@@ -521,10 +542,11 @@ export class UnifiedAiGateway {
     };
   }
 
-  private static async callOpenAi(model: string, messages: ChatMessage[], maxTokens: number, temperature: number | undefined, apiKey: string, env: any, doFetch: typeof fetch): Promise<UpstreamResult> {
+  private static async callOpenAi(model: string, messages: ChatMessage[], maxTokens: number, temperature: number | undefined, apiKey: string, env: any, doFetch: typeof fetch, responseFormat?: unknown): Promise<UpstreamResult> {
     // Current OpenAI models take `max_completion_tokens`; `max_tokens` is deprecated.
     const payload: Record<string, unknown> = { model, messages, max_completion_tokens: maxTokens };
     if (temperature !== undefined) payload.temperature = temperature;
+    if (responseFormat !== undefined) payload.response_format = responseFormat;
 
     const base = this.gatewayBase(env);
     const url = base ? `${base}/openai/chat/completions` : 'https://api.openai.com/v1/chat/completions';
@@ -565,10 +587,10 @@ export function listModels(env: any): { object: 'list'; data: Array<{ id: string
     routes,
     available: routes.some(r => has(ROUTES[r as RouteId].provider)),
   });
-  const everyRoute = Object.keys(ROUTES);
+  // Only routes a ladder can select: `anthropic` and `openai` are reachable by name, not by the router.
   return {
     object: 'list',
-    data: [row(ROUTED_MODEL, everyRoute), ...Object.entries(PUBLIC_MODELS).map(([id, routes]) => row(id, routes))],
+    data: [row(ROUTED_MODEL, ROUTABLE_ROUTES), ...Object.entries(PUBLIC_MODELS).map(([id, routes]) => row(id, routes))],
   };
 }
 

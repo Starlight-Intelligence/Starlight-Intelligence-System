@@ -86,6 +86,10 @@ Limits to know before relying on it:
 - A route is skipped when it fails (rate limit, capacity, 5xx). A cheap model that answers badly is not detected. Set `starlight_min_tier` where that matters.
 - `estimated_cost_usd` is null unless `STARLIGHT_PRICES_JSON` holds a price for the model that answered, for example `{"@cf/zai-org/glm-5.3":{"input":0.0,"output":0.0}}` with your own USD per million tokens. No prices ship in the code.
 
+### JSON response formats
+
+`response_format` with `json_object` or `json_schema` is forwarded unchanged, and only to routes known to enforce it: the gateway routes and `openai`. Edge and `anthropic` routes are left out of the ladder for that request. A model name with no such route answers 400 `response_format_unsupported`; with such routes but no key for them, 503.
+
 ### Frontier models through one key
 
 `frontier-fast`, `frontier-balanced`, `frontier-heavy`, `google` and `xai` call one OpenAI-compatible gateway with `AI_GATEWAY_API_KEY`. The default is Vercel AI Gateway (`https://ai-gateway.vercel.sh/v1`). Set `AI_GATEWAY_BASE_URL` to use another compatible endpoint.

@@ -217,3 +217,68 @@ test('the model list says which names can answer with the keys present', () => {
   assert.equal(byId['starlight-frontier-heavy'].available, false);
   assert.equal(listModels({ AI_GATEWAY_API_KEY: 'k' }).data.find(m => m.id === 'starlight-google').available, true);
 });
+
+test('starlight-route is listed as available only when a ladder route can answer', async () => {
+  // A direct vendor key serves starlight-anthropic and starlight-openai, but no ladder uses it.
+  for (const env of [{ ANTHROPIC_API_KEY: 'a' }, { OPENAI_API_KEY: 'o' }]) {
+    const byId = Object.fromEntries(listModels(env).data.map(m => [m.id, m]));
+    assert.equal(byId[ROUTED_MODEL].available, false);
+    const r = await UnifiedAiGateway.complete({ model: ROUTED_MODEL, messages: user('hi') }, env);
+    assert.equal(r.status, 503, 'the list and the endpoint agree');
+  }
+  const routable = listModels({}).data.find(m => m.id === ROUTED_MODEL).routes;
+  for (const task of ['bulk-classification', 'codegen', 'deep-reasoning']) {
+    for (const route of planRoute(user('x'), { task }).ladder) assert.ok(routable.includes(route), `${route} is listed`);
+  }
+  assert.ok(!routable.includes('anthropic') && !routable.includes('openai'));
+});
+
+test('a cached answer is never returned with another request\'s routing receipt', async () => {
+  const AI = fakeAi({ [DEEPSEEK]: answer('same text') });
+  const base = { model: ROUTED_MODEL, messages: user('What is the capital of Portugal?') };
+  const first = await UnifiedAiGateway.complete({ ...base, starlight_task: 'general' }, { AI }, { tenantId: 't1' });
+  const second = await UnifiedAiGateway.complete({ ...base, starlight_task: 'grounding-extraction' }, { AI }, { tenantId: 't1' });
+  assert.equal(first.body.starlight_routing.task, 'general');
+  assert.equal(second.body.starlight_routing.task, 'grounding-extraction');
+  assert.equal(second.body.cached, false);
+  assert.equal(AI.calls.length, 2);
+  // Identical routing still shares the cache, and inferred is not the same receipt as stated.
+  const again = await UnifiedAiGateway.complete({ ...base, starlight_task: 'general' }, { AI }, { tenantId: 't1' });
+  assert.equal(AI.calls.length, 2, 'same hints reuse the answer');
+  assert.equal(again.body.starlight_routing.task, 'general');
+  const inferred = await UnifiedAiGateway.complete(base, { AI }, { tenantId: 't1' });
+  assert.equal(inferred.body.starlight_routing.source, 'default');
+  assert.equal(AI.calls.length, 3);
+});
+
+test('a JSON response format is forwarded to a route that enforces it, and never dropped', async () => {
+  const schema = { type: 'json_schema', json_schema: { name: 'city', schema: { type: 'object', properties: { city: { type: 'string' } } } } };
+  const AI = fakeAi({ [DEEPSEEK]: answer('prose'), [GLM]: answer('prose'), [REASON]: answer('prose') });
+  const fetchImpl = fakeFetch(() => ({ json: { choices: [{ message: { content: '{"city":"Lisbon"}' } }] } }));
+  const routed = await UnifiedAiGateway.complete({ model: ROUTED_MODEL, response_format: schema, messages: user('city?') }, { AI, AI_GATEWAY_API_KEY: 'k' }, { fetchImpl });
+  assert.equal(routed.status, 200);
+  assert.equal(AI.calls.length, 0, 'edge routes are not asked for a format they are not known to enforce');
+  assert.equal(routed.body.starlight_route, 'frontier-fast');
+  assert.equal(routed.body.starlight_routing.task, 'constrained-output');
+  assert.deepEqual(fetchImpl.calls[0].body.response_format, schema, 'the whole format reaches the provider');
+
+  // An edge-only deployment says so instead of returning prose with a 200.
+  const edgeOnly = await UnifiedAiGateway.complete({ model: ROUTED_MODEL, response_format: { type: 'json_object' }, messages: user('city?') }, { AI });
+  assert.equal(edgeOnly.status, 503);
+  assert.equal(AI.calls.length, 0);
+  const named = await UnifiedAiGateway.complete({ model: 'starlight-glm', response_format: { type: 'json_object' }, messages: user('city?') }, { AI });
+  assert.equal(named.status, 400);
+  assert.equal(named.body.error.code, 'response_format_unsupported');
+  const bad = await UnifiedAiGateway.complete({ model: ROUTED_MODEL, response_format: { type: 'xml' }, messages: user('city?') }, { AI });
+  assert.equal(bad.body.error.code, 'invalid_response_format');
+
+  // `text` is the default and changes nothing.
+  const text = await UnifiedAiGateway.complete({ model: 'starlight-glm', response_format: { type: 'text' }, messages: user('hi') }, { AI });
+  assert.equal(text.status, 200);
+  // The format is part of the cache identity.
+  __resetGatewayCache();
+  const a = await UnifiedAiGateway.complete({ model: 'starlight-google', messages: user('q') }, { AI_GATEWAY_API_KEY: 'k' }, { fetchImpl, tenantId: 't1' });
+  const b = await UnifiedAiGateway.complete({ model: 'starlight-google', response_format: { type: 'json_object' }, messages: user('q') }, { AI_GATEWAY_API_KEY: 'k' }, { fetchImpl, tenantId: 't1' });
+  assert.equal(a.body.cached, false);
+  assert.equal(b.body.cached, false, 'a text answer is not served to a JSON request');
+});

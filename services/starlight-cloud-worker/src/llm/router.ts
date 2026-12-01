@@ -44,6 +44,9 @@ export const TIER_ROUTES: Record<Tier, string[]> = {
   'frontier-heavy': ['frontier-heavy'],
 };
 
+/** Every route some ladder can select, cheapest tier first. */
+export const ROUTABLE_ROUTES: string[] = ['edge-fast', 'edge-code', ...TIERS.flatMap(t => TIER_ROUTES[t]).filter(r => r !== 'edge-fast')];
+
 /**
  * The tier each class starts at. The ladder is that tier and every tier above it.
  * `codegen` starts with the code model before the general edge-large routes.
