@@ -60,6 +60,42 @@ page (developers.openai.com/api/docs/models).
 OpenAI requests send `max_completion_tokens`. Callers may send `max_tokens` or
 `max_completion_tokens`; the default is 1024.
 
+### Cost routing with `starlight-route`
+
+Send `model: "starlight-route"` and the worker names the kind of work, then tries routes from the cheapest tier up. It stops at the first route that answers.
+
+| Class | Starts at | First routes tried |
+| --- | --- | --- |
+| `bulk-classification` | `edge-small` | `edge-fast`, then `edge-deepseek`, `edge-glm` |
+| `grounding-extraction`, `constrained-output`, `general` | `edge-large` | `edge-deepseek`, `edge-glm`, `edge-reason` |
+| `codegen` | `edge-large` | `edge-code`, then `edge-deepseek`, `edge-glm` |
+| `interactive-agentic` | `frontier-fast` | `frontier-fast`, `google` |
+| `deep-reasoning` | `frontier-balanced` | `frontier-balanced`, `frontier-heavy` |
+
+Three optional fields steer it. Each also works as a header (`X-Starlight-Task`, `X-Starlight-Stakes`, `X-Starlight-Min-Tier`).
+
+- `starlight_task`: name the class yourself. Without it the class is inferred from the last user message.
+- `starlight_stakes: "irreversible"`: only `frontier-balanced` and above are tried. If none is configured the answer is 503, never a cheaper model.
+- `starlight_min_tier`: the lowest tier the ladder may start at.
+
+The response carries `starlight_routing` (class, how it was chosen, the ladder, routes skipped for lack of a key, routes that failed) and `estimated_cost_usd`.
+
+Limits to know before relying on it:
+
+- The ladders are ordered by tier, not by measured price or quality. They are defaults, not rules derived from evals.
+- A route is skipped when it fails (rate limit, capacity, 5xx). A cheap model that answers badly is not detected. Set `starlight_min_tier` where that matters.
+- `estimated_cost_usd` is null unless `STARLIGHT_PRICES_JSON` holds a price for the model that answered, for example `{"@cf/zai-org/glm-5.3":{"input":0.0,"output":0.0}}` with your own USD per million tokens. No prices ship in the code.
+
+### JSON response formats
+
+`response_format` with `json_object` or `json_schema` is forwarded unchanged, and only to routes known to enforce it: the gateway routes and `openai`. Edge and `anthropic` routes are left out of the ladder for that request. A model name with no such route answers 400 `response_format_unsupported`; with such routes but no key for them, 503.
+
+### Frontier models through one key
+
+`frontier-fast`, `frontier-balanced`, `frontier-heavy`, `google` and `xai` call one OpenAI-compatible gateway with `AI_GATEWAY_API_KEY`. The default is Vercel AI Gateway (`https://ai-gateway.vercel.sh/v1`). Set `AI_GATEWAY_BASE_URL` to use another compatible endpoint.
+
+A caller can also ask for a model directly: any Workers AI id (`@cf/zai-org/glm-5.3`) or any gateway id (`google/gemini-4-argon`). `GET /v1/models` lists the named models and whether each can answer with the keys configured.
+
 ### Errors
 
 The worker never writes an answer itself. When no model answers, you get an
