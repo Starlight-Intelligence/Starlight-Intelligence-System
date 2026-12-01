@@ -322,12 +322,15 @@ export function matrixDrift(store: Store, watchlist: Watchlist): DriftRow[] {
   });
 }
 
+/** "~lab/model-latest" ids are moving pointers to another row, not models of their own. */
+const isAlias = (m: ModelRow): boolean => m.model_id.startsWith('~');
+
 /** Same-lab models released since `sinceIso` that the matrix does not name. */
 export function unroutedSiblings(store: Store, watchlist: Watchlist, sinceIso: string): ModelRow[] {
   const routed = new Set(watchlist.routes.map((r) => r.model_id));
   const labs = new Set(watchlist.routes.map((r) => canonicalize(r.model_id).vendor));
   return store.models
-    .filter((m) => !routed.has(m.model_id) && !m.variant && !m.is_free && labs.has(m.vendor) && m.released_at !== null && m.released_at >= sinceIso && (m.output_usd_per_mtok ?? 0) > 0)
+    .filter((m) => !routed.has(m.model_id) && !isAlias(m) && !m.variant && !m.is_free && labs.has(m.vendor) && m.released_at !== null && m.released_at >= sinceIso && (m.output_usd_per_mtok ?? 0) > 0)
     .sort((a, b) => (b.released_at ?? '').localeCompare(a.released_at ?? ''));
 }
 
@@ -338,7 +341,7 @@ export function costRanking(store: Store, watchlist: Watchlist, workload: string
   const shape = watchlist.workload_shapes[workload];
   if (!shape) throw new Error(`Unknown workload "${workload}". Known: ${Object.keys(watchlist.workload_shapes).join(', ')}`);
   const ids = opts.modelIds;
-  const pool = ids ? store.models.filter((m) => ids.includes(m.model_id)) : store.models.filter((m) => !m.variant && !m.is_free);
+  const pool = ids ? store.models.filter((m) => ids.includes(m.model_id)) : store.models.filter((m) => !m.variant && !m.is_free && !isAlias(m));
   const rows: CostRow[] = [];
   for (const m of pool) {
     if ((m.context_length ?? 0) < (opts.minContext ?? 0)) continue;
