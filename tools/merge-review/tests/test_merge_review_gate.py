@@ -26,6 +26,45 @@ def receipt(**changes):
             'body': gate.MARKER + json.dumps(body)}
 
 
+ESTATE_PANEL = ['@cf/zai-org/glm-5.3', '@cf/deepseek-ai/deepseek-v4.1-flash-1017']
+# The panel the estate reviewer publishes for a claude-code receipt. Its families
+# include the receipt's own provider; that is the real shape of the emitter's run.
+CLAUDE_PANEL = ['@cf/anthropic/claude-sonnet-4-5', '@cf/zai-org/glm-5.3']
+CODEX_PANEL = ['@cf/openai/gpt-oss-120b', '@cf/zai-org/glm-5.3']
+ESTATE_RUN_ID = 4242
+
+
+def estate_receipt(**changes):
+    fields = {'reviewRunId': ESTATE_RUN_ID}
+    fields.update(changes)
+    comment = receipt(**fields)
+    comment['user']['login'] = 'starlight-review[bot]'
+    comment['author_association'] = 'NONE'
+    comment['performed_via_github_app'] = {'slug': 'starlight-review'}
+    return comment
+
+
+def estate_run(conclusion='success', annotations=0, findings=False, panel=None, sha=HEAD,
+               name='Starlight Review', slug='starlight-review', status='completed',
+               run_id=ESTATE_RUN_ID, include_id=True):
+    panel = ESTATE_PANEL if panel is None else panel
+    lines = ['**APPROVE**: every planned reviewer approved', '', '### Findings', '']
+    if findings:
+        lines += ['| Severity | Where | Finding | Seen by |',
+                  '| --- | --- | --- | --- |',
+                  '| high | `x.ts:1` | a surviving finding | 2 sources |']
+    else:
+        lines += ['None survived evidence checks.']
+    lines += ['', '### Reviewers']
+    lines += [f'- `{model}`: APPROVE, 100 tokens' for model in panel]
+    run = {'name': name, 'head_sha': sha, 'status': status, 'conclusion': conclusion,
+           'annotations_count': annotations, 'app': {'slug': slug},
+           'output': {'summary': '\n'.join(lines)}}
+    if include_id:
+        run['id'] = run_id
+    return run
+
+
 class MergeReviewTests(unittest.TestCase):
     def evaluate(self, comments, files=FILES, auto_merge=None):
         return gate.evaluate('frankxai/starlight-agent-config', 110, HEAD, files, comments, auto_merge)[0]
@@ -256,6 +295,139 @@ class MergeReviewTests(unittest.TestCase):
 
 
 
+class EstateReviewerTests(unittest.TestCase):
+    def evaluate(self, comments, files=FILES, check_runs=None):
+        if check_runs is None:
+            check_runs = [estate_run()]
+        return gate.evaluate('frankxai/starlight-agent-config', 110, HEAD, files, comments,
+                             None, check_runs)[0]
+
+    def test_reviewer_receipt_accepted_on_low_risk_change(self):
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        self.assertTrue(self.evaluate([comment]))
+
+    def test_missing_or_failed_check_run_is_rejected(self):
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        self.assertFalse(self.evaluate([comment], check_runs=[]))
+        for conclusion in ['failure', 'action_required', 'neutral', 'cancelled']:
+            with self.subTest(conclusion=conclusion):
+                self.assertFalse(self.evaluate([comment], check_runs=[estate_run(conclusion=conclusion)]))
+        for run in [estate_run(annotations=1), estate_run(findings=True),
+                    estate_run(status='in_progress'), estate_run(name='Other Review'),
+                    estate_run(slug='github-actions'), estate_run(sha='c' * 40)]:
+            with self.subTest(run=run['name']):
+                self.assertFalse(self.evaluate([comment], check_runs=[run]))
+
+    def test_provider_in_a_panel_family_is_accepted_when_not_the_maker(self):
+        # The estate reviewer's provider is always one of the models in its own
+        # panel, so the old "not in the panel" clause made every estate receipt
+        # impossible. A different family from the maker's is the real requirement.
+        self.assertTrue(self.evaluate([estate_receipt(maker='codex', provider='claude-code')],
+                                      check_runs=[estate_run(panel=CLAUDE_PANEL)]))
+        self.assertTrue(self.evaluate([estate_receipt(maker='claude-code', provider='codex')],
+                                      check_runs=[estate_run(panel=CODEX_PANEL)]))
+
+    def test_provider_equal_to_the_maker_is_rejected(self):
+        self.assertFalse(self.evaluate([estate_receipt(maker='codex', provider='codex')]))
+        self.assertFalse(self.evaluate([estate_receipt(maker='codex', provider='codex')],
+                                       check_runs=[estate_run(panel=CODEX_PANEL)]))
+        self.assertFalse(self.evaluate([estate_receipt(maker='claude-code', provider='claude-code')],
+                                       check_runs=[estate_run(panel=CLAUDE_PANEL)]))
+
+    def test_high_risk_path_still_refused(self):
+        path = 'tools/merge-review/merge_review_gate.py'
+        files = [{'filename': path, 'status': 'modified'}]
+        comment = estate_receipt(reviewedFiles=[path], maker='codex', provider='claude-code')
+        # A green exact-head run does not open the estate path on a high-risk path.
+        self.assertFalse(self.evaluate([comment], files, check_runs=[estate_run(panel=CLAUDE_PANEL)]))
+        # The existing App receipt path for high risk is unchanged.
+        self.assertTrue(self.evaluate([receipt(reviewedFiles=[path], provider='cto')], files))
+
+    def test_annotated_or_finding_run_still_refused(self):
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        self.assertFalse(self.evaluate([comment],
+                                       check_runs=[estate_run(annotations=1, panel=CLAUDE_PANEL)]))
+        self.assertFalse(self.evaluate([comment],
+                                       check_runs=[estate_run(findings=True, panel=CLAUDE_PANEL)]))
+        self.assertFalse(self.evaluate([comment], check_runs=[estate_run(panel=[])]))
+
+    def test_edited_comment_is_rejected(self):
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        comment['updated_at'] = '2026-10-13T07:05:00Z'
+        self.assertFalse(self.evaluate([comment]))
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        comment['last_edited_at'] = '2026-10-13T07:00:00Z'
+        self.assertFalse(self.evaluate([comment]))
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        comment['content_edit_count'] = 1
+        self.assertFalse(self.evaluate([comment]))
+
+    def test_newer_estate_comment_does_not_shadow_a_valid_receipt_on_high_risk(self):
+        # Regression (found by the Codex independent review, 2026-11-29): the
+        # edit-history scan used to stop at a newer estate comment even when
+        # evaluate() excludes it, leaving an older valid receipt unannotated
+        # and therefore rejected on high-risk paths.
+        path = 'tools/merge-review/merge_review_gate.py'
+        files = [{'filename': path, 'status': 'modified'}]
+        cto = receipt(reviewedFiles=[path], provider='cto')
+        for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
+            cto.pop(key)
+        cto['node_id'] = 'cto-node'
+        newer_estate = estate_receipt(reviewedFiles=[path], maker='codex', provider='claude-code')
+        newer_estate['node_id'] = 'estate-node'
+        comments = [cto, newer_estate]  # oldest first; evaluate reads newest first
+
+        def fake_lookup(node_id):
+            assert node_id == 'cto-node'
+            return {'lastEditedAt': None, 'userContentEdits': {'totalCount': 0}}
+
+        gate.annotate_edit_history(comments, HEAD, estate_active=False, lookup=fake_lookup)
+        # The estate comment is not a deciding candidate on a high-risk change,
+        # so the scan must reach and annotate the older trusted receipt.
+        self.assertTrue(cto.get('edit_history_checked') is True)
+        self.assertTrue(gate.evaluate('frankxai/starlight-agent-config', 110, HEAD, files,
+                                     comments, None, [])[0])
+        # The same comments on a low-risk change with the estate path open:
+        # the newer estate receipt is the deciding candidate and the scan stops there.
+        low = receipt(reviewedFiles=['core/lib/format.js'])
+        for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
+            low.pop(key)
+        low['node_id'] = 'low-node'
+        newer_estate2 = estate_receipt(maker='codex', provider='claude-code')
+        newer_estate2['node_id'] = 'estate-node2'
+        comments2 = [low, newer_estate2]
+
+        def fake_lookup2(node_id):
+            assert node_id == 'estate-node2'
+            return {'lastEditedAt': None, 'userContentEdits': {'totalCount': 0}}
+
+        gate.annotate_edit_history(comments2, HEAD, estate_active=True, lookup=fake_lookup2)
+        self.assertNotIn('edit_history_checked', low)
+
+    def test_receipt_must_name_the_green_run(self):
+        # The receipt binds to the exact green check-run: its reviewedFiles and
+        # hashes now have a run to belong to.
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        self.assertTrue(self.evaluate([comment]))
+        for change in [{'reviewRunId': ESTATE_RUN_ID + 1}, {'reviewRunId': str(ESTATE_RUN_ID)},
+                       {'reviewRunId': None}]:
+            with self.subTest(change=change):
+                self.assertFalse(self.evaluate([estate_receipt(maker='codex', provider='claude-code', **change)]))
+        # A receipt that omits the run reference entirely fails closed.
+        body = json.loads(estate_receipt(maker='codex', provider='claude-code')['body'][len(gate.MARKER):])
+        del body['reviewRunId']
+        comment = estate_receipt(maker='codex', provider='claude-code')
+        comment['body'] = gate.MARKER + json.dumps(body)
+        self.assertFalse(self.evaluate([comment]))
+        # A green run whose GitHub check-run id cannot be read never opens the estate path.
+        self.assertFalse(self.evaluate([estate_receipt(maker='codex', provider='claude-code')],
+                                       check_runs=[estate_run(include_id=False)]))
+        # Two green runs at the same head: the receipt names one of them.
+        other = estate_run(run_id=ESTATE_RUN_ID + 7)
+        self.assertTrue(self.evaluate([estate_receipt(maker='codex', provider='claude-code')],
+                                      check_runs=[other, estate_run()]))
+
+
 class PostingAppTests(unittest.TestCase):
     def evaluate(self, comments):
         return gate.evaluate('frankxai/starlight-agent-config', 110, HEAD, FILES, comments)[0]
@@ -337,7 +509,7 @@ class PostingAppTests(unittest.TestCase):
         for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
             good.pop(key)
         comments = [good, stale, rawtoken] + noise
-        gate.annotate_edit_history(comments, HEAD, lookup)
+        gate.annotate_edit_history(comments, HEAD, lookup=lookup)
         self.assertEqual(calls, ['good'])
         self.assertTrue(self.evaluate(comments))
 
@@ -353,7 +525,7 @@ class PostingAppTests(unittest.TestCase):
             for key in ['edit_history_checked', 'last_edited_at', 'content_edit_count']:
                 c.pop(key)
             comments.append(c)
-        gate.annotate_edit_history(comments, HEAD, lookup)
+        gate.annotate_edit_history(comments, HEAD, lookup=lookup)
         self.assertEqual(len(calls), gate.MAX_EDIT_LOOKUPS)
         self.assertFalse(self.evaluate(comments))
 

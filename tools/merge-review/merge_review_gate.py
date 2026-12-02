@@ -13,6 +13,13 @@ TRUSTED_ATTESTORS = {'frankxai'}
 # A receipt counts only if GitHub records it as posted through an allowlisted App.
 # A null performed_via_github_app means a raw token (PAT or gh CLI) and is rejected.
 TRUSTED_APPS = {'cursor', 'chatgpt-codex-connector'}
+# The estate's own reviewer. It publishes the "Starlight Review" check run and a
+# review comment per head. Its receipt is accepted only for non-high-risk changes,
+# only when that check run passed at the same head, and only when the receipt's
+# provider is not the maker's.
+ESTATE_REVIEWER_APP = 'starlight-review'
+ESTATE_REVIEWER_LOGIN = 'starlight-review[bot]'
+ESTATE_CHECK_NAME = 'Starlight Review'
 # Seats, models or bots that may author a change. The reviewer must be a different one.
 # dependabot and github-actions are bot makers: they are never reviewers, so their
 # high-risk changes (manifests, lockfiles, workflows) still need a CTO PASS.
@@ -117,6 +124,65 @@ def posting_app(comment):
     return app.get('slug') if isinstance(app, dict) else None
 
 
+def trusted_poster(comment):
+    """The existing receipt rule: owner account through an allowlisted App."""
+    return (comment.get('user', {}).get('login') in TRUSTED_ATTESTORS
+            and comment.get('author_association') in {'OWNER', 'MEMBER', 'COLLABORATOR'}
+            and posting_app(comment) in TRUSTED_APPS)
+
+
+def estate_reviewer(comment):
+    """A comment posted by the estate reviewer App's own bot identity."""
+    return (posting_app(comment) == ESTATE_REVIEWER_APP
+            and comment.get('user', {}).get('login') == ESTATE_REVIEWER_LOGIN)
+
+
+def estate_panel(run):
+    """Model ids the estate reviewer listed for this head, or None.
+
+    Only its presence is required: a run that published no panel is not read as a
+    pass. The panel's model families are deliberately not compared with the
+    receipt's provider (see evaluate).
+    """
+    summary = (run.get('output') or {}).get('summary') or ''
+    if '### Reviewers' not in summary:
+        return None
+    models = re.findall(r'^- `([^`]+)`:', summary.split('### Reviewers', 1)[1], re.MULTILINE)
+    return models or None
+
+
+def estate_check(check_runs, head):
+    """The estate reviewer's clean Starlight Review runs at this head, or [].
+
+    A pass needs the same head, the reviewer App, conclusion success, no
+    annotation, no surviving finding in the published summary and a published
+    reviewer panel. A run that cannot be read fails closed. High-risk changes
+    never reach this path. The passing runs themselves are returned: the
+    estate receipt must name one of these exact runs' GitHub check-run ids, so
+    a receipt from any other (non-green) run cannot satisfy the estate path.
+    """
+    passing = []
+    for run in check_runs or []:
+        if (run.get('name') != ESTATE_CHECK_NAME
+                or run.get('head_sha') != head
+                or (run.get('app') or {}).get('slug') != ESTATE_REVIEWER_APP
+                or run.get('status') != 'completed'
+                or run.get('conclusion') != 'success'):
+            continue
+        output = run.get('output') or {}
+        summary = output.get('summary') or ''
+        if (run.get('annotations_count') or output.get('annotations_count')
+                or '### Findings' not in summary
+                or 'None survived evidence checks.' not in summary
+                or '| Severity |' in summary):
+            continue
+        if estate_panel(run):
+            if not isinstance(run.get('id'), int) or isinstance(run.get('id'), bool):
+                continue
+            passing.append(run)
+    return passing
+
+
 def edited(comment):
     # GitHub keeps the original App attribution when a comment is edited, and the
     # edit may come from a raw token. REST timestamps have one-second resolution,
@@ -136,11 +202,16 @@ EDIT_QUERY = ('query($id: ID!) { node(id: $id) { ... on IssueComment { '
 MAX_EDIT_LOOKUPS = 5
 
 
-def receipt_candidate(comment, head):
-    """REST-only pre-check: could this comment be the receipt evaluate() decides on?"""
-    if (comment.get('user', {}).get('login') not in TRUSTED_ATTESTORS
-            or comment.get('author_association') not in {'OWNER', 'MEMBER', 'COLLABORATOR'}
-            or posting_app(comment) not in TRUSTED_APPS
+def receipt_candidate(comment, head, estate_active=False):
+    """REST-only pre-check: could this comment be the receipt evaluate() decides on?
+
+    The candidate set must match evaluate()'s decision set exactly: a comment
+    decides when it is trusted-posted, or when it is an estate receipt AND the
+    estate path is active for this change. An estate comment on a change where
+    the estate path is disabled (high-risk) is not a candidate; stopping the
+    edit-history scan there would shadow an older valid receipt.
+    """
+    if ((not trusted_poster(comment) and not (estate_active and estate_reviewer(comment)))
             or not comment.get('created_at') or comment.get('created_at') != comment.get('updated_at')):
         return False
     body = comment.get('body', '')
@@ -153,17 +224,17 @@ def receipt_candidate(comment, head):
         return False
 
 
-def annotate_edit_history(comments, head, lookup=None):
+def annotate_edit_history(comments, head, estate_active=False, lookup=None):
     """Record GraphQL edit provenance, newest candidate first, for at most a few receipts.
 
-    Only trusted, App-posted, REST-unedited, current-head receipts are looked up, and
-    the scan stops at the first one with a clean history: that is the receipt
+    Only deciding candidates (see receipt_candidate) are looked up, and the
+    scan stops at the first one with a clean history: that is the receipt
     evaluate() decides on. Unchecked candidates stay unannotated and fail closed.
     """
     lookup = lookup or graphql_edit_history
     lookups = 0
     for comment in reversed(comments):
-        if not receipt_candidate(comment, head) or not comment.get('node_id'):
+        if not receipt_candidate(comment, head, estate_active) or not comment.get('node_id'):
             continue
         if lookups >= MAX_EDIT_LOOKUPS:
             return
@@ -185,20 +256,20 @@ def graphql_edit_history(node_id):
     return (json.loads(run.stdout).get('data') or {}).get('node') or {}
 
 
-def evaluate(repository, number, head, files, comments, auto_merge=None):
+def evaluate(repository, number, head, files, comments, auto_merge=None, check_runs=None):
     if not re.fullmatch(r'[0-9a-f]{40}', head) or not files:
         return False, 'Missing or invalid source identity or changed files.'
     risky = any(item_high_risk(item) for item in files)
+    # High-risk changes keep the stricter App receipt: the estate path is disabled.
+    estate_runs = [] if risky else estate_check(check_runs, head)
     if risky and auto_merge:
         return False, 'High-risk change has auto-merge armed; disable it. High-risk PRs never auto-merge.'
     if not risky and all(routine_file(item) for item in files):
         return True, 'Routine plain-text notes only; required CI still applies.'
     expected_paths = {item['filename'] for item in files}
     for comment in reversed(comments):
-        if (comment.get('user', {}).get('login') not in TRUSTED_ATTESTORS
-                or comment.get('author_association') not in {'OWNER', 'MEMBER', 'COLLABORATOR'}
-                or posting_app(comment) not in TRUSTED_APPS
-                or edited(comment)):
+        estate_receipt = estate_runs and estate_reviewer(comment)
+        if (not trusted_poster(comment) and not estate_receipt) or edited(comment):
             continue
         body = comment.get('body', '')
         # Accept the Windows delimiter without rewriting the hashed report.
@@ -224,6 +295,17 @@ def evaluate(repository, number, head, files, comments, auto_merge=None):
                 and re.fullmatch(r'[0-9a-f]{64}', receipt['packetSha256'])
                 and isinstance(receipt['resolution'], str) and receipt['resolution'].strip()
             )
+            # The estate path does not read the run's reviewer panel: that clause
+            # exists to stop a maker's own panel from reviewing itself, and an
+            # App-posted, exact-head, green Starlight Review run already establishes
+            # that a different system reviewed the change. The receipt must name
+            # one of those exact green runs' GitHub check-run ids, so its
+            # reviewedFiles and hashes are bound to a run that actually went
+            # green — a receipt from any other run fails closed.
+            if valid and estate_receipt:
+                valid = (receipt['provider'] != receipt['maker']
+                         and type(receipt.get('reviewRunId')) is int
+                         and receipt['reviewRunId'] in {run['id'] for run in estate_runs})
         except (KeyError, TypeError, ValueError):
             valid = False
         if valid:
@@ -284,8 +366,22 @@ def main():
                     if revision == wanted:
                         item['mode'] = modes.get(item['filename'])
         comments = api(f'repos/{repository}/issues/{number}/comments?per_page=100', paginate=True)
-        annotate_edit_history(comments, head)
-        ok, summary = evaluate(repository, number, head, files, comments, pr.get('auto_merge'))
+        # The estate lookup only matters when the estate path can apply: never
+        # for high-risk changes. A lookup failure must not block trusted-App
+        # evaluation, so it degrades to "estate unavailable" instead of failing
+        # the whole evaluation (Codex review P2, 2026-11-29).
+        risky = any(item_high_risk(item) for item in files)
+        runs = []
+        if not risky:
+            try:
+                runs = api(f'repos/{repository}/commits/{head}/check-runs?per_page=100').get('check_runs') or []
+            except Exception:
+                runs = []
+        # The edit-history scan must stop only at comments evaluate() would decide
+        # on, so it needs the same estate availability evaluate() computes.
+        estate_active = (not risky and bool(estate_check(runs, head)))
+        annotate_edit_history(comments, head, estate_active)
+        ok, summary = evaluate(repository, number, head, files, comments, pr.get('auto_merge'), runs)
         if api(endpoint)['head']['sha'] != head:
             ok, summary = False, 'PR head changed during evaluation; rerun for the new head.'
     except Exception as error:
