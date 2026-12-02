@@ -26,6 +26,10 @@ import { StarlightQueen } from './orchestration/starlight-queen.js';
 import { MarketplaceCatalog } from './marketplace/catalog.js';
 import { AgentLifecycleManager } from './queen/index.js';
 import { teammatesEngine } from './orchestration/teammates-engine.js';
+import {
+  costRanking, findModel, matrixDrift, coverage as modelIntelCoverage, loadStore as loadModelIntelStore,
+  recommendations as modelIntelRecommendations, type Store as ModelIntelStore, type Watchlist,
+} from './model-intel.js';
 
 // ── Interfaces ────────────────────────────────────────────────
 export interface McpToolAnnotations {
@@ -952,6 +956,75 @@ export class StarlightMcpServer {
     }, (p) => {
       const gate = teammatesEngine.resolveApproval(String(p.gateId), Boolean(p.approved));
       return { gate } as unknown as Record<string, unknown>;
+    });
+
+    // ── Model intelligence (read-only views over the observatory store) ──
+    const intel = (): { store: ModelIntelStore; watchlist: Watchlist; snapshot: Record<string, unknown> } => {
+      const store = loadModelIntelStore();
+      if (!store.models.length) throw new ToolError('No model intelligence snapshot is stored.', `Run node tools/model-intel/ingest.mjs; the store is ${store.dir}.`);
+      if (!store.watchlist) throw new ToolError('The route watchlist is missing from the store.', `Re-run node tools/model-intel/ingest.mjs; it copies route-watchlist.json into ${store.dir}.`);
+      const cov = modelIntelCoverage(store);
+      return { store, watchlist: store.watchlist, snapshot: { date: store.models[0].snapshot_date, run_id: cov.run_id, missing_sources: cov.missing.map(m => m.source) } };
+    };
+    const snapshotSchema: JsonSchema = { type: 'object', description: 'Snapshot date, ingestion run id and the sources that did not load in that run.' };
+
+    this.reg({
+      name: 'sis_model_lookup',
+      title: 'Look up a model and its list price',
+      description: 'Find models in the latest OpenRouter catalogue snapshot by exact id, family or words, with list price per million tokens, context window, release date and capabilities. Use before quoting a price or context limit.',
+      inputSchema: input({
+        query: { type: 'string', minLength: 2, maxLength: 120, description: 'Model id such as anthropic/claude-sonnet-5.5, or words such as "gemini 4".' },
+        limit: limit(10, 50),
+      }, ['query']),
+      outputSchema: output({ models: { type: 'array', items: { type: 'object', description: 'One catalogue row.' } }, snapshot: snapshotSchema }),
+      annotations: READ,
+    }, (p) => {
+      const { store, snapshot } = intel();
+      return { models: findModel(store, String(p.query)).slice(0, Number(p.limit ?? 10)), snapshot };
+    });
+
+    this.reg({
+      name: 'sis_model_price_drift',
+      title: 'Routing matrix prices against live prices',
+      description: 'Compare every price the estate routing matrix quotes with the live list price in the latest snapshot. Returns one row per routed model with its status: matches, price_drift, unpriced_in_matrix, not_listed or listed_but_on_avoid_list.',
+      inputSchema: input({}),
+      outputSchema: output({ routes: { type: 'array', items: { type: 'object', description: 'A routed model with quoted and live prices.' } }, matrix_last_edited: { type: 'string' }, snapshot: snapshotSchema }),
+      annotations: READ,
+    }, () => {
+      const { store, watchlist, snapshot } = intel();
+      return { routes: matrixDrift(store, watchlist), matrix_last_edited: watchlist.matrix_last_edited, snapshot };
+    });
+
+    this.reg({
+      name: 'sis_model_cost',
+      title: 'Cost of a workload across models',
+      description: 'Rank models by what one workload costs at list price, cheapest first. Workload shapes (input, output and cached share) are stated assumptions from the route watchlist, so treat the result as an estimate until telemetry replaces them.',
+      inputSchema: input({
+        workload: { type: 'string', enum: ['coding', 'architecture', 'research', 'creative', 'autonomous'], description: 'Which workload shape to price.' },
+        routed_only: { type: 'boolean', default: true, description: 'True ranks only models the routing matrix names; false ranks the whole catalogue.' },
+        min_context: { type: 'integer', minimum: 0, maximum: 4000000, default: 0, description: 'Skip models with a smaller context window, in tokens.' },
+        limit: limit(15, 100),
+      }, ['workload']),
+      outputSchema: output({ shape: { type: 'object', description: 'The workload shape that was priced.' }, ranking: { type: 'array', items: { type: 'object', description: 'A model and its blended cost in USD.' } }, snapshot: snapshotSchema }),
+      annotations: READ,
+    }, (p) => {
+      const { store, watchlist, snapshot } = intel();
+      const workload = String(p.workload);
+      const modelIds = p.routed_only === false ? undefined : watchlist.routes.filter(r => r.role !== 'avoid').map(r => r.model_id);
+      const ranking = costRanking(store, watchlist, workload, { minContext: Number(p.min_context ?? 0), modelIds }).slice(0, Number(p.limit ?? 15));
+      return { shape: watchlist.workload_shapes[workload], ranking, snapshot };
+    });
+
+    this.reg({
+      name: 'sis_model_route_proposals',
+      title: 'Proposed routing policy changes',
+      description: 'List the routing policy changes the latest snapshot supports: repricings, stale avoid entries, missing ids and newer same-lab candidates. Each is a proposal with its evidence and the gate that must pass; none is applied by this tool.',
+      inputSchema: input({}),
+      outputSchema: output({ proposals: { type: 'array', items: { type: 'object', description: 'A proposal with kind, summary, evidence and gate.' } }, snapshot: snapshotSchema }),
+      annotations: READ,
+    }, () => {
+      const { store, watchlist, snapshot } = intel();
+      return { proposals: modelIntelRecommendations(store, watchlist), snapshot };
     });
   }
 
