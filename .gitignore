@@ -140,4 +140,4 @@ tools/arena/out/
 
 # Daily portfolio audit reports — written by scheduled task StarlightPortfolioAudit (01:30),
 # local and regenerable; the JSON twin is already ignored via memory/_audit/.
-docs/ops/REPO-PORTFOLIO-AUDIT-2026-*.md
+docs/ops/REPO-PORTFOLIO-AUDIT-*.md
