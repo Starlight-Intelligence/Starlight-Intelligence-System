@@ -137,3 +137,7 @@ tools/arena/out/
 
 # agent-hygiene pack — diverged copies set aside by install.sh
 .claude/skills/.replaced/
+
+# Daily portfolio audit reports — written by scheduled task StarlightPortfolioAudit (01:30),
+# local and regenerable; the JSON twin is already ignored via memory/_audit/.
+docs/ops/REPO-PORTFOLIO-AUDIT-*.md

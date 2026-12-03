@@ -62,3 +62,25 @@
 - 2026-09-07T02:00:02.477Z · insights: 113 · contradictions: 0 · promotions: 2 · queued: 0 · processed: 66 · decayed: 0 · archived: 0
 - 2026-09-10T02:00:02.704Z · insights: 115 · contradictions: 0 · promotions: 2 · queued: 0 · processed: 67 · decayed: 0 · archived: 0
 - 2026-11-10T03:15:05.228Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 195 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 28 · sb_contradictions: 0
+- 2026-11-12T03:15:03.636Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-13T03:15:03.662Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-14T03:15:03.618Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-15T03:15:03.671Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-16T03:15:04.044Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-17T03:15:03.720Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-18T03:15:03.746Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-19T03:15:04.189Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-20T03:15:03.251Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-21T03:15:03.297Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-22T03:15:16.351Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-23T03:15:03.643Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-24T03:15:03.576Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-25T03:15:03.286Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-26T03:15:03.422Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-27T03:15:02.818Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-28T03:15:02.854Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-29T03:15:08.279Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-30T03:15:02.777Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-12-01T03:15:02.983Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-12-02T03:15:03.023Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
+- 2026-12-03T03:15:03.174Z · insights: 59 · contradictions: 0 · promotions: 4 · processed: 25 · decayed: 236 · archived: 0 · sb_dirs: 5 · sb_promotions: 50 · sb_new: 0 · sb_contradictions: 0
