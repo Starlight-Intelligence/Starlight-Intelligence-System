@@ -3,6 +3,72 @@
   "description": "Starlight Intelligence System - Skill Auto-Activation Rules",
   "rules": [
     {
+      "id": "spine-ambition",
+      "skill": "spine/ambition",
+      "triggers": {
+        "keywords": ["be ambitious", "aim higher", "goal beyond the goal", "l99", "raise the bar", "full power"],
+        "agents": ["starlight-prime", "starlight-orchestrator", "starlight-architect"],
+        "intents": ["plan", "size"]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "spine-spec-spine",
+      "skill": "spine/spec-spine",
+      "triggers": {
+        "keywords": ["write a spec", "spec this", "acceptance criteria", "capability map", "v1 scope"],
+        "agents": ["starlight-prime", "starlight-orchestrator", "starlight-architect"],
+        "intents": ["spec", "scope"]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "spine-outside-judge",
+      "skill": "spine/outside-judge",
+      "triggers": {
+        "keywords": ["prove it", "did you verify", "is it done", "show me the evidence", "outside judge"],
+        "agents": ["starlight-prime", "starlight-orchestrator", "starlight-architect"],
+        "intents": ["verify", "prove"]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "spine-agent-loop",
+      "skill": "spine/agent-loop",
+      "triggers": {
+        "keywords": ["run the loop", "keep going", "work continuously", "until it passes"],
+        "agents": ["starlight-prime", "starlight-orchestrator", "starlight-architect"],
+        "intents": ["loop", "drive"]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "spine-pstack",
+      "skill": "spine/pstack",
+      "triggers": {
+        "keywords": ["pstack", "poteto mode", "be rigorous", "attack the premise", "blast radius"],
+        "agents": ["starlight-prime", "starlight-orchestrator", "starlight-architect"],
+        "intents": ["rigor", "review"]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "spine-agent-skills",
+      "skill": "spine/agent-skills",
+      "triggers": {
+        "keywords": ["agent-skills", "addy skills", "lifecycle skills", "ship checklist"],
+        "agents": ["starlight-prime", "starlight-orchestrator", "starlight-architect"],
+        "intents": ["build", "ship"]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
       "id": "memory-mempalace-obsidian-bridge",
       "skill": "memory/mempalace-obsidian-bridge",
       "triggers": {

@@ -1,6 +1,6 @@
 # Starlight Skill Registry
 
-> 91 skills across 17 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
+> 97 skills across 18 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
 
 ---
 
@@ -217,6 +217,18 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | safety/mutation-approval | safety-mutation-approval | SIS | 2026-06-09 | stable |
 
 ---
+
+### spine (6)
+
+| Skill | Activation rule ID | Owner repo | Version | Status |
+|---|---|---|---|---|
+| spine/ambition | spine-ambition | SIS | 2026-12-03 | experimental |
+| spine/spec-spine | spine-spec-spine | SIS | 2026-12-03 | experimental |
+| spine/outside-judge | spine-outside-judge | SIS | 2026-12-03 | experimental |
+| spine/agent-loop | spine-agent-loop | SIS | 2026-12-03 | experimental |
+| spine/pstack | spine-pstack | SIS | 2026-12-03 | experimental |
+| spine/agent-skills | spine-agent-skills | SIS | 2026-12-03 | experimental |
+
 
 ## How this composes
 
