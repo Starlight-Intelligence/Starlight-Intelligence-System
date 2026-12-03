@@ -167,7 +167,7 @@ SIS integrates and aligns with the leading open multi-agent frameworks across th
 ## What you have access to
 
 - **151 named agents** across Core, Universal, and specialized Domain Vertical layers (including Space, Marine, Longevity, Legal, Crypto, and Partner adapters). Full registry: `agents/AGENT_REGISTRY.md`.
-- **90 auto-activating skill rules** across 17 domains (intelligence · orchestration · memory · integration · **foundry** · business · vision · health · relational · people-intelligence · sound-intelligence · music-is · energy · machine · crypto-intelligence · **safety** · **marine-intelligence**). Foundry adds skills-first capability compilation, agent necessity gates, system packaging, taste evaluation, and evidence receipts. Activation: `skills/skill-rules.json`.
+- **96 auto-activating skill rules** across 18 domains (intelligence · orchestration · memory · integration · **foundry** · business · vision · health · relational · people-intelligence · sound-intelligence · music-is · energy · machine · crypto-intelligence · **safety** · **marine-intelligence**). Foundry adds skills-first capability compilation, agent necessity gates, system packaging, taste evaluation, and evidence receipts. Activation: `skills/skill-rules.json`.
 - **6 semantic memory vaults** (Strategic ◆ · Technical ⬡ · Creative ✦ · Operational ▸ · Wisdom ◎ · Horizon ↗) — Event-sourced JSONL truth, SQLite FTS5 hybrid index, 90-day temporal half-life, contradiction detection, dreaming background promotion. SIS Memory Gateway v0.1 (SessionStore + per-harness loopback daemon + RRF hybrid unification, privacy drop on private tags) + Memory Engine v0.2 (pluggable embeddings). See memory/README.md, VAULT_ARCHITECTURE.md, src/gateway/*, src/embedding.ts. Dreaming pipeline + CONSOLIDATION_LOG + PROMOTION_QUEUE for observable compounding. Private mount: separate starlight-private-memory repo (2026-06-11). **2026-06-12:** Queen (via driver + surfaces) now drives visual palace recall + consolidation; gateway SessionStore as Queen loop state; 5 image_gen visuals (loop/gateway/palace/arch/heatmap/receipt) integrated as first-class artifacts. See operational-vault Queen Advance + tools/queen/queen-advance-2026-06-12.json.
 - **Sanitization Gateway (The Veil)** — Local-first PII and secret scrubbing. Automatic protection against data leakage in continuous capture workflows.
 - **Empirical Sandbox (The Proving Ground)** — Isolated execution environment for technical pattern validation. All code blocks in the Technical Vault are empirically grounded.
@@ -459,3 +459,16 @@ infrastructure as security-sensitive. Existing human release gates still apply.
 Preserve independent-review-policy, harness and scan. Inspect memory/tool execution boundaries, tenant and vault isolation, stale-output handling and denial/recovery behavior. An exit code or fresh heartbeat cannot prove useful output. Report existing bypasses separately; do not use or remove them through this instruction change.
 
 Shared measured rollout: https://github.com/frankxai/agentic-ops/pull/439.
+
+## Skill spine
+
+Four owned skills are canonical in this repo's `skills/` directory. Read them before sizing work:
+
+- `ambition` - sizes the work before any work starts. Altitude (the goal beyond the goal, three rungs), Depth (the field's instruments and raw data), Range (nouns into verbs, then the crew). Absorbs be-ambitious, l99, superintelligence and premium-execution-kernel as modes.
+- `spec-spine` - the only spec entry point. Outcome, non-goals, capability map, acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on "done". Evidence ladder 0-5; rung 1 (reading the diff) is not evidence. Maker is not checker. Every completion claim carries a stated Gap.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD, state file at `.loop/<slug>.md`, so work survives a context reset and a model swap.
+
+Upstream is vendored, pinned and verified, not copied in: `addyosmani/agent-skills` 0.6.19 and `cursor/plugins/pstack`. The routers `skills/pstack` and `skills/agent-skills` index them; bodies are read on demand from `C:\Users\frank\.claude\skills-vendor\` on this machine. Repo clones elsewhere need that vendor path or a re-vendor.
+
+Governor: `powershell -File C:\Users\frank\.claude\scripts\skill-estate.ps1 -Mode verify` must pass before anyone claims the estate is clean.
