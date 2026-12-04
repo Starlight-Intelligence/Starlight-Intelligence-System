@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/starlight-upstreams.schema.json",
   "schema_version": "1.0.0",
-  "audit_cutoff": "2026-08-12",
+  "audit_cutoff": "2026-12-04",
   "owner": "Starlight architecture board",
   "policy": {
     "standards": "Conformance tests; do not fork",
@@ -47,12 +47,45 @@
       "id": "omnigent",
       "class": "reference_harness",
       "repository": "https://github.com/omnigent-ai/omnigent",
-      "track": "v0.9.0",
-      "verified_at": "2026-08-12",
+      "track": "4614ea9c54cd3ad80642c8437ad4272455077616 (Apache-2.0)",
+      "verified_at": "2026-12-04",
       "adoption": "lab",
       "owner": "starlight-agent-lab",
-      "primitive": "common runner, capability catalog, policies, budgets, isolated runners, session routing",
-      "security_notes": "Retain explicit approval authority; upstream remains 0.x"
+      "primitive": "common runner, capability catalog, policies, budgets, isolated runners, session routing, proportional verification; 2 procedures re-expressed in claude-skills-library",
+      "security_notes": "Apache-2.0. Retain explicit approval authority and single-chair governance; never import as a competing coordinator."
+    },
+    {
+      "id": "agent-orchestrator",
+      "class": "reference_harness",
+      "repository": "https://github.com/ComposioHQ/agent-orchestrator",
+      "track": "94437220ea1ac27a4d9163da99ee8d00a4d8b624 (Apache-2.0)",
+      "verified_at": "2026-12-04",
+      "adoption": "lab",
+      "owner": "starlight-agent-lab",
+      "primitive": "worktree-per-session isolation, single-root state containment, session lane board, bounded CI/review reaction loop; 2 procedures re-expressed in claude-skills-library and opencode-overnight-orchestrator",
+      "security_notes": "Apache-2.0. Lab watch + pattern absorption only; keep Starlight one-chair governance and c940 RAM capacity floors."
+    },
+    {
+      "id": "superpowers",
+      "class": "reference_harness",
+      "repository": "https://github.com/obra/superpowers",
+      "track": "22f0b463e7a5e579904dd6211a520321035526f7 (MIT)",
+      "verified_at": "2026-12-04",
+      "adoption": "lab",
+      "owner": "starlight-agent-lab",
+      "primitive": "two-stage spec-then-quality subagent review, 4-phase root-cause debugging, anti-sycophancy review reception, 4-path branch landing; 4 procedures re-expressed in claude-skills-library",
+      "security_notes": "MIT. Patterns re-expressed via 4-gate absorb.mjs; retain Starlight outside-judge and draft-PR human gates."
+    },
+    {
+      "id": "impeccable",
+      "class": "reference_harness",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "track": "63469aab280ac4e0829ef97f85f7a224c85569ca (Apache-2.0)",
+      "verified_at": "2026-12-04",
+      "adoption": "lab",
+      "owner": "starlight-design-intelligence",
+      "primitive": "design steering verbs, brief-wins rule, mode-scaled ambition, P0-P3 AI-slop audit; 2 procedures re-expressed in claude-skills-library",
+      "security_notes": "Apache-2.0. Complements starlight-design-intelligence validate:commercial without overriding repo-local DESIGN.md."
     },
     {
       "id": "openai-agent-standards",
