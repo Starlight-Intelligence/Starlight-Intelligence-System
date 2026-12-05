@@ -61,6 +61,10 @@ export function Footer() {
           <p className="text-[12px] text-slate-500">Sovereign by architecture.</p>
         </div>
       </div>
+      <p className="mt-4 text-center text-xs text-white/50">
+        Published by Frank Riemer, proprietor of Starlight Intelligence.{' '}
+        <a href="https://www.frankx.ai/legal/imprint">Business details</a> · <a href="mailto:frank@starlightintelligence.ai?subject=Starlight%20Protocol%20support">Support</a>
+      </p>
     </footer>
   );
 }
