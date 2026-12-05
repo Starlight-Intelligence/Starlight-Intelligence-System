@@ -15,12 +15,25 @@ export const releases = [
     source: 'https://github.com/Starlight-Intelligence/starlight-agent-skills/tree/e4685624c0a680709e964c338b5ad4ccb782b6d4',
   },
 ];
-const serverInfo = { name: 'starlight-skill-releases', version: '1.0.0' };
+export const gamingReleases = [
+  {
+    id: 'starlight-gaming-practice', version: '0.1.0', license: 'MIT',
+    skills: ['track-game-progression', 'evaluate-practice-evidence'],
+    catalog: 'https://starlight-skill-passport.vercel.app/marketplace.json',
+    download: 'https://starlight-skill-passport.frankxai.workers.dev/gaming/downloads/starlight-gaming-practice-0.1.0.zip',
+    sha256: 'dc2c3a634403ae5b4a484ac11cc015ec498ba418f48a9b37f8196781df21794e',
+    bytes: 61849,
+    source: 'https://github.com/Starlight-Intelligence/starlight-agent-skills/tree/a570776b2bbf68b11a418f066a80c2ac6087e566',
+  },
+];
+const serverInfo = { name: 'starlight-skill-releases', version: '1.1.0' };
 const protocolVersions = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true };
 const tools = [
   { name: 'list_skill_releases', description: 'List the published Starlight Skill Passport editions and their expected archive hashes.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, annotations },
   { name: 'verify_skill_release', description: 'Fetch a published edition from its fixed mirror and verify its bytes and SHA-256.', inputSchema: { type: 'object', properties: { version: { type: 'string', enum: releases.map(r => r.version) } }, required: ['version'], additionalProperties: false }, annotations },
+  { name: 'list_gaming_releases', description: 'List Gaming Passport skill packs, their source revisions and expected archive hashes.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, annotations },
+  { name: 'verify_gaming_release', description: 'Check the public gaming catalog entry and verify the complete archive against the pinned size and SHA-256.', inputSchema: { type: 'object', properties: { version: { type: 'string', enum: gamingReleases.map(r => r.version) } }, required: ['version'], additionalProperties: false }, annotations },
 ];
 const trustedOrigins = new Set(['https://starlight-skill-passport.vercel.app', 'https://starlight-skill-passport.frankxai.workers.dev', 'https://starlightintelligence.ai']);
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, MCP-Protocol-Version', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
@@ -100,5 +113,28 @@ export async function handle(request, fetcher = fetch) {
     const release = releases.find(release => release.version === args.version);
     if (release) return send(await verify(release, fetcher));
   }
+  if (params.name === 'list_gaming_releases' && !Object.keys(args).length) return send(toolResult({ releases: gamingReleases }));
+  if (params.name === 'verify_gaming_release' && Object.keys(args).length === 1) {
+    const release = gamingReleases.find(release => release.version === args.version);
+    if (release) return send(await verifyGamingRelease(release, fetcher));
+  }
   return fail(id, -32602, 'Unknown tool, unsupported version or unexpected arguments');
+}
+
+export async function verifyGamingRelease(release, fetcher) {
+  try {
+    const response = await fetcher(release.catalog, { redirect: 'error', signal: AbortSignal.timeout(6000) });
+    if (response.status !== 200) return toolResult({ verified: false, reason: 'catalog_unavailable' }, true);
+    const bytes = await boundedBytes(response, 64 * 1024);
+    const { gaming } = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    if (gaming?.version !== release.version || gaming.archive?.sha256 !== release.sha256 ||
+        gaming.archive.url !== new URL(release.download).pathname ||
+        !Array.isArray(gaming.skills) || gaming.skills.length !== release.skills.length ||
+        !release.skills.every(skill => gaming.skills.includes(skill))) {
+      return toolResult({ verified: false, reason: 'catalog_mismatch' }, true);
+    }
+  } catch {
+    return toolResult({ verified: false, reason: 'catalog_could_not_be_verified' }, true);
+  }
+  return verify(release, fetcher);
 }
