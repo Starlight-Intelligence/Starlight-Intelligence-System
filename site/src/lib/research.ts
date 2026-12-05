@@ -9,7 +9,8 @@ export type ResearchSlug =
   | "premium-3d-memory-palace-2026-05-17"
   | "memory-foundations-2026-05"
   | "model-arena-2026-06"
-  | "starlight-proving-ground-2026-06";
+  | "starlight-proving-ground-2026-06"
+  | "workers-ai-catalog-2026-11-30";
 
 export type ResearchTier = "substrate" | "operational" | "reference";
 export type ResearchStatus = "published" | "in-progress" | "chartered";
@@ -33,6 +34,40 @@ export type Research = {
 };
 
 const RESEARCH_LIST: Research[] = [
+  {
+    slug: "workers-ai-catalog-2026-11-30",
+    title: "The Workers AI catalog sweep",
+    publishedAt: "2026-11-30",
+    tier: "operational",
+    status: "published",
+    tldr:
+      "One harness, one account, all 52 models in the live Cloudflare Workers AI catalog probed over REST: 44 passed every probe, 3 partial, 3 blocked by account tier, 0 failed, median probe 770 ms. Counts regenerate from the receipt.",
+    contentFile: "workers-ai-catalog-2026-11-30.md",
+    tags: [
+      "Workers AI",
+      "Cloudflare",
+      "model evals",
+      "catalog sweep",
+      "proving ground",
+      "REST",
+      "decision models",
+    ],
+    accent: "cyan",
+    primarySources: [
+      {
+        label: "Run receipt (JSON)",
+        url: "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/tools/proving-ground/runs/workers-ai-catalog-2026-11-30-full.json",
+      },
+      {
+        label: "Model lane scorecard (JSON)",
+        url: "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/tools/proving-ground/scorecards/workers-ai-model-lane-2026-11-30.json",
+      },
+      {
+        label: "Provider transport notes",
+        url: "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/tools/proving-ground/WORKERS-AI-PROVIDER.md",
+      },
+    ],
+  },
   {
     slug: "starlight-proving-ground-2026-06",
     title: "The Starlight Proving Ground",
