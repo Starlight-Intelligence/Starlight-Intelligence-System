@@ -47,7 +47,7 @@
   "dependencies": {
     "@starlight-intelligence/core": "workspace:^",
     "@modelcontextprotocol/server": "2.4.0",
-    "zod": "4.6.7"
+    "zod": "^4.6.7"
   },
   "bin": {
     "starlight-memory-mcp": "./dist/cli.js"
