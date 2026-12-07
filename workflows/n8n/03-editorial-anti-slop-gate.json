@@ -1,0 +1,70 @@
+{
+  "name": "Frontier 03 — Authenticated Editorial Anti-Slop Gate",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "starlight-editorial-craft-gate",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "3003a003-0003-4000-8000-000000000001",
+      "name": "Authenticated Gate Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 320],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "env:STARLIGHT_EDITORIAL_GATE_AUTH_CREDENTIAL",
+          "name": "STARLIGHT_EDITORIAL_GATE_AUTH"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body || $input.first().json || {};\nconst text = String(payload.text || '');\nconst threshold = Number.isFinite(Number(payload.threshold)) ? Number(payload.threshold) : 1;\nconst negRe = /,\\s*not\\s+(?!(?:only|yet|if|when|while|because|until|unless|to|for|from|in|on|at|with|by|about|into|of|that|so|sure|always|necessarily|everyone|everything|all|even|here|there|now|today)\\b)[a-z]|\\bnot (?:a|an)\\b|\\brather than\\b/gi;\nconst rules = [\n  { id: 'disclaimer-may-not-open', re: /\\bmay not open\\b/i },\n  { id: 'disclaimer-not-open-yet', re: /\\bnot open yet\\b/i },\n  { id: 'disclaimer-no-tricks', re: /\\bno tricks,\\s*no pressure\\b/i },\n  { id: 'disclaimer-most-weeks', re: /\\bone email most weeks\\b/i },\n  { id: 'stale-oracle-cloud-ai', re: /\\bOracle Cloud AI\\b/i },\n  { id: 'stale-oracle-emea', re: /\\bOracle EMEA\\b/i },\n  { id: 'unverified-downloads-count', re: /[\"']?downloadsCount[\"']?\\s*:\\s*(?:\\d[\\d_,]*|[\"'][\\d,+.KkMm]+[\"'])/ }\n];\nconst negations = [...text.matchAll(negRe)].map((m) => m[0]);\nconst findings = rules.filter((r) => r.re.test(text)).map((r) => r.id);\nif (negations.length > threshold) findings.push(`excessive-not-x-formula:${negations.length}`);\nreturn [{ json: { pass: findings.length === 0, negationCount: negations.length, violationCount: findings.length, findings } }];"
+      },
+      "id": "3003a003-0003-4000-8000-000000000002",
+      "name": "Evaluate 4-Gate Editorial Rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "3003a003-0003-4000-8000-000000000003",
+      "name": "Return Gate Verdict",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [800, 320]
+    }
+  ],
+  "connections": {
+    "Authenticated Gate Webhook": {
+      "main": [
+        [{ "node": "Evaluate 4-Gate Editorial Rules", "type": "main", "index": 0 }]
+      ]
+    },
+    "Evaluate 4-Gate Editorial Rules": {
+      "main": [
+        [{ "node": "Return Gate Verdict", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "starlight-frontier-blueprint",
+    "doctrine0Gate": true,
+    "deliveryMode": "gate-only",
+    "owner": "frankxai",
+    "version": "2026-12-07"
+  }
+}

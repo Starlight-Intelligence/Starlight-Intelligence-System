@@ -1,0 +1,74 @@
+{
+  "name": "Frontier 04 — Human-Gated Cross-Brand Spoke Distributor",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4004a004-0004-4000-8000-000000000001",
+      "name": "Manual Distribution Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.gateStatus === 'pass' && $json.humanApproved === true && ($json.status === 'staged' || $json.status === 'sent') }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "4004a004-0004-4000-8000-000000000002",
+      "name": "Fail-Closed Approval & Gate Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const issue = $input.first().json;\nconst spokes = [\n  { brand: 'frankx.ai', publication: 'Frontier Intelligence', mode: 'draft-only' },\n  { brand: 'frankx.ai/inner-circle', publication: 'Frontier Lab', mode: 'draft-only' },\n  { brand: 'starlightintelligence.ai', publication: 'Starlight Horizon', mode: 'draft-only' },\n  { brand: 'gencreator.ai', publication: 'Body of Work', mode: 'draft-only' },\n  { brand: 'arcanea.ai', publication: 'The Living Atlas', mode: 'draft-only' },\n  { brand: 'agenticincome.ai', publication: 'Freedom Engine', mode: 'draft-only' }\n];\nreturn [{ json: { issue: issue.issue, deliveryMode: 'draft-only', autoPublish: false, spokes, socialDrafts: { xThread: true, linkedinCarouselSlides: 8, devtoCanonical: true } } }];"
+      },
+      "id": "4004a004-0004-4000-8000-000000000003",
+      "name": "Compile 6-Spoke Draft Bundle",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const issue = $input.first().json;\nreturn [{ json: { blocked: true, reason: 'Doctrine 0 fail-closed: requires gateStatus=pass, humanApproved=true, and staged/sent status.', issue: issue.issue || null } }];"
+      },
+      "id": "4004a004-0004-4000-8000-000000000004",
+      "name": "Block Unapproved Distribution",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 440]
+    }
+  ],
+  "connections": {
+    "Manual Distribution Trigger": {
+      "main": [
+        [{ "node": "Fail-Closed Approval & Gate Check", "type": "main", "index": 0 }]
+      ]
+    },
+    "Fail-Closed Approval & Gate Check": {
+      "main": [
+        [{ "node": "Compile 6-Spoke Draft Bundle", "type": "main", "index": 0 }],
+        [{ "node": "Block Unapproved Distribution", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "starlight-frontier-blueprint",
+    "doctrine0Gate": true,
+    "deliveryMode": "draft-only",
+    "owner": "frankxai",
+    "version": "2026-12-07"
+  }
+}

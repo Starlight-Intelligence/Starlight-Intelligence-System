@@ -1,0 +1,104 @@
+{
+  "name": "Frontier 02 — Friday Edition Composer",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2002a002-0002-4000-8000-000000000001",
+      "name": "Manual Compose Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json || {};\nconst issue = Number(input.issue) || 10;\nconst slug = input.slug || `issue-${issue}-frontier-intelligence`;\nconst subject = input.subject || `Issue ${issue}: Frontier Intelligence`;\nconst preview = input.preview || 'Horizon shifts, one deep teardown, and one runnable artifact.';\nconst date = input.date || new Date().toISOString().slice(0, 10);\nconst theme = input.theme || 'AI architecture, agents, and creative systems';\nconst body = input.body || [\n  '## 01 · The Horizon Cut\\n', '- Key release shift with verified source link.\\n',\n  '## 02 · The Deep Idea\\n', 'Architecture mechanism and tradeoff analysis.\\n',\n  '## 03 · The Drop\\n', 'Runnable skill or prompt pattern ready to inspect.\\n',\n  '## 04 · Live Telemetry\\n', 'Measured latency, token cost, and lessons from this week.\\n'\n].join('\\n');\nconst mdx = `---\\nissue: ${issue}\\nslug: ${slug}\\nsubject: ${JSON.stringify(subject)}\\npreview: ${JSON.stringify(preview)}\\ndate: ${date}\\ntheme: ${JSON.stringify(theme)}\\nstatus: draft\\ngateStatus: pending\\nauthor: Frank Riemer\\n---\\n\\n${body}`;\nreturn [{ json: { issue, slug, subject, preview, date, theme, status: 'draft', gateStatus: 'pending', mdx } }];"
+      },
+      "id": "2002a002-0002-4000-8000-000000000002",
+      "name": "Assemble 4-Beat Canonical MDX",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst text = String(item.mdx || '');\nconst negRe = /,\\s*not\\s+(?!(?:only|yet|if|when|while|because|until|unless|to|for|from|in|on|at|with|by|about|into|of|that|so|sure|always|necessarily|everyone|everything|all|even|here|there|now|today)\\b)[a-z]|\\bnot (?:a|an)\\b|\\brather than\\b/gi;\nconst disclaimers = [/\\bmay not open\\b/i, /\\bnot open yet\\b/i, /\\bno tricks,\\s*no pressure\\b/i, /\\bone email most weeks\\b/i];\nconst oracle = [/\\bOracle Cloud AI\\b/i, /\\bOracle EMEA\\b/i];\nconst negCount = [...text.matchAll(negRe)].length;\nconst hits = [];\nif (negCount > 1) hits.push(`negation_cadence:${negCount}`);\nfor (const r of disclaimers) if (r.test(text)) hits.push(`disclaimer:${r.source}`);\nfor (const r of oracle) if (r.test(text)) hits.push(`oracle_claim:${r.source}`);\nreturn [{ json: { ...item, pass: hits.length === 0, negCount, hits } }];"
+      },
+      "id": "2002a002-0002-4000-8000-000000000003",
+      "name": "Run 4-Gate Anti-Slop Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.pass}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "2002a002-0002-4000-8000-000000000004",
+      "name": "IF Anti-Slop Gate Passes",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [940, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { action: 'stage-draft-pr', repo: 'frankxai/frankx.ai-vercel-website', filePath: `content/newsletters/issues/issue-${d.issue}.mdx`, draft: true, status: 'draft', gateStatus: 'pending', requiresFrankApproval: true } }];"
+      },
+      "id": "2002a002-0002-4000-8000-000000000005",
+      "name": "Prepare Draft PR Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1220, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { action: 'hold-for-editorial-rewrite', issue: d.issue, negCount: d.negCount, hits: d.hits } }];"
+      },
+      "id": "2002a002-0002-4000-8000-000000000006",
+      "name": "Flag Editorial Revisions Required",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1220, 440]
+    }
+  ],
+  "connections": {
+    "Manual Compose Trigger": {
+      "main": [
+        [{ "node": "Assemble 4-Beat Canonical MDX", "type": "main", "index": 0 }]
+      ]
+    },
+    "Assemble 4-Beat Canonical MDX": {
+      "main": [
+        [{ "node": "Run 4-Gate Anti-Slop Check", "type": "main", "index": 0 }]
+      ]
+    },
+    "Run 4-Gate Anti-Slop Check": {
+      "main": [
+        [{ "node": "IF Anti-Slop Gate Passes", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF Anti-Slop Gate Passes": {
+      "main": [
+        [{ "node": "Prepare Draft PR Payload", "type": "main", "index": 0 }],
+        [{ "node": "Flag Editorial Revisions Required", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "starlight-frontier-blueprint",
+    "doctrine0Gate": true,
+    "deliveryMode": "draft-only",
+    "owner": "frankxai",
+    "version": "2026-12-07"
+  }
+}
