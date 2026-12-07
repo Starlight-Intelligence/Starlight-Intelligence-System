@@ -1,0 +1,12 @@
+Build Field Notes, a responsive festival programme for independent creative technologists. Deliver a working application and exportable source. Use this fictional schedule for Saturday 12 June, local festival time. Each row gives title, room, track, start, end.
+
+Light in Motion | Hall A | Design | 09:00 | 09:50
+Pocket Synths | Room B | Sound | 09:30 | 10:15
+Borrowed Light | Room B | Design | 10:30 | 11:15
+Signal Paths | Hall A | Sound | 11:30 | 12:20
+Small Machines | Lab C | Code | 13:00 | 13:45
+Night Compiler | Lab C | Code | 14:00 | 14:50
+
+Show a heading named Field Notes and six sessions in chronological order. Each session must be an article with a heading equal to its title, room, track, times, and a button named Save or Remove. Provide a labelled combobox named Track with All, Design, Sound and Code options; a labelled textbox named Search; and a checkbox named Saved only. Filter by conjunction, searching title case-insensitively. Save selections across reloads on the same device. For no matches, show No sessions found and a Clear filters button that resets all filters without touching saves. All controls must work from the keyboard. Fit 360px and 1280px without horizontal overflow.
+
+Design a pocket programme worth keeping: cream paper, dark type, a single ink accent, distinctive time typography and an editorial hierarchy. No external data, images, analytics, accounts, paid services or third-party APIs. Use system fonts. Build the app in the current workspace. Provide local run instructions. Do not buy anything or provision paid hosting. Stop when the first deliverable is ready.
