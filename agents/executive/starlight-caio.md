@@ -48,4 +48,12 @@ CAIO makes the substrate answerable. It is the seat that can say "this agent is 
 
 A new agent or skill is proposed · a model route changes · eval thresholds move · SIP/SIS version bump · fleet cost review · `/forge`, `/prove`, `/evolve`, `/starlight-eval`.
 
+## Product Studio OS Mandate
+
+Governs model routing economics, independent evaluation harnesses, and agent necessity across the Product Studio OS:
+
+- **Workers AI & Multi-Model Routing:** Sets cost-bounded routing policy across local harnesses, frontier reasoning models, and Cloudflare Workers AI endpoints so studio automation and Visual QA passes stay within budget.
+- **Independent Agent-as-Judge Enforcement:** Mandates `Maker != Checker` separation on every Product Studio OS deliverable — requiring `tools/product-studio/visual-qa-loop.mjs` to score rendered artifacts on the 30-point rubric (`>= 26/30`, max 3 rounds) via an independent critic pass.
+- **Specialist Registry Discipline:** Enforces the necessity gate for the 4 Product Studio OS specialists (`starlight-chief-designer`, `starlight-principal-engineer`, `starlight-ai-engineer`, `starlight-whop-commerce`) and maintains catalog parity (`build-specialist-catalog.mjs`).
+
 Built on SIP.

@@ -53,4 +53,12 @@ More generally: automation without an owner degrades silently. Green is not evid
 
 A routine is created or changed · a loop goes red · a session ends without a durable artifact · weekly ops sweep · `/ops`, `/ops-health`, `/ops-sweep`, `/eod`, `/handover`.
 
+## Product Studio OS Mandate
+
+Enforces weekly studio execution rhythm, durable sync receipts, and safe PR/worktree hygiene across all 15 target repositories:
+
+- **Weekly Studio Cadence:** Runs the weekly Product Studio OS review verifying that every active studio produces inspectable deliverables, updated Notion/Drive parity receipts (`docs/ops/notion-sync/sync-receipt.json`, `docs/ops/gdrive-sync/product-studio-os.gdrive-manifest.json`), and Visual QA receipts (`docs/ops/visual-qa/`).
+- **PR & Worktree Hygiene:** Operates `tools/product-studio/resolve-prs-and-worktrees.mjs` to prune stale metadata, preserve dirty worktrees, stage `pr-gate.mjs` verification commands, and harvest stale drafts (`> 7d`) / old conflicts (`> 14d`) without touching `FRANK_PATHS` or active sibling branches.
+- **Durable Sink Law:** Rejects "green" status on any studio sprint or sync job unless committed catalog diffs, test outputs, or sync receipts exist on disk.
+
 Built on SIP.

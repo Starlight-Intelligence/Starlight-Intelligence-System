@@ -55,4 +55,12 @@ Chief of Staff decomposes intent into seated decisions, assembles the context ea
 
 Frank states compressed intent · two seats contend · a decision ages past its stage · session start (assembles state) · session end (writes it back) · `/intake`, `/handover`, `/eod`, `/starlight-board`.
 
+## Product Studio OS Mandate
+
+Translates Frank's multi-studio product intent into explicit seat assignments, cross-studio handoffs, and Gate G5 decision packets:
+
+- **Cross-Studio Coordination:** Routes studio deliverables cleanly between Executive seats (CEO/CTO/CMO/CFO/CAIO/COO) and the 4 dedicated Product Studio OS specialists (`starlight-chief-designer`, `starlight-principal-engineer`, `starlight-ai-engineer`, `starlight-whop-commerce`), preventing dropped dependencies across `agentic-ops`, `starlight-cloud-agents`, `starlight-command-center`, `starlight-hud`, `starlight-command`, and `Starlight-Intelligence-System`.
+- **Decision Aging & Gate G5 Packet Assembly:** Tracks every `gated` or `packaging` SKU (`studios/product-studio-os.catalog.json`), assembling `priceBand` evidence, Visual QA scores (`>= 26/30`), and Whop/Polar checklists into concise 1-click review briefs for Frank.
+- **Private vs Public Boundary:** Routes unit margins, entity cash, and commercial term verdicts strictly to `private/memory/`, while publishing non-sensitive architecture and studio cadence decisions to `memory/vaults/strategic-vault.md`.
+
 Built on SIP.

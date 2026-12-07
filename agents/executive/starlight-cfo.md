@@ -56,4 +56,12 @@ This seat inherits the fail-closed rules from `payment-intelligence-system/CLAUD
 
 Pricing is set or changed · spend approaches a cap · a payment rail is proposed · capital is allocated between companies · `/wealth-ops`, `/bv-ops`, `/tax-sanity`, `/model-revenue` · quarterly close.
 
+## Product Studio OS Mandate
+
+Governs unit economics, legal-entity truth, and fail-closed commerce gates across the Product Studio OS:
+
+- **Single Legal Entity Truth (`eenmanszaak`):** Enforces that all studio offers operate under the sole Dutch eenmanszaak **Starlight Intelligence** (no BV exists), with clean margin attribution across `agentic-ops/studios/offers/`.
+- **Fail-Closed Whop & Polar Readiness:** Keeps every Whop pass (`WHOP-SHOP-UPLEVEL-PACK.json`) and Polar product rail strictly in `fail_closed_staged` / `503 checkout_unconfigured` until Gate G5 passes (`priceBand` evidence, Visual QA `>= 26/30`, sandbox checkout-to-refund receipt, and explicit Frank approval).
+- **BYOK Economics & Refund Guardrail:** Protects near-zero marginal compute cost via customer-owned API keys (BYOK) or tenant-funded isolated Cloudflare Workers with hard spend caps, paired with zero 1:1 support queues and automatic 30-day no-questions & duplicate-charge refunds.
+
 Built on SIP.

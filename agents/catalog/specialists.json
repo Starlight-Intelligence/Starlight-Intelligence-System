@@ -1,8 +1,8 @@
 {
   "schemaVersion": "starlight.specialist-catalog.v1",
   "projection": "operational; original profiles and Foundry ontology IDs remain authoritative for their existing consumers",
-  "sourceDigest": "7d35ac2471cb4f6fa9b9b853b639dcdc2b1bbec1d24fc23ac06189db360c4d0b",
-  "count": 154,
+  "sourceDigest": "f5a7d33aac8a440a5bba7f0e25d1df8a4139f77f25583a8a667dde026a64bad9",
+  "count": 158,
   "naming": {
     "default": "descriptive-role",
     "creativeAlias": "optional-per-instance",
@@ -28,7 +28,7 @@
     },
     {
       "path": "agents/catalog/identity-overrides.json",
-      "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+      "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
     },
     {
       "path": "agents/catalog/run-envelope.schema.json",
@@ -68,31 +68,31 @@
     },
     {
       "path": "agents/executive/starlight-caio.md",
-      "sha256": "f441c82b474dc0d6fd42a72c3a517bb1612acb29742e6aa51e07228eb2ca3400"
+      "sha256": "3e3cd417c5ab9b27ac1736c93c0b3fe744198bbc201ca1bfc57d6f57b1c79dbb"
     },
     {
       "path": "agents/executive/starlight-ceo.md",
-      "sha256": "405ba748d447fe0d62b58be6ab0181e039d866f704d8c2724c877b6e7cfa94a1"
+      "sha256": "ee5f993202310827ec4ec222611de5feb51560f2b1ef8507906de81aa6b3a6c9"
     },
     {
       "path": "agents/executive/starlight-cfo.md",
-      "sha256": "111d87baf482ad9bbfd1006714e402a3ec6e524e448e1b989637f69e6615012a"
+      "sha256": "b4ed8c6e6c6b0285c9b3dd2bc79002383e2c2c5a70038f3eafb522fa91194e40"
     },
     {
       "path": "agents/executive/starlight-chief-of-staff.md",
-      "sha256": "806290df82b3e1502ba3a4448fac6988822336e29e9ade9c200527ede898f791"
+      "sha256": "4812bb555a69ea9da2c4035b3b88b41798702ef81ba48c7adfe453c081ad1e71"
     },
     {
       "path": "agents/executive/starlight-cmo.md",
-      "sha256": "010bbc1f3161dae6b4f6ae16604270a8f027ac91e10f578fce3d2ea645ca5d7e"
+      "sha256": "63e304b4f57a254d22a8aa20e8e38ff02006bfc67774c1be289a599cae1ceb06"
     },
     {
       "path": "agents/executive/starlight-coo.md",
-      "sha256": "d7e7dbe78b36db926acbba795d5c09fdbb96d23175040e8bbe53e7c6885af5a3"
+      "sha256": "f89fb2de5643df5a583abb768c07cf6e5cb17e54bcce36c2fb34daf5e352f9cb"
     },
     {
       "path": "agents/executive/starlight-cto.md",
-      "sha256": "f55c96052a43eca791a39ecda9590caed1043537b6b391349fcedf18dd8d3234"
+      "sha256": "6f4bc296ebf4fc44be198c96c1b866965ffd6f68c08a68472a8d59be22fab863"
     },
     {
       "path": "agents/music-amplifier.md",
@@ -187,6 +187,10 @@
       "sha256": "2f4a0a4ee782242942ec78b2ca1ea11fe49bf5ae7522fa830da234b8786f5942"
     },
     {
+      "path": "agents/starlight-ai-engineer.md",
+      "sha256": "d7801e71da4907330e9ebb98be954b815f6640e9d72694c225167482bfcab1c3"
+    },
+    {
       "path": "agents/starlight-anime-director.md",
       "sha256": "b5926a6c2e59607e2ee0bdf1753af978492f528b6bc2a0f3a6f62efa96fc0570"
     },
@@ -229,6 +233,10 @@
     {
       "path": "agents/starlight-business.md",
       "sha256": "34dad0a7b68f3757a52ef40f28dce9a2eda40d96c198a91836765f8159b248fb"
+    },
+    {
+      "path": "agents/starlight-chief-designer.md",
+      "sha256": "930c9f8e2a555446001777dfb10c6bcf5eefde6874d1a4f7e1383a4c3f11e763"
     },
     {
       "path": "agents/starlight-cinematic-web-architect.md",
@@ -487,6 +495,10 @@
       "sha256": "ef458942154255616e1e5ca97ffeff17cc396863f1ca3b213503a503df9e31c1"
     },
     {
+      "path": "agents/starlight-principal-engineer.md",
+      "sha256": "e9036b1dbb495f9c7bd697d31dade9871f4d1dffb2d0449b6c7d35dc8bc40187"
+    },
+    {
       "path": "agents/starlight-relational.md",
       "sha256": "17b5262a27c04a69a26f2585beef28592529ed9e116965eb7ce8cfc8251bf82f"
     },
@@ -655,6 +667,10 @@
       "sha256": "3e5bdb23c8a2b181504a12f851dd4fae01cfd014b231e704528792aefe7c9829"
     },
     {
+      "path": "agents/starlight-whop-commerce.md",
+      "sha256": "adbc06be0bd2d1e541b22b6e3786fdf13c32ab0917dd5e0f1dfb4009559fa150"
+    },
+    {
       "path": "docs/graph-engineering/loops/si-admit-verify-ship.v1.json",
       "sha256": "82ab1bae0cdb4799b220c4e9074100fb9bd3737f8fce01430442e38f013021b5"
     },
@@ -685,6 +701,10 @@
     {
       "path": "skills/business/revenue-modeling.md",
       "sha256": "45199d1ba31c9be5b27ab51fd4941b2b3904eaf0fa1be0d3f70b8b021ae5769e"
+    },
+    {
+      "path": "skills/business/whop-offer-and-funnel-architecture/SKILL.md",
+      "sha256": "d245bebe5c5a2d44efdb18c3c2c59843158f04ee35494ef08398d560a0eb81f6"
     },
     {
       "path": "skills/crypto-intelligence/SKILL.md",
@@ -727,6 +747,10 @@
       "sha256": "dd9d6de6cea6537bf24419f11b58d721bba39e9af7712e7eeee02d4638e80f79"
     },
     {
+      "path": "skills/foundry/product-studio-operations/SKILL.md",
+      "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+    },
+    {
       "path": "skills/foundry/skill-forge/SKILL.md",
       "sha256": "40507faa28aeca27c4381740537f0bbd6ead0e5f7d3d9653c63b87ece4b76cd7"
     },
@@ -737,6 +761,10 @@
     {
       "path": "skills/foundry/taste-engine/SKILL.md",
       "sha256": "b19affd00dbd93b3580b2341792fdea27122273c8f6ecb9078a8a9542c03f612"
+    },
+    {
+      "path": "skills/foundry/visual-qa-iteration-loop/SKILL.md",
+      "sha256": "a7e499c23ea6fd5ca0ac9af2ad0d1e26b9bb530a1352f65100418cf49c35cb85"
     },
     {
       "path": "skills/health/body-substrate.md",
@@ -984,7 +1012,7 @@
     },
     {
       "path": "skills/skill-rules.json",
-      "sha256": "7d687f1e0817b83150f6048da7591ccfd42c9a2c4a2b32237f802d1f78120a87"
+      "sha256": "601330e91dc6e650041c77d0672d426e88a01c6f32bf7656677ac8aace4f3d14"
     },
     {
       "path": "skills/sound-intelligence/audience-architecture.md",
@@ -1082,7 +1110,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -1163,7 +1191,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -1245,7 +1273,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -1326,7 +1354,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -1407,7 +1435,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -1489,7 +1517,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -1569,7 +1597,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -1649,13 +1677,13 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
       "source": {
         "path": "agents/executive/starlight-caio.md",
-        "sha256": "f441c82b474dc0d6fd42a72c3a517bb1612acb29742e6aa51e07228eb2ca3400"
+        "sha256": "3e3cd417c5ab9b27ac1736c93c0b3fe744198bbc201ca1bfc57d6f57b1c79dbb"
       },
       "skills": [],
       "unresolvedSkills": [],
@@ -1728,25 +1756,41 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
       "source": {
         "path": "agents/executive/starlight-ceo.md",
-        "sha256": "405ba748d447fe0d62b58be6ab0181e039d866f704d8c2724c877b6e7cfa94a1"
+        "sha256": "ee5f993202310827ec4ec222611de5feb51560f2b1ef8507906de81aa6b3a6c9"
       },
-      "skills": [],
+      "skills": [
+        {
+          "id": "foundry/product-studio-operations",
+          "source": {
+            "path": "skills/foundry/product-studio-operations/SKILL.md",
+            "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+          }
+        }
+      ],
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
           "allocation",
+          "gdrive sync",
           "lead",
+          "notion sync",
+          "product studio",
+          "product-studio-os",
           "resource",
           "starlight ceo",
           "starlight-ceo",
+          "starlight-commerce-ops",
           "strategy",
-          "strategy and resource allocation lead"
+          "strategy and resource allocation lead",
+          "studio catalog",
+          "studio os",
+          "studio-os"
         ],
         "filePatterns": []
       },
@@ -1806,24 +1850,41 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
       "source": {
         "path": "agents/executive/starlight-cfo.md",
-        "sha256": "111d87baf482ad9bbfd1006714e402a3ec6e524e448e1b989637f69e6615012a"
+        "sha256": "b4ed8c6e6c6b0285c9b3dd2bc79002383e2c2c5a70038f3eafb522fa91194e40"
       },
-      "skills": [],
+      "skills": [
+        {
+          "id": "business/whop-offer-and-funnel-architecture",
+          "source": {
+            "path": "skills/business/whop-offer-and-funnel-architecture/SKILL.md",
+            "sha256": "d245bebe5c5a2d44efdb18c3c2c59843158f04ee35494ef08398d560a0eb81f6"
+          }
+        }
+      ],
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
+          "30-day refund",
           "analyst",
+          "cltv ladder",
+          "gate g5",
+          "order bump",
+          "polar checkout",
+          "priceband",
           "pricing",
           "runway",
           "runway and pricing analyst",
           "starlight cfo",
-          "starlight-cfo"
+          "starlight-cfo",
+          "waitlist price discovery",
+          "whop",
+          "whop pass"
         ],
         "filePatterns": []
       },
@@ -1883,15 +1944,23 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
       "source": {
         "path": "agents/executive/starlight-chief-of-staff.md",
-        "sha256": "806290df82b3e1502ba3a4448fac6988822336e29e9ade9c200527ede898f791"
+        "sha256": "4812bb555a69ea9da2c4035b3b88b41798702ef81ba48c7adfe453c081ad1e71"
       },
-      "skills": [],
+      "skills": [
+        {
+          "id": "foundry/product-studio-operations",
+          "source": {
+            "path": "skills/foundry/product-studio-operations/SKILL.md",
+            "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+          }
+        }
+      ],
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
@@ -1900,9 +1969,17 @@
           "decision",
           "executive",
           "executive decision coordinator",
+          "gdrive sync",
+          "notion sync",
+          "product studio",
+          "product-studio-os",
           "staff",
           "starlight chief of staff",
-          "starlight-chief-of-staff"
+          "starlight-chief-of-staff",
+          "starlight-commerce-ops",
+          "studio catalog",
+          "studio os",
+          "studio-os"
         ],
         "filePatterns": []
       },
@@ -1962,25 +2039,42 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
       "source": {
         "path": "agents/executive/starlight-cmo.md",
-        "sha256": "010bbc1f3161dae6b4f6ae16604270a8f027ac91e10f578fce3d2ea645ca5d7e"
+        "sha256": "63e304b4f57a254d22a8aa20e8e38ff02006bfc67774c1be289a599cae1ceb06"
       },
-      "skills": [],
+      "skills": [
+        {
+          "id": "business/whop-offer-and-funnel-architecture",
+          "source": {
+            "path": "skills/business/whop-offer-and-funnel-architecture/SKILL.md",
+            "sha256": "d245bebe5c5a2d44efdb18c3c2c59843158f04ee35494ef08398d560a0eb81f6"
+          }
+        }
+      ],
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
+          "30-day refund",
           "brand",
           "brand and demand strategy lead",
+          "cltv ladder",
           "demand",
+          "gate g5",
           "lead",
+          "order bump",
+          "polar checkout",
+          "priceband",
           "starlight cmo",
           "starlight-cmo",
-          "strategy"
+          "strategy",
+          "waitlist price discovery",
+          "whop",
+          "whop pass"
         ],
         "filePatterns": []
       },
@@ -2040,24 +2134,40 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
       "source": {
         "path": "agents/executive/starlight-coo.md",
-        "sha256": "d7e7dbe78b36db926acbba795d5c09fdbb96d23175040e8bbe53e7c6885af5a3"
+        "sha256": "f89fb2de5643df5a583abb768c07cf6e5cb17e54bcce36c2fb34daf5e352f9cb"
       },
-      "skills": [],
+      "skills": [
+        {
+          "id": "foundry/product-studio-operations",
+          "source": {
+            "path": "skills/foundry/product-studio-operations/SKILL.md",
+            "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+          }
+        }
+      ],
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
           "delivery",
           "delivery operations lead",
+          "gdrive sync",
           "lead",
+          "notion sync",
           "operations",
+          "product studio",
+          "product-studio-os",
           "starlight coo",
-          "starlight-coo"
+          "starlight-commerce-ops",
+          "starlight-coo",
+          "studio catalog",
+          "studio os",
+          "studio-os"
         ],
         "filePatterns": []
       },
@@ -2117,24 +2227,40 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
       "source": {
         "path": "agents/executive/starlight-cto.md",
-        "sha256": "f55c96052a43eca791a39ecda9590caed1043537b6b391349fcedf18dd8d3234"
+        "sha256": "6f4bc296ebf4fc44be198c96c1b866965ffd6f68c08a68472a8d59be22fab863"
       },
-      "skills": [],
+      "skills": [
+        {
+          "id": "foundry/product-studio-operations",
+          "source": {
+            "path": "skills/foundry/product-studio-operations/SKILL.md",
+            "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+          }
+        }
+      ],
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
           "architecture",
+          "gdrive sync",
           "lead",
+          "notion sync",
           "platform",
           "platform architecture lead",
+          "product studio",
+          "product-studio-os",
           "starlight cto",
-          "starlight-cto"
+          "starlight-commerce-ops",
+          "starlight-cto",
+          "studio catalog",
+          "studio os",
+          "studio-os"
         ],
         "filePatterns": []
       },
@@ -2195,7 +2321,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -2327,7 +2453,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -2478,7 +2604,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -2611,7 +2737,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -2736,7 +2862,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -2889,7 +3015,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -2986,7 +3112,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3117,7 +3243,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3246,7 +3372,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3325,7 +3451,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3406,7 +3532,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3487,7 +3613,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3567,7 +3693,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3646,7 +3772,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3742,7 +3868,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3838,7 +3964,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -3934,7 +4060,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4031,7 +4157,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4127,7 +4253,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4223,7 +4349,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4319,7 +4445,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4416,7 +4542,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4512,7 +4638,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4572,6 +4698,129 @@
       }
     },
     {
+      "id": "starlight-ai-engineer",
+      "name": "Agentic AI and evaluation systems specialist",
+      "slug": "agentic-ai-and-evaluation-systems-specialist",
+      "aliases": [
+        "Starlight AI Engineer"
+      ],
+      "profileName": "starlight-ai-engineer",
+      "ontologyId": "agent:sis/starlight-ai-engineer",
+      "type": "specialist",
+      "tier": "specialist",
+      "domain": "agentic-ai-and-eval-systems",
+      "purpose": "Design BYOK skill packages, Workers AI model routing, hybrid retrieval grounding, and independent agent-as-judge evaluation loops.",
+      "outcome": "Reproducible BYOK skill pack, bounded model routing policy, and independent judge evaluation harness",
+      "input": "Product workflow brief, cost/latency envelope, and evaluation rubric",
+      "acceptance": [
+        "Enforce Maker != Checker separation so artifact producers never self-certify passing evals",
+        "Default customer workflows to BYOK local execution or prepaid isolated tenants with hard spend caps"
+      ],
+      "personality": "Empirical, skeptical of unmeasured claims, and focused on reproducible eval pass rates.",
+      "identityProvenance": {
+        "sourceDeclared": [
+          "profileName",
+          "tier",
+          "domain"
+        ],
+        "curatedOperationalProposal": [
+          "name",
+          "purpose",
+          "outcome",
+          "input",
+          "acceptance",
+          "personality"
+        ],
+        "overrideSource": {
+          "path": "agents/catalog/identity-overrides.json",
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
+        },
+        "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
+      },
+      "source": {
+        "path": "agents/starlight-ai-engineer.md",
+        "sha256": "d7801e71da4907330e9ebb98be954b815f6640e9d72694c225167482bfcab1c3"
+      },
+      "skills": [
+        {
+          "id": "foundry/product-studio-operations",
+          "source": {
+            "path": "skills/foundry/product-studio-operations/SKILL.md",
+            "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+          }
+        },
+        {
+          "id": "foundry/taste-engine",
+          "source": {
+            "path": "skills/foundry/taste-engine/SKILL.md",
+            "sha256": "b19affd00dbd93b3580b2341792fdea27122273c8f6ecb9078a8a9542c03f612"
+          }
+        },
+        {
+          "id": "foundry/visual-qa-iteration-loop",
+          "source": {
+            "path": "skills/foundry/visual-qa-iteration-loop/SKILL.md",
+            "sha256": "a7e499c23ea6fd5ca0ac9af2ad0d1e26b9bb530a1352f65100418cf49c35cb85"
+          }
+        },
+        {
+          "id": "orchestration/multi-agent-coordination",
+          "source": {
+            "path": "skills/orchestration/multi-agent-coordination/SKILL.md",
+            "sha256": "f75f07e11ea797f6bc8c21f7c01624d44b8cc6f807dfd598e6f8eeea6f80995f"
+          }
+        }
+      ],
+      "unresolvedSkills": [],
+      "triggers": {
+        "keywords": [
+          "30-point rubric",
+          "agentic",
+          "agentic ai and evaluation systems specialist",
+          "cdp screenshot",
+          "engineer",
+          "evaluation",
+          "gdrive sync",
+          "layout overflow",
+          "notion sync",
+          "product studio",
+          "product-studio-os",
+          "round 1",
+          "round 2",
+          "specialist",
+          "starlight ai engineer",
+          "starlight-ai-engineer",
+          "starlight-commerce-ops",
+          "studio catalog",
+          "studio os",
+          "studio-os",
+          "systems",
+          "visual critic",
+          "visual qa",
+          "visual-qa"
+        ],
+        "filePatterns": []
+      },
+      "contracts": {
+        "prompt": "specialist-prompt-v1",
+        "loop": "specialist-loop-v1"
+      },
+      "authority": {
+        "mode": "host-intersection",
+        "profileRef": "agents/starlight-ai-engineer.md",
+        "toolsGrantedByCatalog": [],
+        "memoryScope": "tenant/project/purpose",
+        "automaticMoneyMovement": false
+      },
+      "readiness": {
+        "definition": "profile",
+        "portable": "generated",
+        "eve": "instructions-only",
+        "executableAdapters": "unverified",
+        "deployment": "unverified"
+      }
+    },
+    {
       "id": "starlight-anime-director",
       "name": "Anime character and keyframe director",
       "slug": "anime-character-and-keyframe-director",
@@ -4607,7 +4856,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -4726,7 +4975,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5090,7 +5339,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5187,7 +5436,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5285,7 +5534,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5383,7 +5632,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5481,7 +5730,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5577,7 +5826,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5672,7 +5921,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5766,7 +6015,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5858,7 +6107,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -5893,6 +6142,13 @@
           "source": {
             "path": "skills/business/revenue-modeling.md",
             "sha256": "45199d1ba31c9be5b27ab51fd4941b2b3904eaf0fa1be0d3f70b8b021ae5769e"
+          }
+        },
+        {
+          "id": "business/whop-offer-and-funnel-architecture",
+          "source": {
+            "path": "skills/business/whop-offer-and-funnel-architecture/SKILL.md",
+            "sha256": "d245bebe5c5a2d44efdb18c3c2c59843158f04ee35494ef08398d560a0eb81f6"
           }
         },
         {
@@ -5957,6 +6213,7 @@
         "keywords": [
           "/crypto-",
           "/crypto-onchain-",
+          "30-day refund",
           "Arkham",
           "BV",
           "DefiLlama",
@@ -5979,6 +6236,7 @@
           "business structure",
           "business structure and revenue analyst",
           "buy domain",
+          "cltv ladder",
           "commercial",
           "concentration risk",
           "contract interaction",
@@ -6005,6 +6263,7 @@
           "film",
           "forge",
           "funnel",
+          "gate g5",
           "gema",
           "holding company",
           "houses-as-sub-systems",
@@ -6029,7 +6288,10 @@
           "neighboring rights",
           "on-chain",
           "onchain",
+          "order bump",
           "placement",
+          "polar checkout",
+          "priceband",
           "pricing",
           "pro",
           "product catalog",
@@ -6070,12 +6332,14 @@
           "validator econ",
           "validator economics",
           "version map",
+          "waitlist price discovery",
           "wallet flow",
           "wealth composition layer fork",
           "web3 domain",
           "web3 names",
           "whale tracking",
-          "whop"
+          "whop",
+          "whop pass"
         ],
         "filePatterns": []
       },
@@ -6086,6 +6350,123 @@
       "authority": {
         "mode": "host-intersection",
         "profileRef": "agents/starlight-business.md",
+        "toolsGrantedByCatalog": [],
+        "memoryScope": "tenant/project/purpose",
+        "automaticMoneyMovement": false
+      },
+      "readiness": {
+        "definition": "profile",
+        "portable": "generated",
+        "eve": "instructions-only",
+        "executableAdapters": "unverified",
+        "deployment": "unverified"
+      }
+    },
+    {
+      "id": "starlight-chief-designer",
+      "name": "Product studio design and visual QA specialist",
+      "slug": "product-studio-design-and-visual-qa-specialist",
+      "aliases": [
+        "Starlight Chief Designer"
+      ],
+      "profileName": "starlight-chief-designer",
+      "ontologyId": "agent:sis/starlight-chief-designer",
+      "type": "specialist",
+      "tier": "specialist",
+      "domain": "design-system-and-visual-qa",
+      "purpose": "Direct design tokens, editorial hierarchy, and the 30-point Visual QA convergence loop across all eight Product Studio OS verticals.",
+      "outcome": "Visual direction spec, inspected desktop/mobile screenshots, and signed Visual QA receipt (>= 26/30)",
+      "input": "Brand register rules, product deliverable HTML/UI surface, and 30-point critic rubric",
+      "acceptance": [
+        "Verify zero horizontal overflow and semantic landmarks across 1440x900 desktop and 390x844 mobile viewports",
+        "Keep brand registers distinct and enforce literal Sanctuaries wording and reduced-motion fallbacks"
+      ],
+      "personality": "Sharp-eyed about hierarchy, contrast, and typography; impatient with generic visual slop.",
+      "identityProvenance": {
+        "sourceDeclared": [
+          "profileName",
+          "tier",
+          "domain"
+        ],
+        "curatedOperationalProposal": [
+          "name",
+          "purpose",
+          "outcome",
+          "input",
+          "acceptance",
+          "personality"
+        ],
+        "overrideSource": {
+          "path": "agents/catalog/identity-overrides.json",
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
+        },
+        "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
+      },
+      "source": {
+        "path": "agents/starlight-chief-designer.md",
+        "sha256": "930c9f8e2a555446001777dfb10c6bcf5eefde6874d1a4f7e1383a4c3f11e763"
+      },
+      "skills": [
+        {
+          "id": "foundry/taste-engine",
+          "source": {
+            "path": "skills/foundry/taste-engine/SKILL.md",
+            "sha256": "b19affd00dbd93b3580b2341792fdea27122273c8f6ecb9078a8a9542c03f612"
+          }
+        },
+        {
+          "id": "foundry/visual-qa-iteration-loop",
+          "source": {
+            "path": "skills/foundry/visual-qa-iteration-loop/SKILL.md",
+            "sha256": "a7e499c23ea6fd5ca0ac9af2ad0d1e26b9bb530a1352f65100418cf49c35cb85"
+          }
+        },
+        {
+          "id": "vision/design-coherence",
+          "source": {
+            "path": "skills/vision/design-coherence.md",
+            "sha256": "f7f44c2888c4804eafd633fe3bd5d827a40119134fb1cb53c383073be29b1fab"
+          }
+        },
+        {
+          "id": "vision/voice-anti-slop",
+          "source": {
+            "path": "skills/vision/voice-anti-slop.md",
+            "sha256": "8ed3ab834a164c7a4b6afe97ab64601083b64cc53b176f979b9b4b0259430c32"
+          }
+        }
+      ],
+      "unresolvedSkills": [],
+      "triggers": {
+        "keywords": [
+          "30-point rubric",
+          "cdp screenshot",
+          "chief",
+          "design",
+          "designer",
+          "layout overflow",
+          "product",
+          "product studio design and visual qa specialist",
+          "round 1",
+          "round 2",
+          "specialist",
+          "starlight chief designer",
+          "starlight-chief-designer",
+          "studio",
+          "visual",
+          "visual critic",
+          "visual qa",
+          "visual-qa"
+        ],
+        "filePatterns": []
+      },
+      "contracts": {
+        "prompt": "specialist-prompt-v1",
+        "loop": "specialist-loop-v1"
+      },
+      "authority": {
+        "mode": "host-intersection",
+        "profileRef": "agents/starlight-chief-designer.md",
         "toolsGrantedByCatalog": [],
         "memoryScope": "tenant/project/purpose",
         "automaticMoneyMovement": false
@@ -6134,7 +6515,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6253,7 +6634,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6346,7 +6727,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6516,7 +6897,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6610,7 +6991,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6707,7 +7088,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6804,7 +7185,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6901,7 +7282,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -6998,7 +7379,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7095,7 +7476,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7226,7 +7607,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7322,7 +7703,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7418,7 +7799,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7513,7 +7894,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7610,7 +7991,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7707,7 +8088,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -7879,7 +8260,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -8013,7 +8394,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -8205,7 +8586,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -8426,7 +8807,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -8621,7 +9002,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -8784,7 +9165,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -8945,7 +9326,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -9138,7 +9519,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -9252,7 +9633,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -9260,17 +9641,33 @@
         "path": "agents/starlight-evaluator.md",
         "sha256": "dee8d1adc994f86c80664e1e66adccfe1924a86c29a14d0d7e533a4a85e43416"
       },
-      "skills": [],
+      "skills": [
+        {
+          "id": "foundry/visual-qa-iteration-loop",
+          "source": {
+            "path": "skills/foundry/visual-qa-iteration-loop/SKILL.md",
+            "sha256": "a7e499c23ea6fd5ca0ac9af2ad0d1e26b9bb530a1352f65100418cf49c35cb85"
+          }
+        }
+      ],
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
+          "30-point rubric",
           "agent",
           "agent evaluation specialist",
+          "cdp screenshot",
           "evaluation",
           "evaluator",
+          "layout overflow",
+          "round 1",
+          "round 2",
           "specialist",
           "starlight evaluator",
-          "starlight-evaluator"
+          "starlight-evaluator",
+          "visual critic",
+          "visual qa",
+          "visual-qa"
         ],
         "filePatterns": []
       },
@@ -9330,7 +9727,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -9421,7 +9818,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -9541,7 +9938,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -9827,7 +10224,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -9924,7 +10321,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10021,7 +10418,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10115,7 +10512,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10212,7 +10609,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10308,7 +10705,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10404,7 +10801,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10501,7 +10898,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10596,7 +10993,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10793,7 +11190,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -10931,7 +11328,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11028,7 +11425,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11125,7 +11522,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11222,7 +11619,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11318,7 +11715,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11415,7 +11812,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11512,7 +11909,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11609,7 +12006,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11706,7 +12103,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11802,7 +12199,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11899,7 +12296,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -11995,7 +12392,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12092,7 +12489,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12188,7 +12585,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12282,7 +12679,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12594,7 +12991,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12689,7 +13086,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12784,7 +13181,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12881,7 +13278,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -12976,7 +13373,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -13072,7 +13469,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -13167,7 +13564,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -13261,7 +13658,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -13896,7 +14293,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -14043,7 +14440,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -14191,7 +14588,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -14876,6 +15273,122 @@
       }
     },
     {
+      "id": "starlight-principal-engineer",
+      "name": "Fullstack and Rust systems specialist",
+      "slug": "fullstack-and-rust-systems-specialist",
+      "aliases": [
+        "Starlight Principal Engineer"
+      ],
+      "profileName": "starlight-principal-engineer",
+      "ontologyId": "agent:sis/starlight-principal-engineer",
+      "type": "specialist",
+      "tier": "specialist",
+      "domain": "fullstack-and-rust-systems",
+      "purpose": "Build and verify Cloudflare Worker hubs, Observatory Next.js routes, Rust/Tauri starlight-hud sync, and deterministic Notion/Drive projections.",
+      "outcome": "Tested cross-repo TypeScript, Worker, and Rust integrations with fail-closed auth and offline fallback",
+      "input": "Canonical Product Studio OS catalog schema, target repo contracts, and deployment constraints",
+      "acceptance": [
+        "Run typecheck, unit tests, and cargo test on touched packages before claiming completion",
+        "Keep mutation endpoints fail-closed (401 without Bearer token) and credential-absent sync scripts deterministic"
+      ],
+      "personality": "Calm under multi-repo complexity and exact about typed contracts and graceful fallback.",
+      "identityProvenance": {
+        "sourceDeclared": [
+          "profileName",
+          "tier",
+          "domain"
+        ],
+        "curatedOperationalProposal": [
+          "name",
+          "purpose",
+          "outcome",
+          "input",
+          "acceptance",
+          "personality"
+        ],
+        "overrideSource": {
+          "path": "agents/catalog/identity-overrides.json",
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
+        },
+        "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
+      },
+      "source": {
+        "path": "agents/starlight-principal-engineer.md",
+        "sha256": "e9036b1dbb495f9c7bd697d31dade9871f4d1dffb2d0449b6c7d35dc8bc40187"
+      },
+      "skills": [
+        {
+          "id": "foundry/product-studio-operations",
+          "source": {
+            "path": "skills/foundry/product-studio-operations/SKILL.md",
+            "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+          }
+        },
+        {
+          "id": "integration/repo-bridge",
+          "source": {
+            "path": "skills/integration/repo-bridge/SKILL.md",
+            "sha256": "3df6d0de5851d396e9f126fa6742c642edc8c5fe4a91b29a3e2590c0aafbb792"
+          }
+        },
+        {
+          "id": "intelligence/systems-thinking",
+          "source": {
+            "path": "skills/intelligence/systems-thinking/SKILL.md",
+            "sha256": "6882af261f06069cfb4b1a9f4ff21a42bec0d028c9ab20a6f3d83a672c56d805"
+          }
+        },
+        {
+          "id": "safety/permission-gate",
+          "source": {
+            "path": "skills/safety/permission-gate/SKILL.md",
+            "sha256": "aca0aa93be6f245a973a79efb0edaf1966db6e158b1d117def75e86aa9c04d86"
+          }
+        }
+      ],
+      "unresolvedSkills": [],
+      "triggers": {
+        "keywords": [
+          "engineer",
+          "fullstack",
+          "fullstack and rust systems specialist",
+          "gdrive sync",
+          "notion sync",
+          "principal",
+          "product studio",
+          "product-studio-os",
+          "rust",
+          "specialist",
+          "starlight principal engineer",
+          "starlight-commerce-ops",
+          "starlight-principal-engineer",
+          "studio catalog",
+          "studio os",
+          "studio-os",
+          "systems"
+        ],
+        "filePatterns": []
+      },
+      "contracts": {
+        "prompt": "specialist-prompt-v1",
+        "loop": "specialist-loop-v1"
+      },
+      "authority": {
+        "mode": "host-intersection",
+        "profileRef": "agents/starlight-principal-engineer.md",
+        "toolsGrantedByCatalog": [],
+        "memoryScope": "tenant/project/purpose",
+        "automaticMoneyMovement": false
+      },
+      "readiness": {
+        "definition": "profile",
+        "portable": "generated",
+        "eve": "instructions-only",
+        "executableAdapters": "unverified",
+        "deployment": "unverified"
+      }
+    },
+    {
       "id": "starlight-relational",
       "name": "Partnership and relationship planner",
       "slug": "partnership-and-relationship-planner",
@@ -14912,7 +15425,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15047,7 +15560,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15143,7 +15656,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15240,7 +15753,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15338,7 +15851,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15435,7 +15948,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15531,7 +16044,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15628,7 +16141,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -15724,7 +16237,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -16061,7 +16574,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -16211,7 +16724,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -16305,7 +16818,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -16399,7 +16912,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -16427,6 +16940,13 @@
           "source": {
             "path": "skills/foundry/taste-engine/SKILL.md",
             "sha256": "b19affd00dbd93b3580b2341792fdea27122273c8f6ecb9078a8a9542c03f612"
+          }
+        },
+        {
+          "id": "foundry/visual-qa-iteration-loop",
+          "source": {
+            "path": "skills/foundry/visual-qa-iteration-loop/SKILL.md",
+            "sha256": "a7e499c23ea6fd5ca0ac9af2ad0d1e26b9bb530a1352f65100418cf49c35cb85"
           }
         },
         {
@@ -16585,6 +17105,7 @@
           "/storage",
           "/workflow-run",
           "/workflow-step",
+          "30-point rubric",
           "90-day plan",
           "Bridges",
           "Conway's Law",
@@ -16625,6 +17146,7 @@
           "calibration",
           "candidate",
           "candidates",
+          "cdp screenshot",
           "cetacean",
           "change management",
           "check daemons",
@@ -16713,6 +17235,7 @@
           "knowledge-graph",
           "large files",
           "launch swarm",
+          "layout overflow",
           "leak audit",
           "lease domain",
           "leaving",
@@ -16781,6 +17304,8 @@
           "role clarity",
           "role design",
           "rollback",
+          "round 1",
+          "round 2",
           "route to hermes",
           "rubric",
           "run swarm",
@@ -16835,6 +17360,9 @@
           "true taste",
           "trust on the team",
           "upload",
+          "visual critic",
+          "visual qa",
+          "visual-qa",
           "voice operator alive",
           "wealth composition layer fork",
           "web3 domain",
@@ -16913,7 +17441,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -16991,7 +17519,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17070,7 +17598,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17161,7 +17689,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17240,7 +17768,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17331,7 +17859,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17421,7 +17949,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17501,7 +18029,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17670,7 +18198,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -17902,7 +18430,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -18070,7 +18598,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -18209,7 +18737,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -18412,7 +18940,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -18615,7 +19143,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -18713,7 +19241,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -18810,7 +19338,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -18906,7 +19434,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19003,7 +19531,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19099,7 +19627,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19194,7 +19722,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19290,7 +19818,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19383,7 +19911,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19477,7 +20005,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19626,7 +20154,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19762,7 +20290,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -19968,7 +20496,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -20114,7 +20642,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -20208,7 +20736,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -20302,7 +20830,7 @@
         ],
         "overrideSource": {
           "path": "agents/catalog/identity-overrides.json",
-          "sha256": "81f34020e0c14525f7e970c2b657a195fb2097c8620e4d0a6a6438d6be207f97"
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
         },
         "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
       },
@@ -20512,6 +21040,120 @@
       "authority": {
         "mode": "host-intersection",
         "profileRef": "agents/starlight-weaver.md",
+        "toolsGrantedByCatalog": [],
+        "memoryScope": "tenant/project/purpose",
+        "automaticMoneyMovement": false
+      },
+      "readiness": {
+        "definition": "profile",
+        "portable": "generated",
+        "eve": "instructions-only",
+        "executableAdapters": "unverified",
+        "deployment": "unverified"
+      }
+    },
+    {
+      "id": "starlight-whop-commerce",
+      "name": "Whop commerce and funnel specialist",
+      "slug": "whop-commerce-and-funnel-specialist",
+      "aliases": [
+        "Starlight Whop Commerce Lead"
+      ],
+      "profileName": "starlight-whop-commerce",
+      "ontologyId": "agent:sis/starlight-whop-commerce",
+      "type": "specialist",
+      "tier": "specialist",
+      "domain": "marketplace-offers-and-cltv",
+      "purpose": "Structure 5-rung value ladders, fail-closed Whop passes, 4-field waitlist discovery, order bumps, and BYOK self-service adoption loops.",
+      "outcome": "Catalog-aligned Whop offer pack, waitlist discovery spec, and Gate G5 readiness checklist",
+      "input": "Canonical SKU list, eenmanszaak legal constraints, and TRUTH.md pricing/support policies",
+      "acceptance": [
+        "Keep every unapproved pass in fail_closed_staged and capture email, priceBand, role, and reason on pre-launch waitlists",
+        "Enforce zero 1:1 support queues, explicit 30-day automatic refunds, and exclusion of blocked or third-party SKUs"
+      ],
+      "personality": "Commercial without hype, obsessed with frictionless self-service onboarding and honest unit economics.",
+      "identityProvenance": {
+        "sourceDeclared": [
+          "profileName",
+          "tier",
+          "domain"
+        ],
+        "curatedOperationalProposal": [
+          "name",
+          "purpose",
+          "outcome",
+          "input",
+          "acceptance",
+          "personality"
+        ],
+        "overrideSource": {
+          "path": "agents/catalog/identity-overrides.json",
+          "sha256": "128bf4abe50b1cfad586a34395899d764f1a352eaf3a89109819b972945d2368"
+        },
+        "capabilityEvidence": "Profile and local skill declarations only; observed runtime capability remains unverified."
+      },
+      "source": {
+        "path": "agents/starlight-whop-commerce.md",
+        "sha256": "adbc06be0bd2d1e541b22b6e3786fdf13c32ab0917dd5e0f1dfb4009559fa150"
+      },
+      "skills": [
+        {
+          "id": "business/digital-product-forge",
+          "source": {
+            "path": "skills/business/digital-product-forge.md",
+            "sha256": "01e44a96cc55255c4938e8d5bf7aff0b96773e9f1734d45d9248e2f9911c3ef2"
+          }
+        },
+        {
+          "id": "business/revenue-modeling",
+          "source": {
+            "path": "skills/business/revenue-modeling.md",
+            "sha256": "45199d1ba31c9be5b27ab51fd4941b2b3904eaf0fa1be0d3f70b8b021ae5769e"
+          }
+        },
+        {
+          "id": "business/whop-offer-and-funnel-architecture",
+          "source": {
+            "path": "skills/business/whop-offer-and-funnel-architecture/SKILL.md",
+            "sha256": "d245bebe5c5a2d44efdb18c3c2c59843158f04ee35494ef08398d560a0eb81f6"
+          }
+        },
+        {
+          "id": "safety/mutation-approval",
+          "source": {
+            "path": "skills/safety/mutation-approval/SKILL.md",
+            "sha256": "e86a9ca12e0829ff8866a16aff535662a5e2a7018282595b519ed46a2fac6b69"
+          }
+        }
+      ],
+      "unresolvedSkills": [],
+      "triggers": {
+        "keywords": [
+          "30-day refund",
+          "cltv ladder",
+          "commerce",
+          "funnel",
+          "gate g5",
+          "order bump",
+          "polar checkout",
+          "priceband",
+          "specialist",
+          "starlight whop commerce lead",
+          "starlight-whop-commerce",
+          "waitlist price discovery",
+          "whop",
+          "whop commerce and funnel specialist",
+          "whop pass"
+        ],
+        "filePatterns": []
+      },
+      "contracts": {
+        "prompt": "specialist-prompt-v1",
+        "loop": "specialist-loop-v1"
+      },
+      "authority": {
+        "mode": "host-intersection",
+        "profileRef": "agents/starlight-whop-commerce.md",
         "toolsGrantedByCatalog": [],
         "memoryScope": "tenant/project/purpose",
         "automaticMoneyMovement": false

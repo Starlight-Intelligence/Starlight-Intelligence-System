@@ -2941,6 +2941,99 @@
       },
       "priority": "high",
       "load_level": "core"
+    },
+    {
+      "id": "foundry-product-studio-operations",
+      "skill": "foundry/product-studio-operations",
+      "triggers": {
+        "keywords": [
+          "product studio",
+          "studio os",
+          "product-studio-os",
+          "notion sync",
+          "gdrive sync",
+          "studio catalog",
+          "starlight-commerce-ops",
+          "studio-os"
+        ],
+        "agents": [
+          "starlight-principal-engineer",
+          "starlight-ai-engineer",
+          "starlight-ceo",
+          "starlight-cto",
+          "starlight-coo",
+          "starlight-chief-of-staff"
+        ],
+        "intents": [
+          "product-studio-sync",
+          "catalog-validation",
+          "studio-cadence",
+          "cross-app-bridge"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "foundry-visual-qa-iteration-loop",
+      "skill": "foundry/visual-qa-iteration-loop",
+      "triggers": {
+        "keywords": [
+          "visual qa",
+          "visual-qa",
+          "30-point rubric",
+          "cdp screenshot",
+          "round 1",
+          "round 2",
+          "layout overflow",
+          "visual critic"
+        ],
+        "agents": [
+          "starlight-chief-designer",
+          "starlight-ai-engineer",
+          "starlight-sentinel",
+          "starlight-evaluator"
+        ],
+        "intents": [
+          "visual-qa",
+          "rendered-inspection",
+          "critic-scoring",
+          "design-iteration"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "business-whop-offer-and-funnel-architecture",
+      "skill": "business/whop-offer-and-funnel-architecture",
+      "triggers": {
+        "keywords": [
+          "whop",
+          "whop pass",
+          "polar checkout",
+          "priceband",
+          "order bump",
+          "cltv ladder",
+          "gate g5",
+          "waitlist price discovery",
+          "30-day refund"
+        ],
+        "agents": [
+          "starlight-whop-commerce",
+          "starlight-cfo",
+          "starlight-cmo",
+          "starlight-business"
+        ],
+        "intents": [
+          "whop-storefront",
+          "offer-architecture",
+          "funnel-cltv",
+          "gate-g5-preflight"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
     }
   ],
   "defaults": {
@@ -3164,6 +3257,30 @@
       "vision-design-coherence",
       "vision-voice-anti-slop",
       "orchestration-context-engineering"
+    ],
+    "starlight-chief-designer": [
+      "foundry-visual-qa-iteration-loop",
+      "foundry-taste-engine",
+      "vision-design-coherence",
+      "vision-voice-anti-slop"
+    ],
+    "starlight-principal-engineer": [
+      "foundry-product-studio-operations",
+      "intelligence-systems-thinking",
+      "integration-repo-bridge",
+      "safety-permission-gate"
+    ],
+    "starlight-ai-engineer": [
+      "foundry-product-studio-operations",
+      "foundry-visual-qa-iteration-loop",
+      "foundry-taste-engine",
+      "orchestration-multi-agent-coordination"
+    ],
+    "starlight-whop-commerce": [
+      "business-whop-offer-and-funnel-architecture",
+      "business-digital-product-forge",
+      "business-revenue-modeling",
+      "safety-mutation-approval"
     ]
   }
 }

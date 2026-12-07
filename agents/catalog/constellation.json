@@ -1,6 +1,6 @@
 {
   "schemaVersion": "starlight.specialist-constellation.v1",
-  "sourceDigest": "7d35ac2471cb4f6fa9b9b853b639dcdc2b1bbec1d24fc23ac06189db360c4d0b",
+  "sourceDigest": "f5a7d33aac8a440a5bba7f0e25d1df8a4139f77f25583a8a667dde026a64bad9",
   "kind": "discovery-and-policy-projection",
   "execution": "No scheduler, delegation authority, runtime activation, or data access is created by an edge. Use the existing loop and work graph contracts.",
   "nodes": [
@@ -335,6 +335,17 @@
       }
     },
     {
+      "id": "agent:starlight-ai-engineer",
+      "kind": "agent",
+      "label": "Agentic AI and evaluation systems specialist",
+      "stableId": "starlight-ai-engineer",
+      "ontologyId": "agent:sis/starlight-ai-engineer",
+      "source": {
+        "path": "agents/starlight-ai-engineer.md",
+        "sha256": "d7801e71da4907330e9ebb98be954b815f6640e9d72694c225167482bfcab1c3"
+      }
+    },
+    {
       "id": "agent:starlight-anime-director",
       "kind": "agent",
       "label": "Anime character and keyframe director",
@@ -463,7 +474,7 @@
       "ontologyId": "agent:sis/starlight-caio",
       "source": {
         "path": "agents/executive/starlight-caio.md",
-        "sha256": "f441c82b474dc0d6fd42a72c3a517bb1612acb29742e6aa51e07228eb2ca3400"
+        "sha256": "3e3cd417c5ab9b27ac1736c93c0b3fe744198bbc201ca1bfc57d6f57b1c79dbb"
       }
     },
     {
@@ -474,7 +485,7 @@
       "ontologyId": "agent:sis/starlight-ceo",
       "source": {
         "path": "agents/executive/starlight-ceo.md",
-        "sha256": "405ba748d447fe0d62b58be6ab0181e039d866f704d8c2724c877b6e7cfa94a1"
+        "sha256": "ee5f993202310827ec4ec222611de5feb51560f2b1ef8507906de81aa6b3a6c9"
       }
     },
     {
@@ -485,7 +496,18 @@
       "ontologyId": "agent:sis/starlight-cfo",
       "source": {
         "path": "agents/executive/starlight-cfo.md",
-        "sha256": "111d87baf482ad9bbfd1006714e402a3ec6e524e448e1b989637f69e6615012a"
+        "sha256": "b4ed8c6e6c6b0285c9b3dd2bc79002383e2c2c5a70038f3eafb522fa91194e40"
+      }
+    },
+    {
+      "id": "agent:starlight-chief-designer",
+      "kind": "agent",
+      "label": "Product studio design and visual QA specialist",
+      "stableId": "starlight-chief-designer",
+      "ontologyId": "agent:sis/starlight-chief-designer",
+      "source": {
+        "path": "agents/starlight-chief-designer.md",
+        "sha256": "930c9f8e2a555446001777dfb10c6bcf5eefde6874d1a4f7e1383a4c3f11e763"
       }
     },
     {
@@ -496,7 +518,7 @@
       "ontologyId": "agent:sis/starlight-chief-of-staff",
       "source": {
         "path": "agents/executive/starlight-chief-of-staff.md",
-        "sha256": "806290df82b3e1502ba3a4448fac6988822336e29e9ade9c200527ede898f791"
+        "sha256": "4812bb555a69ea9da2c4035b3b88b41798702ef81ba48c7adfe453c081ad1e71"
       }
     },
     {
@@ -518,7 +540,7 @@
       "ontologyId": "agent:sis/starlight-cmo",
       "source": {
         "path": "agents/executive/starlight-cmo.md",
-        "sha256": "010bbc1f3161dae6b4f6ae16604270a8f027ac91e10f578fce3d2ea645ca5d7e"
+        "sha256": "63e304b4f57a254d22a8aa20e8e38ff02006bfc67774c1be289a599cae1ceb06"
       }
     },
     {
@@ -551,7 +573,7 @@
       "ontologyId": "agent:sis/starlight-coo",
       "source": {
         "path": "agents/executive/starlight-coo.md",
-        "sha256": "d7e7dbe78b36db926acbba795d5c09fdbb96d23175040e8bbe53e7c6885af5a3"
+        "sha256": "f89fb2de5643df5a583abb768c07cf6e5cb17e54bcce36c2fb34daf5e352f9cb"
       }
     },
     {
@@ -628,7 +650,7 @@
       "ontologyId": "agent:sis/starlight-cto",
       "source": {
         "path": "agents/executive/starlight-cto.md",
-        "sha256": "f55c96052a43eca791a39ecda9590caed1043537b6b391349fcedf18dd8d3234"
+        "sha256": "6f4bc296ebf4fc44be198c96c1b866965ffd6f68c08a68472a8d59be22fab863"
       }
     },
     {
@@ -1237,6 +1259,17 @@
       }
     },
     {
+      "id": "agent:starlight-principal-engineer",
+      "kind": "agent",
+      "label": "Fullstack and Rust systems specialist",
+      "stableId": "starlight-principal-engineer",
+      "ontologyId": "agent:sis/starlight-principal-engineer",
+      "source": {
+        "path": "agents/starlight-principal-engineer.md",
+        "sha256": "e9036b1dbb495f9c7bd697d31dade9871f4d1dffb2d0449b6c7d35dc8bc40187"
+      }
+    },
+    {
       "id": "agent:starlight-relational",
       "kind": "agent",
       "label": "Partnership and relationship planner",
@@ -1699,6 +1732,17 @@
       }
     },
     {
+      "id": "agent:starlight-whop-commerce",
+      "kind": "agent",
+      "label": "Whop commerce and funnel specialist",
+      "stableId": "starlight-whop-commerce",
+      "ontologyId": "agent:sis/starlight-whop-commerce",
+      "source": {
+        "path": "agents/starlight-whop-commerce.md",
+        "sha256": "adbc06be0bd2d1e541b22b6e3786fdf13c32ab0917dd5e0f1dfb4009559fa150"
+      }
+    },
+    {
       "id": "skill:business/digital-product-forge",
       "kind": "skill",
       "label": "business/digital-product-forge",
@@ -1732,6 +1776,15 @@
       "source": {
         "path": "skills/business/revenue-modeling.md",
         "sha256": "45199d1ba31c9be5b27ab51fd4941b2b3904eaf0fa1be0d3f70b8b021ae5769e"
+      }
+    },
+    {
+      "id": "skill:business/whop-offer-and-funnel-architecture",
+      "kind": "skill",
+      "label": "business/whop-offer-and-funnel-architecture",
+      "source": {
+        "path": "skills/business/whop-offer-and-funnel-architecture/SKILL.md",
+        "sha256": "d245bebe5c5a2d44efdb18c3c2c59843158f04ee35494ef08398d560a0eb81f6"
       }
     },
     {
@@ -1825,6 +1878,15 @@
       }
     },
     {
+      "id": "skill:foundry/product-studio-operations",
+      "kind": "skill",
+      "label": "foundry/product-studio-operations",
+      "source": {
+        "path": "skills/foundry/product-studio-operations/SKILL.md",
+        "sha256": "fbe77e365985bc141357dd5a5569e655db4294ffb40cb3f0895004853dceeb98"
+      }
+    },
+    {
       "id": "skill:foundry/skill-forge",
       "kind": "skill",
       "label": "foundry/skill-forge",
@@ -1849,6 +1911,15 @@
       "source": {
         "path": "skills/foundry/taste-engine/SKILL.md",
         "sha256": "b19affd00dbd93b3580b2341792fdea27122273c8f6ecb9078a8a9542c03f612"
+      }
+    },
+    {
+      "id": "skill:foundry/visual-qa-iteration-loop",
+      "kind": "skill",
+      "label": "foundry/visual-qa-iteration-loop",
+      "source": {
+        "path": "skills/foundry/visual-qa-iteration-loop/SKILL.md",
+        "sha256": "a7e499c23ea6fd5ca0ac9af2ad0d1e26b9bb530a1352f65100418cf49c35cb85"
       }
     },
     {
@@ -3055,6 +3126,41 @@
       "sourceRef": "agents/starlight-adapter-paperclip.md"
     },
     {
+      "from": "agent:starlight-ai-engineer",
+      "to": "agent:starlight-evaluator",
+      "relation": "requires-independent-review",
+      "status": "policy",
+      "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-ai-engineer",
+      "to": "skill:foundry/product-studio-operations",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-ai-engineer.md"
+    },
+    {
+      "from": "agent:starlight-ai-engineer",
+      "to": "skill:foundry/taste-engine",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-ai-engineer.md"
+    },
+    {
+      "from": "agent:starlight-ai-engineer",
+      "to": "skill:foundry/visual-qa-iteration-loop",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-ai-engineer.md"
+    },
+    {
+      "from": "agent:starlight-ai-engineer",
+      "to": "skill:orchestration/multi-agent-coordination",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-ai-engineer.md"
+    },
+    {
       "from": "agent:starlight-anime-director",
       "to": "agent:starlight-evaluator",
       "relation": "requires-independent-review",
@@ -3420,6 +3526,13 @@
     },
     {
       "from": "agent:starlight-business",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-business.md"
+    },
+    {
+      "from": "agent:starlight-business",
       "to": "skill:crypto-intelligence",
       "relation": "uses-skill",
       "status": "declared",
@@ -3489,6 +3602,13 @@
       "sourceRef": "agents/catalog/contracts.json"
     },
     {
+      "from": "agent:starlight-ceo",
+      "to": "skill:foundry/product-studio-operations",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-ceo.md"
+    },
+    {
       "from": "agent:starlight-cfo",
       "to": "agent:starlight-evaluator",
       "relation": "requires-independent-review",
@@ -3496,11 +3616,60 @@
       "sourceRef": "agents/catalog/contracts.json"
     },
     {
+      "from": "agent:starlight-cfo",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-cfo.md"
+    },
+    {
+      "from": "agent:starlight-chief-designer",
+      "to": "agent:starlight-evaluator",
+      "relation": "requires-independent-review",
+      "status": "policy",
+      "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-chief-designer",
+      "to": "skill:foundry/taste-engine",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-chief-designer.md"
+    },
+    {
+      "from": "agent:starlight-chief-designer",
+      "to": "skill:foundry/visual-qa-iteration-loop",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-chief-designer.md"
+    },
+    {
+      "from": "agent:starlight-chief-designer",
+      "to": "skill:vision/design-coherence",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-chief-designer.md"
+    },
+    {
+      "from": "agent:starlight-chief-designer",
+      "to": "skill:vision/voice-anti-slop",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-chief-designer.md"
+    },
+    {
       "from": "agent:starlight-chief-of-staff",
       "to": "agent:starlight-evaluator",
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-chief-of-staff",
+      "to": "skill:foundry/product-studio-operations",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-chief-of-staff.md"
     },
     {
       "from": "agent:starlight-cinematic-web-architect",
@@ -3543,6 +3712,13 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-cmo",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-cmo.md"
     },
     {
       "from": "agent:starlight-code-is",
@@ -3620,6 +3796,13 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-coo",
+      "to": "skill:foundry/product-studio-operations",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-coo.md"
     },
     {
       "from": "agent:starlight-creator-is",
@@ -3753,6 +3936,13 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-cto",
+      "to": "skill:foundry/product-studio-operations",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-cto.md"
     },
     {
       "from": "agent:starlight-culture",
@@ -4194,6 +4384,13 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-evaluator",
+      "to": "skill:foundry/visual-qa-iteration-loop",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-evaluator.md"
     },
     {
       "from": "agent:starlight-family-is",
@@ -5359,6 +5556,13 @@
     },
     {
       "from": "agent:starlight-orchestrator",
+      "to": "agent:starlight-ai-engineer",
+      "relation": "can-route-to",
+      "status": "declared",
+      "sourceRef": "agents/starlight-orchestrator.md"
+    },
+    {
+      "from": "agent:starlight-orchestrator",
       "to": "agent:starlight-anime-director",
       "relation": "can-route-to",
       "status": "declared",
@@ -5451,6 +5655,13 @@
     {
       "from": "agent:starlight-orchestrator",
       "to": "agent:starlight-cfo",
+      "relation": "can-route-to",
+      "status": "declared",
+      "sourceRef": "agents/starlight-orchestrator.md"
+    },
+    {
+      "from": "agent:starlight-orchestrator",
+      "to": "agent:starlight-chief-designer",
       "relation": "can-route-to",
       "status": "declared",
       "sourceRef": "agents/starlight-orchestrator.md"
@@ -5926,6 +6137,13 @@
     },
     {
       "from": "agent:starlight-orchestrator",
+      "to": "agent:starlight-principal-engineer",
+      "relation": "can-route-to",
+      "status": "declared",
+      "sourceRef": "agents/starlight-orchestrator.md"
+    },
+    {
+      "from": "agent:starlight-orchestrator",
       "to": "agent:starlight-relational",
       "relation": "can-route-to",
       "status": "declared",
@@ -6214,6 +6432,13 @@
     {
       "from": "agent:starlight-orchestrator",
       "to": "agent:starlight-weaver",
+      "relation": "can-route-to",
+      "status": "declared",
+      "sourceRef": "agents/starlight-orchestrator.md"
+    },
+    {
+      "from": "agent:starlight-orchestrator",
+      "to": "agent:starlight-whop-commerce",
       "relation": "can-route-to",
       "status": "declared",
       "sourceRef": "agents/starlight-orchestrator.md"
@@ -6765,6 +6990,41 @@
       "sourceRef": "agents/starlight-prime.md"
     },
     {
+      "from": "agent:starlight-principal-engineer",
+      "to": "agent:starlight-evaluator",
+      "relation": "requires-independent-review",
+      "status": "policy",
+      "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-principal-engineer",
+      "to": "skill:foundry/product-studio-operations",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-principal-engineer.md"
+    },
+    {
+      "from": "agent:starlight-principal-engineer",
+      "to": "skill:integration/repo-bridge",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-principal-engineer.md"
+    },
+    {
+      "from": "agent:starlight-principal-engineer",
+      "to": "skill:intelligence/systems-thinking",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-principal-engineer.md"
+    },
+    {
+      "from": "agent:starlight-principal-engineer",
+      "to": "skill:safety/permission-gate",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-principal-engineer.md"
+    },
+    {
       "from": "agent:starlight-relational",
       "to": "agent:starlight-evaluator",
       "relation": "requires-independent-review",
@@ -7173,6 +7433,13 @@
     {
       "from": "agent:starlight-sentinel",
       "to": "skill:foundry/taste-engine",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-sentinel.md"
+    },
+    {
+      "from": "agent:starlight-sentinel",
+      "to": "skill:foundry/visual-qa-iteration-loop",
       "relation": "uses-skill",
       "status": "declared",
       "sourceRef": "agents/starlight-sentinel.md"
@@ -8198,6 +8465,41 @@
       "relation": "uses-skill",
       "status": "declared",
       "sourceRef": "agents/starlight-weaver.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "agent:starlight-evaluator",
+      "relation": "requires-independent-review",
+      "status": "policy",
+      "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:business/digital-product-forge",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:business/revenue-modeling",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:safety/mutation-approval",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
     }
   ],
   "swarmTemplates": [

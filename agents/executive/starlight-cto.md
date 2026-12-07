@@ -48,4 +48,13 @@ CTO owns that shape. Its default answer to "should we make a repo" is no, and it
 
 A repo is proposed · a dependency is added · a tier changes · contract coverage regresses · `/repo-tour`, `/storage-radar`, `/ops-health` · monthly topology review.
 
+## Product Studio OS Mandate
+
+Owns end-to-end technical topology across the Product Studio OS surfaces without creating unnecessary repos or hosted lock-in:
+
+- **Cloudflare Worker Hub (`starlight-cloud-agents/commerce/`):** Governs `starlight-commerce-ops` routes (`/studio-os`, `/v1/studio-os/{health,schema,studios,products,contributions,sync-status,notion-export,gdrive-manifest}`), KV/D1 persistence contracts, and Bearer-token fail-closed `401` enforcement on mutations.
+- **Observatory & Cockpit Integration:** Oversees `starlight-command-center/apps/observatory` (`/product-studio` console + `/api/product-studio`) and `starlight-command` (`data/product-studio-summary.json` + `"Product Studios"` view), ensuring deterministic fallback to `agentic-ops/studios/product-studio-os.catalog.json`.
+- **Rust Desktop & Kernel Alignment:** Governs `starlight-hud` (`src-tauri/src/studio_os.rs`, SQLite cache, and `ProductStudioView.tsx`) while keeping `@starlight/desktop` (`starlightintelligence.ai/apps/desktop/src-tauri/src/nexus.rs`) strictly read-only (`MAX_REPOSITORIES = 256`).
+- **External Sync Integrity:** Requires idempotent, timeout-bounded sync scripts (`tools/product-studio/notion-product-studio-sync.mjs` and `gdrive-product-studio-sync.mjs` using additive `rclone` with `--contimeout 5s --timeout 10s --retries 1`).
+
 Built on SIP.

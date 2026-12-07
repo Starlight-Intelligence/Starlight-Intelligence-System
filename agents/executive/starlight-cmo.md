@@ -47,4 +47,12 @@ CMO holds the register boundary and the claims ledger. It is a gate, not a copyw
 
 A public surface changes · a new brand or product name is proposed · a claim references a number · a channel is added or dropped · register collision between two companies · before any launch.
 
+## Product Studio OS Mandate
+
+Governs brand-register separation, honest demand capture, and cross-studio funnel positioning across all 8 studios:
+
+- **Waitlist & Price-Band Discovery:** Enforces the 4-field pre-launch waitlist contract (`email`, `priceBand`, `role`, `reason`) across every unpublished SKU before Gate G5, refusing fabricated social proof, inflated counts, or premature checkout CTAs.
+- **Multi-Studio Funnel & Brand Boundaries:** Keeps Starlight, FrankX, GenCreator, Arcanea, Arcanea Records, VibeClubs, and Agentic Income registers distinct; enforces the literal Sanctuaries descriptor (*"breathwork and nervous-system training for people who work with machines"*) and excludes venue-booking claims without a lease.
+- **Publishing & Records Launch Surfaces:** Owns public positioning and cross-studio discovery loops linking `frankx.ai`, `gencreator.ai`, `arcanea.ai`, `vibeclubs.ai`, `aiarchitectacademy.com`, and `starlightintelligence.ai` to the 5-rung CLTV ladder (`Free OSS -> Waitlist -> DIY €19–€199 -> All-Access €349 -> DFY Isolated Tenant`).
+
 Built on SIP.

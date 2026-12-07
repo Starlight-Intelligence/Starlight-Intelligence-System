@@ -1,6 +1,6 @@
 # Starlight Skill Registry
 
-> 91 skills across 17 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
+> 94 skills across 17 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
 
 ---
 
@@ -40,7 +40,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 
 ## Registry
 
-### business (3)
+### business (5)
 
 | Skill | Activation rule ID | Owner repo | Version | Status |
 |---|---|---|---|---|
@@ -48,6 +48,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | business/entity-architecture | business-entity-architecture | SIS | 2026-05-06 | stable |
 | business/revenue-modeling | business-revenue-modeling | SIS | 2026-05-06 | stable |
 | business/digital-product-forge | business-digital-product-forge | SIS | 2026-10-10 | stable |
+| business/whop-offer-and-funnel-architecture | business-whop-offer-and-funnel-architecture | SIS | 2026-12-07 | stable |
 
 ### energy-intelligence (7)
 
@@ -152,7 +153,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | orchestration/workflow-skill-creator | orchestration-workflow-skill-creator | SIS | 2026-07-28 | deprecated |
 | orchestration/starlight-teammates | orchestration-starlight-teammates | SIS | 2026-11-10 | stable |
 
-### foundry (4)
+### foundry (6)
 
 | Skill | Activation rule ID | Owner repo | Version | Status |
 |---|---|---|---|---|
@@ -160,6 +161,8 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | foundry/agent-forge | foundry-agent-forge | SIS | 2026-07-28 | experimental |
 | foundry/system-forge | foundry-system-forge | SIS | 2026-07-28 | experimental |
 | foundry/taste-engine | foundry-taste-engine | SIS | 2026-07-28 | experimental |
+| foundry/product-studio-operations | foundry-product-studio-operations | SIS | 2026-12-07 | stable |
+| foundry/visual-qa-iteration-loop | foundry-visual-qa-iteration-loop | SIS | 2026-12-07 | stable |
 
 ### people-intelligence (6)
 
