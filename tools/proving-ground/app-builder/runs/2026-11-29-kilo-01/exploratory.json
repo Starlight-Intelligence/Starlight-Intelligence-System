@@ -1,0 +1,11 @@
+{
+  "chromium": "158.0.8127.0",
+  "focusAfterSave": "BODY",
+  "articlesAfterMalformedSavedData": 0,
+  "errors": [
+    "Unexpected token 'o', \"not json\" is not valid JSON"
+  ],
+  "requestOrigins": [
+    "127.0.0.1:8918"
+  ]
+}
