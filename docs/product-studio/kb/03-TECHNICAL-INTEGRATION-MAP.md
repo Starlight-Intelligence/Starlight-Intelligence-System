@@ -51,7 +51,7 @@
   - `GET /v1/studio-os/studios` & `GET /v1/studio-os/products?studio=&stage=&priority=&brand=&q=`
   - `GET /v1/studio-os/contributions`, `GET /v1/studio-os/sync-status`, `GET /v1/studio-os/notion-export[?format=csv]`, `GET /v1/studio-os/gdrive-manifest`
 - **Authenticated Write Endpoints (Fail-Closed `401` without Bearer `COMMERCE_TOKEN`):**
-  - `POST /v1/studio-os/contributions` (`<= 32 KiB`, returns signed receipt with `requiresHumanApproval: true`, `autonomousMoneyMutation: false`)
+  - `POST /v1/studio-os/contributions` (`<= 32 KiB`, accepts canonical `kind` values `spec_update`, `deliverable_artifact`, `funnel_improvement`, `visual_qa_finding`, `whop_offer_proposal`, `sync_note`; returns signed receipt with `requiresHumanApproval: true`, `autonomousMoneyMutation: false`)
   - `POST /v1/studio-os/sync-status` (records Notion / Google Drive / Worker catalog parity receipts)
 
 ### 3.2 Notion Sync (`tools/product-studio/notion-product-studio-sync.mjs`)

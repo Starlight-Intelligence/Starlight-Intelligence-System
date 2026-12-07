@@ -13,10 +13,10 @@
 | 2 | `mini-courses-and-courses` | **Core** | `studio_publishing` | `starlight-coo` | `website`, `video`, `pdf`, `notion_template` | `product_ai_architect_academy`, `product_ai_music_academy`, `product_learner_teacher_os`, `product_ai_momentum_challenge`, `product_velora` |
 | 3 | `publishing-house` | **Core** | `studio_publishing` | `starlight-cmo` | `epub`, `pdf`, `website`, `audio` | `product_author_os`, `product_agentic_architecture_field_guide`, `product_library_os`, `frankx-golden-age-book` |
 | 4 | `arcanea-records` | **Core** | `studio_media` | `starlight-cmo` | `audio`, `video`, `website`, `zip` | `product_music_producer_os`, `product_vibe_os`, `arcanea-records-releases` |
-| 5 | `software-and-agent-platforms` | Recommended | `studio_software` | `starlight-cto` | `mcp_server`, `desktop_app`, `website`, `zip` | `product_starlight_intelligence`, `product_acos`, `product_starlight_atlas`, `product_second_brain_os`, `product_starlight_you`, `product_ocean_intelligence`, `product_multi_agent_ops`, `starlight-hud` |
-| 6 | `world-and-experience-studio` | Recommended | `studio_world_experience` | `starlight-ceo` | `website`, `epub`, `audio`, `video` | `product_arcanea`, `product_arcanea_world_seed`, `product_cinematic_experience_starter`, `product_anime_legends`, `product_unique_collector_artifact` |
-| 7 | `visual-and-media-lab` | Recommended | `studio_media` | `starlight-cmo` | `website`, `video`, `zip`, `pdf` | `product_infogenius` (plus `starlight-design-intelligence` brand packs & Remotion kits) |
-| 8 | `sanctuaries-and-human-state` | Recommended | `studio_media`, `studio_publishing` | `starlight-coo` | `audio`, `pdf`, `website` | `starlight-sanctuaries-audio-and-guides` |
+| 5 | `software-and-agent-platforms` | Recommended | `studio_software` | `starlight-cto` | `mcp_server`, `desktop_app`, `website`, `zip` | `product_starlight_intelligence`, `product_acos`, `product_starlight_atlas`, `product_second_brain_os`, `product_starlight_you`, `product_ocean_intelligence`, `product_cecilia`, `starlight-hud` |
+| 6 | `world-and-experience-studio` | Recommended | `studio_world_experience` | `starlight-caio` | `website`, `epub`, `audio`, `video` | `product_arcanea`, `product_arcanea_world_seed`, `product_cinematic_experience_starter`, `product_anime_legends`, `product_unique_collector_artifact` |
+| 7 | `visual-and-media-lab` | Recommended | `studio_media` | `starlight-caio` | `website`, `video`, `zip`, `pdf` | `product_infogenius` (plus `starlight-design-intelligence` brand packs & Remotion kits) |
+| 8 | `sanctuaries-and-human-state` | Recommended | `studio_media`, `studio_publishing` | `starlight-ceo` | `audio`, `pdf`, `website` | `starlight-sanctuaries-audio-and-guides` |
 
 ---
 
