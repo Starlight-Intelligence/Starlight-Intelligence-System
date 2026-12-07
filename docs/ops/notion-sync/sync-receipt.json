@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": "notion",
+  "mode": "STAGED_CREDENTIALS_ABSENT",
+  "catalogPath": "C:\\Users\\frank\\starlight\\worktrees\\agentic-ops-product-studio-os\\studios\\product-studio-os.catalog.json",
+  "studioCount": 8,
+  "productCount": 34,
+  "csvRowCount": 34,
+  "csvColumnCount": 18,
+  "pageSectionsCount": 6,
+  "pageBlocksCount": 59,
+  "verifiedParity": true,
+  "missingEnv": [
+    "NOTION_API_KEY",
+    "NOTION_PRODUCT_STUDIO_DB_ID"
+  ],
+  "payloadSha256": "e47fc9d6f128b4a625eaab0d86ca872a001fc34ebbb1b231b29fff793aabbe82",
+  "liveSync": null,
+  "artifacts": [
+    "C:\\Users\\frank\\starlight\\worktrees\\sis-product-studio-os\\docs\\ops\\notion-sync\\product-studio-os.notion-payload.json",
+    "C:\\Users\\frank\\starlight\\worktrees\\sis-product-studio-os\\docs\\ops\\notion-sync\\product-studio-os.database.csv",
+    "C:\\Users\\frank\\starlight\\worktrees\\sis-product-studio-os\\docs\\ops\\notion-sync\\product-studio-os.page.md",
+    "C:\\Users\\frank\\starlight\\worktrees\\sis-product-studio-os\\docs\\ops\\notion-sync\\sync-receipt.json"
+  ],
+  "syncedAt": "2026-12-07T16:30:00Z"
+}

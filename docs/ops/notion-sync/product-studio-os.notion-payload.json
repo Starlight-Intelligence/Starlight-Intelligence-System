@@ -1,0 +1,5359 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogId": "starlight-product-studio-os",
+  "syncedAt": "2026-12-07T16:30:00Z",
+  "studioCount": 8,
+  "productCount": 34,
+  "database": {
+    "title": "Product Studio OS — Master Product & Offer Registry",
+    "idProperty": "Product ID",
+    "properties": {
+      "Name": {
+        "type": "title"
+      },
+      "Product ID": {
+        "type": "rich_text"
+      },
+      "Studio": {
+        "type": "select",
+        "options": [
+          {
+            "name": "Digital Products Studio",
+            "color": "blue"
+          },
+          {
+            "name": "Mini-Courses and Courses Studio",
+            "color": "purple"
+          },
+          {
+            "name": "Publishing House Studio",
+            "color": "orange"
+          },
+          {
+            "name": "Arcanea Records Studio",
+            "color": "pink"
+          },
+          {
+            "name": "Software and Agent Platforms Studio",
+            "color": "green"
+          },
+          {
+            "name": "World and Experience Studio",
+            "color": "yellow"
+          },
+          {
+            "name": "Visual and Media Lab Studio",
+            "color": "red"
+          },
+          {
+            "name": "Sanctuaries and Human-State Studio",
+            "color": "gray"
+          }
+        ]
+      },
+      "Brand": {
+        "type": "select"
+      },
+      "Priority": {
+        "type": "select",
+        "options": [
+          {
+            "name": "P0",
+            "color": "red"
+          },
+          {
+            "name": "P1",
+            "color": "orange"
+          },
+          {
+            "name": "P2",
+            "color": "blue"
+          },
+          {
+            "name": "P3",
+            "color": "gray"
+          }
+        ]
+      },
+      "Stage": {
+        "type": "select",
+        "options": [
+          {
+            "name": "concept",
+            "color": "gray"
+          },
+          {
+            "name": "building",
+            "color": "blue"
+          },
+          {
+            "name": "packaging",
+            "color": "yellow"
+          },
+          {
+            "name": "gated",
+            "color": "orange"
+          },
+          {
+            "name": "live",
+            "color": "green"
+          }
+        ]
+      },
+      "Target Users": {
+        "type": "rich_text"
+      },
+      "Production URL": {
+        "type": "url"
+      },
+      "Waitlist URL": {
+        "type": "url"
+      },
+      "Output Formats": {
+        "type": "multi_select",
+        "options": [
+          {
+            "name": "website"
+          },
+          {
+            "name": "pdf"
+          },
+          {
+            "name": "epub"
+          },
+          {
+            "name": "zip"
+          },
+          {
+            "name": "audio"
+          },
+          {
+            "name": "video"
+          },
+          {
+            "name": "notion_template"
+          },
+          {
+            "name": "mcp_server"
+          },
+          {
+            "name": "desktop_app"
+          },
+          {
+            "name": "skill_pack"
+          }
+        ]
+      },
+      "Success Criteria": {
+        "type": "rich_text"
+      },
+      "Offer & Shop Rails": {
+        "type": "rich_text"
+      },
+      "Price Hypothesis": {
+        "type": "number",
+        "number": {
+          "format": "euro"
+        }
+      },
+      "Executive Owner": {
+        "type": "select"
+      },
+      "Studio Lead Agent": {
+        "type": "select"
+      },
+      "Engineering & QA Layer": {
+        "type": "rich_text"
+      },
+      "Gate Status": {
+        "type": "select",
+        "options": [
+          {
+            "name": "NOT_RUN",
+            "color": "gray"
+          },
+          {
+            "name": "ITERATE",
+            "color": "yellow"
+          },
+          {
+            "name": "PASS",
+            "color": "green"
+          },
+          {
+            "name": "BLOCKED",
+            "color": "red"
+          }
+        ]
+      },
+      "Last Synced": {
+        "type": "date"
+      }
+    },
+    "rows": [
+      {
+        "productId": "product_creator_launch_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Creator Launch OS"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_creator_launch_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Digital Products Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_gencreator"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Independent AI-enabled creators launching multi-format digital product catalogs"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://gencreator.ai/waitlist?product=product_creator_launch_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "zip"
+              },
+              {
+                "name": "notion_template"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Fresh clone builds cleanly and deploys to Vercel preview without owner environment variables | Waitlist form records email, priceBand, role, and reason into verifiable storage | Release manifest and Polar/Whop adapters fail closed when credentials are absent"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad, whop_staged | whop: Creator Launch OS Pro Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 49
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "template-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_agentic_income_website_starter",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Agentic Income Website Starter"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_agentic_income_website_starter"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Digital Products Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_agentic_income"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Solo operators building disclosed agentic workflow and digital-offer websites"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://agenticincome.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://agenticincome.ai/waitlist?product=product_agentic_income_website_starter"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "zip"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Zero unverified earnings claims or deceptive urgency patterns | Clean Vercel build and fail-closed checkout behavior verified in automated tests | Archive manifest matches v3 deliverable digests (never legacy v2 archive)"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad, whop_staged | whop: Agentic Income Builder Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 67
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "template-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_gencreator_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "GenCreator OS"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_gencreator_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Digital Products Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_gencreator"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Emerging and independent AI-enabled creators shipping across text, visuals, and software"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://gencreator.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://gencreator.ai/waitlist?product=product_gencreator_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "skill_pack"
+              },
+              {
+                "name": "notion_template"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Visitor runs BYOK activation flow without server-side hosted inference spend | Accepted export and repeat-use telemetry verified prior to recurring billing | Clean separation between public app and community membership surface"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, whop_staged | whop: GenCreator OS Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 149
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "template-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_vibe_os_signature_pack",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Vibe OS Signature Pack"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_vibe_os_signature_pack"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Digital Products Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_vibe_clubs"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Creators and community builders wanting structured creative rituals, journals, and music packs"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://vibeclubs.ai/waitlist?product=product_vibe_os_signature_pack"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "notion_template"
+              },
+              {
+                "name": "audio"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Every included audio file carries verified generation-time Suno Pro or DAW rights provenance | Notion duplicate and audio download tested from clean customer account | Zero medical or clinical claims across ritual card copy"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_notion_marketplace, channel_bandcamp, channel_gumroad, whop_staged | whop: Vibe OS Signature Member Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 39
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "template-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_property_intelligence_starter",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Property Intelligence Starter"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_property_intelligence_starter"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Digital Products Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P2"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Real-estate operators and asset analysts needing clean property underwriting templates"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_property_intelligence_starter"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "notion_template"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Explicit note preserved: registry/products.yaml carries brand_id: null pending brand ratification | Zero unverified financial return claims or regulated investment advice | Clean deploy and schema validation pass on fresh checkout"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad | whop: Property Intelligence Starter Kit (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 79
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cfo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "template-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_sanctum",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Sanctum"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_sanctum"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Digital Products Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P2"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Athletes and high-output builders tracking training, recovery, and readiness in portable tools"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_sanctum"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "notion_template"
+              },
+              {
+                "name": "zip"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Canonical runtime repository placement resolved and secret/rights scan clean | Independent copy, export, and refund verification passes for Notion and Google editions | Zero clinical, diagnostic, or treatment claims (observation separated from interpretation)"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_notion_marketplace | whop: Sanctum Performance Toolkit (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 49
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-coo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "template-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_frankx_public",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "frankx.ai"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_frankx_public"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Digital Products Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_frankx"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "live"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "AI architects, technical builders, and creators discovering FrankX essays, blueprints, and kits"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://frankx.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://frankx.ai/waitlist"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Every link resolves cleanly without 404s or private-repo URL leaks | Demand capture routes emit standard email, priceBand, role, and reason fields | Zero unverified metric counts (aligned with metrics/METRICS_TRUTH.md)"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "free_oss | channels: channel_owned_store | whop: FrankX Builder Inner Circle (Routes to Paid Kits) (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 0
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "template-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_ai_architect_academy",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "AI Architect Academy"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_ai_architect_academy"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Mini-Courses and Courses Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_ai_architect_academy"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Technical leaders and senior engineers designing production multi-agent architectures"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://aiarchitectacademy.com/waitlist?product=product_ai_architect_academy"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "video"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "KvK trade name status reconciled (TRUTH.md notes AI Architect Academy reported blocked as trade name; invoice under Starlight Intelligence) | Third-party registrar control verified per registry/business_plans.yaml | Assessed capstone rubric and failure drill work asynchronously without 1:1 grading dependency"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, whop_staged | whop: AI Architect Academy Pro Cohort Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 199
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-ai-engineer, starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_ai_music_academy",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "AI Music Academy"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_ai_music_academy"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Mini-Courses and Courses Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_frankx"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Creators, composers, and producers building original Suno and hybrid-DAW music catalogs"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://frankx.ai/waitlist?product=product_ai_music_academy"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "video"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Rights and anti-imitation disclosures enforced in every lesson | Student completes 3-track mastering and metadata export checklist independently"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, whop_staged | whop: AI Music Academy Studio Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 79
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_learner_teacher_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Learner and Teacher OS"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_learner_teacher_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Mini-Courses and Courses Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Educators, workshop facilitators, and self-directed learners building AI-assisted curricula"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_learner_teacher_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "pdf"
+              },
+              {
+                "name": "notion_template"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Canonical repository placement confirmed in starlight-intelligence-academy | Accessible typography and clean Notion duplicate verified by independent checker"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_notion_marketplace, channel_canva_creators, channel_kdp | whop: Learner & Teacher OS Pack (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 39
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-coo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_ai_momentum_challenge",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "AI Momentum Challenge"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_ai_momentum_challenge"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Mini-Courses and Courses Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_frankx"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P2"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "concept"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Busy builders stuck in tutorial hell who need a structured 7-day shipping cadence"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://frankx.ai/waitlist?product=product_ai_momentum_challenge"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "pdf"
+              },
+              {
+                "name": "video"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "All 7 days run 100% asynchronously via email/Whop automation | Zero unverified income or speed promises"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, whop_staged | whop: 7-Day AI Momentum Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 27
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_velora",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Velora"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_velora"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Mini-Courses and Courses Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P2"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Fitness coaches and wellness creators packaging digital programs and creator workflows"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://gencreator.ai/waitlist?product=product_velora"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "notion_template"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "No live SaaS claims (TRUTH.md §3 notes legacy agentic-gym-os has no live deployment) | Validation gated on verified creator repeat use and stated willingness to pay"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store | whop: Velora Creator Studio Pack (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 49
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-coo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_author_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "AuthorOS and Publishing House"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_author_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Publishing House Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Authors, technical writers, and solo publishers turning markdown manuscripts into retail-ready books"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_author_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "epub"
+              },
+              {
+                "name": "pdf"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "EPUB passes structural verification and epubcheck/accessibility preflight | Zero stub files counted as chapters (enforces TRUTH.md §3 inventory discipline)"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_gumroad, channel_kdp, channel_apple_books, whop_staged | whop: AuthorOS Publisher Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 99
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_agentic_architecture_field_guide",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Agentic Architecture Field Guide"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_agentic_architecture_field_guide"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Publishing House Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Software architects, AI engineers, and technical founders designing multi-agent production systems"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_agentic_architecture_field_guide"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "pdf"
+              },
+              {
+                "name": "epub"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "At least one external architecture result verified alongside clean PDF/EPUB builds | All architectural diagrams pass contrast and mobile legibility inspection"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad, whop_staged | whop: Agentic Architecture Pro Pack (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 79
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_library_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "library-os"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_library_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Publishing House Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Researchers, authors, and knowledge builders indexing multi-book corpora with progressive disclosure"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_library_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "zip"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Progressive-disclosure retrieval verified without competing against SIS memory authority | Clean CLI install and fixture tests pass on fresh checkout"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "free_oss | channels: channel_owned_store | whop: Library OS Pro Indexer Pack (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 49
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-ai-engineer, starlight-principal-engineer] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "frankx-golden-age-book",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "FrankX Verified Book Anthology (4 Full EPUBs)"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "frankx-golden-age-book"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Publishing House Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_frankx"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Builders, creators, and readers seeking long-form original books on creative mastery and systems"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://frankx.ai/waitlist?product=frankx-golden-age-book"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "epub"
+              },
+              {
+                "name": "pdf"
+              },
+              {
+                "name": "audio"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Covers generated and reviewed via design system + full Java epubcheck pass completed | Word counts match TRUTH.md §3 recursive inventory measurements exactly"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_kdp, channel_apple_books, channel_gumroad, whop_staged | whop: FrankX 4-Book Anthology + Audio Companion (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 49
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "publishing-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_music_producer_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Music Producer OS"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_music_producer_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Arcanea Records Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "AI-assisted music producers and sound designers managing stems, prompts, metadata, and releases"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_music_producer_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "zip"
+              },
+              {
+                "name": "audio"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Clear separation between producer capability (this product), consumer Vibe OS, and Arcanea Records label | Every exported release packet requires composition/master ownership and voice consent fields"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_beatstars, whop_staged | whop: Music Producer OS Studio Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 69
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "media-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_vibe_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Vibe OS"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_vibe_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Arcanea Records Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_vibe_clubs"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Creators, remote builders, and club hosts using curated music and session rituals for creative flow"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://vibeclubs.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://vibeclubs.ai/waitlist?product=product_vibe_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "audio"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Distinct consumer/community identity preserved (separate from Music Producer OS and label) | Audio consent controls and reduced-motion visualizers verified on mobile and desktop"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_bandcamp, whop_staged | whop: VibeClubs Member Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 29
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "media-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "arcanea-records-releases",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Arcanea Records Catalog & Direct-to-Fan Releases"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "arcanea-records-releases"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Arcanea Records Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_arcanea"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Listeners, game/video creators, and Arcanea fans buying direct-to-fan albums, stems, and sound licenses"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://arcanea.ai/waitlist?product=arcanea-records-releases"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "audio"
+              },
+              {
+                "name": "video"
+              },
+              {
+                "name": "zip"
+              },
+              {
+                "name": "website"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Pre-upgrade vs Suno Pro generation-time rights verified for every track in release pack | Audible human review, split clearance, and Guardian canon gate completed before Guardian recordings"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_bandcamp, channel_spotify_distributor, channel_beatstars, channel_gumroad, whop_staged | whop: Arcanea Records Collector & Creator Vault (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 29
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "media-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_starlight_intelligence",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Starlight Intelligence System"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_starlight_intelligence"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "AI engineers, multi-harness operators, and teams needing persistent semantic memory and agent governance"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://starlightintelligence.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_starlight_intelligence"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "mcp_server"
+              },
+              {
+                "name": "skill_pack"
+              },
+              {
+                "name": "website"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "All SIS conformance tests (harness-check, validate-agents, build-specialist-catalog, v78/v80/v87/v91) pass 100% | Free open-source Kernel rung clearly separated from paid Multi-Agent Ops playbooks and isolated Cloudflare tenants"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "free_oss | channels: channel_owned_store, channel_vercel_marketplace, whop_staged | whop: Multi-Agent Ops & SIS Operator Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 199
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_acos",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "ACOS (Agentic Creator Operating System)"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_acos"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_frankx"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Developers and creators running multi-agent coding and content workflows in Claude Code and Codex"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://frankx.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://frankx.ai/waitlist?product=product_acos"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "skill_pack"
+              },
+              {
+                "name": "mcp_server"
+              },
+              {
+                "name": "website"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Clean install in fresh Claude Code / Codex profile with zero leaked secrets | Hook safety invariants verified (secret-guard, fail-closed money gates)"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "free_oss | channels: channel_owned_store, whop_staged | whop: ACOS Pro Operator Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 149
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_starlight_atlas",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Starlight Atlas"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_starlight_atlas"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Researchers, engineers, and curious builders exploring evidence-linked public knowledge graphs"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://starlightintelligence.ai/atlas"
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_starlight_atlas"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "No new repository, scheduler, or competing memory authority created (per registry/products.yaml) | Public drafts retain explicit review state without asserting false consensus"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "free_oss | channels: channel_owned_store | whop: Starlight Atlas Research Companion (Free Tier) (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 0
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-caio"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_second_brain_os",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Second Brain OS"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_second_brain_os"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Knowledge workers and solo builders wanting local-first Obsidian/markdown capture with AI synthesis"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=product_second_brain_os"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "zip"
+              },
+              {
+                "name": "notion_template"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Preserves registry note: continuity stays in SIS + Empire Registry (never rebuilt as a second SIS) | Explicit note preserved: registry/products.yaml has brand_id: null pending ratification | 100% local user data ownership with clean export verified"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_notion_marketplace, whop_staged | whop: Second Brain OS Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 49
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_starlight_you",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "starlight.you"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_starlight_you"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Individual operators wanting a personal, consent-bounded operator twin with portable permissions"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlight.you/waitlist?product=product_starlight_you"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "mcp_server"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Strict tenant/user isolation and zero centralized private source ingestion | Full JSON export and account deletion self-service verified"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store | whop: starlight.you Personal Operator Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 29
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_ocean_intelligence",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Ocean Intelligence"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_ocean_intelligence"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_ocean_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P3"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "gated"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Marine operators, ocean researchers, and conservation institutions evaluating traceable telemetry pilots"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://oceanintelligence.app/waitlist?product=product_ocean_intelligence"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "pdf"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Remains BLOCKED / frozen_cluster until naming_source_and_ip_review gate completes | Zero commercial checkout or unverified environmental claims"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store | whop: Ocean Intelligence Incubation Waitlist (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": null
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "BLOCKED"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_cecilia",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Cecilia"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_cecilia"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_cecilia"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P2"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "gated"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Visitors and clients explicitly served by Ana Cecilia Cancino (third-party hosted, not an estate brand)"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://cecilia.chat"
+          },
+          "Waitlist URL": {
+            "url": "https://cecilia.chat/waitlist?product=product_cecilia"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Maintains strict third-party boundary (third_party_hosted_by_frank_not_estate_brand per brands.yaml) | Consent, data retention, and human-handoff policy approved by Ana before any paid tier"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "staged_offer | channels: channel_owned_store | whop: N/A — Third-Party Hosted Boundary (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": null
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-coo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "starlight-hud",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Starlight Command HUD (Desktop App)"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "starlight-hud"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Software and Agent Platforms Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Power users and Starlight operators managing local Second Brain memory, swarms, and Product Studio OS from desktop"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.ai/waitlist?product=starlight-hud"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "desktop_app"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "cargo check, cargo test, and pnpm build pass cleanly in CI and local release builds | Offline catalog fallback works when Cloudflare Worker Hub is unreachable"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, whop_staged | whop: Starlight Command HUD Pro Desktop Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 49
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "software-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_arcanea",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Arcanea"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_arcanea"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "World and Experience Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_arcanea"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Creators, worldbuilders, readers, and developers creating inside a canon-coherent mythic universe"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://arcanea.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://arcanea.ai/waitlist?product=product_arcanea"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "epub"
+              },
+              {
+                "name": "audio"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "100% alignment with .arcanea/lore/CANON_LOCKED.md (Malachar, Nero/Lumina, Five Elements, Ten Gates) | One complete create -> save -> export journey proven under BYOK"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, whop_staged | whop: Arcanea Creator Guild Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 29
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "world-experience-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_arcanea_world_seed",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Arcanea World Seed"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_arcanea_world_seed"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "World and Experience Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_arcanea"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "packaging"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Worldbuilders, indie game creators, and collectors wanting a complete multimedia starter universe"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://arcanea.ai/waitlist?product=product_arcanea_world_seed"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "epub"
+              },
+              {
+                "name": "audio"
+              },
+              {
+                "name": "zip"
+              },
+              {
+                "name": "website"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Original canon rights and complete multimedia export verified | All art assets traced to curated 428-image inventory with alt-text and license scope"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_kdp, channel_apple_books, channel_bandcamp, channel_itch, whop_staged | whop: Arcanea World Seed Multimedia Vault (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 29
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cmo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "world-experience-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_cinematic_experience_starter",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Cinematic Experience Starter"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_cinematic_experience_starter"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "World and Experience Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_arcanea"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Frontend engineers and creative studios building high-craft interactive storytelling websites"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://arcanea.dev/waitlist?product=product_cinematic_experience_starter"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Mobile 390x844 layout, keyboard navigation, and prefers-reduced-motion verified in headless browser QA | Audio consent off by default with explicit user toggle"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_framer_marketplace, channel_webflow_marketplace, channel_itch | whop: Cinematic Experience Pro Starter (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 99
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-cto"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "world-experience-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_anime_legends",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Anime Legends"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_anime_legends"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "World and Experience Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_anime_legends"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P2"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "gated"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Anime creators, fans, and storytellers engaging with original character IP inside Studio/Atlas/Forge"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": "https://animelegends.ai"
+          },
+          "Waitlist URL": {
+            "url": "https://animelegends.ai/waitlist?product=product_anime_legends"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "skill_pack"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Original IP only — zero third-party copyrighted anime characters or styles | Remains BLOCKED (expansion_lane_rights_gated) until character & canon ownership review passes"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store | whop: Anime Legends Founding Waitlist (Gated) (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": null
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "world-experience-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "BLOCKED"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_unique_collector_artifact",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Unique Collector Artifact"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_unique_collector_artifact"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "World and Experience Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_arcanea"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P3"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "gated"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Patrons and collectors of verified 1-of-1 Arcanea digital artifacts with explicit off-chain durability"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://arcanea.ai/waitlist?product=product_unique_collector_artifact"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Not an investment product; zero yield, price-appreciation, or token-launch claims | Remains BLOCKED (rights_and_legal_hold) until explicit human authorization and jurisdiction review"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "staged_offer | channels: channel_nft_optional | whop: HOLD — Not Available for Checkout (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": null
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "world-experience-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "BLOCKED"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "product_infogenius",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "InfoGenius (with Brand Style Packs & Remotion Video Kits)"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "product_infogenius"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Visual and Media Lab Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_gencreator"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P0"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "building"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Technical educators, creators, and brand teams generating research-grounded visual explainers and Remotion clips"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://gencreator.ai/waitlist?product=product_infogenius"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "website"
+              },
+              {
+                "name": "mcp_server"
+              },
+              {
+                "name": "video"
+              },
+              {
+                "name": "zip"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "One engine with 4 brand style packs (never split into 4 separate products per registry/products.yaml) | Managed credit wallets stay out until auth, atomic fail-closed debits, and product gate PASS exist | frankx.ai hosts showcase link only without duplicating generation route"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_canva_creators, channel_creative_market, whop_staged | whop: InfoGenius BYOK + Style Packs Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 59
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-caio"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "media-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-ai-engineer, starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      },
+      {
+        "productId": "starlight-sanctuaries-audio-and-guides",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Starlight Sanctuaries Audio and Somatic Guides"
+                }
+              }
+            ]
+          },
+          "Product ID": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "starlight-sanctuaries-audio-and-guides"
+                }
+              }
+            ]
+          },
+          "Studio": {
+            "select": {
+              "name": "Sanctuaries and Human-State Studio"
+            }
+          },
+          "Brand": {
+            "select": {
+              "name": "brand_starlight_intelligence"
+            }
+          },
+          "Priority": {
+            "select": {
+              "name": "P1"
+            }
+          },
+          "Stage": {
+            "select": {
+              "name": "concept"
+            }
+          },
+          "Target Users": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Engineers, AI operators, and builders seeking breathwork and nervous-system training for people who work with machines"
+                }
+              }
+            ]
+          },
+          "Production URL": {
+            "url": null
+          },
+          "Waitlist URL": {
+            "url": "https://starlightintelligence.org/waitlist?product=starlight-sanctuaries-audio-and-guides"
+          },
+          "Output Formats": {
+            "multi_select": [
+              {
+                "name": "audio"
+              },
+              {
+                "name": "pdf"
+              },
+              {
+                "name": "website"
+              }
+            ]
+          },
+          "Success Criteria": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Includes exact literal descriptor 'breathwork and nervous-system training for people who work with machines' on every surface | Zero venue-booking claims, zero residency pricing, and zero uncited physiological claims | Property domain placement awaiting Frank ratification per TRUTH.md §6.7 (starlightintelligence.org vs .ai)"
+                }
+              }
+            ]
+          },
+          "Offer & Shop Rails": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_bandcamp, whop_staged | whop: Starlight Sanctuaries Digital Reset Pass (fail_closed_staged)"
+                }
+              }
+            ]
+          },
+          "Price Hypothesis": {
+            "number": 39
+          },
+          "Executive Owner": {
+            "select": {
+              "name": "starlight-ceo"
+            }
+          },
+          "Studio Lead Agent": {
+            "select": {
+              "name": "media-studio"
+            }
+          },
+          "Engineering & QA Layer": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Eng: [starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                }
+              }
+            ]
+          },
+          "Gate Status": {
+            "select": {
+              "name": "NOT_RUN"
+            }
+          },
+          "Last Synced": {
+            "date": {
+              "start": "2026-12-07"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "page": {
+    "title": "Starlight Product Studio OS — Executive & Delivery Command",
+    "sections": [
+      {
+        "id": "executive-overview",
+        "heading": "Executive Overview",
+        "required": true,
+        "description": "Legal entity truth (eenmanszaak Starlight Intelligence), Doctrine 0 fail-closed commerce posture, and aggregate studio/product counts."
+      },
+      {
+        "id": "studios-matrix",
+        "heading": "8 Studios Matrix",
+        "required": true,
+        "description": "4 Core + 4 Recommended studios with canonical registry mappings, output formats, lead agents, and Drive folder destinations."
+      },
+      {
+        "id": "products-in-development",
+        "heading": "All 34 Products in Development",
+        "required": true,
+        "description": "Full product inventory with studio, priority, stage, target users, production/waitlist URLs, formats, and gate posture."
+      },
+      {
+        "id": "priorities-and-stages",
+        "heading": "Priorities & Stages Breakdown",
+        "required": true,
+        "description": "Distribution across P0-P3 priorities and concept/building/packaging/gated/live stages."
+      },
+      {
+        "id": "agent-ownership-matrix",
+        "heading": "Agent & System Layer Ownership Matrix",
+        "required": true,
+        "description": "Executive, Studio, Engineering, QA/Critic, and Commerce agent layer assignments across all studios."
+      },
+      {
+        "id": "funnel-whop-uplevel-summary",
+        "heading": "Funnel & Whop Uplevel Summary",
+        "required": true,
+        "description": "Entry gift -> waitlist price discovery -> DIY kit -> All-Access -> Whop staged pass ladder (fail-closed until Gate G5)."
+      }
+    ],
+    "blocks": [
+      {
+        "object": "block",
+        "type": "heading_2",
+        "heading_2": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Executive Overview"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Catalog starlight-product-studio-os (schema 1.0.0, synced 2026-12-07T16:30:00Z). Legal entity: Starlight Intelligence (eenmanszaak, no BV). Studios: 8. Products: 34. Commerce posture: fail-closed until Gate G5."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "heading_2",
+        "heading_2": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "8 Studios Matrix"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Digital Products Studio [core] (digital-products) — 7 products | formats: website, zip, notion_template, skill_pack, pdf | Drive: 01_Digital_Products_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Mini-Courses and Courses Studio [core] (mini-courses-and-courses) — 5 products | formats: website, video, pdf, notion_template | Drive: 02_Mini_Courses_and_Courses_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Publishing House Studio [core] (publishing-house) — 4 products | formats: epub, pdf, website, audio | Drive: 03_Publishing_House_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Arcanea Records Studio [core] (arcanea-records) — 3 products | formats: audio, video, website, zip | Drive: 04_Arcanea_Records_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Software and Agent Platforms Studio [recommended] (software-and-agent-platforms) — 8 products | formats: mcp_server, desktop_app, website, zip | Drive: 05_Software_and_Agent_Platforms_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "World and Experience Studio [recommended] (world-and-experience-studio) — 5 products | formats: website, epub, audio, video | Drive: 06_World_and_Experience_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Visual and Media Lab Studio [recommended] (visual-and-media-lab) — 1 products | formats: website, video, zip, pdf | Drive: 07_Visual_and_Media_Lab_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Sanctuaries and Human-State Studio [recommended] (sanctuaries-and-human-state) — 1 products | formats: audio, pdf, website | Drive: 08_Sanctuaries_and_Human_State_Studio"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "heading_2",
+        "heading_2": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "All 34 Products in Development"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_creator_launch_os | Creator Launch OS | digital-products | P0 | packaging | formats: website, zip, notion_template, pdf | url: https://gencreator.ai/waitlist?product=product_creator_launch_os"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_agentic_income_website_starter | Agentic Income Website Starter | digital-products | P0 | packaging | formats: website, zip, pdf | url: https://agenticincome.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_gencreator_os | GenCreator OS | digital-products | P0 | building | formats: website, skill_pack, notion_template | url: https://gencreator.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_vibe_os_signature_pack | Vibe OS Signature Pack | digital-products | P1 | packaging | formats: notion_template, audio, pdf | url: https://vibeclubs.ai/waitlist?product=product_vibe_os_signature_pack"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_property_intelligence_starter | Property Intelligence Starter | digital-products | P2 | packaging | formats: website, notion_template, zip | url: https://starlightintelligence.ai/waitlist?product=product_property_intelligence_starter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_sanctum | Sanctum | digital-products | P2 | packaging | formats: notion_template, zip, pdf | url: https://starlightintelligence.ai/waitlist?product=product_sanctum"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_frankx_public | frankx.ai | digital-products | P0 | live | formats: website, pdf | url: https://frankx.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_ai_architect_academy | AI Architect Academy | mini-courses-and-courses | P1 | building | formats: website, video, pdf | url: https://aiarchitectacademy.com/waitlist?product=product_ai_architect_academy"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_ai_music_academy | AI Music Academy | mini-courses-and-courses | P1 | building | formats: website, video, pdf | url: https://frankx.ai/waitlist?product=product_ai_music_academy"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_learner_teacher_os | Learner and Teacher OS | mini-courses-and-courses | P1 | packaging | formats: pdf, notion_template, zip | url: https://starlightintelligence.ai/waitlist?product=product_learner_teacher_os"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_ai_momentum_challenge | AI Momentum Challenge | mini-courses-and-courses | P2 | concept | formats: website, pdf, video | url: https://frankx.ai/waitlist?product=product_ai_momentum_challenge"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_velora | Velora | mini-courses-and-courses | P2 | building | formats: notion_template, pdf | url: https://gencreator.ai/waitlist?product=product_velora"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_author_os | AuthorOS and Publishing House | publishing-house | P0 | building | formats: epub, pdf, zip | url: https://starlightintelligence.ai/waitlist?product=product_author_os"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_agentic_architecture_field_guide | Agentic Architecture Field Guide | publishing-house | P0 | packaging | formats: website, pdf, epub, zip | url: https://starlightintelligence.ai/waitlist?product=product_agentic_architecture_field_guide"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_library_os | library-os | publishing-house | P1 | building | formats: zip, pdf | url: https://starlightintelligence.ai/waitlist?product=product_library_os"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "frankx-golden-age-book | FrankX Verified Book Anthology (4 Full EPUBs) | publishing-house | P0 | packaging | formats: epub, pdf, audio | url: https://frankx.ai/waitlist?product=frankx-golden-age-book"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_music_producer_os | Music Producer OS | arcanea-records | P1 | building | formats: website, zip, audio | url: https://starlightintelligence.ai/waitlist?product=product_music_producer_os"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_vibe_os | Vibe OS | arcanea-records | P1 | building | formats: website, audio, pdf | url: https://vibeclubs.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "arcanea-records-releases | Arcanea Records Catalog & Direct-to-Fan Releases | arcanea-records | P0 | packaging | formats: audio, video, zip, website | url: https://arcanea.ai/waitlist?product=arcanea-records-releases"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_starlight_intelligence | Starlight Intelligence System | software-and-agent-platforms | P0 | building | formats: mcp_server, skill_pack, website | url: https://starlightintelligence.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_acos | ACOS (Agentic Creator Operating System) | software-and-agent-platforms | P0 | building | formats: skill_pack, mcp_server, website | url: https://frankx.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_starlight_atlas | Starlight Atlas | software-and-agent-platforms | P1 | building | formats: website, zip | url: https://starlightintelligence.ai/atlas"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_second_brain_os | Second Brain OS | software-and-agent-platforms | P1 | building | formats: zip, notion_template, pdf | url: https://starlightintelligence.ai/waitlist?product=product_second_brain_os"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_starlight_you | starlight.you | software-and-agent-platforms | P1 | building | formats: website, mcp_server | url: https://starlight.you/waitlist?product=product_starlight_you"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_ocean_intelligence | Ocean Intelligence | software-and-agent-platforms | P3 | gated | formats: website, pdf | url: https://oceanintelligence.app/waitlist?product=product_ocean_intelligence"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_cecilia | Cecilia | software-and-agent-platforms | P2 | gated | formats: website | url: https://cecilia.chat"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "starlight-hud | Starlight Command HUD (Desktop App) | software-and-agent-platforms | P0 | building | formats: desktop_app, zip | url: https://starlightintelligence.ai/waitlist?product=starlight-hud"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_arcanea | Arcanea | world-and-experience-studio | P0 | building | formats: website, epub, audio | url: https://arcanea.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_arcanea_world_seed | Arcanea World Seed | world-and-experience-studio | P0 | packaging | formats: epub, audio, zip, website | url: https://arcanea.ai/waitlist?product=product_arcanea_world_seed"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_cinematic_experience_starter | Cinematic Experience Starter | world-and-experience-studio | P1 | building | formats: website, zip | url: https://arcanea.dev/waitlist?product=product_cinematic_experience_starter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_anime_legends | Anime Legends | world-and-experience-studio | P2 | gated | formats: website, skill_pack | url: https://animelegends.ai"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_unique_collector_artifact | Unique Collector Artifact | world-and-experience-studio | P3 | gated | formats: zip | url: https://arcanea.ai/waitlist?product=product_unique_collector_artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "product_infogenius | InfoGenius (with Brand Style Packs & Remotion Video Kits) | visual-and-media-lab | P0 | building | formats: website, mcp_server, video, zip | url: https://gencreator.ai/waitlist?product=product_infogenius"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "starlight-sanctuaries-audio-and-guides | Starlight Sanctuaries Audio and Somatic Guides | sanctuaries-and-human-state | P1 | concept | formats: audio, pdf, website | url: https://starlightintelligence.org/waitlist?product=starlight-sanctuaries-audio-and-guides"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "heading_2",
+        "heading_2": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Priorities & Stages"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Priorities: P0=14, P1=12, P2=6, P3=2. Stages: packaging=10, building=17, live=1, concept=2, gated=4."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "heading_2",
+        "heading_2": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Agent & System Layer Ownership Matrix"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "digital-products: exec=starlight-ceo, studio=template-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "mini-courses-and-courses: exec=starlight-coo, studio=publishing-studio, eng=starlight-ai-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "publishing-house: exec=starlight-cmo, studio=publishing-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "arcanea-records: exec=starlight-cmo, studio=media-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "software-and-agent-platforms: exec=starlight-cto, studio=software-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "world-and-experience-studio: exec=starlight-caio, studio=world-experience-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "visual-and-media-lab: exec=starlight-caio, studio=media-studio, eng=starlight-ai-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "sanctuaries-and-human-state: exec=starlight-ceo, studio=media-studio, eng=starlight-ai-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "heading_2",
+        "heading_2": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Funnel & Whop Uplevel Summary"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "object": "block",
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "Ladder: Free Entry Gift -> Waitlist (email, priceBand, role, reason) -> DIY Kit (EUR 27-199 hypothesis) -> All-Access (EUR 349 hypothesis) -> Isolated Tenant. Whop staged passes configured for 21/34 products (fail-closed until G5)."
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

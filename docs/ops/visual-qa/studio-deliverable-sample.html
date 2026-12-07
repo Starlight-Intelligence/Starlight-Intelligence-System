@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Launch OS — Digital Products Studio Deliverable</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #080c14;
+      --surface: #0f1624;
+      --border: #22304a;
+      --text: #eef3fb;
+      --muted: #a8b8d0;
+      --accent: #38bdf8;
+      --accent-ink: #04131f;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 32px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav a:hover, nav a:focus-visible {
+      color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      margin: 0 0 14px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 32px 0 12px;
+    }
+    .sub-h1 {
+      font-size: 1.35rem;
+      margin: 32px 0 12px;
+    }
+    p {
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    input, select, button {
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b101b;
+      color: var(--text);
+    }
+    button {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      align-self: end;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell-outer">
+    <main class="shell">
+      <header>
+        <div class="brand">Starlight Intelligence · Digital Products Studio</div>
+        <nav aria-label="Studio navigation">
+          <a href="#formats">Output Formats</a>
+          <a href="#studios">8 Studios</a>
+          <a href="#waitlist">Price-Discovery Waitlist</a>
+        </nav>
+      </header>
+
+      <section aria-labelledby="hero-title">
+        <span class="eyebrow">P0 Flagship Kit · Stage: Packaging · EUR 49 Hypothesis</span>
+        <h1 id="hero-title">Creator Launch OS — Canonical Storefront &amp; Release Kit</h1>
+        <p>Deploy a deterministic Next.js storefront, Notion listing desk, and fail-closed Polar/Whop staging kit in one afternoon.</p>
+      </section>
+
+      <section id="formats">
+        <h2>8 Studios &amp; 34 Staged Deliverables</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="badge">website · Next.js</span>
+            <h3>Open-Core Storefront Template</h3>
+            <p>Deploys to buyer Vercel accounts with zero owner secrets and built-in waitlist price discovery.</p>
+          </article>
+          <article class="card">
+            <span class="badge">zip + notion_template + pdf</span>
+            <h3>Commercial Launch Kit &amp; Desk</h3>
+            <p>Fail-closed Polar/Whop staging adapters, Notion SKU desk, and 7-day async launch playbook.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Sanctuaries Canon Note</span>
+            <h3>Cross-Studio Alignment</h3>
+            <p>Human-state companion wing: breathwork and nervous-system training for people who work with machines (zero venue booking claims).</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="waitlist">
+        <h2>Pre-Launch Waitlist (Gate G5 Price Discovery)</h2>
+        <p>BYOK self-service kit with zero 1:1 support queue and automatic 30-day no-questions refund once checkout opens.</p>
+        <form action="https://gencreator.ai/waitlist?product=product_creator_launch_os" method="post">
+          <label>Email
+            <input type="email" name="email" placeholder="builder@domain.com" required />
+          </label>
+          <label>Price Band (EUR)
+            <select name="priceBand">
+              <option value="29-49">EUR 29 - 49</option>
+              <option value="49-79">EUR 49 - 79</option>
+              <option value="149-all-access">EUR 149+ All-Access</option>
+            </select>
+          </label>
+          <label>Role
+            <input type="text" name="role" placeholder="AI Architect / Indie Creator" />
+          </label>
+          <label>Reason
+            <input type="text" name="reason" placeholder="Ship canonical storefront in 1 afternoon" />
+          </label>
+          <button type="submit">Join Waitlist</button>
+        </form>
+      </section>
+
+      <footer>
+        <p>Operated by Starlight Intelligence (eenmanszaak, KvK trade names: Starlight Intelligence, Arcanea, FrankX, GenCreator, Arcanea Records, VibeClubs). Fail-closed until Gate G5.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

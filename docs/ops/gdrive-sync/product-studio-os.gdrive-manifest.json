@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogId": "starlight-product-studio-os",
+  "syncedAt": "2026-12-07T16:30:00Z",
+  "remoteRoot": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)",
+  "manifestRemoteDir": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest",
+  "safetyPolicy": {
+    "additiveOnly": true,
+    "neverDeleteExistingDriveFiles": true,
+    "rcloneFlags": [
+      "--contimeout",
+      "5s",
+      "--timeout",
+      "10s",
+      "--retries",
+      "1"
+    ],
+    "processTimeoutMs": 15000
+  },
+  "studioCount": 8,
+  "productCount": 34,
+  "stagedArtifacts": [
+    {
+      "fileName": "product-studio-os.catalog.json",
+      "remoteTarget": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest/product-studio-os.catalog.json"
+    },
+    {
+      "fileName": "product-studio-os.page.md",
+      "remoteTarget": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest/product-studio-os.page.md"
+    },
+    {
+      "fileName": "product-studio-os.gdrive-manifest.json",
+      "remoteTarget": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest/product-studio-os.gdrive-manifest.json"
+    }
+  ],
+  "studios": [
+    {
+      "studioId": "digital-products",
+      "studioName": "Digital Products Studio",
+      "tier": "core",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-principal-engineer",
+        "executive_owner": "starlight-ceo",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "template-studio"
+      },
+      "defaultOutputFormats": [
+        "website",
+        "zip",
+        "notion_template",
+        "skill_pack",
+        "pdf"
+      ],
+      "productCount": 7,
+      "products": [
+        {
+          "productId": "product_creator_launch_os",
+          "name": "Creator Launch OS",
+          "brandId": "brand_gencreator",
+          "priority": "P0",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio/product_creator_launch_os",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Creator Launch OS Next.js Storefront",
+              "specSummary": "Open-core deployable Next.js storefront template with waitlist price-discovery capture"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Commercial Launch Kit Bundle",
+              "specSummary": "Packaged release manifests, Polar/Whop staging adapters, and preflight scripts"
+            },
+            {
+              "format": "notion_template",
+              "artifactName": "Release & Listing Operations Desk",
+              "specSummary": "Self-serve Notion duplicate tracking SKUs, assets, and launch readiness"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "7-Day Launch Playbook",
+              "specSummary": "Step-by-step operator manual from waitlist signal to G5 release gate"
+            }
+          ],
+          "waitlistUrl": "https://gencreator.ai/waitlist?product=product_creator_launch_os",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_agentic_income_website_starter",
+          "name": "Agentic Income Website Starter",
+          "brandId": "brand_agentic_income",
+          "priority": "P0",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio/product_agentic_income_website_starter",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Agentic Income Next.js Starter",
+              "specSummary": "Compliant storefront and content hub with fail-closed Polar/Whop gate"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Agentic Income Operating Desk v3 Kit",
+              "specSummary": "Verified 7-file workflow bundle with SHA-256 manifest"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Disclosed Offer & Cost Ledger Guide",
+              "specSummary": "Operator field manual for transparent pricing and margin tracking"
+            }
+          ],
+          "waitlistUrl": "https://agenticincome.ai/waitlist?product=product_agentic_income_website_starter",
+          "productionUrl": "https://agenticincome.ai"
+        },
+        {
+          "productId": "product_gencreator_os",
+          "name": "GenCreator OS",
+          "brandId": "brand_gencreator",
+          "priority": "P0",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio/product_gencreator_os",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "GenCreator OS Activation Workspace",
+              "specSummary": "BYOK web workspace guiding creators through the six creator primitives"
+            },
+            {
+              "format": "skill_pack",
+              "artifactName": "GenCreator Six-Primitives Skill Pack",
+              "specSummary": "Installable agent skills for Claude Code, Codex, and Cursor"
+            },
+            {
+              "format": "notion_template",
+              "artifactName": "GenCreator Content & Product OS",
+              "specSummary": "Portable Notion dashboard synced with creator shipping rituals"
+            }
+          ],
+          "waitlistUrl": "https://gencreator.ai/waitlist?product=product_gencreator_os",
+          "productionUrl": "https://gencreator.ai"
+        },
+        {
+          "productId": "product_vibe_os_signature_pack",
+          "name": "Vibe OS Signature Pack",
+          "brandId": "brand_vibe_clubs",
+          "priority": "P1",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio/product_vibe_os_signature_pack",
+          "expectedDeliverables": [
+            {
+              "format": "notion_template",
+              "artifactName": "Vibe OS Ritual & Flow System",
+              "specSummary": "Editable Notion workspace for creative sessions and energy check-ins"
+            },
+            {
+              "format": "audio",
+              "artifactName": "Vibe OS Focus & Ritual Audio Pack",
+              "specSummary": "Rights-cleared original tracks exported with tracklist and license notes"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Signature Ritual Cards & Journal",
+              "specSummary": "Printable and tablet-friendly ritual deck and prompt journal"
+            }
+          ],
+          "waitlistUrl": "https://vibeclubs.ai/waitlist?product=product_vibe_os_signature_pack",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_property_intelligence_starter",
+          "name": "Property Intelligence Starter",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P2",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio/product_property_intelligence_starter",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Property Intelligence Portal Template",
+              "specSummary": "Deployable Next.js property workspace template (brand ratification pending in registry)"
+            },
+            {
+              "format": "notion_template",
+              "artifactName": "Property Operating Workbook",
+              "specSummary": "Editable Notion + CSV diligence and asset-tracking workbook"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Normalized Property Data Schema Pack",
+              "specSummary": "JSON/SQL schemas and example fixtures for BYOK or local analysis"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_property_intelligence_starter",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_sanctum",
+          "name": "Sanctum",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P2",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio/product_sanctum",
+          "expectedDeliverables": [
+            {
+              "format": "notion_template",
+              "artifactName": "Sanctum Notion Edition",
+              "specSummary": "Duplicate-ready athlete performance and readiness workspace"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Sanctum Google & Open Portable Editions",
+              "specSummary": "Google Sheets/Drive/Calendar kit plus portable local schema and MCP/skill spec"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Sanctum Protocol & Recovery Guide",
+              "specSummary": "Self-serve onboarding and privacy-preserving export manual"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_sanctum",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_frankx_public",
+          "name": "frankx.ai",
+          "brandId": "brand_frankx",
+          "priority": "P0",
+          "stage": "live",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio/product_frankx_public",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "frankx.ai Public Hub & Funnel",
+              "specSummary": "Next.js thought leadership, prompt library, and multi-brand product router"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "FrankX AI Architect Starter Blueprint",
+              "specSummary": "Free downloadable entry guide routing to ACOS and GenCreator OS"
+            }
+          ],
+          "waitlistUrl": "https://frankx.ai/waitlist",
+          "productionUrl": "https://frankx.ai"
+        }
+      ]
+    },
+    {
+      "studioId": "mini-courses-and-courses",
+      "studioName": "Mini-Courses and Courses Studio",
+      "tier": "core",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/02_Mini_Courses_and_Courses_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-ai-engineer",
+        "executive_owner": "starlight-coo",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "publishing-studio"
+      },
+      "defaultOutputFormats": [
+        "website",
+        "video",
+        "pdf",
+        "notion_template"
+      ],
+      "productCount": 5,
+      "products": [
+        {
+          "productId": "product_ai_architect_academy",
+          "name": "AI Architect Academy",
+          "brandId": "brand_ai_architect_academy",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/02_Mini_Courses_and_Courses_Studio/product_ai_architect_academy",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "AI Architect Academy Portal",
+              "specSummary": "Curriculum portal, assessment rubrics, and project submission guide"
+            },
+            {
+              "format": "video",
+              "artifactName": "Async Architecture Lab Walkthroughs",
+              "specSummary": "Pre-recorded deep dives covering gates, memory, evals, and Cloudflare deployment"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Architecture Assessment & Failure Drill Workbook",
+              "specSummary": "Downloadable rubric and red-team failure-drill templates"
+            }
+          ],
+          "waitlistUrl": "https://aiarchitectacademy.com/waitlist?product=product_ai_architect_academy",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_ai_music_academy",
+          "name": "AI Music Academy",
+          "brandId": "brand_frankx",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/02_Mini_Courses_and_Courses_Studio/product_ai_music_academy",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "AI Music Academy Curriculum Hub",
+              "specSummary": "Interactive module sequence hosted inside frankx.ai academy surface"
+            },
+            {
+              "format": "video",
+              "artifactName": "Suno & Hybrid-DAW Production Labs",
+              "specSummary": "Recorded walkthroughs of style-voice persistence, stem splitting, and mastering"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Suno Prompt Architecture & Rights Playbook",
+              "specSummary": "Reference guide covering Suno Pro rights, vocal personas, and release checklists"
+            }
+          ],
+          "waitlistUrl": "https://frankx.ai/waitlist?product=product_ai_music_academy",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_learner_teacher_os",
+          "name": "Learner and Teacher OS",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P1",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/02_Mini_Courses_and_Courses_Studio/product_learner_teacher_os",
+          "expectedDeliverables": [
+            {
+              "format": "pdf",
+              "artifactName": "Learner Guide & Teacher Guide",
+              "specSummary": "Paired instructional manuals with worked exercises and grading rubrics"
+            },
+            {
+              "format": "notion_template",
+              "artifactName": "Classroom & Study OS",
+              "specSummary": "Editable Notion workspace for syllabus, assignments, and progress tracking"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Classroom Slides & Workbook Pack",
+              "specSummary": "Canva/PDF-ready lesson decks and printable exercises"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_learner_teacher_os",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_ai_momentum_challenge",
+          "name": "AI Momentum Challenge",
+          "brandId": "brand_frankx",
+          "priority": "P2",
+          "stage": "concept",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/02_Mini_Courses_and_Courses_Studio/product_ai_momentum_challenge",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "7-Day Challenge Portal",
+              "specSummary": "Daily async prompt & deliverable tracker"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "7-Day Momentum Workbook",
+              "specSummary": "Printable daily execution sheets and scorecards"
+            },
+            {
+              "format": "video",
+              "artifactName": "Daily 5-Minute Briefing Clips",
+              "specSummary": "Short pre-recorded kickoffs for each challenge day"
+            }
+          ],
+          "waitlistUrl": "https://frankx.ai/waitlist?product=product_ai_momentum_challenge",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_velora",
+          "name": "Velora",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P2",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/02_Mini_Courses_and_Courses_Studio/product_velora",
+          "expectedDeliverables": [
+            {
+              "format": "notion_template",
+              "artifactName": "Velora Creator Studio Pack",
+              "specSummary": "GenCreator-aligned fitness creator curriculum & client-packet templates"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Coach Workflow Validation Playbook",
+              "specSummary": "Self-serve program packaging guide (no hosted SaaS billing)"
+            }
+          ],
+          "waitlistUrl": "https://gencreator.ai/waitlist?product=product_velora",
+          "productionUrl": null
+        }
+      ]
+    },
+    {
+      "studioId": "publishing-house",
+      "studioName": "Publishing House Studio",
+      "tier": "core",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/03_Publishing_House_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-principal-engineer",
+        "executive_owner": "starlight-cmo",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "publishing-studio"
+      },
+      "defaultOutputFormats": [
+        "epub",
+        "pdf",
+        "website",
+        "audio"
+      ],
+      "productCount": 4,
+      "products": [
+        {
+          "productId": "product_author_os",
+          "name": "AuthorOS and Publishing House",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P0",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/03_Publishing_House_Studio/product_author_os",
+          "expectedDeliverables": [
+            {
+              "format": "epub",
+              "artifactName": "AuthorOS Validated EPUB Pipeline Output",
+              "specSummary": "Clean EPUB3 export with TOC, cover metadata, and accessible reading order"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Print & Digital PDF Edition",
+              "specSummary": "Typeset PDF edition + editorial checklist workbook"
+            },
+            {
+              "format": "zip",
+              "artifactName": "AuthorOS Templates & Audiobook Packet",
+              "specSummary": "Markdown-to-EPUB/PDF build scripts, KDP/Apple metadata schemas, and audio cues"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_author_os",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_agentic_architecture_field_guide",
+          "name": "Agentic Architecture Field Guide",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P0",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/03_Publishing_House_Studio/product_agentic_architecture_field_guide",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Open Field Guide Web Edition",
+              "specSummary": "Free public reference chapters driving waitlist and pro pack demand"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Agentic Architecture Field Guide Pro PDF & Workbook",
+              "specSummary": "Typeset field guide with architecture diagrams and audit checklists"
+            },
+            {
+              "format": "epub",
+              "artifactName": "Field Guide EPUB Edition",
+              "specSummary": "Mobile/e-reader EPUB3 edition with code and diagram support"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Audit Scripts & Architecture Blueprint Pack",
+              "specSummary": "Executable verification scripts and team license manifests"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_agentic_architecture_field_guide",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_library_os",
+          "name": "library-os",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/03_Publishing_House_Studio/product_library_os",
+          "expectedDeliverables": [
+            {
+              "format": "zip",
+              "artifactName": "library-os CLI & Corpus Indexer",
+              "specSummary": "Local-first index->passage retrieval toolkit aligned with arXiv 2607.17598 findings"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Corpus Indexing Field Manual",
+              "specSummary": "Guide to progressive-disclosure book and knowledge indexing"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_library_os",
+          "productionUrl": null
+        },
+        {
+          "productId": "frankx-golden-age-book",
+          "name": "FrankX Verified Book Anthology (4 Full EPUBs)",
+          "brandId": "brand_frankx",
+          "priority": "P0",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/03_Publishing_House_Studio/frankx-golden-age-book",
+          "expectedDeliverables": [
+            {
+              "format": "epub",
+              "artifactName": "4-Title Verified EPUB3 Box Set",
+              "specSummary": "golden-age (38,880w), fable (41,419w), wordless-laws (32,473w), arcanea-legends (17,526w)"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "4-Title Print & Reader PDF Set",
+              "specSummary": "Designed interior PDFs with covers and colophon provenance"
+            },
+            {
+              "format": "audio",
+              "artifactName": "Companion Audio Prologue & Soundscape Packet",
+              "specSummary": "Rights-cleared companion audio tracks for immersive reading"
+            }
+          ],
+          "waitlistUrl": "https://frankx.ai/waitlist?product=frankx-golden-age-book",
+          "productionUrl": null
+        }
+      ]
+    },
+    {
+      "studioId": "arcanea-records",
+      "studioName": "Arcanea Records Studio",
+      "tier": "core",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/04_Arcanea_Records_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-principal-engineer",
+        "executive_owner": "starlight-cmo",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "media-studio"
+      },
+      "defaultOutputFormats": [
+        "audio",
+        "video",
+        "website",
+        "zip"
+      ],
+      "productCount": 3,
+      "products": [
+        {
+          "productId": "product_music_producer_os",
+          "name": "Music Producer OS",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/04_Arcanea_Records_Studio/product_music_producer_os",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Music Producer OS Workbench",
+              "specSummary": "Cloudflare-ready catalog, prompt, and release metadata workbench"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Producer Prompt & Release Manifest Kit",
+              "specSummary": "Suno style-voice templates, ISRC/split metadata schemas, and export scripts"
+            },
+            {
+              "format": "audio",
+              "artifactName": "Reference Mastering & Sound Kit",
+              "specSummary": "Verified audio calibration loops and reference stems"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_music_producer_os",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_vibe_os",
+          "name": "Vibe OS",
+          "brandId": "brand_vibe_clubs",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/04_Arcanea_Records_Studio/product_vibe_os",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "VibeClubs Web Experience",
+              "specSummary": "Interactive club & session player on vibeclubs.ai"
+            },
+            {
+              "format": "audio",
+              "artifactName": "Curated Session Soundtracks",
+              "specSummary": "State-sequenced original tracks for deep work, ideation, and cooldown"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "VibeClub Host Protocol",
+              "specSummary": "Safety boundary and repeatable session format manual"
+            }
+          ],
+          "waitlistUrl": "https://vibeclubs.ai/waitlist?product=product_vibe_os",
+          "productionUrl": "https://vibeclubs.ai"
+        },
+        {
+          "productId": "arcanea-records-releases",
+          "name": "Arcanea Records Catalog & Direct-to-Fan Releases",
+          "brandId": "brand_arcanea",
+          "priority": "P0",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/04_Arcanea_Records_Studio/arcanea-records-releases",
+          "expectedDeliverables": [
+            {
+              "format": "audio",
+              "artifactName": "Curated Albums, Scores & Sound Kits",
+              "specSummary": "Exported from verified 845-track Suno catalog with generation-time rights audit"
+            },
+            {
+              "format": "video",
+              "artifactName": "Spotify Canvas & Apple Music Motion Artwork",
+              "specSummary": "Looping 9:16 Spotify Canvas and square Apple Music motion artwork exports"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Direct-to-Fan Stems & Creator Sync License Pack",
+              "specSummary": "WAV/MP3 masters, stems, lyric sheets, and license certificate"
+            },
+            {
+              "format": "website",
+              "artifactName": "Arcanea Records Listening & License Catalog",
+              "specSummary": "Interactive catalog showcase with preview clips and Bandcamp/Whop links"
+            }
+          ],
+          "waitlistUrl": "https://arcanea.ai/waitlist?product=arcanea-records-releases",
+          "productionUrl": null
+        }
+      ]
+    },
+    {
+      "studioId": "software-and-agent-platforms",
+      "studioName": "Software and Agent Platforms Studio",
+      "tier": "recommended",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-principal-engineer",
+        "executive_owner": "starlight-cto",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "software-studio"
+      },
+      "defaultOutputFormats": [
+        "mcp_server",
+        "desktop_app",
+        "website",
+        "zip"
+      ],
+      "productCount": 8,
+      "products": [
+        {
+          "productId": "product_starlight_intelligence",
+          "name": "Starlight Intelligence System",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P0",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/product_starlight_intelligence",
+          "expectedDeliverables": [
+            {
+              "format": "mcp_server",
+              "artifactName": "SIS Memory & Governance MCP Server",
+              "specSummary": "Event-sourced JSONL + SQLite FTS5 hybrid memory MCP with PII Veil scrubbing"
+            },
+            {
+              "format": "skill_pack",
+              "artifactName": "SIS 90+ Skills & 155-Agent Registry Pack",
+              "specSummary": "Cross-harness skill projections for Claude, Codex, Gemini, Cursor, and OpenCode"
+            },
+            {
+              "format": "website",
+              "artifactName": "starlightintelligence.ai & .org Docs",
+              "specSummary": "Protocol specification, research benchmarks, and Starlight Kernel entry door"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_starlight_intelligence",
+          "productionUrl": "https://starlightintelligence.ai"
+        },
+        {
+          "productId": "product_acos",
+          "name": "ACOS (Agentic Creator Operating System)",
+          "brandId": "brand_frankx",
+          "priority": "P0",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/product_acos",
+          "expectedDeliverables": [
+            {
+              "format": "skill_pack",
+              "artifactName": "ACOS Hook & Capability Factory",
+              "specSummary": "Installable hooks, trajectory learning, and auto-routing skill packs"
+            },
+            {
+              "format": "mcp_server",
+              "artifactName": "ACOS Tool Router & Checkpoint Bridge",
+              "specSummary": "Local CLI and MCP routing runtime (Agent Builder stays a module here)"
+            },
+            {
+              "format": "website",
+              "artifactName": "ACOS Quickstart & Reference Docs",
+              "specSummary": "Interactive installation guide and command matrix"
+            }
+          ],
+          "waitlistUrl": "https://frankx.ai/waitlist?product=product_acos",
+          "productionUrl": "https://frankx.ai"
+        },
+        {
+          "productId": "product_starlight_atlas",
+          "name": "Starlight Atlas",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/product_starlight_atlas",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Starlight Atlas Web Reader",
+              "specSummary": "Evidence-linked public encyclopedia rendered on starlightintelligence.ai/atlas"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Atlas Claim/Source JSON Graph Export",
+              "specSummary": "Read-only structured dataset preserving scientific review states"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_starlight_atlas",
+          "productionUrl": "https://starlightintelligence.ai/atlas"
+        },
+        {
+          "productId": "product_second_brain_os",
+          "name": "Second Brain OS",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/product_second_brain_os",
+          "expectedDeliverables": [
+            {
+              "format": "zip",
+              "artifactName": "Second Brain OS Local Vault & Scripts",
+              "specSummary": "Local-first Obsidian/markdown starter vault + BYOK synthesis scripts"
+            },
+            {
+              "format": "notion_template",
+              "artifactName": "Second Brain Bridge Template",
+              "specSummary": "Optional Notion capture intake compatible with markdown export"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Second Brain Operating Manual",
+              "specSummary": "Capture discipline, dreaming review, and privacy boundary guide"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_second_brain_os",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_starlight_you",
+          "name": "starlight.you",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/product_starlight_you",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "starlight.you Personal Operator Interface",
+              "specSummary": "Edge-backed personal goal and reflection portal without centralizing raw source vaults"
+            },
+            {
+              "format": "mcp_server",
+              "artifactName": "Personal Operator Permission Connector",
+              "specSummary": "Scoped read/export contract connecting personal goals to local agents"
+            }
+          ],
+          "waitlistUrl": "https://starlight.you/waitlist?product=product_starlight_you",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_ocean_intelligence",
+          "name": "Ocean Intelligence",
+          "brandId": "brand_ocean_intelligence",
+          "priority": "P3",
+          "stage": "gated",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/product_ocean_intelligence",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Ocean Intelligence Incubation Landing & Pilot Intake",
+              "specSummary": "Static pilot-request surface honoring frozen_cluster status"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Data Provenance & Scientific Claims Spec",
+              "specSummary": "Internal gate artifact prior to any commercial launch"
+            }
+          ],
+          "waitlistUrl": "https://oceanintelligence.app/waitlist?product=product_ocean_intelligence",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_cecilia",
+          "name": "Cecilia",
+          "brandId": "brand_cecilia",
+          "priority": "P2",
+          "stage": "gated",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/product_cecilia",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "cecilia.chat Conversational Interface",
+              "specSummary": "Third-party hosted bilingual assistant isolated from estate data"
+            }
+          ],
+          "waitlistUrl": "https://cecilia.chat/waitlist?product=product_cecilia",
+          "productionUrl": "https://cecilia.chat"
+        },
+        {
+          "productId": "starlight-hud",
+          "name": "Starlight Command HUD (Desktop App)",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P0",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio/starlight-hud",
+          "expectedDeliverables": [
+            {
+              "format": "desktop_app",
+              "artifactName": "Starlight HUD Tauri v2 Desktop Binary",
+              "specSummary": "Windows/macOS desktop binary with SQLite FTS5, tray shortcuts, and Product Studio tab"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Signed Release & Local Config Bundle",
+              "specSummary": "Portable binary package with offline catalog fallback and BYOK config template"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=starlight-hud",
+          "productionUrl": null
+        }
+      ]
+    },
+    {
+      "studioId": "world-and-experience-studio",
+      "studioName": "World and Experience Studio",
+      "tier": "recommended",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/06_World_and_Experience_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-principal-engineer",
+        "executive_owner": "starlight-caio",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "world-experience-studio"
+      },
+      "defaultOutputFormats": [
+        "website",
+        "epub",
+        "audio",
+        "video"
+      ],
+      "productCount": 5,
+      "products": [
+        {
+          "productId": "product_arcanea",
+          "name": "Arcanea",
+          "brandId": "brand_arcanea",
+          "priority": "P0",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/06_World_and_Experience_Studio/product_arcanea",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Arcanea Web Creation Platform",
+              "specSummary": "Primary Next.js worldbuilding, library reader, and studio platform at arcanea.ai"
+            },
+            {
+              "format": "epub",
+              "artifactName": "Chronicles of Arcanea Book 1 (20 Chapters)",
+              "specSummary": "Verified standalone Book 1 edition from the 354,089-word Chronicles corpus"
+            },
+            {
+              "format": "audio",
+              "artifactName": "Arcanea Gate Frequency & Lore Soundtrack",
+              "specSummary": "Original world soundtrack modules linked to the Ten Gates"
+            }
+          ],
+          "waitlistUrl": "https://arcanea.ai/waitlist?product=product_arcanea",
+          "productionUrl": "https://arcanea.ai"
+        },
+        {
+          "productId": "product_arcanea_world_seed",
+          "name": "Arcanea World Seed",
+          "brandId": "brand_arcanea",
+          "priority": "P0",
+          "stage": "packaging",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/06_World_and_Experience_Studio/product_arcanea_world_seed",
+          "expectedDeliverables": [
+            {
+              "format": "epub",
+              "artifactName": "Arcanea World Seed Lore & Visual Bible EPUB",
+              "specSummary": "Illustrated lore foundation + character/element guide"
+            },
+            {
+              "format": "audio",
+              "artifactName": "World Seed Original Soundtrack",
+              "specSummary": "Rights-cleared soundtrack stems and listening tracks"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Curated Arcanea Art & Token Asset Pack",
+              "specSummary": "Curated high-res art pack with provenance manifest"
+            },
+            {
+              "format": "website",
+              "artifactName": "World Seed Cinematic Microsite Template",
+              "specSummary": "Static-fallback interactive web experience showcasing the seed world"
+            }
+          ],
+          "waitlistUrl": "https://arcanea.ai/waitlist?product=product_arcanea_world_seed",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_cinematic_experience_starter",
+          "name": "Cinematic Experience Starter",
+          "brandId": "brand_arcanea",
+          "priority": "P1",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/06_World_and_Experience_Studio/product_cinematic_experience_starter",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Next.js Cinematic Experience Template",
+              "specSummary": "Accessible Next.js + motion + audio-consent narrative template"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Motion & Audio Story Modules Pack",
+              "specSummary": "Composable scroll, soundscape, and reduced-motion components"
+            }
+          ],
+          "waitlistUrl": "https://arcanea.dev/waitlist?product=product_cinematic_experience_starter",
+          "productionUrl": null
+        },
+        {
+          "productId": "product_anime_legends",
+          "name": "Anime Legends",
+          "brandId": "brand_anime_legends",
+          "priority": "P2",
+          "stage": "gated",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/06_World_and_Experience_Studio/product_anime_legends",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "Anime Legends Studio/Atlas/Forge Surface",
+              "specSummary": "Original IP showcase (no generic card marketplace during commercial lock)"
+            },
+            {
+              "format": "skill_pack",
+              "artifactName": "AnimeLegends Forge Skills",
+              "specSummary": "Original character/storyboard skill pack in frankxai/AnimeLegends-Skills"
+            }
+          ],
+          "waitlistUrl": "https://animelegends.ai/waitlist?product=product_anime_legends",
+          "productionUrl": "https://animelegends.ai"
+        },
+        {
+          "productId": "product_unique_collector_artifact",
+          "name": "Unique Collector Artifact",
+          "brandId": "brand_arcanea",
+          "priority": "P3",
+          "stage": "gated",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/06_World_and_Experience_Studio/product_unique_collector_artifact",
+          "expectedDeliverables": [
+            {
+              "format": "zip",
+              "artifactName": "Off-Chain Provenance & Rights Hold Package",
+              "specSummary": "Archival metadata and non-investment disclosure spec (zero minting active)"
+            }
+          ],
+          "waitlistUrl": "https://arcanea.ai/waitlist?product=product_unique_collector_artifact",
+          "productionUrl": null
+        }
+      ]
+    },
+    {
+      "studioId": "visual-and-media-lab",
+      "studioName": "Visual and Media Lab Studio",
+      "tier": "recommended",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/07_Visual_and_Media_Lab_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-ai-engineer",
+        "executive_owner": "starlight-caio",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "media-studio"
+      },
+      "defaultOutputFormats": [
+        "website",
+        "video",
+        "zip",
+        "pdf"
+      ],
+      "productCount": 1,
+      "products": [
+        {
+          "productId": "product_infogenius",
+          "name": "InfoGenius (with Brand Style Packs & Remotion Video Kits)",
+          "brandId": "brand_gencreator",
+          "priority": "P0",
+          "stage": "building",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/07_Visual_and_Media_Lab_Studio/product_infogenius",
+          "expectedDeliverables": [
+            {
+              "format": "website",
+              "artifactName": "InfoGenius BYOK Visual Explainer App",
+              "specSummary": "Single canonical engine supporting FrankX, Starlight, GenCreator, and Arcanea style packs"
+            },
+            {
+              "format": "mcp_server",
+              "artifactName": "InfoGenius MCP Component (arcanea-infogenius)",
+              "specSummary": "BYOK MCP server component exposing research-grounded diagram & explainer tools"
+            },
+            {
+              "format": "video",
+              "artifactName": "Remotion Motion & Explainer Video Kit",
+              "specSummary": "Deterministic code-driven video templates with exact text/metric overlays"
+            },
+            {
+              "format": "zip",
+              "artifactName": "Pinned Brand Style Packs Bundle",
+              "specSummary": "Design tokens and style packs sourced from starlight-design-intelligence"
+            }
+          ],
+          "waitlistUrl": "https://gencreator.ai/waitlist?product=product_infogenius",
+          "productionUrl": null
+        }
+      ]
+    },
+    {
+      "studioId": "sanctuaries-and-human-state",
+      "studioName": "Sanctuaries and Human-State Studio",
+      "tier": "recommended",
+      "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/08_Sanctuaries_and_Human_State_Studio",
+      "leadAgents": {
+        "design_lead": "starlight-chief-designer",
+        "engineering_lead": "starlight-ai-engineer",
+        "executive_owner": "starlight-ceo",
+        "qa_verifier": "starlight-sentinel",
+        "studio_director": "media-studio"
+      },
+      "defaultOutputFormats": [
+        "audio",
+        "pdf",
+        "website"
+      ],
+      "productCount": 1,
+      "products": [
+        {
+          "productId": "starlight-sanctuaries-audio-and-guides",
+          "name": "Starlight Sanctuaries Audio and Somatic Guides",
+          "brandId": "brand_starlight_intelligence",
+          "priority": "P1",
+          "stage": "concept",
+          "remoteProductFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/08_Sanctuaries_and_Human_State_Studio/starlight-sanctuaries-audio-and-guides",
+          "expectedDeliverables": [
+            {
+              "format": "audio",
+              "artifactName": "Five Sanctuaries Breath & Soundscape Pack",
+              "specSummary": "Sequenced audio sessions for alpine, jungle, coast, desert, and city archetypes (Suno catalog)"
+            },
+            {
+              "format": "pdf",
+              "artifactName": "Five Sanctuaries Breathwork & Somatic Field Manual",
+              "specSummary": "breathwork and nervous-system training for people who work with machines with cited physiological references"
+            },
+            {
+              "format": "website",
+              "artifactName": "Starlight Sanctuaries Light-First Index",
+              "specSummary": "Institutional light-first media page carrying required descriptor and zero venue-booking claims"
+            }
+          ],
+          "waitlistUrl": "https://starlightintelligence.org/waitlist?product=starlight-sanctuaries-audio-and-guides",
+          "productionUrl": null
+        }
+      ]
+    }
+  ]
+}
