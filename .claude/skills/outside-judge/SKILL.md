@@ -33,8 +33,11 @@ The agent that produced the work may not be the one that signs it off. In practi
 
 - If you wrote it, run the judge, do not reason as the judge.
 - If a subagent wrote it, you are the judge — and you must try to break it, not confirm it.
-- On anything irreversible or security-sensitive, spawn a fresh-context reviewer that never saw the
-  reasoning, and give it the diff only.
+- On anything irreversible or security-sensitive, get a substantive reviewer from a different
+  provider, give it the diff only, and bind the verdict to the exact head SHA. A fresh-context
+  session of the maker's own provider is not independent. When no different-provider reviewer is
+  available, say so and report the independence gap; do not count a same-provider review as
+  sign-off.
 
 ## Refutation default
 
