@@ -32,6 +32,7 @@ last_consolidated: '2026-05-11'
 | 2026-06-14 | Double-Loop Visual Quality Control Pattern | process-pattern | 0.95 |
 | 2026-06-15 | SVD Double-Loop CLI Pipeline & Nested API Parsing | tool-pattern | 0.98 |
 | 2026-09-01 | Architecture Blueprint Manifest | architecture-contract | 0.98 |
+| 2026-11-30 | Workers AI Live-Catalog Probe Pattern: Transport-First Classification | tool-pattern | 0.98 |
 
 ---
 
@@ -330,3 +331,25 @@ establish contract behavior, not a real provider benchmark. Check telemetry RLS
 policy expressions together with effective grants. Live tenant mapping, issuer
 integration and independent review remain pending; no production or database
 changes were made.
+
+---
+
+### [2026-11-30] Workers AI Live-Catalog Probe Pattern: Transport-First Classification
+
+**Category:** tool-pattern / eval-infrastructure / api-integration
+**Confidence:** 0.98
+**Source:** Orchestrator (OpenCode / GLM 5.3) — Workers AI proving-ground lane, 2026-11-30
+**Related:** `tools/proving-ground/harness/workers-ai-catalog.mjs`, `tools/proving-ground/WORKERS-AI-PROVIDER.md`, receipt `tools/proving-ground/runs/workers-ai-catalog-2026-11-30-full.json`, scorecard `tools/proving-ground/scorecards/workers-ai-model-lane-2026-11-30.json`
+
+**Pattern:** Exercise a provider's live model catalog by task shape, not by model brand. One harness resolves each task to its transport (chat `messages` vs bare `prompt`, JSON vs multipart, base64 vs raw binary body) from published schemas plus validation-error feedback, probes every model, and writes a receipt the scorecard generator reduces to counts. Counts are always generated from the receipt, never typed; the generator refuses any non-full-scope receipt presented as catalog coverage.
+
+**Key mechanisms:**
+1. **HTTP-status-first classification.** Never match bare numeric substrings in error text — Cloudflare appends hex trace ids that contain `401`/`429`/`503`. Message regexes use whole words only.
+2. **Transient-retry before verdict.** Provider 5xx/429/timeout is retried on the same transport before falling through, so a gateway blip cannot be mislabeled `format-mismatch` (flux-2-klein-4b's v3/v4 false mismatch was exactly this).
+3. **Trust the published input schema over `Bad input: required properties` messages.** Those list required keys, not the failing value type — clef/clairic take object maps of typed questions/fields, and arrays are rejected with a misleading "missing keys" error.
+4. **Honest verdict taxonomy.** `capacity`, `provider-error`, `empty-result` split out of `rate-limited`/`failed`; moondream returning `200 {"result":{}}` on every documented REST shape is recorded as provider-side, not as a harness failure.
+5. **Caveats split by cause.** A partial verdict from rate-limit transients reflects account tier, not the model; a partial with a real probe miss is a capability signal. The scorecard splits them mechanically so the one real finding (mistral-7b-lora answered 17×23 as 34,401) is not erased by account-tier noise.
+
+**Measured result (2026-11-30 full sweep, 52-model catalog — counts from the receipt, see Related for sources):** 44 passed, 3 partial, 3 blocked (account-tier gates), 1 empty-result (moondream, provider-side), 1 skipped-websocket (deepgram/flux), 0 format-mismatch, 0 failed. Application harness (`site-pack.mjs`): receipt → research-page pack (hero image with `.vis.provenance.json` sidecar, receipt-grounded copy with a mechanical contradiction check, narration audio, embedding), so no copy claim can exceed what the receipt records.
+
+**Built on SIP — Starlight Intelligence Protocol**

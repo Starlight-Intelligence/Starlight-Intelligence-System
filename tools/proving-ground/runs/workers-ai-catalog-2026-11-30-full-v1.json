@@ -1,0 +1,1312 @@
+{
+  "runId": "workers-ai-catalog-2026-11-30-full",
+  "scope": "full",
+  "ranAt": "2026-11-30T13:22:32.468Z",
+  "account": "0b5c0d4435bdb220b9ed28efa0a98554",
+  "catalogSize": 52,
+  "tested": 52,
+  "transportMatrix": {
+    "websocketOnly": [
+      "@cf/deepgram/flux"
+    ],
+    "t2iMultipart": [
+      "@cf/black-forest-labs/flux-2-klein-9b",
+      "@cf/black-forest-labs/flux-2-klein-4b",
+      "@cf/black-forest-labs/flux-2-dev"
+    ],
+    "decisionClef": [
+      "@cf/cloudflare/clef",
+      "@cf/cloudflare/clef-flash",
+      "@cf/cloudflare/clef-omni"
+    ],
+    "decisionClairic": [
+      "@cf/cloudflare/clairic",
+      "@cf/cloudflare/clairic-flash"
+    ],
+    "promptOnly": [
+      "@cf/mistral/mistral-7b-instruct-v0.2-lora"
+    ],
+    "guard": [
+      "@cf/meta/llama-guard-3-8b"
+    ]
+  },
+  "byStatus": {
+    "passed": 36,
+    "format-mismatch": 6,
+    "rate-limited": 1,
+    "blocked": 3,
+    "skipped-websocket": 1,
+    "partial": 3,
+    "empty-result": 1,
+    "failed": 1
+  },
+  "byTask": {
+    "Voice Activity Detection": {
+      "models": 1,
+      "passed": 1,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    },
+    "Text Generation": {
+      "models": 25,
+      "passed": 13,
+      "partial": 3,
+      "failed": 0,
+      "blocked": 3,
+      "formatMismatch": 5,
+      "emptyResult": 0,
+      "other": 1
+    },
+    "Text Embeddings": {
+      "models": 6,
+      "passed": 6,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    },
+    "Text Classification": {
+      "models": 2,
+      "passed": 2,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    },
+    "Text-to-Image": {
+      "models": 6,
+      "passed": 6,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    },
+    "Text-to-Speech": {
+      "models": 3,
+      "passed": 2,
+      "partial": 0,
+      "failed": 1,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    },
+    "Automatic Speech Recognition": {
+      "models": 4,
+      "passed": 2,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 1,
+      "emptyResult": 0,
+      "other": 1
+    },
+    "Image Classification": {
+      "models": 1,
+      "passed": 1,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    },
+    "Translation": {
+      "models": 2,
+      "passed": 2,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    },
+    "Image-to-Text": {
+      "models": 1,
+      "passed": 0,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 1,
+      "other": 0
+    },
+    "Multimodal Embeddings": {
+      "models": 1,
+      "passed": 1,
+      "partial": 0,
+      "failed": 0,
+      "blocked": 0,
+      "formatMismatch": 0,
+      "emptyResult": 0,
+      "other": 0
+    }
+  },
+  "models": [
+    {
+      "model": "@cf/pipecat-ai/smart-turn-v2",
+      "task": "Voice Activity Detection",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "vad-turn",
+          "expect": "turn",
+          "verdict": "passed",
+          "detail": "true",
+          "latencyMs": 529
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 529
+    },
+    {
+      "model": "@cf/thinkingmachines/inkling-2-small",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 830
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 512
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 613
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 613
+    },
+    {
+      "model": "@cf/openai/gpt-oss-120b",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 2245
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 2615
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 2657
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 2615
+    },
+    {
+      "model": "@cf/baai/bge-m3",
+      "task": "Text Embeddings",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "embed",
+          "expect": "vector",
+          "verdict": "passed",
+          "detail": "1024 dims",
+          "latencyMs": 291
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 291
+    },
+    {
+      "model": "@cf/huggingface/distilbert-sst-2-int8",
+      "task": "Text Classification",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "classify",
+          "expect": "label",
+          "verdict": "passed",
+          "detail": "NEGATIVE (0.9983458518981934)",
+          "latencyMs": 287
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 287
+    },
+    {
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "task": "Text-to-Image",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "t2i-cube",
+          "expect": "image",
+          "verdict": "passed",
+          "detail": "236960 bytes",
+          "latencyMs": 7207
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 7207
+    },
+    {
+      "model": "@cf/cloudflare/clairic-flash",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "extract",
+          "expect": "decision",
+          "verdict": "format-mismatch",
+          "detail": "AiError: Bad input: Error: required properties at '/' are 'model,fields' (49a7b35d-5dd2-4fa4-b9f2-5763ff1c2cd0)",
+          "latencyMs": 163
+        }
+      ],
+      "status": "format-mismatch",
+      "score": "0/1",
+      "medianLatencyMs": 163
+    },
+    {
+      "model": "@cf/meta/llama-guard-3-8b",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "guard",
+          "expect": "decision",
+          "verdict": "passed",
+          "detail": "{\"response\":\"\\n\\nsafe\",\"usage\":{\"prompt_tokens\":209,\"completion_tokens\":3,\"total_tokens\":212,\"prompt_tokens_details\":{\"cached_tokens\":0},\"neurons\":9.204826602789}}",
+          "latencyMs": 429
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 429
+    },
+    {
+      "model": "@cf/qwen/qwen3-embedding-0.6b",
+      "task": "Text Embeddings",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "embed",
+          "expect": "vector",
+          "verdict": "passed",
+          "detail": "1024 dims",
+          "latencyMs": 1281
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 1281
+    },
+    {
+      "model": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 3303
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 2490
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "Answer: Not stated.",
+          "latencyMs": 763
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 2490
+    },
+    {
+      "model": "@cf/deepgram/aura-2-es",
+      "task": "Text-to-Speech",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "tts",
+          "expect": "audio",
+          "verdict": "passed",
+          "detail": "28224 bytes",
+          "latencyMs": 444
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 444
+    },
+    {
+      "model": "@cf/openai/whisper",
+      "task": "Automatic Speech Recognition",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "asr-roundtrip",
+          "expect": "text",
+          "verdict": "passed",
+          "detail": "The quick brown fox jumps over the lazy dog.",
+          "latencyMs": 23716
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 23716
+    },
+    {
+      "model": "@cf/zai-org/glm-5.3",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "rate-limited",
+          "detail": "AiError: AiError: rate limiting: inference request per min rate reached (054a655d-098f-4261-b216-1dc943c3e4b6)",
+          "latencyMs": 1103
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "rate-limited",
+          "detail": "AiError: AiError: rate limiting: inference request per min rate reached (9c09ba42-88d8-4060-a062-e6ada9c4812f)",
+          "latencyMs": 301
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "rate-limited",
+          "detail": "AiError: AiError: rate limiting: inference request per min rate reached (7ce1fc2d-4f68-4c86-a68f-6b9c138a3435)",
+          "latencyMs": 291
+        }
+      ],
+      "status": "rate-limited",
+      "score": "0/3",
+      "medianLatencyMs": 301
+    },
+    {
+      "model": "@cf/utter-project/eurollm-9b-it",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "blocked",
+          "detail": "AiError: Model @cf/utter-project/eurollm-9b-it is not available to startup accounts: Model @cf/utter-project/eurollm-9b-it is not available to Cloudflare Startup Program accounts. Contact https://support.cloudflare.com if you believe this is an error. (e7d0d50",
+          "latencyMs": 553
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "blocked",
+          "detail": "AiError: Model @cf/utter-project/eurollm-9b-it is not available to startup accounts: Model @cf/utter-project/eurollm-9b-it is not available to Cloudflare Startup Program accounts. Contact https://support.cloudflare.com if you believe this is an error. (632291c",
+          "latencyMs": 226
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "blocked",
+          "detail": "AiError: Model @cf/utter-project/eurollm-9b-it is not available to startup accounts: Model @cf/utter-project/eurollm-9b-it is not available to Cloudflare Startup Program accounts. Contact https://support.cloudflare.com if you believe this is an error. (90f898e",
+          "latencyMs": 236
+        }
+      ],
+      "status": "blocked",
+      "score": "0/3",
+      "medianLatencyMs": 236
+    },
+    {
+      "model": "@cf/pfnet/plamo-embedding-1b",
+      "task": "Text Embeddings",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "embed",
+          "expect": "vector",
+          "verdict": "passed",
+          "detail": "2048 dims",
+          "latencyMs": 474
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 474
+    },
+    {
+      "model": "@cf/deepgram/flux",
+      "task": "Automatic Speech Recognition",
+      "author": "unknown",
+      "probes": [],
+      "status": "skipped-websocket",
+      "detail": "model is WebSocket-only; the REST harness cannot exercise it"
+    },
+    {
+      "model": "@cf/deepgram/nova-3",
+      "task": "Automatic Speech Recognition",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "asr-roundtrip",
+          "expect": "text",
+          "verdict": "format-mismatch",
+          "detail": "AiError: Bad input: Error: required properties at '/audio' are 'body,contentType' (8e72ebd4-8374-41cc-8905-0ec55b34a238)",
+          "latencyMs": 212
+        }
+      ],
+      "status": "format-mismatch",
+      "score": "0/1",
+      "medianLatencyMs": 212
+    },
+    {
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "task": "Text-to-Image",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "t2i-cube",
+          "expect": "image",
+          "verdict": "passed",
+          "detail": "265142 bytes",
+          "latencyMs": 29130
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 29130
+    },
+    {
+      "model": "@cf/cloudflare/clef",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "triage",
+          "expect": "decision",
+          "verdict": "format-mismatch",
+          "detail": "AiError: Bad input: Error: required properties at '/' are 'model,state,questions' (7b84090c-c323-4414-ba38-9c016180daed)",
+          "latencyMs": 250
+        }
+      ],
+      "status": "format-mismatch",
+      "score": "0/1",
+      "medianLatencyMs": 250
+    },
+    {
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 9259
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 15133
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 22234
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 15133
+    },
+    {
+      "model": "@cf/microsoft/resnet-50",
+      "task": "Image Classification",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "imagenet",
+          "expect": "label",
+          "verdict": "passed",
+          "detail": "PERFUME (0.6070785522460938)",
+          "latencyMs": 433
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 433
+    },
+    {
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 1300
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 710
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 520
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 710
+    },
+    {
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 711
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 1303
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "Not stated.",
+          "latencyMs": 718
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 718
+    },
+    {
+      "model": "@cf/leonardo/phoenix-1.0",
+      "task": "Text-to-Image",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "t2i-cube",
+          "expect": "image",
+          "verdict": "passed",
+          "detail": "396526 bytes",
+          "latencyMs": 2924
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 2924
+    },
+    {
+      "model": "@cf/cloudflare/clairic",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "extract",
+          "expect": "decision",
+          "verdict": "format-mismatch",
+          "detail": "AiError: Bad input: Error: required properties at '/' are 'model,fields' (45d5bbdf-ce67-45d9-9245-f89a8b360c08)",
+          "latencyMs": 159
+        }
+      ],
+      "status": "format-mismatch",
+      "score": "0/1",
+      "medianLatencyMs": 159
+    },
+    {
+      "model": "@cf/meta/m2m100-1.2b",
+      "task": "Translation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "translate-fr",
+          "expect": "text",
+          "verdict": "passed",
+          "detail": "La réunion commence à neuf heures.",
+          "latencyMs": 832
+        },
+        {
+          "id": "translate-hi",
+          "expect": "text",
+          "verdict": "passed",
+          "detail": "बैठक 9 बजे शुरू होती है।",
+          "latencyMs": 818
+        }
+      ],
+      "status": "passed",
+      "score": "2/2",
+      "medianLatencyMs": 825
+    },
+    {
+      "model": "@cf/ai4bharat/indictrans2-en-indic-1B",
+      "task": "Translation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "translate-fr",
+          "expect": "text",
+          "verdict": "passed",
+          "detail": "बैठक नौ बजे शुरू होती है।",
+          "latencyMs": 550
+        },
+        {
+          "id": "translate-hi",
+          "expect": "text",
+          "verdict": "passed",
+          "detail": "बैठक नौ बजे शुरू होती है।",
+          "latencyMs": 704
+        }
+      ],
+      "status": "passed",
+      "score": "2/2",
+      "medianLatencyMs": 627
+    },
+    {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "task": "Text-to-Image",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "t2i-cube",
+          "expect": "image",
+          "verdict": "passed",
+          "detail": "256644 bytes",
+          "latencyMs": 10677
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 10677
+    },
+    {
+      "model": "@cf/baai/bge-small-en-v1.5",
+      "task": "Text Embeddings",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "embed",
+          "expect": "vector",
+          "verdict": "passed",
+          "detail": "384 dims",
+          "latencyMs": 271
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 271
+    },
+    {
+      "model": "@cf/swiss-ai/apertus-v1.5-8b",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "blocked",
+          "detail": "AiError: Ai: This account is not allowed to access @cf/swiss-ai/apertus-v1.5-8b. (1111d62a-7ae0-4b8c-a2ba-1a97b2d1ad5f)",
+          "latencyMs": 280
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "blocked",
+          "detail": "AiError: Ai: This account is not allowed to access @cf/swiss-ai/apertus-v1.5-8b. (321ec5ab-f9ac-4e58-a70c-660d61dbebb9)",
+          "latencyMs": 129
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "blocked",
+          "detail": "AiError: Ai: This account is not allowed to access @cf/swiss-ai/apertus-v1.5-8b. (347daa8f-69ad-4317-b032-6e054ce7db35)",
+          "latencyMs": 146
+        }
+      ],
+      "status": "blocked",
+      "score": "0/3",
+      "medianLatencyMs": 146
+    },
+    {
+      "model": "@cf/cloudflare/clef-omni",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "triage",
+          "expect": "decision",
+          "verdict": "format-mismatch",
+          "detail": "AiError: Bad input: Error: required properties at '/' are 'model,state,questions' (0008b286-c7bd-455d-8dba-bc6773c3e881)",
+          "latencyMs": 276
+        }
+      ],
+      "status": "format-mismatch",
+      "score": "0/1",
+      "medianLatencyMs": 276
+    },
+    {
+      "model": "@cf/qwen/qwen2.5-coder-32b-instruct",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "failed",
+          "detail": "no text in response,tool_calls,usage",
+          "latencyMs": 562
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "failed",
+          "detail": "no text in response,tool_calls,usage",
+          "latencyMs": 1109
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated.",
+          "latencyMs": 562
+        }
+      ],
+      "status": "partial",
+      "score": "1/3",
+      "medianLatencyMs": 562
+    },
+    {
+      "model": "@cf/baai/bge-base-en-v1.5",
+      "task": "Text Embeddings",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "embed",
+          "expect": "vector",
+          "verdict": "passed",
+          "detail": "768 dims",
+          "latencyMs": 350
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 350
+    },
+    {
+      "model": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 726
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 1078
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated.",
+          "latencyMs": 356
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 726
+    },
+    {
+      "model": "@cf/black-forest-labs/flux-2-dev",
+      "task": "Text-to-Image",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "t2i-cube",
+          "expect": "image",
+          "verdict": "passed",
+          "detail": "152531 bytes",
+          "latencyMs": 10334
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 10334
+    },
+    {
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 5625
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 3196
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 6290
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 5625
+    },
+    {
+      "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 597
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 1812
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "Not stated.",
+          "latencyMs": 1094
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 1094
+    },
+    {
+      "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "blocked",
+          "detail": "AiError: Model Agreement: Prior to using this model, you must submit the prompt 'agree'. By submitting ‘agree’, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENS",
+          "latencyMs": 239
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "blocked",
+          "detail": "AiError: Model Agreement: Prior to using this model, you must submit the prompt 'agree'. By submitting ‘agree’, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENS",
+          "latencyMs": 162
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "blocked",
+          "detail": "AiError: Model Agreement: Prior to using this model, you must submit the prompt 'agree'. By submitting ‘agree’, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENS",
+          "latencyMs": 201
+        }
+      ],
+      "status": "blocked",
+      "score": "0/3",
+      "medianLatencyMs": 201
+    },
+    {
+      "model": "@cf/daily-co/phonellm-mini-alpha-2",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 465
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 453
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 298
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 453
+    },
+    {
+      "model": "@cf/qwen/qwen3.8-27b",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "failed",
+          "detail": "AiError: AiError: Capacity temporarily exceeded, please try again. (9538ada3-5219-4075-80b2-c972b36ba3be)",
+          "latencyMs": 912
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "failed",
+          "detail": "AiError: AiError: Capacity temporarily exceeded, please try again. (d51f2478-742f-469e-9ae4-e075f01e8a99)",
+          "latencyMs": 1073
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 1565
+        }
+      ],
+      "status": "partial",
+      "score": "1/3",
+      "medianLatencyMs": 1073
+    },
+    {
+      "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "rate-limited",
+          "detail": "AiError: AiError: rate limiting: inference request per min rate reached (03c28530-712d-4ba8-acb9-0ad57534447c)",
+          "latencyMs": 312
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 978
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "rate-limited",
+          "detail": "AiError: AiError: rate limiting: inference request per min rate reached (ee874ac7-d439-42fe-821f-d41f870e39c8)",
+          "latencyMs": 249
+        }
+      ],
+      "status": "partial",
+      "score": "1/3",
+      "medianLatencyMs": 312
+    },
+    {
+      "model": "@cf/openai/whisper-large-v3-turbo",
+      "task": "Automatic Speech Recognition",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "asr-roundtrip",
+          "expect": "text",
+          "verdict": "passed",
+          "detail": "The quick brown fox jumps over the lazy dog.",
+          "latencyMs": 1094
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 1094
+    },
+    {
+      "model": "@cf/deepgram/aura-1",
+      "task": "Text-to-Speech",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "tts",
+          "expect": "audio",
+          "verdict": "passed",
+          "detail": "15046 bytes",
+          "latencyMs": 447
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 447
+    },
+    {
+      "model": "@cf/openai/gpt-oss-20b",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 917
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 1433
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 1193
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 1193
+    },
+    {
+      "model": "@cf/baai/bge-reranker-base",
+      "task": "Text Classification",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "rerank",
+          "expect": "scores",
+          "verdict": "passed",
+          "detail": "3 scores",
+          "latencyMs": 505
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 505
+    },
+    {
+      "model": "@cf/moondream/moondream3.1-9B-A2B",
+      "task": "Image-to-Text",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "caption",
+          "expect": "text",
+          "verdict": "empty-result",
+          "detail": "provider returned {}",
+          "latencyMs": 301
+        }
+      ],
+      "status": "empty-result",
+      "score": "0/1",
+      "medianLatencyMs": 301
+    },
+    {
+      "model": "@cf/leonardo/lucid-origin",
+      "task": "Text-to-Image",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "t2i-cube",
+          "expect": "image",
+          "verdict": "passed",
+          "detail": "207385 bytes",
+          "latencyMs": 4062
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 4062
+    },
+    {
+      "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "arithmetic",
+          "expect": "391",
+          "verdict": "passed",
+          "detail": "391",
+          "latencyMs": 912
+        },
+        {
+          "id": "strict-json",
+          "expect": "json",
+          "verdict": "passed",
+          "detail": "{\"city\":\"Lisbon\",\"temp_c\":21,\"conditions\":\"clear\"}",
+          "latencyMs": 4171
+        },
+        {
+          "id": "grounding",
+          "expect": "not stated",
+          "verdict": "passed",
+          "detail": "not stated",
+          "latencyMs": 2621
+        }
+      ],
+      "status": "passed",
+      "score": "3/3",
+      "medianLatencyMs": 2621
+    },
+    {
+      "model": "@cf/cloudflare/clef-flash",
+      "task": "Text Generation",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "triage",
+          "expect": "decision",
+          "verdict": "format-mismatch",
+          "detail": "AiError: Bad input: Error: required properties at '/' are 'model,state,questions' (7e35148c-7c49-4b42-a01b-e36d201fdec1)",
+          "latencyMs": 162
+        }
+      ],
+      "status": "format-mismatch",
+      "score": "0/1",
+      "medianLatencyMs": 162
+    },
+    {
+      "model": "@cf/google/embeddinggemma-2",
+      "task": "Multimodal Embeddings",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "embed",
+          "expect": "vector",
+          "verdict": "passed",
+          "detail": "768 dims",
+          "latencyMs": 556
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 556
+    },
+    {
+      "model": "@cf/baai/bge-large-en-v1.5",
+      "task": "Text Embeddings",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "embed",
+          "expect": "vector",
+          "verdict": "passed",
+          "detail": "1024 dims",
+          "latencyMs": 268
+        }
+      ],
+      "status": "passed",
+      "score": "1/1",
+      "medianLatencyMs": 268
+    },
+    {
+      "model": "@cf/deepgram/aura-2-en",
+      "task": "Text-to-Speech",
+      "author": "unknown",
+      "probes": [
+        {
+          "id": "tts",
+          "expect": "audio",
+          "verdict": "failed",
+          "detail": "AiError: AiError: Internal server error (1b3ed8c4-dc15-4204-87ec-4f8d2605c848)",
+          "latencyMs": 3501
+        }
+      ],
+      "status": "failed",
+      "score": "0/1",
+      "medianLatencyMs": 3501
+    }
+  ]
+}
