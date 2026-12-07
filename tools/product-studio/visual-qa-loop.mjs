@@ -448,7 +448,7 @@ export function analyzeProseAndTruth(visibleText, rawHtml = "") {
     truthViolations.push("Placeholder copy or example.com URL detected");
   }
   const scrubbedBvDisclaimers = visibleText
-    .replace(/\b(no\s+bv\s+exists|bv_exists\s*:\s*false|not\s+a\s+bv|zero\s+bv)\b/gi, " ")
+    .replace(/\b(no\s+bv(?:\s+exists)?|bv_exists\s*:\s*false|not\s+a\s+bv|zero\s+bv|0\s+bv|without\s+(?:a\s+)?bv)\b/gi, " ")
     .replace(/\s+/g, " ");
   if (/\bstarlight\b.*\b(holding\s+bv|operations\s+bv|bv)\b/i.test(scrubbedBvDisclaimers)) {
     truthViolations.push("Contradicts TRUTH.md §1: Starlight Intelligence is an eenmanszaak (no BV exists)");
@@ -1138,6 +1138,54 @@ function buildDemoReceiptMarkdown(report) {
   return `${lines.join("\n")}\n`;
 }
 
+export function buildSingleReceiptMarkdown(result, name = "visual-qa") {
+  const lines = [
+    `# Product Studio OS — Visual QA Receipt (\`${name}\`)`,
+    "",
+    `> **Target:** \`${result.target}\` · **Browser Rendered:** \`${result.browserRendered}\` (\`${result.cdpSource}\`)`,
+    `> **Verdict:** \`${result.verdict}\` (${result.totalScore}/${result.maxScore}, ship threshold ${result.shipThreshold})`,
+    `> **Evaluated At:** \`${result.evaluatedAt}\``,
+    "",
+    "## Viewport & Accessibility Telemetry",
+    "",
+    `- **Desktop (1440x900):** \`scrollWidth=${result.desktopMetrics.scrollWidth}px\`, \`clientWidth=${result.desktopMetrics.clientWidth}px\`, \`overflowX=${result.desktopMetrics.overflowX}\`, \`h1Count=${result.desktopMetrics.h1Count}\`, \`reducedMotionRulePresent=${result.desktopMetrics.reducedMotionRulePresent}\`, \`lowContrastCount=${result.desktopMetrics.lowContrastCount}\``,
+    `- **Mobile (390x844):** \`scrollWidth=${result.mobileMetrics.scrollWidth}px\`, \`clientWidth=${result.mobileMetrics.clientWidth}px\`, \`overflowX=${result.mobileMetrics.overflowX}\` (+${result.mobileMetrics.overflowPx}px), \`lowContrastCount=${result.mobileMetrics.lowContrastCount}\``,
+    `- **Landmarks:** \`header=${result.desktopMetrics.landmarks?.header ?? 0}\`, \`nav=${result.desktopMetrics.landmarks?.nav ?? 0}\`, \`main=${result.desktopMetrics.landmarks?.main ?? 0}\`, \`footer=${result.desktopMetrics.landmarks?.footer ?? 0}\``,
+    `- **Desktop Screenshot:** \`${result.screenshots?.desktop || "none"}\``,
+    `- **Mobile Screenshot:** \`${result.screenshots?.mobile || "none"}\``,
+    "",
+    "## 30-Point Rubric Breakdown",
+    "",
+    "| Dimension | Score |",
+    "|---|---|",
+    ...Object.entries(result.rubric || {}).map(([k, v]) => `| \`${k}\` | ${v}/5 |`),
+    "",
+    `## Blockers (${(result.blockers || []).length})`,
+    "",
+    ...((result.blockers || []).length
+      ? result.blockers.map((b) => `- [blocker] ${b}`)
+      : ["- None"]),
+    "",
+    `## Defects (${(result.defects || []).length})`,
+    "",
+    ...((result.defects || []).length
+      ? result.defects.map((d) => `- [${d.severity}] \`${d.dimension}\`: ${d.message}`)
+      : ["- None"]),
+    "",
+    "**Built on SIP** — Starlight Visual QA Critic Loop",
+  ];
+  return `${lines.join("\n")}\n`;
+}
+
+export function writeSingleTargetReceipts(outDir, name, result) {
+  mkdirSync(outDir, { recursive: true });
+  const jsonPath = join(outDir, `${name}-qa-receipt.json`);
+  const mdPath = join(outDir, `${name}-qa-receipt.md`);
+  writeFileSync(jsonPath, `${JSON.stringify(result, null, 2)}\n`, "utf8");
+  writeFileSync(mdPath, buildSingleReceiptMarkdown(result, name), "utf8");
+  return { jsonPath, mdPath };
+}
+
 export async function runDemoLoop(outDir = DEFAULT_QA_OUT_DIR, options = {}) {
   mkdirSync(outDir, { recursive: true });
   const round1HtmlPath = join(outDir, "studio-deliverable-sample.round1.html");
@@ -1231,9 +1279,8 @@ if (process.argv[1] && resolve(process.argv[1]) === __filename) {
         name: args.name,
         noBrowser: args.noBrowser,
       });
-      const jsonPath = join(args.outDir, `${args.name}-qa-receipt.json`);
-      writeFileSync(jsonPath, `${JSON.stringify(result, null, 2)}\n`, "utf8");
-      console.log(JSON.stringify({ ok: true, jsonPath, ...result }, null, 2));
+      const { jsonPath, mdPath } = writeSingleTargetReceipts(args.outDir, args.name, result);
+      console.log(JSON.stringify({ ok: true, jsonPath, mdPath, ...result }, null, 2));
     }
   };
   run().catch((err) => {

@@ -9,6 +9,7 @@ import {
   findBrowserBinary,
   runDemoLoop,
   scoreDeliverable30Point,
+  writeSingleTargetReceipts,
 } from "../tools/product-studio/visual-qa-loop.mjs";
 
 const tempDirs = [];
@@ -35,7 +36,7 @@ describe("Visual QA Anti-Slop, TRUTH.md, and 30-Point Rubric", () => {
     assert.equal(bad.truthViolations.length, 2);
 
     const good = analyzeProseAndTruth(
-      "Starlight Intelligence (eenmanszaak, no BV exists). Starlight Sanctuaries offers breathwork and nervous-system training for people who work with machines.",
+      "Starlight Intelligence (eenmanszaak, 0 BV, no BV exists). Starlight Sanctuaries offers breathwork and nervous-system training for people who work with machines.",
     );
     assert.equal(good.antiSlopHits.length, 0);
     assert.equal(good.truthViolations.length, 0);
@@ -125,5 +126,52 @@ describe("Visual QA Anti-Slop, TRUTH.md, and 30-Point Rubric", () => {
     const md = readFileSync(mdPath, "utf8");
     assert.match(md, /Round 1/);
     assert.match(md, /Round 2/);
+  });
+
+  it("writes both JSON and Markdown receipts for single-target runs", () => {
+    const outDir = makeTempDir("sis-visual-qa-single-");
+    const sampleResult = {
+      target: "https://example.invalid/studio-os",
+      browserRendered: true,
+      cdpSource: "ephemeral-headless",
+      desktopMetrics: {
+        scrollWidth: 1440,
+        clientWidth: 1440,
+        overflowX: false,
+        h1Count: 1,
+        landmarks: { header: 1, nav: 1, main: 1, footer: 1 },
+        reducedMotionRulePresent: true,
+        lowContrastCount: 0,
+      },
+      mobileMetrics: {
+        scrollWidth: 390,
+        clientWidth: 390,
+        overflowX: false,
+        overflowPx: 0,
+        lowContrastCount: 0,
+      },
+      screenshots: { desktop: "desktop.png", mobile: "mobile.png" },
+      rubric: {
+        firstReadAndHierarchy: 5,
+        brandFitAndDistinctiveness: 5,
+        craftAndTypography: 5,
+        accessibilityAndResponsiveness: 5,
+        factualAccuracyAndProvenance: 5,
+        offerClarityAndFormatCompleteness: 5,
+      },
+      totalScore: 30,
+      maxScore: 30,
+      shipThreshold: 26,
+      verdict: "PASS",
+      blockers: [],
+      defects: [],
+      evaluatedAt: "2026-12-07T17:00:00Z",
+    };
+    const { jsonPath, mdPath } = writeSingleTargetReceipts(outDir, "sample-hub", sampleResult);
+    assert.ok(existsSync(jsonPath));
+    assert.ok(existsSync(mdPath));
+    const md = readFileSync(mdPath, "utf8");
+    assert.match(md, /Visual QA Receipt/);
+    assert.match(md, /30\/30/);
   });
 });
