@@ -136,7 +136,7 @@ export function OperationalProofConsole() {
       role="img"
       aria-label="Starlight release room console showing memory recall, trace, evaluation, governance gate, and deployment readiness."
       className="relative overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-950 shadow-[0_28px_90px_rgba(15,23,42,0.18)]"
-      initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }}
+      initial={false}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={figureTransition}
     >
@@ -253,7 +253,7 @@ export function OperationalProofConsole() {
                 <motion.div
                   key={lane.label}
                   className="rounded-lg border border-slate-200 bg-white p-3"
-                  initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={cardTransition(0.16 + index * 0.06)}
                 >
@@ -290,7 +290,7 @@ export function OperationalProofConsole() {
               <motion.div
                 key={`${time}-${title}`}
                 className="grid grid-cols-[3rem_1fr] gap-3 rounded-md border border-white/[0.08] bg-white/[0.04] p-3"
-                initial={reducedMotion ? false : { opacity: 0, x: 12 }}
+                initial={false}
                 animate={{ opacity: 1, x: 0 }}
                 transition={cardTransition(0.24 + index * 0.07)}
               >
