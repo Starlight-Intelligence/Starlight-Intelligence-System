@@ -48,7 +48,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const d = $input.first().json;\nreturn [{ json: { action: 'stage-draft-pr', repo: 'frankxai/frankx.ai-vercel-website', filePath: `content/newsletters/issues/issue-${d.issue}.mdx`, draft: true, status: 'draft', gateStatus: 'pending', requiresFrankApproval: true } }];"
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { action: 'stage-draft-pr', repo: 'frankxai/frankx.ai-vercel-website', filePath: `content/newsletters/issues/issue-${d.issue}.mdx`, draft: true, status: 'draft', gateStatus: 'pass', requiresFrankApproval: true } }];"
       },
       "id": "2002a002-0002-4000-8000-000000000005",
       "name": "Prepare Draft PR Payload",

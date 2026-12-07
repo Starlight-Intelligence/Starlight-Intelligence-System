@@ -71,11 +71,21 @@
       "parameters": {
         "mode": "append"
       },
+      "id": "1001a001-0001-4000-8000-00000000000a",
+      "name": "Merge Claude & Codex Streams",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [680, 240]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
       "id": "1001a001-0001-4000-8000-000000000006",
       "name": "Merge Signal Streams",
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3,
-      "position": [680, 360]
+      "position": [680, 420]
     },
     {
       "parameters": {
@@ -144,17 +154,22 @@
     },
     "Fetch Claude Code Releases": {
       "main": [
-        [{ "node": "Merge Signal Streams", "type": "main", "index": 0 }]
+        [{ "node": "Merge Claude & Codex Streams", "type": "main", "index": 0 }]
       ]
     },
     "Fetch Codex Releases": {
       "main": [
-        [{ "node": "Merge Signal Streams", "type": "main", "index": 1 }]
+        [{ "node": "Merge Claude & Codex Streams", "type": "main", "index": 1 }]
       ]
     },
     "Fetch Cloudflare Changelog": {
       "main": [
         [{ "node": "Merge Signal Streams", "type": "main", "index": 1 }]
+      ]
+    },
+    "Merge Claude & Codex Streams": {
+      "main": [
+        [{ "node": "Merge Signal Streams", "type": "main", "index": 0 }]
       ]
     },
     "Merge Signal Streams": {
@@ -181,6 +196,7 @@
     "instanceId": "starlight-frontier-blueprint",
     "doctrine0Gate": true,
     "deliveryMode": "draft-only",
+    "mergeOrder": "Merge Claude & Codex Streams (input 0: Claude, input 1: Codex) -> Merge Signal Streams (input 0: Claude+Codex, input 1: Cloudflare RSS)",
     "owner": "frankxai",
     "version": "2026-12-07"
   }

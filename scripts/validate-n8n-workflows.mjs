@@ -21,7 +21,15 @@ const SECRET_PATTERNS = [
   /\bBearer\s+[A-Za-z0-9._-]{16,}/,
 ]
 
-const RAW_WEBHOOK_URL_RE = /https?:\/\/[^\s"']*webhook/i
+// Executable webhook endpoints only: Slack/Discord ingress hosts, or an
+// http(s) URL whose path segment is literally /webhook or /webhooks.
+// Mentions of "webhook" in documentation prose, query params, or parameter
+// strings are not endpoints and must not trip this guard.
+const RAW_WEBHOOK_URL_RES = [
+  /https?:\/\/hooks\.slack\.com\//i,
+  /https?:\/\/(?:[a-z0-9-]+\.)?discord(?:app)?\.com\/api\/webhooks\//i,
+  /https?:\/\/[^\s"'/]+\/(?:webhooks?)(?:\/|$)/i,
+]
 
 export function validateWorkflow(workflow, fileName = 'workflow.json') {
   const errors = []
@@ -61,7 +69,7 @@ export function validateWorkflow(workflow, fileName = 'workflow.json') {
     }
   }
 
-  if (RAW_WEBHOOK_URL_RE.test(raw)) {
+  if (RAW_WEBHOOK_URL_RES.some((re) => re.test(raw))) {
     errors.push(`${fileName}: must not embed executable webhook URLs`)
   }
 

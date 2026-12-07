@@ -26,10 +26,10 @@ flowchart TD
 - **Mission Control Edge (`starlight-command-center`):** Federated operational view linking directly to `/newsletter`, `/content-studio`, and `/command-center` alongside the 4 human-gated n8n blueprints and `AA-005` locked webhook registry.
 
 ### Layer 3 — Human-Gated n8n Automation (`workflows/n8n/01..04-*.json`)
-1. `01-frontier-signal-harvester.json` — Manual/weekly signal harvest -> GitHub draft issue (`draft-only`, `active: false`).
+1. `01-frontier-signal-harvester.json` — Manual/weekly signal harvest -> deduped Weekly Signal Brief `{ status: 'draft', deliveryMode: 'draft-only', requiresHumanReview: true, brief }` staged in the workflow output; no GitHub issue is created and nothing is sent (`draft-only`, `active: false`).
 2. `02-frontier-friday-edition-composer.json` — Manual brief -> 4-Beat MDX -> 4-Gate Anti-Slop Code Gate -> Draft PR (`draft-only`, `active: false`).
 3. `03-editorial-anti-slop-gate.json` — Header-auth webhook (`STARLIGHT_EDITORIAL_GATE_AUTH`) running deterministic 4-Gate Structural Anti-Slop checks (`gate-only`, `active: false`).
-4. `04-cross-brand-spoke-distributor.json` — Fail-closed `status === 'staged' && gateStatus === 'pass' && humanApproved === true` check -> 6-spoke + social draft bundle (`draft-only`, `active: false`).
+4. `04-cross-brand-spoke-distributor.json` — Fail-closed `gateStatus === 'pass' && humanApproved === true && (status === 'staged' || status === 'sent')` check -> 6-spoke + social draft bundle (`draft-only`, `active: false`).
 
 ### Layer 4 — Multi-Spoke Ecosystem & Visual Asset Hierarchy
 

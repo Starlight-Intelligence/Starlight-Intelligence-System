@@ -19,6 +19,41 @@ test('all 4 Frontier Intelligence n8n workflow blueprints pass validation cleanl
   }
 })
 
+test('webhook guard flags real endpoints but not documentation mentions', () => {
+  const base = {
+    name: 'Webhook guard fixture',
+    active: false,
+    meta: { doctrine0Gate: true, deliveryMode: 'read-only' },
+    nodes: [{ name: 'Docs Note', type: 'n8n-nodes-base.set', parameters: {} }],
+    connections: {},
+  }
+  const benign = {
+    ...base,
+    nodes: [
+      {
+        name: 'Docs Note',
+        type: 'n8n-nodes-base.set',
+        parameters: {
+          notes: 'See https://docs.n8n.io/integrations/webhooks/overview for path parameters',
+        },
+      },
+    ],
+  }
+  assert.deepEqual(validateWorkflow(benign, 'benign.json'), [])
+
+  for (const url of [
+    'https://n8n.example.com/webhook/abc123',
+    'https://hooks.slack.com/services/T000/B000/XXXX',
+    'https://discord.com/api/webhooks/123/abc',
+  ]) {
+    const unsafe = { ...base, nodes: [{ name: 'Bad HTTP Node', type: 'n8n-nodes-base.httpRequest', parameters: { url } }] }
+    assert.ok(
+      validateWorkflow(unsafe, 'unsafe.json').some((e) => /executable webhook URL/.test(e)),
+      `${url} should be flagged`,
+    )
+  }
+})
+
 test('rejects active=true, unauthenticated webhooks, secrets, and dangling edges', () => {
   const invalid = {
     name: 'Unsafe test workflow',
