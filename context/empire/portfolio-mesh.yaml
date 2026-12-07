@@ -35,10 +35,10 @@ repos:
     provides: [sip-protocol, attestation, vaults, portfolio-mesh]
     note: "only repo whose published counts matched its filesystem at the 2026-07-25 audit; guarded by scripts/check-agent-harness.mjs"
     measured:
-      skills: 91
+      skills: 97
       skills_unrooted: 24
-      installed_skills: 8
-      agents: 154
+      installed_skills: 13
+      agents: 156
       commands: 28
       installed_commands: 122
       schemas: 1

@@ -2941,6 +2941,196 @@
       },
       "priority": "high",
       "load_level": "core"
+    },
+    {
+      "id": "intelligence-founder-daily-brief",
+      "skill": "intelligence/founder-daily-brief",
+      "triggers": {
+        "keywords": [
+          "daily brief",
+          "founder brief",
+          "ceo review",
+          "decision brief",
+          "weekly priority",
+          "scale or kill",
+          "founder packet",
+          "attention allocation"
+        ],
+        "agents": [
+          "starlight-ceo",
+          "starlight-chief-of-staff",
+          "starlight-navigator",
+          "starlight-prime"
+        ],
+        "intents": [
+          "founder-decision-support",
+          "daily-operating-cadence",
+          "portfolio-allocation"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "orchestration-cto-engineering-workflow",
+      "skill": "orchestration/cto-engineering-workflow",
+      "triggers": {
+        "keywords": [
+          "pr triage",
+          "pr gate",
+          "worktree hygiene",
+          "cto workflow",
+          "build check",
+          "frank paths",
+          "enforce admins",
+          "exact sha review",
+          "verify lane"
+        ],
+        "agents": [
+          "starlight-cto",
+          "starlight-architect",
+          "starlight-sentinel",
+          "starlight-steward"
+        ],
+        "intents": [
+          "engineering-ops",
+          "pr-verification",
+          "worktree-hygiene",
+          "release-gating"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "business-cmo-claims-funnel-ops",
+      "skill": "business/cmo-claims-funnel-ops",
+      "triggers": {
+        "keywords": [
+          "claims guard",
+          "eu dfa",
+          "digital fairness act",
+          "strikethrough anchor",
+          "metrics truth",
+          "funnel routing",
+          "skills add",
+          "copy audit",
+          "brand register"
+        ],
+        "agents": [
+          "starlight-cmo",
+          "starlight-social-strategist",
+          "starlight-social-sentinel",
+          "starlight-social-factcheck",
+          "starlight-whop-commerce"
+        ],
+        "intents": [
+          "compliance-audit",
+          "copy-review",
+          "funnel-routing",
+          "claims-verification"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "vision-chief-designer-craft-gate",
+      "skill": "vision/chief-designer-craft-gate",
+      "triggers": {
+        "keywords": [
+          "chief designer",
+          "craft gate",
+          "design taste kernel",
+          "visual qa",
+          "mobile viewport",
+          "zero-cdn app",
+          "reduced motion",
+          "browseros-neo",
+          "cdp hub"
+        ],
+        "agents": [
+          "starlight-chief-designer",
+          "starlight-weaver",
+          "starlight-cinematic-web-architect",
+          "starlight-asset-ui",
+          "starlight-asset-quality"
+        ],
+        "intents": [
+          "visual-qa-gate",
+          "responsive-design-audit",
+          "zero-cdn-verification",
+          "asset-review"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "orchestration-five-layer-app-development",
+      "skill": "orchestration/five-layer-app-development",
+      "triggers": {
+        "keywords": [
+          "5-layer standard",
+          "five layer",
+          "interactive whop app",
+          "zero-cdn html",
+          "product uplevel",
+          "product zip",
+          "team app development",
+          "replay proof",
+          "manifest sha256"
+        ],
+        "agents": [
+          "starlight-orchestrator",
+          "starlight-architect",
+          "starlight-chief-designer",
+          "starlight-code-is",
+          "starlight-whop-commerce",
+          "starlight-evaluator",
+          "starlight-sentinel"
+        ],
+        "intents": [
+          "5-layer-product-build",
+          "zero-cdn-app-development",
+          "team-swarm-delivery"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "business-whop-commerce-ops",
+      "skill": "business/whop-commerce-ops",
+      "triggers": {
+        "keywords": [
+          "whop ops",
+          "whop catalog",
+          "whop digest",
+          "whop status",
+          "whop sync",
+          "polar checklist",
+          "staged offers",
+          "founder execution packet",
+          "biz_z6Vu6Low2CeQNE",
+          "biz_zBJW7XZcqYTJzU",
+          "biz_vskEhHpTJjvSnL"
+        ],
+        "agents": [
+          "starlight-whop-commerce",
+          "starlight-ceo",
+          "starlight-cmo",
+          "starlight-cfo"
+        ],
+        "intents": [
+          "whop-operations",
+          "catalog-parity",
+          "waitlist-digest",
+          "doctrine-0-commerce-gate"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
     }
   ],
   "defaults": {
@@ -3164,6 +3354,34 @@
       "vision-design-coherence",
       "vision-voice-anti-slop",
       "orchestration-context-engineering"
+    ],
+    "starlight-ceo": [
+      "intelligence-founder-daily-brief",
+      "intelligence-strategic-reasoning",
+      "intelligence-decision-framework"
+    ],
+    "starlight-cto": [
+      "orchestration-cto-engineering-workflow",
+      "intelligence-systems-thinking",
+      "foundry-system-forge",
+      "safety-secret-detector"
+    ],
+    "starlight-cmo": [
+      "business-cmo-claims-funnel-ops",
+      "vision-voice-anti-slop",
+      "intelligence-pattern-recognition"
+    ],
+    "starlight-chief-designer": [
+      "vision-chief-designer-craft-gate",
+      "vision-design-coherence",
+      "vision-voice-anti-slop",
+      "orchestration-five-layer-app-development"
+    ],
+    "starlight-whop-commerce": [
+      "business-whop-commerce-ops",
+      "business-digital-product-forge",
+      "business-revenue-modeling",
+      "orchestration-five-layer-app-development"
     ]
   }
 }

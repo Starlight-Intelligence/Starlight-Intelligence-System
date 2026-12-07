@@ -1,6 +1,6 @@
 # Starlight Skill Registry
 
-> 91 skills across 17 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
+> 97 skills across 17 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
 
 ---
 
@@ -40,7 +40,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 
 ## Registry
 
-### business (3)
+### business (6)
 
 | Skill | Activation rule ID | Owner repo | Version | Status |
 |---|---|---|---|---|
@@ -48,6 +48,8 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | business/entity-architecture | business-entity-architecture | SIS | 2026-05-06 | stable |
 | business/revenue-modeling | business-revenue-modeling | SIS | 2026-05-06 | stable |
 | business/digital-product-forge | business-digital-product-forge | SIS | 2026-10-10 | stable |
+| business/cmo-claims-funnel-ops | business-cmo-claims-funnel-ops | SIS | 2026-12-07 | stable |
+| business/whop-commerce-ops | business-whop-commerce-ops | SIS | 2026-12-07 | stable |
 
 ### energy-intelligence (7)
 
@@ -80,7 +82,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | integration/idea-triage | integration-idea-triage | SIS | 2026-05-06 | stable |
 | integration/creator-path | integration-creator-path | SIS | 2026-05-06 | stable |
 
-### intelligence (7)
+### intelligence (8)
 
 | Skill | Activation rule ID | Owner repo | Version | Status |
 |---|---|---|---|---|
@@ -91,6 +93,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | intelligence/genius-excavation | intelligence-genius-excavation | SIS | 2026-05-06 | stable |
 | intelligence/knowledge-reclamation | intelligence-knowledge-reclamation | SIS | 2026-05-06 | stable |
 | intelligence/hermes-search | intelligence-hermes-search | SIS | 2026-06-09 | stable |
+| intelligence/founder-daily-brief | intelligence-founder-daily-brief | SIS | 2026-12-07 | stable |
 
 ### machine (2)
 
@@ -133,7 +136,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | music-is/song-intake | music-is-song-intake | SIS | 2026-05-06 | stable |
 | music-is/suno-prompt | music-is-suno-prompt | SIS | 2026-05-06 | stable |
 
-### orchestration (14)
+### orchestration (16)
 
 | Skill | Activation rule ID | Owner repo | Version | Status |
 |---|---|---|---|---|
@@ -151,6 +154,8 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | orchestration/agent-creator | orchestration-agent-creator | SIS | 2026-07-28 | deprecated |
 | orchestration/workflow-skill-creator | orchestration-workflow-skill-creator | SIS | 2026-07-28 | deprecated |
 | orchestration/starlight-teammates | orchestration-starlight-teammates | SIS | 2026-11-10 | stable |
+| orchestration/cto-engineering-workflow | orchestration-cto-engineering-workflow | SIS | 2026-12-07 | stable |
+| orchestration/five-layer-app-development | orchestration-five-layer-app-development | SIS | 2026-12-07 | stable |
 
 ### foundry (4)
 
@@ -197,7 +202,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | crypto-intelligence | crypto-intelligence-vertical | SIS | 2026-05-17 | experimental |
 | crypto-intelligence/onchain | crypto-intelligence-onchain | SIS | 2026-05-17 | experimental |
 
-### vision (5)
+### vision (6)
 
 | Skill | Activation rule ID | Owner repo | Version | Status |
 |---|---|---|---|---|
@@ -206,6 +211,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | vision/voice-anti-slop | vision-voice-anti-slop | SIS | 2026-05-06 | stable |
 | vision/queen-swarms-visual | vision-queen-swarms-visual | SIS | 2026-06-12 | stable |
 | vision/google-flow-studio | vision-google-flow-studio | SIS | 2026-11-16 | stable |
+| vision/chief-designer-craft-gate | vision-chief-designer-craft-gate | SIS | 2026-12-07 | stable |
 
 ### safety (4)
 

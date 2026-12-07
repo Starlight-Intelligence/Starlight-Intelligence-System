@@ -36,6 +36,7 @@ Operational note: Higgsfield MCP returned `OAuth authorization required` for `ba
 
 | Date | Entry | Category | Confidence |
 |------|-------|----------|------------|
+| 2026-12-07 | 6-Role Persistent Daily Operating Workflows & Whop Playbook Integration | operating-cadence / doctrine-0 | 1.0 |
 | 2026-10-11 | Sovereign Digital Product Forge, Visual Workspace Studio L99 & Multi-Brand Funnel Engine E2E Ship — Master catalog expanded to 36 products across 4 clusters, 26/26 test suites green, headless vector PDF compiler, offline visual studio workspace with GSAP micro-physics, 4 interactive inbound diagnostic funnels, automated quarterly competitive defense sweep, and post-download UpsellModal on frankx.ai web | product-forge / visual-workspace / funnels / l99 | 1.0 |
 | 2026-10-10 | Sovereign Durability, Robot Continuity, Starlight Queen & Modular Packs L99 Ship — Issues #348-#352 created, 3 subscription modular packs added to packs/available/, 4 new test suites (100% green), blockchain anchoring tool verified with Arweave CID, pricing page updated with solopreneur subscription surface and 1-day immersion | sovereign-durability / robotics / starlight-queen / modular-packs | 1.0 |
 | 2026-10-10 | Digital Product Forge & Multi-Brand Funnel Engine L99 Ship — Created C:\Users\frank\digital-product-forge, agy-products / agyprod integration in agy-tools.ps1, anti-slop humanizer linter (100% clean across 9 products), vector print compiler, master catalog (forge.config.json), and 4-tier funnel orchestrator across 20+ brands | product-forge / estate-funnels / l99 | 1.0 |
@@ -62,6 +63,21 @@ Operational note: Higgsfield MCP returned `OAuth authorization required` for `ba
 ---
 
 ## Entries
+
+### [2026-12-07] 6-Role Persistent Daily Operating Workflows & Whop Playbook Integration
+
+**Category:** operating-cadence / doctrine-0 / commerce-ops
+**Confidence:** 1.0
+**Related:** `agents/executive/starlight-ceo.md`, `agents/executive/starlight-cto.md`, `agents/executive/starlight-cmo.md`, `agents/starlight-chief-designer.md`, `agents/starlight-whop-commerce.md`, `skills/intelligence/founder-daily-brief/SKILL.md`, `skills/orchestration/cto-engineering-workflow/SKILL.md`, `skills/business/cmo-claims-funnel-ops/SKILL.md`, `skills/vision/chief-designer-craft-gate/SKILL.md`, `skills/orchestration/five-layer-app-development/SKILL.md`, `skills/business/whop-commerce-ops/SKILL.md`, `agentic-ops/commerce/whop/OPERATIONS-PLAYBOOK.md`
+
+**State changes:**
+- Registered 2 new specialist agents (`starlight-chief-designer`, `starlight-whop-commerce`) and 6 new directory-package skills across `intelligence`, `orchestration`, `business`, and `vision` (registry totals updated to 156 agents, 97 skill rules).
+- Upgraded `starlight-ceo`, `starlight-cto`, and `starlight-cmo` with explicit daily workflows, Doctrine 0 decision authorities, and vault access matrices.
+- Linked SIS daily commerce operations directly to `frankxai/agentic-ops/commerce/whop/OPERATIONS-PLAYBOOK.md` (`whop.mjs check`, `whop.ps1 status`, `whop.ps1 digest`, `stagedOffers[]` partition, and Founder Execution Packet gates).
+
+**Built on SIP — Starlight Intelligence Protocol v1.1.1**
+
+---
 
 ### [2026-10-16] Starlight Technology shop v2 — flagship edition, free lab, fail-closed checkout
 
