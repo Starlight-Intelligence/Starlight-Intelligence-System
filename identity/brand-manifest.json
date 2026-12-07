@@ -1,0 +1,40 @@
+{
+  "brand_id": "starlight-intelligence",
+  "authority": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/main/brand-packs/sis/SOURCE_AUTHORITY.md",
+  "approval_source": "https://github.com/Starlight-Intelligence/starlightintelligence.ai/blob/854357b89d6c160df6d7cb51d7bfdf92f96422e9/docs/BRAND_IDENTITY.md",
+  "review": "https://github.com/frankxai/agentic-ops/pull/641",
+  "placement_approver": null,
+  "rights_evidence": "https://github.com/Starlight-Intelligence/starlightintelligence.ai/blob/854357b89d6c160df6d7cb51d7bfdf92f96422e9/public/brand/starlight-star.svg.vis.provenance.json",
+  "commercial_licence": null,
+  "assets": [
+    {
+      "export": "site/src/app/icon.svg",
+      "sha256": "1124a3e9b48fbcc4a826f0cf6670f26b5fb646120c847a458f271ba9f5c35d66",
+      "source": "https://github.com/Starlight-Intelligence/starlightintelligence.ai/blob/854357b89d6c160df6d7cb51d7bfdf92f96422e9/public/brand/starlight-star-on-ink.svg",
+      "source_sha256": "1c1a509be2bae6f3e8a6fba5245ce69e1889422208a25630ea751be8b441997d",
+      "use": "Protocol browser favicon",
+      "state": "proposed placement of recovered master"
+    },
+    {
+      "export": "plugins/starlight-foundry/assets/logo.svg",
+      "sha256": "80f1c4a1e3f5b720a084b3ac659966d214aeb62a1839ad598733819c1133f1ac",
+      "source": "https://github.com/Starlight-Intelligence/starlightintelligence.ai/blob/854357b89d6c160df6d7cb51d7bfdf92f96422e9/public/brand/starlight-star.svg",
+      "source_sha256": "a808c62c147e7e9fdeb6af4404e4f3d90884340c9bd6aea641763d2c5e108c23",
+      "use": "Foundry plugin listing",
+      "state": "proposed placement of recovered master"
+    },
+    {
+      "export": "plugins/starlight-foundry/assets/composer-icon.svg",
+      "sha256": "445d3ded4db99b44dbc221e8a35a8578724f3dc3a27d9f46f5b31f1e35c1418b",
+      "source": "https://github.com/Starlight-Intelligence/starlightintelligence.ai/blob/854357b89d6c160df6d7cb51d7bfdf92f96422e9/public/brand/starlight-star-on-ink.svg",
+      "source_sha256": "1c1a509be2bae6f3e8a6fba5245ce69e1889422208a25630ea751be8b441997d",
+      "use": "Foundry composer",
+      "state": "proposed placement of recovered master"
+    }
+  ],
+  "protocol_variant": {
+    "path": "site/public/brand/starlight-protocol-orbit-star.svg",
+    "sha256": "4ba4f293c6163416d8459ceb6936f198a12f68ee8b4e991c2c2ed96331f72a29",
+    "in_page_component": "site/src/components/StarlightMark.tsx"
+  }
+}

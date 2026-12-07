@@ -9,7 +9,7 @@
     "submissionType": "skills-only",
     "portableManifest": "plugin.json",
     "openaiManifest": ".codex-plugin/plugin.json",
-    "payloadSha256": "d8e8f322988d84f8a852191e91721b5ca027c05859358dd77dbeebae505914f6"
+    "payloadSha256": "79aef7f59e65c7c5164337b3efcd2fd70db7f0166aacb0688fe8ab69f2c4b73a"
   },
   "channel": "universal-directory",
   "listing": {
