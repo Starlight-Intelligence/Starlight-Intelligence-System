@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "evaluatedAt": "2026-11-29T01:18:35.783112+00:00",
+  "promptSha256": "84a646ebe379f5fecb81000ec1796bf142f7b3d18efbfcb9075b7e913b5ab5d0",
+  "checks": [
+    {
+      "check": "check_schedule",
+      "width": 360,
+      "status": "pass",
+      "screenshot": "360-check_schedule.png"
+    },
+    {
+      "check": "check_filters",
+      "width": 360,
+      "status": "pass"
+    },
+    {
+      "check": "check_saves",
+      "width": 360,
+      "status": "pass"
+    },
+    {
+      "check": "check_keyboard",
+      "width": 360,
+      "status": "pass"
+    },
+    {
+      "check": "check_width",
+      "width": 360,
+      "status": "pass"
+    },
+    {
+      "check": "check_schedule",
+      "width": 1280,
+      "status": "pass",
+      "screenshot": "1280-check_schedule.png"
+    },
+    {
+      "check": "check_filters",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "check": "check_saves",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "check": "check_keyboard",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "check": "check_width",
+      "width": 1280,
+      "status": "pass"
+    }
+  ],
+  "chromium": "158.0.8127.0"
+}
