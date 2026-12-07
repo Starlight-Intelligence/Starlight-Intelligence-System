@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "id": "2026-11-29-kilo-01",
+  "workload": "field-notes-web-v1",
+  "verifiedOn": "2026-11-29",
+  "promptSha256": "84a646ebe379f5fecb81000ec1796bf142f7b3d18efbfcb9075b7e913b5ab5d0",
+  "conditions": {
+    "product": "Kilo",
+    "channel": "CLI",
+    "cliVersion": "7.8.40",
+    "entryPoint": "kilo run --pure --format json --model kilo/kilo-auto/free <exact prompt>",
+    "plan": "anonymous free-only gateway",
+    "selectedModel": "kilo/kilo-auto/free",
+    "timeLimitSeconds": 900,
+    "incrementalSpendLimitUSD": 0,
+    "input": "empty directory; no prior messages or attachments"
+  },
+  "execution": {
+    "startedAt": "2026-11-29T01:16:47.022301+00:00",
+    "endedAt": "2026-11-29T01:17:20.961869+00:00",
+    "seconds": 33.94,
+    "exitCode": 0,
+    "status": "first-deliverable",
+    "providerModels": [
+      "reflection/beam-free"
+    ],
+    "manualInterventions": [],
+    "deployment": "isolated localhost HTTP server",
+    "publicHostedDemoUrl": null,
+    "exportedFiles": [
+      "source/index.html",
+      "source/README.md"
+    ],
+    "humanEditsToExport": 0
+  },
+  "costs": {
+    "incrementalCashUSD": 0,
+    "providerReportedModelCostUSD": 0,
+    "providerStepCount": 4,
+    "creditsConsumed": null,
+    "creditsBefore": null,
+    "creditsAfter": null,
+    "providerInferenceExpenseUSD": null,
+    "incrementalHostingUSD": 0,
+    "monthlySubscriptionAllocationUSD": 0
+  },
+  "quality": {
+    "testGroupsPassed": 10,
+    "testGroupsRun": 10,
+    "replicates": 1,
+    "viewports": [
+      360,
+      1280
+    ],
+    "regressionsAgainstPriorVersion": null,
+    "defects": [
+      "Focus returns to BODY on save.",
+      "Malformed persisted JSON prevents the schedule from rendering."
+    ],
+    "sourceReview": "Two plain files; static data, no external assets or application dependencies. Rendering interpolates fixed session records; the demo has no hosted backend or authentication.",
+    "accessibility": "Keyboard reach verified; focus continuity defect reproduced; formal audit untested.",
+    "visualJudgment": "See run card.",
+    "commercialReadiness": "untested"
+  },
+  "evidence": [
+    {
+      "path": "README.md",
+      "sha256": "96b506312b4f9dc6fc4af2279be3456ba534f6aa0c46d6cc50e7287c2f40d3bc",
+      "bytes": 3139
+    },
+    {
+      "path": "browser/1280-check_schedule.png",
+      "sha256": "164af5d41b662eaeb4699e55965ec5d9abc87e9bb2076814dd0ea08a7fad4cdf",
+      "bytes": 52470
+    },
+    {
+      "path": "browser/360-check_schedule.png",
+      "sha256": "9d3d41685e31356ade60795334adfed0e2741605546ccded295642e09cfd011a",
+      "bytes": 53656
+    },
+    {
+      "path": "browser/checks.json",
+      "sha256": "17193f62d375364348a79d5ac99048d89934321b50af8978fac7e4a6f91de9f0",
+      "bytes": 1186
+    },
+    {
+      "path": "events.redacted.jsonl",
+      "sha256": "e55450efb5fb5fb62197fd5930f6f270bbe4a29dcc0bf22f8e49c88aa2f25d05",
+      "bytes": 2001
+    },
+    {
+      "path": "exploratory.json",
+      "sha256": "ade4dbf8704e3d8e1c4f720699347181a6bdd05dd9f2b364fc44235e5938f2c7",
+      "bytes": 227
+    },
+    {
+      "path": "source/README.md",
+      "sha256": "365f8c6f186d21f353abd5b3001db03581209cc608331d7bf49fa5467cc2c038",
+      "bytes": 94
+    },
+    {
+      "path": "source/index.html",
+      "sha256": "c7c2db93435f6f88a3a40c08dff213f22efc4817665bcc02ab70f80a2730ab1a",
+      "bytes": 5473
+    },
+    {
+      "path": "walkthrough.vtt",
+      "sha256": "fad431328dc7cc71a5653b42b537dc7e197e1a2be09b9816cdd543e76559be88",
+      "bytes": 364
+    },
+    {
+      "path": "walkthrough.webm",
+      "sha256": "639c7149fb8d7d75456fcc70d30c5d1fbebbff4a88d4c4bc32a037fdba611fa6",
+      "bytes": 102238
+    }
+  ],
+  "redactions": "The published log retains event order, timing, tool names and outcomes, model IDs, usage and final message. Session IDs, request IDs, workspace paths, tool input/output and provider metadata were omitted. Original export files are byte-identical to the generated outputs."
+}
