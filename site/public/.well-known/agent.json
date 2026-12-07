@@ -1,0 +1,30 @@
+{
+  "schema": "starlight.agent_discovery.v1",
+  "name": "Starlight Intelligence System",
+  "shortName": "SIS",
+  "url": "https://starlightintelligence.org",
+  "description": "Local-first semantic context and memory architecture built on the Starlight Intelligence Protocol (SIP).",
+  "license": "MIT",
+  "repository": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System",
+  "discovery": {
+    "llmsTxt": "https://starlightintelligence.org/llms.txt",
+    "agentsMd": "https://starlightintelligence.org/agents.md",
+    "protocolMarkdown": "https://starlightintelligence.org/sip.md"
+  },
+  "routes": [
+    "https://starlightintelligence.org/protocol",
+    "https://starlightintelligence.org/architecture",
+    "https://starlightintelligence.org/vaults",
+    "https://starlightintelligence.org/download",
+    "https://starlightintelligence.org/research"
+  ],
+  "security": {
+    "readOnlyPublicDiscovery": true,
+    "privateEndpointsExcluded": true,
+    "noExecutionAuthority": true
+  },
+  "governance": {
+    "sovereigntyClause": "SIP §5.7 non-waivable operator sovereignty and attribution",
+    "attestation": "Built on SIP (earned per artifact via /sip-attest, never blanket)"
+  }
+}
