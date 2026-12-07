@@ -15,6 +15,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const DEFAULT_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.mdx', '.md', '.json'])
 const IGNORE_DIRS = new Set([
@@ -50,23 +51,137 @@ const ORACLE_PATTERNS = [
 ]
 
 const VANITY_PATTERNS = [
-  { id: 'unverified-downloads-count', re: /["']?downloadsCount["']?\s*:/, label: 'Hardcoded unverified downloadsCount stat' },
+  {
+    id: 'unverified-downloads-count',
+    re: /["']?downloadsCount["']?\s*:\s*(?:\d[\d_,]*|["'][\d,+.KkMm]+["'])/,
+    label: 'Hardcoded unverified downloadsCount stat',
+  },
 ]
 
 // Matches classic LLM negation cadences:
 //   "A format, not a platform" / "systems, not lessons" / "X rather than Y"
-const NEGATION_FORMULA_RE = /\bnot (?:a|an)\b|\brather than\b|,\s*not\s+(?:a|an|the|just)\b/gi
+const NEGATION_FORMULA_RE = /,\s*not\s+(?!(?:only|yet|if|when|while|because|until|unless|to|for|from|in|on|at|with|by|about|into|of|that|so|sure|always|necessarily|everyone|everything|all|even|here|there|now|today)\b)[a-z]|\bnot (?:a|an)\b|\brather than\b/gi
+
+const REGEX_PREV_KEYWORDS = new Set(['return', 'case', 'throw', 'typeof', 'void', 'delete', 'await', 'yield', 'else', 'do', 'in', 'of', 'new'])
+const REGEX_PREV_CHARS = new Set(['(', ',', '=', '[', '!', '&', '|', '?', ':', ';', '{', '}', '+', '-', '*', '%', '^', '~', '<', '>', '\n', ''])
+
+function canPrecedeRegex(out) {
+  let i = out.length - 1
+  while (i >= 0 && (out[i] === ' ' || out[i] === '\t' || out[i] === '\r')) i--
+  if (i < 0) return true
+  const ch = out[i]
+  if (REGEX_PREV_CHARS.has(ch)) return true
+  if (/[a-zA-Z0-9_$]/.test(ch)) {
+    let start = i
+    while (start > 0 && /[a-zA-Z0-9_$]/.test(out[start - 1])) start--
+    return REGEX_PREV_KEYWORDS.has(out.slice(start, i + 1))
+  }
+  return false
+}
 
 /**
- * Strip code comments from JS/TS/JSX source so internal engineering rationale
- * comments do not trigger public-copy negation errors.
+ * Strip code comments from JS/TS/JSX source while preserving string literals,
+ * template literals, JSX attribute strings, and regex literals so protocol-relative
+ * URLs or slashes in strings/patterns never hide trailing violations.
  */
 export function stripCodeComments(content, ext) {
   if (!['.ts', '.tsx', '.js', '.jsx', '.mjs'].includes(ext)) return content
-  return content
-    .replace(/\{\/\*[\s\S]*?\*\/\}/g, (m) => m.replace(/[^\n]/g, ' '))
-    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
-    .replace(/(^|[^:])\/\/.*$/gm, '$1')
+
+  const len = content.length
+  let out = ''
+  let i = 0
+
+  while (i < len) {
+    const ch = content[i]
+    const next = content[i + 1]
+
+    // JSX comment: {/* ... */}
+    if (ch === '{' && next === '/' && content[i + 2] === '*') {
+      out += '   '
+      i += 3
+      while (i < len && !(content[i] === '*' && content[i + 1] === '/' && content[i + 2] === '}')) {
+        out += content[i] === '\n' ? '\n' : ' '
+        i++
+      }
+      if (i < len) {
+        out += '   '
+        i += 3
+      }
+      continue
+    }
+
+    // String or template literal: preserves escapes and internal // or /*
+    if (ch === "'" || ch === '"' || ch === '`') {
+      const quote = ch
+      out += ch
+      i++
+      while (i < len) {
+        const c = content[i]
+        out += c
+        i++
+        if (c === '\\' && i < len) {
+          out += content[i]
+          i++
+          continue
+        }
+        if (c === quote) break
+      }
+      continue
+    }
+
+    // Line comment: // ...
+    if (ch === '/' && next === '/') {
+      out += '  '
+      i += 2
+      while (i < len && content[i] !== '\n') {
+        out += ' '
+        i++
+      }
+      continue
+    }
+
+    // Block comment: /* ... */
+    if (ch === '/' && next === '*') {
+      out += '  '
+      i += 2
+      while (i < len && !(content[i] === '*' && content[i + 1] === '/')) {
+        out += content[i] === '\n' ? '\n' : ' '
+        i++
+      }
+      if (i < len) {
+        out += '  '
+        i += 2
+      }
+      continue
+    }
+
+    // Regex literal: /pattern/flags
+    if (ch === '/' && next !== '/' && next !== '*' && canPrecedeRegex(out)) {
+      out += ch
+      i++
+      let inClass = false
+      while (i < len) {
+        const c = content[i]
+        if (c === '\n') break
+        out += c
+        i++
+        if (c === '\\' && i < len && content[i] !== '\n') {
+          out += content[i]
+          i++
+          continue
+        }
+        if (c === '[') inClass = true
+        else if (c === ']' && inClass) inClass = false
+        else if (c === '/' && !inClass) break
+      }
+      continue
+    }
+
+    out += ch
+    i++
+  }
+
+  return out
 }
 
 export function scanFileContent(filePath, rawContent, options = {}) {
@@ -215,7 +330,7 @@ function parseArgs(argv) {
   return args
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
+const isMain = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))
 if (isMain) {
   const args = parseArgs(process.argv.slice(2))
   if (args.targets.length === 0) {
