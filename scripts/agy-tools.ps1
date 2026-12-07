@@ -82,6 +82,8 @@ $_canonicalShortcuts = [ordered]@{
     products     = "digital-product-forge"
     prod         = "digital-product-forge"
     forge        = "digital-product-forge"
+    biz          = "business"
+    business     = "business"
 }
 foreach ($_k in $_canonicalShortcuts.Keys) {
     if (-not $global:STARLIGHT_REPO_SHORTCUTS.Contains($_k)) {
@@ -239,7 +241,7 @@ function Show-StarlightRepos {
         }
     }
     Write-Host ""
-    Write-Host "Useful keys: sis, fx, frankx, arc, app, claw, studio, author, aco, prompts, brain, cockpit, swarm, visual, g, vc, ani, dpi" -ForegroundColor DarkCyan
+    Write-Host "Useful keys: sis, fx, frankx, arc, app, claw, studio, author, aco, prompts, brain, cockpit, swarm, visual, g, vc, ani, dpi, biz" -ForegroundColor DarkCyan
 }
 
 # Helper: Run history sync across harnesses
@@ -418,6 +420,18 @@ function agy-forge {
     if ($repo) { Invoke-AgyYolo -TargetPath $repo.FullName -Prompt $Prompt }
 }
 
+function agy-biz {
+    param([string]$Prompt)
+    $repo = Get-StarlightRepo "biz"
+    if ($repo) { Invoke-AgyYolo -TargetPath $repo.FullName -Prompt $Prompt }
+}
+
+function agy-business {
+    param([string]$Prompt)
+    $repo = Get-StarlightRepo "biz"
+    if ($repo) { Invoke-AgyYolo -TargetPath $repo.FullName -Prompt $Prompt }
+}
+
 # Alias for convenience
 Set-Alias -Name arcanea -Value agy-arc -Scope Global -Force -ErrorAction SilentlyContinue
 Set-Alias -Name agysis -Value agy-sis -Scope Global -Force -ErrorAction SilentlyContinue
@@ -436,6 +450,8 @@ Set-Alias -Name agydpi -Value agy-dpi -Scope Global -Force -ErrorAction Silently
 Set-Alias -Name agyprod -Value agy-products -Scope Global -Force -ErrorAction SilentlyContinue
 Set-Alias -Name agyproducts -Value agy-products -Scope Global -Force -ErrorAction SilentlyContinue
 Set-Alias -Name agyforge -Value agy-forge -Scope Global -Force -ErrorAction SilentlyContinue
+Set-Alias -Name agybiz -Value agy-biz -Scope Global -Force -ErrorAction SilentlyContinue
+Set-Alias -Name agybusiness -Value agy-biz -Scope Global -Force -ErrorAction SilentlyContinue
 Set-Alias -Name agyfrankx -Value agy-fx -Scope Global -Force -ErrorAction SilentlyContinue
 Set-Alias -Name agy-frankx -Value agy-fx -Scope Global -Force -ErrorAction SilentlyContinue
 Set-Alias -Name agystarlight -Value agy-sis -Scope Global -Force -ErrorAction SilentlyContinue

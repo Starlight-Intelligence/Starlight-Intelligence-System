@@ -257,19 +257,20 @@ export interface SystemStats {
 
 // ── Starlight Vault Layer (v6.0 Infinite Vault Mesh) ───────────
 
-/** Canonical baseline vault categories */
+/** Canonical baseline vault categories (7-Vault Semantic Memory System) */
 export type CanonicalVaultType =
   | 'strategic'    // Decisions, architecture, roadmaps
   | 'technical'    // Patterns, solutions, code insights
   | 'creative'     // Voice, style, narrative patterns
   | 'operational'  // Recent context, session state
   | 'wisdom'       // Meta-patterns, cross-domain insights
-  | 'horizon';     // Benevolent intentions (append-only)
+  | 'horizon'      // Benevolent intentions (append-only)
+  | 'epistemic';   // Deep research reports, evidence graphs, factual truth, benchmarks
 
 /** Dynamic vault namespace (e.g. "core/strategic", "repo/frankx-prod", "lore/starbound", "agent/hermes") */
 export type DynamicVaultNamespace = `${string}/${string}` | (string & {});
 
-/** Semantic vault type — supports both canonical 6 vaults and dynamic infinite namespaces */
+/** Semantic vault type — supports canonical 7 vaults and dynamic infinite namespaces */
 export type VaultType = CanonicalVaultType | DynamicVaultNamespace;
 
 /** Epistemic verification and lifecycle tier */

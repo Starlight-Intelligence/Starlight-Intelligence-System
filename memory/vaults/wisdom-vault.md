@@ -6,7 +6,7 @@ writers:
 - sage
 - prime
 readers: all
-last_consolidated: '2026-11-14'
+last_consolidated: '2026-12-07'
 ---
 
 # Wisdom Vault

@@ -152,7 +152,7 @@ function validateInput(
 
 const RISK_LEVELS: RiskLevel[] = ['low', 'medium', 'high', 'critical'];
 const PACK_KINDS: PackKind[] = ['prompt', 'skill', 'agent', 'knowledge', 'claw', 'white-label'];
-const VAULT_TYPES_ENUM = ['strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon'];
+const VAULT_TYPES_ENUM = ['strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon', 'epistemic'];
 const VAULT_LOOP_KINDS = [
   'desire', 'gratitude', 'visualization', 'surrender',
   'intuition', 'aligned_action', 'evidence', 'outcome', 'proof',

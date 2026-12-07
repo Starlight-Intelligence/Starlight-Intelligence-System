@@ -54,10 +54,14 @@ const VAULT_KEYWORDS: Record<CanonicalVaultType, string[]> = {
     'wish', 'future', 'hope', 'dream', 'envision',
     'imagine', 'beautiful', 'benevolent', 'golden age',
   ],
+  epistemic: [
+    'research', 'study', 'benchmark', 'evidence', 'citation',
+    'paper', 'analysis', 'survey', 'data', 'investigation', 'literature',
+  ],
 };
 
 const ALL_VAULT_TYPES: VaultType[] = [
-  'strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon',
+  'strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon', 'epistemic',
 ];
 
 // ── VaultMemory ─────────────────────────────────────────────
@@ -102,6 +106,7 @@ export class VaultMemory extends MemoryManager {
       operational: 0,
       wisdom: 0,
       horizon: 0,
+      epistemic: 0,
     };
 
     for (const [vault, keywords] of Object.entries(VAULT_KEYWORDS) as [CanonicalVaultType, string[]][]) {
@@ -404,6 +409,7 @@ function vaultToCategory(vault: VaultType): MemoryEntry['category'] {
     operational: 'preference',
     wisdom: 'insight',
     horizon: 'insight',
+    epistemic: 'insight',
   };
   return map[vault] ?? 'insight';
 }

@@ -4,49 +4,49 @@
 
 ---
 
-## The Six Vaults
+## The Seven Vaults
 
 Starlight Vaults are persistent memory that survives across sessions. They enable compound intelligence — each interaction makes the system smarter because it builds on everything that came before.
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                         STARLIGHT VAULTS                             │
-│                                                                     │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
-│  │  STRATEGIC   │ │  TECHNICAL  │ │  CREATIVE   │ │ OPERATIONAL │  │
-│  │              │ │             │ │             │ │             │  │
-│  │ Decisions    │ │ Patterns    │ │ Ideas       │ │ State       │  │
-│  │ Outcomes     │ │ Architectures│ │ Inspirations│ │ Metrics     │  │
-│  │ Strategy     │ │ Solutions   │ │ Aesthetics  │ │ Health      │  │
-│  │              │ │             │ │             │ │             │  │
-│  │ Permanent    │ │ Permanent   │ │ Permanent   │ │ Rolling 90d │  │
-│  └──────┬──────┘ └──────┬──────┘ └──────┬──────┘ └──────┬──────┘  │
-│         │               │               │               │          │
-│         └───────────────┼───────────────┼───────────────┘          │
-│                         │               │                          │
-│                  ┌──────▼───────────────▼──────┐                   │
-│                  │       WISDOM VAULT           │                   │
-│                  │                              │                   │
-│                  │  Timeless principles.         │                   │
-│                  │  Meta-knowledge.              │                   │
-│                  │  The things that are always   │                   │
-│                  │  true, regardless of context. │                   │
-│                  │                              │                   │
-│                  │  Permanent (highest protect.) │                   │
-│                  └──────────────────────────────┘                   │
-│                                                                     │
-│  ╔══════════════════════════════════════════════════════════════╗   │
-│  ║                     HORIZON VAULT                            ║   │
-│  ║                                                              ║   │
-│  ║  Letters to the future. Human hopes encoded alongside AI     ║   │
-│  ║  reasoning. Good-willed transmissions across time.           ║   │
-│  ║  A permanent record of what we hoped for, what we            ║   │
-│  ║  built toward, and why it mattered.                          ║   │
-│  ║                                                              ║   │
-│  ║  Public. Append-only. Designed to outlast us.                ║   │
-│  ╚══════════════════════════════════════════════════════════════╝   │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              STARLIGHT VAULTS                               │
+│                                                                             │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌───────┐  │
+│  │  STRATEGIC  │ │  TECHNICAL  │ │  CREATIVE   │ │ OPERATIONAL │ │EPISTEMIC│
+│  │             │ │             │ │             │ │             │ │       │  │
+│  │ Decisions   │ │ Patterns    │ │ Ideas       │ │ State       │ │Deep   │  │
+│  │ Outcomes    │ │ Architectures│ │ Inspirations│ │ Metrics     │ │Research│ │
+│  │ Strategy    │ │ Solutions   │ │ Aesthetics  │ │ Health      │ │Truth  │  │
+│  │             │ │             │ │             │ │             │ │Graphs │  │
+│  │ Permanent   │ │ Permanent   │ │ Permanent   │ │ Rolling 90d │ │Perm   │  │
+│  └──────┬──────┘ └──────┬──────┘ └──────┬──────┘ └──────┬──────┘ └───┬───┘  │
+│         │               │               │               │            │      │
+│         └───────────────┼───────────────┼───────────────┴────────────┘      │
+│                         │               │                                   │
+│                  ┌──────▼───────────────▼──────┐                            │
+│                  │       WISDOM VAULT           │                            │
+│                  │                              │                            │
+│                  │  Timeless principles.        │                            │
+│                  │  Meta-knowledge.             │                            │
+│                  │  The things that are always  │                            │
+│                  │  true, regardless of context.│                            │
+│                  │                              │                            │
+│                  │  Permanent (highest protect.)│                            │
+│                  └──────────────────────────────┘                            │
+│                                                                             │
+│  ╔═══════════════════════════════════════════════════════════════════════╗  │
+│  ║                         HORIZON VAULT                                 ║  │
+│  ║                                                                       ║  │
+│  ║  Letters to the future. Human hopes encoded alongside AI              ║  │
+│  ║  reasoning. Good-willed transmissions across time.                    ║  │
+│  ║  A permanent record of what we hoped for, what we                     ║  │
+│  ║  built toward, and why it mattered.                                   ║  │
+│  ║                                                                       ║  │
+│  ║  Public. Append-only. Designed to outlast us.                         ║  │
+│  ╚═══════════════════════════════════════════════════════════════════════╝  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -114,7 +114,18 @@ Starlight Vaults are persistent memory that survives across sessions. They enabl
 | **Readers** | All agents (especially Sage) |
 | **Access** | Public — open to community contributions |
 
-The Horizon Vault is fundamentally different from the other five. It is not operational intelligence — it is a values artifact. See `vaults/horizon-vault.md` for the full specification and contribution guidelines.
+The Horizon Vault is fundamentally different from the other vaults. It is not operational intelligence — it is a values artifact. See `vaults/horizon-vault.md` for the full specification and contribution guidelines.
+
+### Epistemic Vault (7th Vault)
+
+| Property | Value |
+|----------|-------|
+| **File** | `vaults/epistemic-vault.md` |
+| **Stores** | Deep research reports, evidence graphs, factual benchmarks, multi-model consensus studies |
+| **Retention** | Permanent with bitemporal revision tracking |
+| **Writers** | Hermes, Alexandria, Gemini Carbon, Prime |
+| **Readers** | All agents (especially Orchestrator, Prime, Architect) |
+| **Access** | Internal knowledge substrate |
 
 ---
 

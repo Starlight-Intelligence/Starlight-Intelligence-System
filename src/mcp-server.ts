@@ -93,7 +93,7 @@ export class ToolError extends Error {
 
 // ── Helpers ───────────────────────────────────────────────────
 const MS_PER_DAY = 86_400_000;
-const VAULT_TYPES = ['strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon'] as const;
+const VAULT_TYPES = ['strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon', 'epistemic'] as const;
 const CONTRADICTIONS = 'contradictions';
 const LEGACY_VAULTS = new Set(['operations', 'ops']);
 const PROVENANCE_SLUG = /^[a-z][a-z0-9-]{0,31}$/;

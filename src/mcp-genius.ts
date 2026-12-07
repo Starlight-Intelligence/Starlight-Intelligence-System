@@ -59,7 +59,7 @@ export interface StarlightMemoryItem {
 
 // ── Constants & Helpers ───────────────────────────────────────
 
-export const VAULT_TYPES = ['strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon'] as const;
+export const VAULT_TYPES = ['strategic', 'technical', 'creative', 'operational', 'wisdom', 'horizon', 'epistemic'] as const;
 export type VaultType = typeof VAULT_TYPES[number];
 
 const MS_PER_DAY = 86_400_000;

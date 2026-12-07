@@ -74,6 +74,7 @@ function vaultLabel(v: VaultType): string {
   const labels: Record<VaultType, string> = {
     strategic: 'Strategic', technical: 'Technical', creative: 'Creative',
     operational: 'Operational', wisdom: 'Wisdom', horizon: 'Horizon',
+    epistemic: 'Epistemic',
   };
   return labels[v] ?? v;
 }

@@ -70,3 +70,26 @@
 - 2026-11-13T02:00:03.661Z · insights: 166 · contradictions: 0 · promotions: 4 · processed: 95 · decayed: 242 · archived: 0 · sb_dirs: 5 · sb_promotions: 0 · sb_new: 0 · sb_contradictions: 0
 - 2026-11-14T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
 - 2026-11-14T02:00:04.114Z · insights: 168 · contradictions: 0 · promotions: 4 · processed: 96 · decayed: 242 · archived: 0 · sb_dirs: 5 · sb_promotions: 0 · sb_new: 0 · sb_contradictions: 0
+- 2026-11-15T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-16T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-17T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-18T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-19T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-20T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-21T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-22T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-23T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-24T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-25T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-26T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-27T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-28T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-29T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-11-30T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-12-01T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-12-02T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-12-03T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-12-04T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-12-05T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-12-06T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation
+- 2026-12-07T18:00:00.000Z · insights: 119 · contradictions: 0 · promotions: 4 · processed: 70 · decayed: 152 · archived: 0 · horizon: 10-org-federation

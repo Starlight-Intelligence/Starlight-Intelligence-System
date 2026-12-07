@@ -60,3 +60,57 @@
 - **Cross-repo:** Primary impl on `arcanea` (Luminor sidebar / worldbuilder / codex editor), `frankx.ai` (operator cockpit), `agentic-creator-os` (operator console). Possibly `arcanea-flow` if it grows a UI surface.
 - **Operator:** Claude Opus 4.7 — plan committed, decisions deferred to Frank
 
+---
+
+## 2026-11-11
+
+### `H-truth-federation-2026-10-19.md` (from `C:\Users\frank\starlight\inbox\`, 4.9 KB)
+- **Topic:** Three-plane truth federation (Claude Code/Codex, Registry/agentic-ops, ChatGPT Founder Sync) + bitemporal directive ledger + Graphiti episode compatibility + git provenance trailers.
+- **Extracted:** Precedence hierarchy (`Frank's words > TRUTH.md > Registry > repo-local AGENTS.md > Projections`), bitemporal `valid_from`/`recorded_at` specification, 4 mandatory provenance trailers (`Agent-Harness`, `Agent-Model`, `Directive-Ref`, `Session-Ref`).
+- **Landed:**
+  - `memory/vaults/technical-vault.md` — Bitemporal Directive Ledger & Truth Federation Protocol
+  - `memory/vaults/strategic-vault.md` — Multi-Plane Truth Federation Governance & Directive Ledger
+- **Operator:** Gemini Carbon (Deep Knowledge Architect), session 2026-11-11
+
+### `stellar-cartography-philosophy.md` (from `C:\Users\frank\starlight\inbox\`, 39.5 KB)
+- **Topic:** Complete engineering & design system teardown of Higgsfield.ai AI studio.
+- **Extracted:** Frontend stack patterns (Next.js 14 App Router, Radix UI, Framer Motion springs, Valtio + Immer reactive state), 3-subdomain asset delivery split (`assets.`, `static.`, `cdn.`), Cloudflare Image Resizing pipeline, high-contrast dark theme tokens (`#0f1113`, `#1c1e20`, chartreuse `#c6f135`, hot pink `#ff2d7e`).
+- **Landed:**
+  - `memory/vaults/technical-vault.md` — Higgsfield Engineering Architecture & UI Systems Teardown
+- **Operator:** Gemini Carbon (Deep Knowledge Architect)
+
+### `C:\Users\frank\business\_inbox\` (Security & Doctrine 0 Hygiene Audit)
+- **Topic:** Financial statements (`account-statement_...`, `NL04INGB...`, trading account & PnL CSVs).
+- **Audit Result:** Governed under Doctrine 0 (Fail closed on money & secrets) and The Veil sanitization contract. Private banking/trading records are strictly preserved in local private state and permanently excluded from git commits and public vaults. Zero leakage.
+- **Operator:** Gemini Carbon (Deep Knowledge Architect)
+
+### `C:\Users\frank\.a inbox\` (Chat History Archive Staging Audit)
+- **Topic:** 296MB raw Claude.ai account export (1,274 conversations).
+- **Audit Result:** Governed under standing inbox contract (`.a inbox/README.md`). Arcanea conversations extracted previously to `.arcanea/`; full raw export retained in staging awaiting human transfer to air-gapped `second-brain/private/chat-history/claude-ai/`. Excluded from LLM reads per privacy contract.
+- **Operator:** Gemini Carbon (Deep Knowledge Architect)
+
+### Google Docs & Drive Conversion Substrate
+- **Topic:** Automated pipeline for transforming raw Google Docs/Drive HTML and text dumps into clean, un-redirected GitHub Flavored Markdown with frontmatter and 6-vault routing.
+- **Landed:**
+  - `tools/ingestion/gdoc-converter.ts` — HTML/Text to Markdown converter, URL redirect unwrapping, table and code block preservation.
+  - `tools/ingestion/metadata-enricher.ts` — Frontmatter generation and 6-vault semantic classifier.
+  - `tools/ingestion/drive-sync.ts` — Folder polling, staging, and automatic conversion runner.
+  - `test/gdoc-converter.test.ts` — 6/6 tests passing (100% green).
+- **Operator:** Gemini Carbon (Deep Knowledge Architect)
+
+### 3-Tier Cognitive Mesh Specification & Schemas
+- **Topic:** Upgraded persistent second-brain architecture unifying Sovereign Git (Tier 0), Local ruvector + AgentDB (Tier 1), and Cloudflare Vectorize + D1 (Tier 2).
+- **Landed:**
+  - `docs/architecture/3-tier-cognitive-mesh.md` — Comprehensive architectural specification and sequence flows.
+  - `schemas/cognitive-mesh-d1.sql` — Cloudflare D1 DDL schema with FTS5 triggers and trajectory tracking.
+  - `tools/mesh/cognitive-mesh-bridge.ts` — Local in-memory ruvector fallback + AgentDB winning trajectory store + Cloudflare client coordinator.
+  - `test/cognitive-mesh-bridge.test.ts` — 3/3 tests passing (100% green).
+- **Operator:** Gemini Carbon (Deep Knowledge Architect)
+
+### Agent Vocabulary & Vibe Elevation Guide
+- **Topic:** Elimination of synthetic LLM prestige slop; calibration of Frank DNA (`Systems Architect × Composer × Gamer × Builder × GenCreator`) and Arcanea 10-Gate resonance.
+- **Landed:**
+  - `skills/vision/voice-anti-slop.md` — Upgraded with 20+ slop exclusion pairs, high-status builder lexicon, and pre-emission self-audit checklist.
+  - Verified: `node scripts/validate-agentskills.mjs` (all 90 skills conformant).
+- **Operator:** Gemini Carbon (Deep Knowledge Architect)
+
