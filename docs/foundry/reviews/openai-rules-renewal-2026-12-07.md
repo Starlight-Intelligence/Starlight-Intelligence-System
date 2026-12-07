@@ -1,6 +1,6 @@
 # OpenAI plugin rules renewal review — 2026-12-07
 
-Status: **proposal; draft PR on branch `agent/opencode/foundry-rules-renewal-20261207`, awaiting owner ruling on the screenshots restriction**
+Status: **renewal, behaviour unchanged; the screenshots restriction stays fail-closed under option A and the owner ruling is still open**
 
 Prior review: `docs/foundry/reviews/openai-rules-renewal-2026-11-04.md`  
 Reviewed base: `51d3c26c2` (`origin/main`)  
@@ -31,11 +31,11 @@ Preserved from `2026-11-04`:
 | `https://developers.openai.com/plugins/deploy/submission` | 200 | 530,627 | `17fd36b006fc51cdd05e7863ba730bf04bdb1f8c7d8dc99be09c72fe8ac59a4e` |
 | `https://developers.openai.com/plugins/deploy/submission-errors` | 200 | 459,266 | `0bbe51806182fb36a40fc0f659d3460c55cbb226430321a8c9fb9c9e1171a212` |
 
-All four responses were valid UTF-8 and returned HTTP 200 with no redirect away from the cited URL. Byte counts equal the UTF-8 decoded lengths.
+Process note: the byte counts and digests below were recorded by the retrieving agent from a single live retrieval on 2026-12-07 UTC. Nothing in CI re-fetches these pages or re-verifies the digests, and no independent party has reproduced them. Read them as a record of that retrieval, not as a reproducible guarantee; the parity statements in the next section rest on the same record.
 
 This review establishes only a local, docs-derived preflight ruleset. It does not establish OpenAI portal upload acceptance, automated skill safety/security scan approval, connected ChatGPT or Codex runtime behavior, directory review, or publication.
 
-## Verified rule parity (2026-12-07 vs. 2026-11-04)
+## Recorded rule parity (2026-12-07 retrieval vs. 2026-11-04 review)
 
 - **Manifest & package shape (`build/plugins`):** Root `plugin.json` with `extensions.com.openai` remains primary; `.codex-plugin/plugin.json` remains documented as a supported compatibility fallback. Foundry's compiler emits both. Unchanged.
 - **Listing bounds (`deploy/submission` & `deploy/submission-errors`):** `package.name` max `64`, `version` max `64`, `displayName` max `30`, `shortDescription` max `30` for final directory submission, `longDescription` max `4,000`, `developerName` max `80`, `capabilities` max `20` items / `120` chars, `defaultPrompt` max `3` items / `128` chars, listing HTTPS URLs max `1,024` (`2,048` for package validation), minimum `2:1` contrast for light and dark brand colors, `5 MiB` / `4,096 px` square branding assets with a `48x48` minimum, and the 13-value `interface.category` enumeration all remain unchanged and in the same order.
@@ -43,7 +43,7 @@ This review establishes only a local, docs-derived preflight ruleset. It does no
 - **Skill payload (`deploy/submission-errors`):** `skill_description_too_long` still documents `1,024` chars; `skill_identity_too_long` still documents the combined `plugin-name:skill-name` bound of `64` chars; skill names must be unique. Tighter `agents/openai.yaml` bounds (`25–64`, `128`, `256`) remain explicitly local under `localConservativeChecks.skillMetadataBounds`.
 - **MCP reference shape (`deploy/submission-errors`):** A `Skills only` upload removes `.app.json`; remote MCP servers are submitted through `With MCP`; `mcp_configuration_excluded` applies unless the organization is approved for local MCP submissions. Consistent with `forbiddenPackagePaths` and the conservative checks.
 
-No numeric or enumerated pin was found to have drifted upstream.
+The retrieval found no numeric or enumerated pin drifted upstream.
 
 ## Drift list and the open decision
 
@@ -85,8 +85,8 @@ This draft takes A. It is reversible on your ruling; the code change would be a 
 
 ## Not performed by this agent
 
-- Independent-provider review of this renewal.
+- Independent-provider review of this renewal. Any such review is recorded on the pull request that carried this document, not restated here.
 - Board review.
 - Any live OpenAI portal upload, skill safety/security scan, ChatGPT/Codex runtime check, or directory review.
 
-Those remain required before merge under the `2026-11-04` procedure.
+The portal, scan, runtime and directory steps stay unperformed and are not implied by this renewal. The repository's own merge gate records the review that admitted it.
