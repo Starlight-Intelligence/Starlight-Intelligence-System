@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "id": "openai-plugin-directory-preflight-2026-11-04",
+  "id": "openai-plugin-directory-preflight-2026-12-07",
   "authority": "docs-derived-preflight",
-  "reviewedAt": "2026-11-04",
-  "reviewBy": "2026-12-04",
+  "reviewedAt": "2026-12-07",
+  "reviewBy": "2027-01-06",
   "claimBoundary": "This ruleset is not an OpenAI schema or portal result. A passing report cannot replace bundle upload, the OpenAI skill safety/security scan, review, runtime, or publication evidence. Scan Tools remains an MCP-specific external gate.",
   "localConservativeChecks": {
     "assetDecoder": "SVG only until a bounded, vulnerability-reviewed raster decoder is pinned",
     "promptNormalization": "NFC plus Unicode whitespace collapse for duplicate detection; the portal algorithm is not published",
     "symlinks": "Rejected by the Starlight package evidence boundary even where the portal may warn or ignore",
-    "skillsOnlyScreenshots": "Blocked on skills-only ZIP archives per live submission error screenshot_configuration_excluded; With MCP submissions permit UI starter-prompt screenshots",
+    "skillsOnlyScreenshots": "Blocked on skills-only ZIP archives as a fail-closed local choice, not an upstream-cited error: upstream submission-errors no longer publishes a screenshot exclusion (local decision, pending owner ruling); With MCP submissions permit UI starter-prompt screenshots",
     "skillMetadataBounds": "Short description 25-64 chars and MCP tool dependency value/description 128/256 chars are local conservative checks; upstream documents 1,024-char skill description and 64-char combined identity"
   },
   "sources": [
