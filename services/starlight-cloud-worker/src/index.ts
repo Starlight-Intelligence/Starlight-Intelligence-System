@@ -10,7 +10,7 @@ import { HybridRanker } from './rrf.js';
 import { EdgeVirtualMcpRouter } from './vmcp.js';
 import { UniversalVectorRouter } from './providers/universal-vector.js';
 import { DualTelemetryDispatcher } from './telemetry/dual-dispatcher.js';
-import { UnifiedAiGateway, type ChatCompletionRequest } from './llm/ai-gateway.js';
+import { UnifiedAiGateway, listModels, type ChatCompletionRequest } from './llm/ai-gateway.js';
 import type { 
   MemoryAtom, 
   IngestionRequest, 
@@ -62,7 +62,7 @@ export class StarlightCloudWorker {
   private static readonly CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Starlight-Tenant, X-Starlight-Signature',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Starlight-Tenant, X-Starlight-Signature, X-Starlight-Task, X-Starlight-Stakes, X-Starlight-Min-Tier',
     'Content-Type': 'application/json',
   };
 
@@ -174,6 +174,11 @@ export class StarlightCloudWorker {
         return new Response(JSON.stringify(result, null, 2), { status: 200, headers: this.CORS_HEADERS });
       }
 
+      // Model names this worker accepts, and which can answer with the keys configured now.
+      if ((url.pathname === '/v1/models' || url.pathname === '/models') && method === 'GET') {
+        return new Response(JSON.stringify(listModels(env), null, 2), { status: 200, headers: this.CORS_HEADERS });
+      }
+
       // 7. Route Unified AI Gateway & Semantic Cache: POST /v1/chat/completions
       if ((url.pathname === '/v1/chat/completions' || url.pathname === '/chat/completions') && method === 'POST') {
         const body = (await request.json()) as ChatCompletionRequest;
@@ -192,7 +197,13 @@ export class StarlightCloudWorker {
             userId: tenant.tenantId,
             input: body.messages,
             output: completion.choices[0]?.message?.content,
-            metadata: { model: completion.model, cached: completion.cached },
+            metadata: {
+              model: completion.model,
+              cached: completion.cached,
+              route: completion.starlight_route,
+              task: completion.starlight_routing?.task,
+              estimated_cost_usd: completion.estimated_cost_usd,
+            },
           }, env, request.headers);
         }
 
