@@ -34,10 +34,23 @@ last_consolidated: '2026-05-11'
 | 2026-06-16 | SAGE Autonomous Goal Execution (SAGE) Framework | architecture | 0.95 |
 | 2026-06-17 | Estate Factory Night Decisions — Web4 Model, Factory Locked, REVISE Progress + Closure, Push/PR | strategy | 0.95 |
 | 2026-06-17 | Continue — Estate Army Deploy Stub + README Polish + MCP Sync + All-Works Verif | strategy | 0.95 |
+| 2026-12-07 | 6-Role Daily Operating Workflows & Doctrine 0 Decision Authority Matrix | operating-system / doctrine-0 | 1.0 |
 
 ---
 
 ## Entries
+
+### [2026-12-07] 6-Role Daily Operating Workflows & Doctrine 0 Decision Authority Matrix
+
+**Category:** operating-system / doctrine-0
+**Confidence:** 1.0
+**Related:** `agents/executive/starlight-ceo.md`, `agents/executive/starlight-cto.md`, `agents/executive/starlight-cmo.md`, `agents/starlight-chief-designer.md`, `agents/starlight-whop-commerce.md`, `agentic-ops/commerce/whop/OPERATIONS-PLAYBOOK.md`
+
+**Decision:** Codify persistent daily operating routines and Doctrine 0 boundaries across six core operating roles — CEO/Co-founder decision support, CTO/AI engineering, CMO/marketing, Chief Designer, 5-layer team app development, and Whop commerce operations. All money, pricing, visibility (`hidden -> visible`), payout, tax, DNS, and `FRANK_PATHS` merge actions remain strictly fail-closed behind explicit founder execution packets.
+
+**Built on SIP — Starlight Intelligence Protocol v1.1.1**
+
+---
 
 ### [2026-02-10] Starlight Intelligence System Architecture Decision
 
