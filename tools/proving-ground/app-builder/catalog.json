@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "app-builder-editorial",
+  "verifiedOn": "2026-11-29",
+  "workloadIds": [
+    "field-notes-web-v1",
+    "commercial-auth-persistence",
+    "mobile-prototype",
+    "existing-repository"
+  ],
+  "provenance": {
+    "sourceCatalog": "AI App Builder Selector v1, embedded catalog",
+    "sourceCatalogEdition": "1.0",
+    "sourceScriptSha256": "1f00c1a1e75f97f0949e7956a965a77f147ec7aae066bfa16991ace540dfa65a",
+    "sourceCategories": {
+      "vendor_documentation": "Published by the provider. No test result implied.",
+      "measured": "Original browser or CLI observation with a linked run record.",
+      "editorial": "An editorial artifact and its publication state."
+    }
+  },
+  "products": [
+    {
+      "id": "replit",
+      "name": "Replit",
+      "sources": [
+        {
+          "id": "replit-source-1",
+          "label": "AI billing",
+          "url": "https://docs.replit.com/billing/ai-billing",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "AI work and cloud services can draw on the same monthly credits. Replit lists full builds under Core and Pro."
+        },
+        {
+          "id": "replit-source-2",
+          "label": "Version control",
+          "url": "https://docs.replit.com/replit-workspace/workspace-features/version-control",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "The workspace can import and push GitHub repositories.",
+          "resolvedUrl": "https://docs.replit.com/learn/projects-and-artifacts/version-control"
+        },
+        {
+          "id": "replit-source-3",
+          "label": "Mobile preview",
+          "url": "https://docs.replit.com/features/troubleshooting/mobile-app",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Replit documents device-preview and bundling workflows for Expo and React Native."
+        }
+      ],
+      "variants": [
+        {
+          "id": "replit-agent",
+          "label": "Replit Agent",
+          "sourceIds": [
+            "replit-source-1",
+            "replit-source-2",
+            "replit-source-3"
+          ],
+          "measuredRuns": [],
+          "untestedWorkloadIds": [
+            "field-notes-web-v1",
+            "commercial-auth-persistence",
+            "mobile-prototype",
+            "existing-repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "sources": [
+        {
+          "id": "manus-source-1",
+          "label": "Web apps",
+          "url": "https://manus.im/features/webapp",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "The web builder offers a hosted backend, database and downloadable source."
+        },
+        {
+          "id": "manus-source-2",
+          "label": "Mobile publishing",
+          "url": "https://www.manus.im/features/app-publishing",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Manus describes an Expo-based route to TestFlight and an Android bundle for upload to Google Play."
+        },
+        {
+          "id": "manus-source-3",
+          "label": "Task credits",
+          "url": "https://manus.im/help/credits",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Task credit consumption depends on the resources used during execution."
+        }
+      ],
+      "variants": [
+        {
+          "id": "manus-web",
+          "label": "Manus web builder",
+          "sourceIds": [
+            "manus-source-1",
+            "manus-source-3"
+          ],
+          "measuredRuns": [],
+          "untestedWorkloadIds": [
+            "field-notes-web-v1",
+            "commercial-auth-persistence",
+            "mobile-prototype",
+            "existing-repository"
+          ]
+        },
+        {
+          "id": "manus-mobile",
+          "label": "Manus mobile builder",
+          "sourceIds": [
+            "manus-source-2",
+            "manus-source-3"
+          ],
+          "measuredRuns": [],
+          "untestedWorkloadIds": [
+            "field-notes-web-v1",
+            "commercial-auth-persistence",
+            "mobile-prototype",
+            "existing-repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "sources": [
+        {
+          "id": "kimi-source-1",
+          "label": "Product surfaces",
+          "url": "https://www.kimi.com/en/help/others/product-comparison",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Kimi distinguishes website creation in the web agent from repository work in Kimi Code."
+        },
+        {
+          "id": "kimi-source-2",
+          "label": "Membership benefits",
+          "url": "https://www.kimi.com/en/help/membership/membership-overview",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Membership documentation includes database-backed sites and website deployment."
+        },
+        {
+          "id": "kimi-source-3",
+          "label": "Local projects",
+          "url": "https://www.kimi.com/en/help/kimi-code/membership-guide",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "The Kimi Code clients can read and edit local projects. Membership access and the pay-as-you-go API are billed separately."
+        }
+      ],
+      "variants": [
+        {
+          "id": "kimi-web-agent",
+          "label": "Kimi web agent",
+          "sourceIds": [
+            "kimi-source-1",
+            "kimi-source-2"
+          ],
+          "measuredRuns": [],
+          "untestedWorkloadIds": [
+            "field-notes-web-v1",
+            "commercial-auth-persistence",
+            "mobile-prototype",
+            "existing-repository"
+          ]
+        },
+        {
+          "id": "kimi-code",
+          "label": "Kimi Code",
+          "sourceIds": [
+            "kimi-source-1",
+            "kimi-source-3"
+          ],
+          "measuredRuns": [],
+          "untestedWorkloadIds": [
+            "field-notes-web-v1",
+            "commercial-auth-persistence",
+            "mobile-prototype",
+            "existing-repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo",
+      "sources": [
+        {
+          "id": "kilo-source-1",
+          "label": "Coding CLI",
+          "url": "https://kilo.ai/docs/code-with-ai/platforms/cli",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Kilo offers a terminal coding agent for local development."
+        },
+        {
+          "id": "kilo-source-2",
+          "label": "Model costs",
+          "url": "https://kilo.ai/docs/getting-started/rate-limits-and-costs",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Gateway costs depend on the model and routing selection."
+        },
+        {
+          "id": "kilo-source-3",
+          "label": "Hosting lifecycle",
+          "url": "https://kilo.ai/docs/deploy-secure/deploy",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "Kilo documents its legacy Deploy service as closed to new users. Verify the hosting path for the specific Kilo product being tested."
+        }
+      ],
+      "variants": [
+        {
+          "id": "kilo-cli",
+          "label": "Kilo Code CLI",
+          "sourceIds": [
+            "kilo-source-1",
+            "kilo-source-2",
+            "kilo-source-3"
+          ],
+          "measuredRuns": [
+            {
+              "workloadId": "field-notes-web-v1",
+              "evidenceType": "measured",
+              "record": "runs/2026-11-29-kilo-01/result.json"
+            }
+          ],
+          "untestedWorkloadIds": [
+            "commercial-auth-persistence",
+            "mobile-prototype",
+            "existing-repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergent",
+      "name": "Emergent",
+      "sources": [
+        {
+          "id": "emergent-source-1",
+          "label": "GitHub integration",
+          "url": "https://help.emergent.sh/github-integration",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "The workspace can pull an existing repository and save changes to a selected branch."
+        },
+        {
+          "id": "emergent-source-2",
+          "label": "Mobile preview",
+          "url": "https://help.emergent.sh/building-from-the-emergent-mobile-app",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "The mobile web workspace can preview Expo and React Native apps."
+        },
+        {
+          "id": "emergent-source-3",
+          "label": "Plan and hosting terms",
+          "url": "https://help.emergent.sh/plans-and-credits",
+          "verifiedOn": "2026-11-29",
+          "evidenceType": "vendor_documentation",
+          "claim": "The help center lists a recurring hosting charge for each deployed app and plan-dependent GitHub export.",
+          "resolvedUrl": "https://help.emergent.sh/plans-the-free-tier"
+        }
+      ],
+      "variants": [
+        {
+          "id": "emergent-workspace",
+          "label": "Emergent workspace",
+          "sourceIds": [
+            "emergent-source-1",
+            "emergent-source-2",
+            "emergent-source-3"
+          ],
+          "measuredRuns": [],
+          "untestedWorkloadIds": [
+            "field-notes-web-v1",
+            "commercial-auth-persistence",
+            "mobile-prototype",
+            "existing-repository"
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "benchmark-methodology",
+      "type": "methodology",
+      "evidenceType": "editorial",
+      "visibility": "public",
+      "path": "README.md"
+    },
+    {
+      "id": "field-kit-v1",
+      "type": "download",
+      "evidenceType": "measured",
+      "visibility": "public",
+      "path": "downloads/AI-App-Builder-Field-Kit-v1.0.0.zip",
+      "sha256": "b2177eba93be37ec63bf7d44f272e20d609b8079ea47b73d7ae706df0a5f9c45"
+    },
+    {
+      "id": "founder-comparison",
+      "brand": "FrankX",
+      "type": "comparison",
+      "evidenceType": "editorial",
+      "releaseState": "in_review",
+      "verifiedOn": "2026-11-29",
+      "visibility": "public_review",
+      "reviewUrl": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1371"
+    },
+    {
+      "id": "commercial-cost-calculator",
+      "brand": "Agentic Income",
+      "type": "calculator",
+      "evidenceType": "editorial",
+      "releaseState": "in_review",
+      "verifiedOn": "2026-11-29",
+      "visibility": "public_review",
+      "reviewUrl": "https://github.com/frankxai/agenticincome/pull/177"
+    },
+    {
+      "id": "creator-mobile-workflow",
+      "brand": "GenCreator",
+      "type": "creator_reference",
+      "evidenceType": "editorial",
+      "releaseState": "in_review",
+      "verifiedOn": "2026-11-29",
+      "visibility": "private_review",
+      "reviewUrl": null,
+      "publicCollectionUrl": "https://gencreator.ai/learn"
+    }
+  ]
+}
