@@ -35,20 +35,20 @@
   },
   "openai": {
     "rules": {
-      "id": "openai-plugin-directory-preflight-2026-11-04",
-      "sha256": "0681a564ea81e50db16a61b93726a27e91a6f0cbb97f4acbafe1e1058c718273",
-      "reviewBy": "2026-12-04",
+      "id": "openai-plugin-directory-preflight-2026-12-08",
+      "sha256": "cd2092bb4528b033e593323d7f96ff5a14b82be5ed8569b6ae6680259b5b3e79",
+      "reviewBy": "2027-01-07",
       "authority": "docs-derived-preflight",
       "validator": {
         "implementationPath": "tools/foundry/lib/openai-preflight.mjs",
-        "implementationSha256": "c9e58ef02619860d349699af811d816b5d735b2ce96b2e57ac4dc6169af882a9",
+        "implementationSha256": "38f1cad6ac929c221bf92873797b99c1fc32f461c924acbb78f56aa7f768a40a",
         "sourceClosure": {
           "foundry/contracts/openai-submission-profile.schema.json": "67aecad66f6faa969b766eb6aa00a1864aaccb4560f283a39166b35167c66038",
           "pnpm-lock.yaml": "52a9eb4de8015f07bbcbe9e2712515fe11bdf8dfe5a72df193c2e7f1d48d3f67",
           "package.json": "ec3391cc3c6e8d1640d32aeef08f01bb8a0fbb81c7ababd7e9a10e0493e09851",
           "tools/foundry/lib/dependency-lock.mjs": "f958ff7a2dd17c41734590c5db2085131dce2693675fd848c412b092e99dce91",
           "tools/foundry/lib/io.mjs": "0cbb6aada3bd9072dac68e74f9b0b25f01fcd0e0aa3d502190348afb38b16718",
-          "tools/foundry/lib/openai-preflight.mjs": "c9e58ef02619860d349699af811d816b5d735b2ce96b2e57ac4dc6169af882a9",
+          "tools/foundry/lib/openai-preflight.mjs": "38f1cad6ac929c221bf92873797b99c1fc32f461c924acbb78f56aa7f768a40a",
           "tools/foundry/lib/package-payload.mjs": "0a195f6a1aeb04ec4f37386038335b6da2be53fa68b83207b3244fd7b070c309",
           "tools/foundry/lib/schema.mjs": "8e401876b38e271734084cb5dbf2e6f2312344413e67495a5fdecb4462d1b94b"
         }

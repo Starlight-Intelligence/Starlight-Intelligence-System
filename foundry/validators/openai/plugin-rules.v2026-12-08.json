@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "openai-plugin-directory-preflight-2026-12-08",
+  "authority": "docs-derived-preflight",
+  "reviewedAt": "2026-12-08",
+  "reviewBy": "2027-01-07",
+  "claimBoundary": "This ruleset is not an OpenAI schema or portal result. A passing report cannot replace bundle upload, the OpenAI skill safety/security scan, review, runtime, or publication evidence. Scan Tools remains an MCP-specific external gate.",
+  "localConservativeChecks": {
+    "assetDecoder": "SVG only until a bounded, vulnerability-reviewed raster decoder is pinned",
+    "promptNormalization": "NFC plus Unicode whitespace collapse for duplicate detection; the portal algorithm is not published",
+    "symlinks": "Rejected by the Starlight package evidence boundary even where the portal may warn or ignore",
+    "skillsOnlyScreenshots": "Blocked on skills-only ZIP archives as a local conservative check. Upstream no longer documents screenshot_configuration_excluded as of 2026-12-08 (verified: zero occurrences across all four sources); retained because it was live-observed on 2026-11-04 and costs nothing to enforce. With MCP submissions permit UI starter-prompt screenshots",
+    "skillMetadataBounds": "Short description 25-64 chars and MCP tool dependency value/description 128/256 chars are local conservative checks; upstream documents 1,024-char skill description and 64-char combined identity"
+  },
+  "sources": [
+    "https://developers.openai.com/plugins/build/plugins",
+    "https://developers.openai.com/plugins/plugin-guidelines",
+    "https://developers.openai.com/plugins/deploy/submission",
+    "https://developers.openai.com/plugins/deploy/submission-errors"
+  ],
+  "listing": {
+    "packageNameMaxLength": 64,
+    "packageVersionMaxLength": 64,
+    "displayNameMaxLength": 30,
+    "shortDescriptionMaxLength": 30,
+    "longDescriptionMaxLength": 4000,
+    "developerNameMaxLength": 80,
+    "categories": [
+      "Productivity",
+      "Creativity",
+      "Developer Tools",
+      "Business & Operations",
+      "Data & Analytics",
+      "Communication",
+      "Education & Research",
+      "Security",
+      "Finance",
+      "Healthcare",
+      "Travel",
+      "Entertainment",
+      "Other"
+    ],
+    "capabilitiesMaxItems": 20,
+    "capabilityMaxLength": 120,
+    "defaultPromptMaxItems": 3,
+    "defaultPromptMaxLength": 128,
+    "urlMaxLength": 1024,
+    "packageUrlMaxLength": 2048,
+    "brandColorMinimumContrast": 2,
+    "assetMaxBytes": 5242880,
+    "rasterAssetMaxDimension": 4096,
+    "assetExtensions": [
+      ".jpeg",
+      ".jpg",
+      ".png",
+      ".svg",
+      ".webp"
+    ]
+  },
+  "skillsOnly": {
+    "forbiddenPackagePaths": [
+      ".app.json",
+      ".mcp.json"
+    ],
+    "forbiddenManifestKeys": [
+      "apps",
+      "mcpServers"
+    ],
+    "forbiddenInterfaceKeys": [
+      "screenshots"
+    ]
+  },
+  "skillPayload": {
+    "descriptionMaxLength": 1024,
+    "combinedIdentityMaxLength": 64,
+    "openaiShortDescriptionMinLength": 25,
+    "openaiShortDescriptionMaxLength": 64,
+    "openaiMcpDependencyTransports": [
+      "streamable_http",
+      "sse"
+    ],
+    "openaiMcpDependencyValueMaxLength": 128,
+    "openaiMcpDependencyDescriptionMaxLength": 256
+  }
+}
