@@ -1,4 +1,4 @@
-# portfolio-mesh.yaml — GENERATED FILE, DO NOT HAND-EDIT.
+# portfolio-mesh.yaml ÔÇö GENERATED FILE, DO NOT HAND-EDIT.
 #
 # Regenerate:  node scripts/mesh-generate.mjs   (npm run mesh:generate)
 # Verify:      node scripts/mesh-generate.mjs --check
@@ -8,16 +8,16 @@
 # from the filesystem by the counting contract documented at the top of
 # scripts/mesh-generate.mjs. Authored (skills/, agents/, commands/) and
 # installed (.claude/*) definitions are counted separately and never
-# summed — conflating them is what made two 2026-07 audits disagree.
+# summed ÔÇö conflating them is what made two 2026-07 audits disagree.
 #
 # A repo that was not on disk for this run carries its whole `measured:`
-# block forward verbatim — there is no flag for it, because the claim being
+# block forward verbatim ÔÇö there is no flag for it, because the claim being
 # made is "nothing re-measured", not "measured as absent". Read the age off
 # `measured_at`; `never` means it has not been measured even once.
 
 version: 0.2.0
 generated_by: scripts/mesh-generate.mjs
-generated_at: "2026-12-07"
+generated_at: "2026-12-08"
 curated_source: context/empire/mesh.curated.json
 maintainer: Starlight-Intelligence-System/context/empire/
 
@@ -27,7 +27,7 @@ substrate:
   attestation: Built on SIP
 
 repos:
-  # ── Substrate & orchestration ─────────────────────────────────
+  # ÔöÇÔöÇ Substrate & orchestration ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: Starlight-Intelligence-System
     section: substrate
     role: substrate
@@ -37,18 +37,18 @@ repos:
     measured:
       skills: 91
       skills_unrooted: 24
-      installed_skills: 8
+      installed_skills: 13
       agents: 154
       commands: 28
       installed_commands: 122
       schemas: 1
-      measured_at: "2026-12-07"
+      measured_at: "2026-12-08"
   - name: agentic-creator-os
     section: substrate
     role: os-reference-build
     manifests: [".claude/skill-rules.json"]
     depends_on: [Starlight-Intelligence-System]
-    note: "CLAUDE.md advertises 75+ skills / 67 agents / 35+ commands and ships far more — reconcile the docs against the measured block, not the reverse"
+    note: "CLAUDE.md advertises 75+ skills / 67 agents / 35+ commands and ships far more ÔÇö reconcile the docs against the measured block, not the reverse"
     measured:
       skills: 20
       skills_unrooted: 5
@@ -56,7 +56,7 @@ repos:
       installed_agents: 134
       installed_commands: 167
       measured_at: "2026-10-05"
-  # ── Fleet operations & operator surfaces ──────────────────────
+  # ÔöÇÔöÇ Fleet operations & operator surfaces ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: agentic-ops-hub
     section: operations
     role: public-doctrine-sync
@@ -68,7 +68,7 @@ repos:
       installed_skills: 2
       installed_commands: 1
       measured_at: "2026-10-05"
-  # ── Substrate & orchestration ─────────────────────────────────
+  # ÔöÇÔöÇ Substrate & orchestration ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: starlight-agentic-os
     section: substrate
     role: pack-program-control-plane
@@ -77,7 +77,7 @@ repos:
     note: "tracks and certifies packages; it does not own live fleet configuration or runtime execution"
     measured:
       measured_at: never
-  # ── Canon / schema layers ─────────────────────────────────────
+  # ÔöÇÔöÇ Canon / schema layers ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: agentic-operating-system-standard
     section: canon
     role: public-agentic-os-standard
@@ -85,7 +85,7 @@ repos:
     note: "canonical public standard; never stores live fleet state"
     measured:
       measured_at: never
-  # ── Memory & second-brain layers ──────────────────────────────
+  # ÔöÇÔöÇ Memory & second-brain layers ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: starlight-memory
     section: memory
     role: memory-implementation-package
@@ -122,7 +122,7 @@ repos:
     note: "retain only independently valuable graph/query UI; projections are rebuildable and never evidence authority"
     measured:
       measured_at: never
-  # ── Skills libraries (markdown) ───────────────────────────────
+  # ÔöÇÔöÇ Skills libraries (markdown) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: claude-skills-library
     section: skills-libraries
     role: public-skills-library
@@ -179,7 +179,7 @@ repos:
       agents: 4
       commands: 4
       measured_at: "2026-10-05"
-  # ── Code-runtime engines ──────────────────────────────────────
+  # ÔöÇÔöÇ Code-runtime engines ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: starlight-cosmos-engine
     section: runtime
     role: content-engine
@@ -187,7 +187,7 @@ repos:
       as_of: "2026-07-25"
       skills_code: 9
       agents_code: 9
-    note: "definitions live in code, not markdown — outside the markdown counting contract"
+    note: "definitions live in code, not markdown ÔÇö outside the markdown counting contract"
     measured:
       measured_at: "2026-10-05"
   - name: starlight-gravity-engine
@@ -200,7 +200,7 @@ repos:
   - name: starlight-swarm
     section: runtime
     role: swarm-runtime
-    note: "queen/worker topology in src/swarm/ — the executing mesh, distinct from this registry"
+    note: "queen/worker topology in src/swarm/ ÔÇö the executing mesh, distinct from this registry"
     measured:
       skills_unrooted: 1
       installed_skills: 15
@@ -238,7 +238,7 @@ repos:
     note: "created in error; redirect to the active token-tracker/swarm-bus path"
     measured:
       measured_at: never
-  # ── Fleet operations & operator surfaces ──────────────────────
+  # ÔöÇÔöÇ Fleet operations & operator surfaces ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: agentic-ops
     section: operations
     role: private-estate-operations
@@ -309,7 +309,7 @@ repos:
     note: move deployment recipes to starlight-swarm and durable public contracts to the standard
     measured:
       measured_at: never
-  # ── Canon / schema layers ─────────────────────────────────────
+  # ÔöÇÔöÇ Canon / schema layers ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: mind-intelligence-systems
     section: canon
     role: canon-umbrella
@@ -343,10 +343,10 @@ repos:
   - name: agentic-intelligence-system
     section: canon
     role: discovery-substrate
-    note: "ais-profile.yaml / llms.txt standard — reconcile with reality.md + CLAUDE.md conventions"
+    note: "ais-profile.yaml / llms.txt standard ÔÇö reconcile with reality.md + CLAUDE.md conventions"
     measured:
       measured_at: "2026-10-05"
-  # ── Discovery lists (should be generated, not hand-written) ───
+  # ÔöÇÔöÇ Discovery lists (should be generated, not hand-written) ÔöÇÔöÇÔöÇ
   - name: awesome-mind-agent-skills
     section: discovery
     role: discovery-list
@@ -377,7 +377,7 @@ repos:
     generated: false
     measured:
       measured_at: "2026-10-05"
-  # ── Income / business cluster ─────────────────────────────────
+  # ÔöÇÔöÇ Income / business cluster ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: agenticincome
     section: income
     role: commerce-hub
@@ -431,7 +431,7 @@ repos:
     measured:
       agents: 5
       measured_at: "2026-10-05"
-  # ── Verticals ─────────────────────────────────────────────────
+  # ÔöÇÔöÇ Verticals ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: blue-life-commons
     section: verticals
     role: marine-commons
@@ -494,7 +494,7 @@ repos:
     status: stale-since-2026-01
     measured:
       measured_at: "2026-10-05"
-  # ── GenCreator cluster ────────────────────────────────────────
+  # ÔöÇÔöÇ GenCreator cluster ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: gencreator.ai
     section: gencreator
     role: creator-coe-site
@@ -525,7 +525,7 @@ repos:
     measured:
       installed_skills: 15
       measured_at: "2026-10-05"
-  # ── Production websites ───────────────────────────────────────
+  # ÔöÇÔöÇ Production websites ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
   - name: frankx.ai-vercel-website
     section: websites
     role: flagship-website
@@ -579,8 +579,8 @@ repos:
 
 gaps:
   no_skill_coverage: [legal-compliance, crypto-depth, testing-qa, data-engineering, incident-response, i18n-localization]
-  actions: ["declare canonical_source in each mirror repo's README", reconcile ais-profile.yaml / reality.md / CLAUDE.md agent-legibility standards, "regenerate the five awesome-* discovery lists from this mesh instead of hand-writing them", "unify mind-intelligence-systems/repo-mesh.yaml with this mesh — two parallel manifests, two schemas", bring starlight-cosmos-engine code-defined skills/agents under a counting contract]
-  closed: ["skills-governance: nothing audited the portfolio-wide skill surface — closed 2026-07-30 by scripts/mesh-generate.mjs + the counting contract"]
+  actions: ["declare canonical_source in each mirror repo's README", reconcile ais-profile.yaml / reality.md / CLAUDE.md agent-legibility standards, "regenerate the five awesome-* discovery lists from this mesh instead of hand-writing them", "unify mind-intelligence-systems/repo-mesh.yaml with this mesh ÔÇö two parallel manifests, two schemas", bring starlight-cosmos-engine code-defined skills/agents under a counting contract]
+  closed: ["skills-governance: nothing audited the portfolio-wide skill surface ÔÇö closed 2026-07-30 by scripts/mesh-generate.mjs + the counting contract"]
 
 # Repos with a .git dir next to this one that the curated registry does
 # not know about. A non-empty list fails --check: register them.
