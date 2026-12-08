@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogId": "starlight-product-studio-os",
-  "syncedAt": "2026-12-07T16:30:00Z",
+  "syncedAt": "2026-12-08T03:30:00Z",
   "remoteRoot": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)",
   "manifestRemoteDir": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest",
   "safetyPolicy": {
@@ -21,8 +21,8 @@
   "productCount": 34,
   "stagedArtifacts": [
     {
-      "fileName": "product-studio-os.catalog.json",
-      "remoteTarget": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest/product-studio-os.catalog.json"
+      "fileName": "product-studio-os.proposal.yaml",
+      "remoteTarget": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest/product-studio-os.proposal.yaml"
     },
     {
       "fileName": "product-studio-os.page.md",
@@ -40,11 +40,11 @@
       "tier": "core",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/01_Digital_Products_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-principal-engineer",
         "executive_owner": "starlight-ceo",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "template-studio"
+        "studio_director": "template-studio",
+        "engineering_lead": "starlight-architect",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "website",
@@ -111,7 +111,7 @@
               "specSummary": "Operator field manual for transparent pricing and margin tracking"
             }
           ],
-          "waitlistUrl": "https://agenticincome.ai/waitlist?product=product_agentic_income_website_starter",
+          "waitlistUrl": "https://agenticincome.ai/offers/blueprint#request-access",
           "productionUrl": "https://agenticincome.ai"
         },
         {
@@ -165,7 +165,7 @@
               "specSummary": "Printable and tablet-friendly ritual deck and prompt journal"
             }
           ],
-          "waitlistUrl": "https://vibeclubs.ai/waitlist?product=product_vibe_os_signature_pack",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         },
         {
@@ -192,7 +192,7 @@
               "specSummary": "JSON/SQL schemas and example fixtures for BYOK or local analysis"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_property_intelligence_starter",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -219,7 +219,7 @@
               "specSummary": "Self-serve onboarding and privacy-preserving export manual"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_sanctum",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -252,11 +252,11 @@
       "tier": "core",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/02_Mini_Courses_and_Courses_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-ai-engineer",
         "executive_owner": "starlight-coo",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "publishing-studio"
+        "studio_director": "publishing-studio",
+        "engineering_lead": "starlight-evaluator",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "website",
@@ -290,7 +290,7 @@
               "specSummary": "Downloadable rubric and red-team failure-drill templates"
             }
           ],
-          "waitlistUrl": "https://aiarchitectacademy.com/waitlist?product=product_ai_architect_academy",
+          "waitlistUrl": "https://aiarchitectacademy.com/#waitlist",
           "productionUrl": null
         },
         {
@@ -344,7 +344,7 @@
               "specSummary": "Canva/PDF-ready lesson decks and printable exercises"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_learner_teacher_os",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -393,7 +393,7 @@
               "specSummary": "Self-serve program packaging guide (no hosted SaaS billing)"
             }
           ],
-          "waitlistUrl": "https://gencreator.ai/waitlist?product=product_velora",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         }
       ]
@@ -404,11 +404,11 @@
       "tier": "core",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/03_Publishing_House_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-principal-engineer",
         "executive_owner": "starlight-cmo",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "publishing-studio"
+        "studio_director": "publishing-studio",
+        "engineering_lead": "starlight-architect",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "epub",
@@ -442,7 +442,7 @@
               "specSummary": "Markdown-to-EPUB/PDF build scripts, KDP/Apple metadata schemas, and audio cues"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_author_os",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -474,7 +474,7 @@
               "specSummary": "Executable verification scripts and team license manifests"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_agentic_architecture_field_guide",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -496,7 +496,7 @@
               "specSummary": "Guide to progressive-disclosure book and knowledge indexing"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_library_os",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -534,11 +534,11 @@
       "tier": "core",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/04_Arcanea_Records_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-principal-engineer",
         "executive_owner": "starlight-cmo",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "media-studio"
+        "studio_director": "media-studio",
+        "engineering_lead": "starlight-architect",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "audio",
@@ -572,7 +572,7 @@
               "specSummary": "Verified audio calibration loops and reference stems"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_music_producer_os",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -599,7 +599,7 @@
               "specSummary": "Safety boundary and repeatable session format manual"
             }
           ],
-          "waitlistUrl": "https://vibeclubs.ai/waitlist?product=product_vibe_os",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": "https://vibeclubs.ai"
         },
         {
@@ -631,7 +631,7 @@
               "specSummary": "Interactive catalog showcase with preview clips and Bandcamp/Whop links"
             }
           ],
-          "waitlistUrl": "https://arcanea.ai/waitlist?product=arcanea-records-releases",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         }
       ]
@@ -642,11 +642,11 @@
       "tier": "recommended",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/05_Software_and_Agent_Platforms_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-principal-engineer",
         "executive_owner": "starlight-cto",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "software-studio"
+        "studio_director": "software-studio",
+        "engineering_lead": "starlight-architect",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "mcp_server",
@@ -680,7 +680,7 @@
               "specSummary": "Protocol specification, research benchmarks, and Starlight Kernel entry door"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_starlight_intelligence",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": "https://starlightintelligence.ai"
         },
         {
@@ -729,7 +729,7 @@
               "specSummary": "Read-only structured dataset preserving scientific review states"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_starlight_atlas",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": "https://starlightintelligence.ai/atlas"
         },
         {
@@ -756,7 +756,7 @@
               "specSummary": "Capture discipline, dreaming review, and privacy boundary guide"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=product_second_brain_os",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         },
         {
@@ -778,7 +778,7 @@
               "specSummary": "Scoped read/export contract connecting personal goals to local agents"
             }
           ],
-          "waitlistUrl": "https://starlight.you/waitlist?product=product_starlight_you",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         },
         {
@@ -800,7 +800,7 @@
               "specSummary": "Internal gate artifact prior to any commercial launch"
             }
           ],
-          "waitlistUrl": "https://oceanintelligence.app/waitlist?product=product_ocean_intelligence",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         },
         {
@@ -817,7 +817,7 @@
               "specSummary": "Third-party hosted bilingual assistant isolated from estate data"
             }
           ],
-          "waitlistUrl": "https://cecilia.chat/waitlist?product=product_cecilia",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": "https://cecilia.chat"
         },
         {
@@ -839,7 +839,7 @@
               "specSummary": "Portable binary package with offline catalog fallback and BYOK config template"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.ai/waitlist?product=starlight-hud",
+          "waitlistUrl": "https://starlightintelligence.ai/signal",
           "productionUrl": null
         }
       ]
@@ -850,11 +850,11 @@
       "tier": "recommended",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/06_World_and_Experience_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-principal-engineer",
         "executive_owner": "starlight-caio",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "world-experience-studio"
+        "studio_director": "world-experience-studio",
+        "engineering_lead": "starlight-architect",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "website",
@@ -888,7 +888,7 @@
               "specSummary": "Original world soundtrack modules linked to the Ten Gates"
             }
           ],
-          "waitlistUrl": "https://arcanea.ai/waitlist?product=product_arcanea",
+          "waitlistUrl": "https://arcanea.ai/pricing",
           "productionUrl": "https://arcanea.ai"
         },
         {
@@ -920,7 +920,7 @@
               "specSummary": "Static-fallback interactive web experience showcasing the seed world"
             }
           ],
-          "waitlistUrl": "https://arcanea.ai/waitlist?product=product_arcanea_world_seed",
+          "waitlistUrl": "https://arcanea.ai/pricing",
           "productionUrl": null
         },
         {
@@ -942,7 +942,7 @@
               "specSummary": "Composable scroll, soundscape, and reduced-motion components"
             }
           ],
-          "waitlistUrl": "https://arcanea.dev/waitlist?product=product_cinematic_experience_starter",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         },
         {
@@ -964,7 +964,7 @@
               "specSummary": "Original character/storyboard skill pack in frankxai/AnimeLegends-Skills"
             }
           ],
-          "waitlistUrl": "https://animelegends.ai/waitlist?product=product_anime_legends",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": "https://animelegends.ai"
         },
         {
@@ -981,7 +981,7 @@
               "specSummary": "Archival metadata and non-investment disclosure spec (zero minting active)"
             }
           ],
-          "waitlistUrl": "https://arcanea.ai/waitlist?product=product_unique_collector_artifact",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         }
       ]
@@ -992,11 +992,11 @@
       "tier": "recommended",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/07_Visual_and_Media_Lab_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-ai-engineer",
         "executive_owner": "starlight-caio",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "media-studio"
+        "studio_director": "media-studio",
+        "engineering_lead": "starlight-evaluator",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "website",
@@ -1046,11 +1046,11 @@
       "tier": "recommended",
       "remoteFolder": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/08_Sanctuaries_and_Human_State_Studio",
       "leadAgents": {
-        "design_lead": "starlight-chief-designer",
-        "engineering_lead": "starlight-ai-engineer",
         "executive_owner": "starlight-ceo",
-        "qa_verifier": "starlight-sentinel",
-        "studio_director": "media-studio"
+        "studio_director": "media-studio",
+        "engineering_lead": "starlight-evaluator",
+        "design_lead": "starlight-visionary",
+        "qa_verifier": "starlight-sentinel"
       },
       "defaultOutputFormats": [
         "audio",
@@ -1083,7 +1083,7 @@
               "specSummary": "Institutional light-first media page carrying required descriptor and zero venue-booking claims"
             }
           ],
-          "waitlistUrl": "https://starlightintelligence.org/waitlist?product=starlight-sanctuaries-audio-and-guides",
+          "waitlistUrl": "not_yet_available",
           "productionUrl": null
         }
       ]

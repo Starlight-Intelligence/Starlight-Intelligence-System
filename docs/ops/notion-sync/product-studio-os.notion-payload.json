@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogId": "starlight-product-studio-os",
-  "syncedAt": "2026-12-07T16:30:00Z",
+  "syncedAt": "2026-12-08T03:30:00Z",
   "studioCount": 8,
   "productCount": 34,
   "database": {
@@ -281,7 +281,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad, whop_staged | whop: Creator Launch OS Pro Pass (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, whop_staged | whop: Creator Launch OS Pro Pass (fail_closed_staged)"
                 }
               }
             ]
@@ -304,7 +304,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -316,7 +316,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -378,7 +378,7 @@
             "url": "https://agenticincome.ai"
           },
           "Waitlist URL": {
-            "url": "https://agenticincome.ai/waitlist?product=product_agentic_income_website_starter"
+            "url": "https://agenticincome.ai/offers/blueprint#request-access"
           },
           "Output Formats": {
             "multi_select": [
@@ -408,7 +408,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad, whop_staged | whop: Agentic Income Builder Pass (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, whop_staged | whop: Agentic Income Builder Pass (fail_closed_staged)"
                 }
               }
             ]
@@ -431,7 +431,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -443,7 +443,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -558,7 +558,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect, starlight-evaluator] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -570,7 +570,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -632,7 +632,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://vibeclubs.ai/waitlist?product=product_vibe_os_signature_pack"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -662,7 +662,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_notion_marketplace, channel_bandcamp, channel_gumroad, whop_staged | whop: Vibe OS Signature Member Pass (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_notion_marketplace, channel_bandcamp, whop_staged | whop: Vibe OS Signature Member Pass (fail_closed_staged)"
                 }
               }
             ]
@@ -685,7 +685,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -697,7 +697,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -759,7 +759,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_property_intelligence_starter"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -789,7 +789,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad | whop: Property Intelligence Starter Kit (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates | whop: Property Intelligence Starter Kit (fail_closed_staged)"
                 }
               }
             ]
@@ -812,7 +812,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -824,7 +824,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -886,7 +886,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_sanctum"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -939,7 +939,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -951,7 +951,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1063,7 +1063,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1075,7 +1075,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1137,7 +1137,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://aiarchitectacademy.com/waitlist?product=product_ai_architect_academy"
+            "url": "https://aiarchitectacademy.com/#waitlist"
           },
           "Output Formats": {
             "multi_select": [
@@ -1190,7 +1190,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-ai-engineer, starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-evaluator, starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1202,7 +1202,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1317,7 +1317,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-evaluator] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1329,7 +1329,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1391,7 +1391,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_learner_teacher_os"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -1444,7 +1444,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1456,7 +1456,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1571,7 +1571,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-evaluator] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1583,7 +1583,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1645,7 +1645,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://gencreator.ai/waitlist?product=product_velora"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -1695,7 +1695,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1707,7 +1707,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1769,7 +1769,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_author_os"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -1799,7 +1799,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_gumroad, channel_kdp, channel_apple_books, whop_staged | whop: AuthorOS Publisher Pass (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_kdp, channel_apple_books, whop_staged | whop: AuthorOS Publisher Pass (fail_closed_staged)"
                 }
               }
             ]
@@ -1822,7 +1822,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1834,7 +1834,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -1896,7 +1896,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_agentic_architecture_field_guide"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -1929,7 +1929,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, channel_gumroad, whop_staged | whop: Agentic Architecture Pro Pack (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_vercel_templates, whop_staged | whop: Agentic Architecture Pro Pack (fail_closed_staged)"
                 }
               }
             ]
@@ -1952,7 +1952,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect, starlight-evaluator] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -1964,7 +1964,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2026,7 +2026,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_library_os"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -2076,7 +2076,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-ai-engineer, starlight-principal-engineer] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-evaluator, starlight-architect] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -2088,7 +2088,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2180,7 +2180,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_kdp, channel_apple_books, channel_gumroad, whop_staged | whop: FrankX 4-Book Anthology + Audio Companion (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_kdp, channel_apple_books, whop_staged | whop: FrankX 4-Book Anthology + Audio Companion (fail_closed_staged)"
                 }
               }
             ]
@@ -2203,7 +2203,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -2215,7 +2215,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2277,7 +2277,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_music_producer_os"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -2330,7 +2330,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -2342,7 +2342,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2404,7 +2404,7 @@
             "url": "https://vibeclubs.ai"
           },
           "Waitlist URL": {
-            "url": "https://vibeclubs.ai/waitlist?product=product_vibe_os"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -2457,7 +2457,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -2469,7 +2469,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2531,7 +2531,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://arcanea.ai/waitlist?product=arcanea-records-releases"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -2564,7 +2564,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_bandcamp, channel_spotify_distributor, channel_beatstars, channel_gumroad, whop_staged | whop: Arcanea Records Collector & Creator Vault (fail_closed_staged)"
+                  "content": "waitlist_price_discovery | channels: channel_owned_store, channel_bandcamp, channel_spotify_distributor, channel_beatstars, whop_staged | whop: Arcanea Records Collector & Creator Vault (fail_closed_staged)"
                 }
               }
             ]
@@ -2587,7 +2587,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -2599,7 +2599,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2661,7 +2661,7 @@
             "url": "https://starlightintelligence.ai"
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_starlight_intelligence"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -2714,7 +2714,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect, starlight-evaluator] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -2726,7 +2726,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2841,7 +2841,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect, starlight-evaluator] | QA: [starlight-sentinel, starlight-visionary] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -2853,7 +2853,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -2915,7 +2915,7 @@
             "url": "https://starlightintelligence.ai/atlas"
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_starlight_atlas"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -2965,7 +2965,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
                 }
               }
             ]
@@ -2977,7 +2977,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3039,7 +3039,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=product_second_brain_os"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -3092,7 +3092,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect, starlight-evaluator] | QA: [starlight-sentinel, starlight-visionary] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -3104,7 +3104,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3166,7 +3166,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlight.you/waitlist?product=product_starlight_you"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -3216,7 +3216,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce]"
+                  "content": "Eng: [starlight-architect, starlight-evaluator] | QA: [starlight-sentinel, starlight-visionary] | Commerce: [starlight-whop-commerce]"
                 }
               }
             ]
@@ -3228,7 +3228,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3290,7 +3290,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://oceanintelligence.app/waitlist?product=product_ocean_intelligence"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -3340,7 +3340,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce]"
                 }
               }
             ]
@@ -3352,7 +3352,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3414,7 +3414,7 @@
             "url": "https://cecilia.chat"
           },
           "Waitlist URL": {
-            "url": "https://cecilia.chat/waitlist?product=product_cecilia"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -3461,7 +3461,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-sentinel, starlight-chief-designer] | Commerce: [starlight-whop-commerce]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-sentinel, starlight-visionary] | Commerce: [starlight-whop-commerce]"
                 }
               }
             ]
@@ -3473,7 +3473,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3535,7 +3535,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.ai/waitlist?product=starlight-hud"
+            "url": "https://starlightintelligence.ai/signal"
           },
           "Output Formats": {
             "multi_select": [
@@ -3585,7 +3585,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
                 }
               }
             ]
@@ -3597,7 +3597,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3659,7 +3659,7 @@
             "url": "https://arcanea.ai"
           },
           "Waitlist URL": {
-            "url": "https://arcanea.ai/waitlist?product=product_arcanea"
+            "url": "https://arcanea.ai/pricing"
           },
           "Output Formats": {
             "multi_select": [
@@ -3712,7 +3712,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer, starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect, starlight-evaluator] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -3724,7 +3724,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3786,7 +3786,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://arcanea.ai/waitlist?product=product_arcanea_world_seed"
+            "url": "https://arcanea.ai/pricing"
           },
           "Output Formats": {
             "multi_select": [
@@ -3842,7 +3842,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -3854,7 +3854,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -3916,7 +3916,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://arcanea.dev/waitlist?product=product_cinematic_experience_starter"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -3966,7 +3966,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -3978,7 +3978,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -4040,7 +4040,7 @@
             "url": "https://animelegends.ai"
           },
           "Waitlist URL": {
-            "url": "https://animelegends.ai/waitlist?product=product_anime_legends"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -4090,7 +4090,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce]"
                 }
               }
             ]
@@ -4102,7 +4102,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -4164,7 +4164,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://arcanea.ai/waitlist?product=product_unique_collector_artifact"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -4211,7 +4211,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-principal-engineer] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce]"
+                  "content": "Eng: [starlight-architect] | QA: [starlight-sentinel] | Commerce: [starlight-whop-commerce]"
                 }
               }
             ]
@@ -4223,7 +4223,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -4341,7 +4341,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-ai-engineer, starlight-principal-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-evaluator, starlight-architect] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -4353,7 +4353,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -4415,7 +4415,7 @@
             "url": null
           },
           "Waitlist URL": {
-            "url": "https://starlightintelligence.org/waitlist?product=starlight-sanctuaries-audio-and-guides"
+            "url": null
           },
           "Output Formats": {
             "multi_select": [
@@ -4468,7 +4468,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Eng: [starlight-ai-engineer] | QA: [starlight-chief-designer, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
+                  "content": "Eng: [starlight-evaluator] | QA: [starlight-visionary, starlight-sentinel] | Commerce: [starlight-whop-commerce, marketplace-producer]"
                 }
               }
             ]
@@ -4480,7 +4480,7 @@
           },
           "Last Synced": {
             "date": {
-              "start": "2026-12-07"
+              "start": "2026-12-08"
             }
           }
         }
@@ -4550,7 +4550,7 @@
             {
               "type": "text",
               "text": {
-                "content": "Catalog starlight-product-studio-os (schema 1.0.0, synced 2026-12-07T16:30:00Z). Legal entity: Starlight Intelligence (eenmanszaak, no BV). Studios: 8. Products: 34. Commerce posture: fail-closed until Gate G5."
+                "content": "Catalog starlight-product-studio-os (schema 1.0.0, synced 2026-12-08T03:30:00Z). Legal entity: Starlight Intelligence (eenmanszaak, no BV). Studios: 8. Products: 34. Commerce posture: fail-closed until Gate G5."
               }
             }
           ]
@@ -4746,7 +4746,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_vibe_os_signature_pack | Vibe OS Signature Pack | digital-products | P1 | packaging | formats: notion_template, audio, pdf | url: https://vibeclubs.ai/waitlist?product=product_vibe_os_signature_pack"
+                "content": "product_vibe_os_signature_pack | Vibe OS Signature Pack | digital-products | P1 | packaging | formats: notion_template, audio, pdf | url: not_yet_available"
               }
             }
           ]
@@ -4760,7 +4760,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_property_intelligence_starter | Property Intelligence Starter | digital-products | P2 | packaging | formats: website, notion_template, zip | url: https://starlightintelligence.ai/waitlist?product=product_property_intelligence_starter"
+                "content": "product_property_intelligence_starter | Property Intelligence Starter | digital-products | P2 | packaging | formats: website, notion_template, zip | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -4774,7 +4774,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_sanctum | Sanctum | digital-products | P2 | packaging | formats: notion_template, zip, pdf | url: https://starlightintelligence.ai/waitlist?product=product_sanctum"
+                "content": "product_sanctum | Sanctum | digital-products | P2 | packaging | formats: notion_template, zip, pdf | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -4802,7 +4802,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_ai_architect_academy | AI Architect Academy | mini-courses-and-courses | P1 | building | formats: website, video, pdf | url: https://aiarchitectacademy.com/waitlist?product=product_ai_architect_academy"
+                "content": "product_ai_architect_academy | AI Architect Academy | mini-courses-and-courses | P1 | building | formats: website, video, pdf | url: https://aiarchitectacademy.com/#waitlist"
               }
             }
           ]
@@ -4830,7 +4830,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_learner_teacher_os | Learner and Teacher OS | mini-courses-and-courses | P1 | packaging | formats: pdf, notion_template, zip | url: https://starlightintelligence.ai/waitlist?product=product_learner_teacher_os"
+                "content": "product_learner_teacher_os | Learner and Teacher OS | mini-courses-and-courses | P1 | packaging | formats: pdf, notion_template, zip | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -4858,7 +4858,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_velora | Velora | mini-courses-and-courses | P2 | building | formats: notion_template, pdf | url: https://gencreator.ai/waitlist?product=product_velora"
+                "content": "product_velora | Velora | mini-courses-and-courses | P2 | building | formats: notion_template, pdf | url: not_yet_available"
               }
             }
           ]
@@ -4872,7 +4872,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_author_os | AuthorOS and Publishing House | publishing-house | P0 | building | formats: epub, pdf, zip | url: https://starlightintelligence.ai/waitlist?product=product_author_os"
+                "content": "product_author_os | AuthorOS and Publishing House | publishing-house | P0 | building | formats: epub, pdf, zip | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -4886,7 +4886,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_agentic_architecture_field_guide | Agentic Architecture Field Guide | publishing-house | P0 | packaging | formats: website, pdf, epub, zip | url: https://starlightintelligence.ai/waitlist?product=product_agentic_architecture_field_guide"
+                "content": "product_agentic_architecture_field_guide | Agentic Architecture Field Guide | publishing-house | P0 | packaging | formats: website, pdf, epub, zip | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -4900,7 +4900,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_library_os | library-os | publishing-house | P1 | building | formats: zip, pdf | url: https://starlightintelligence.ai/waitlist?product=product_library_os"
+                "content": "product_library_os | library-os | publishing-house | P1 | building | formats: zip, pdf | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -4928,7 +4928,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_music_producer_os | Music Producer OS | arcanea-records | P1 | building | formats: website, zip, audio | url: https://starlightintelligence.ai/waitlist?product=product_music_producer_os"
+                "content": "product_music_producer_os | Music Producer OS | arcanea-records | P1 | building | formats: website, zip, audio | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -4956,7 +4956,7 @@
             {
               "type": "text",
               "text": {
-                "content": "arcanea-records-releases | Arcanea Records Catalog & Direct-to-Fan Releases | arcanea-records | P0 | packaging | formats: audio, video, zip, website | url: https://arcanea.ai/waitlist?product=arcanea-records-releases"
+                "content": "arcanea-records-releases | Arcanea Records Catalog & Direct-to-Fan Releases | arcanea-records | P0 | packaging | formats: audio, video, zip, website | url: not_yet_available"
               }
             }
           ]
@@ -5012,7 +5012,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_second_brain_os | Second Brain OS | software-and-agent-platforms | P1 | building | formats: zip, notion_template, pdf | url: https://starlightintelligence.ai/waitlist?product=product_second_brain_os"
+                "content": "product_second_brain_os | Second Brain OS | software-and-agent-platforms | P1 | building | formats: zip, notion_template, pdf | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -5026,7 +5026,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_starlight_you | starlight.you | software-and-agent-platforms | P1 | building | formats: website, mcp_server | url: https://starlight.you/waitlist?product=product_starlight_you"
+                "content": "product_starlight_you | starlight.you | software-and-agent-platforms | P1 | building | formats: website, mcp_server | url: not_yet_available"
               }
             }
           ]
@@ -5040,7 +5040,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_ocean_intelligence | Ocean Intelligence | software-and-agent-platforms | P3 | gated | formats: website, pdf | url: https://oceanintelligence.app/waitlist?product=product_ocean_intelligence"
+                "content": "product_ocean_intelligence | Ocean Intelligence | software-and-agent-platforms | P3 | gated | formats: website, pdf | url: not_yet_available"
               }
             }
           ]
@@ -5068,7 +5068,7 @@
             {
               "type": "text",
               "text": {
-                "content": "starlight-hud | Starlight Command HUD (Desktop App) | software-and-agent-platforms | P0 | building | formats: desktop_app, zip | url: https://starlightintelligence.ai/waitlist?product=starlight-hud"
+                "content": "starlight-hud | Starlight Command HUD (Desktop App) | software-and-agent-platforms | P0 | building | formats: desktop_app, zip | url: https://starlightintelligence.ai/signal"
               }
             }
           ]
@@ -5096,7 +5096,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_arcanea_world_seed | Arcanea World Seed | world-and-experience-studio | P0 | packaging | formats: epub, audio, zip, website | url: https://arcanea.ai/waitlist?product=product_arcanea_world_seed"
+                "content": "product_arcanea_world_seed | Arcanea World Seed | world-and-experience-studio | P0 | packaging | formats: epub, audio, zip, website | url: https://arcanea.ai/pricing"
               }
             }
           ]
@@ -5110,7 +5110,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_cinematic_experience_starter | Cinematic Experience Starter | world-and-experience-studio | P1 | building | formats: website, zip | url: https://arcanea.dev/waitlist?product=product_cinematic_experience_starter"
+                "content": "product_cinematic_experience_starter | Cinematic Experience Starter | world-and-experience-studio | P1 | building | formats: website, zip | url: not_yet_available"
               }
             }
           ]
@@ -5138,7 +5138,7 @@
             {
               "type": "text",
               "text": {
-                "content": "product_unique_collector_artifact | Unique Collector Artifact | world-and-experience-studio | P3 | gated | formats: zip | url: https://arcanea.ai/waitlist?product=product_unique_collector_artifact"
+                "content": "product_unique_collector_artifact | Unique Collector Artifact | world-and-experience-studio | P3 | gated | formats: zip | url: not_yet_available"
               }
             }
           ]
@@ -5166,7 +5166,7 @@
             {
               "type": "text",
               "text": {
-                "content": "starlight-sanctuaries-audio-and-guides | Starlight Sanctuaries Audio and Somatic Guides | sanctuaries-and-human-state | P1 | concept | formats: audio, pdf, website | url: https://starlightintelligence.org/waitlist?product=starlight-sanctuaries-audio-and-guides"
+                "content": "starlight-sanctuaries-audio-and-guides | Starlight Sanctuaries Audio and Somatic Guides | sanctuaries-and-human-state | P1 | concept | formats: audio, pdf, website | url: not_yet_available"
               }
             }
           ]
@@ -5222,7 +5222,7 @@
             {
               "type": "text",
               "text": {
-                "content": "digital-products: exec=starlight-ceo, studio=template-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "digital-products: exec=starlight-ceo, studio=template-studio, eng=starlight-architect, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]
@@ -5236,7 +5236,7 @@
             {
               "type": "text",
               "text": {
-                "content": "mini-courses-and-courses: exec=starlight-coo, studio=publishing-studio, eng=starlight-ai-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "mini-courses-and-courses: exec=starlight-coo, studio=publishing-studio, eng=starlight-evaluator, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]
@@ -5250,7 +5250,7 @@
             {
               "type": "text",
               "text": {
-                "content": "publishing-house: exec=starlight-cmo, studio=publishing-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "publishing-house: exec=starlight-cmo, studio=publishing-studio, eng=starlight-architect, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]
@@ -5264,7 +5264,7 @@
             {
               "type": "text",
               "text": {
-                "content": "arcanea-records: exec=starlight-cmo, studio=media-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "arcanea-records: exec=starlight-cmo, studio=media-studio, eng=starlight-architect, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]
@@ -5278,7 +5278,7 @@
             {
               "type": "text",
               "text": {
-                "content": "software-and-agent-platforms: exec=starlight-cto, studio=software-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "software-and-agent-platforms: exec=starlight-cto, studio=software-studio, eng=starlight-architect, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]
@@ -5292,7 +5292,7 @@
             {
               "type": "text",
               "text": {
-                "content": "world-and-experience-studio: exec=starlight-caio, studio=world-experience-studio, eng=starlight-principal-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "world-and-experience-studio: exec=starlight-caio, studio=world-experience-studio, eng=starlight-architect, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]
@@ -5306,7 +5306,7 @@
             {
               "type": "text",
               "text": {
-                "content": "visual-and-media-lab: exec=starlight-caio, studio=media-studio, eng=starlight-ai-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "visual-and-media-lab: exec=starlight-caio, studio=media-studio, eng=starlight-evaluator, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]
@@ -5320,7 +5320,7 @@
             {
               "type": "text",
               "text": {
-                "content": "sanctuaries-and-human-state: exec=starlight-ceo, studio=media-studio, eng=starlight-ai-engineer, design=starlight-chief-designer, qa=starlight-sentinel"
+                "content": "sanctuaries-and-human-state: exec=starlight-ceo, studio=media-studio, eng=starlight-evaluator, design=starlight-visionary, qa=starlight-sentinel"
               }
             }
           ]

@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildPageMarkdown, DEFAULT_CATALOG_PATH } from "./notion-product-studio-sync.mjs";
+import { buildPageMarkdown, DEFAULT_CATALOG_PATH, loadCatalogFile } from "./notion-product-studio-sync.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -111,8 +111,8 @@ export function buildGdriveManifest(catalog, remoteRoot = DEFAULT_GDRIVE_ROOT) {
     productCount: products.length,
     stagedArtifacts: [
       {
-        fileName: "product-studio-os.catalog.json",
-        remoteTarget: `${manifestRemoteDir}/product-studio-os.catalog.json`,
+        fileName: "product-studio-os.proposal.yaml",
+        remoteTarget: `${manifestRemoteDir}/product-studio-os.proposal.yaml`,
       },
       {
         fileName: "product-studio-os.page.md",
@@ -187,7 +187,7 @@ export function runGdriveSync(options = {}) {
     throw new Error(`Catalog file not found: ${catalogPath}`);
   }
 
-  const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+  const catalog = loadCatalogFile(catalogPath);
   const manifest = buildGdriveManifest(catalog, remoteRoot);
 
   mkdirSync(outDir, { recursive: true });
@@ -233,7 +233,7 @@ export function runGdriveSync(options = {}) {
 
   if (apply) {
     const uploads = [
-      { local: catalogPath, remoteName: "product-studio-os.catalog.json" },
+      { local: catalogPath, remoteName: "product-studio-os.proposal.yaml" },
       { local: pageMdPath, remoteName: "product-studio-os.page.md" },
       { local: manifestPath, remoteName: "product-studio-os.gdrive-manifest.json" },
     ];

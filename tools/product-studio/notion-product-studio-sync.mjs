@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -8,9 +9,31 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const REPO_ROOT = resolve(__dirname, "../..");
 
+const CANONICAL_PROPOSAL_PATH =
+  "C:/Users/frank/starlight/repos/agentic-ops/studios/product-studio-os.proposal.yaml";
+const WORKTREE_PROPOSAL_PATH =
+  "C:/Users/frank/starlight/worktrees/agentic-ops-product-studio-os/studios/product-studio-os.proposal.yaml";
+
 export const DEFAULT_CATALOG_PATH =
   process.env.PRODUCT_STUDIO_CATALOG_PATH ||
-  "C:/Users/frank/starlight/repos/agentic-ops/studios/product-studio-os.catalog.json";
+  (existsSync(CANONICAL_PROPOSAL_PATH) ? CANONICAL_PROPOSAL_PATH : WORKTREE_PROPOSAL_PATH);
+
+export function loadCatalogFile(catalogPath) {
+  const raw = readFileSync(catalogPath, "utf8");
+  const trimmed = raw.trimStart();
+  if (trimmed.startsWith("{")) {
+    return JSON.parse(raw);
+  }
+  const py = spawnSync(
+    "python",
+    ["-c", "import sys, json, yaml; print(json.dumps(yaml.safe_load(sys.stdin.read())))"],
+    { input: raw, encoding: "utf8", windowsHide: true, maxBuffer: 16 * 1024 * 1024 },
+  );
+  if (py.status !== 0) {
+    throw new Error(`Failed to parse YAML catalog ${catalogPath}: ${py.stderr || py.error?.message}`);
+  }
+  return JSON.parse(py.stdout);
+}
 export const DEFAULT_SCHEMA_PATH = join(__dirname, "notion-product-studio-schema.json");
 export const DEFAULT_OUT_DIR = join(REPO_ROOT, "docs", "ops", "notion-sync");
 
@@ -190,8 +213,12 @@ export function productToNotionProperties(flatRecord) {
     Priority: { select: { name: flatRecord.Priority } },
     Stage: { select: { name: flatRecord.Stage } },
     "Target Users": { rich_text: richTextValue(flatRecord["Target Users"]) },
-    "Production URL": { url: flatRecord["Production URL"] || null },
-    "Waitlist URL": { url: flatRecord["Waitlist URL"] || null },
+    "Production URL": {
+      url: /^https?:\/\//.test(flatRecord["Production URL"] || "") ? flatRecord["Production URL"] : null,
+    },
+    "Waitlist URL": {
+      url: /^https?:\/\//.test(flatRecord["Waitlist URL"] || "") ? flatRecord["Waitlist URL"] : null,
+    },
     "Output Formats": {
       multi_select: flatRecord._meta.uniqueFormats.map((name) => ({ name })),
     },
@@ -547,7 +574,7 @@ export async function runNotionSync(options = {}) {
     throw new Error(`Notion schema file not found: ${schemaPath}`);
   }
 
-  const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+  const catalog = loadCatalogFile(catalogPath);
   const schema = JSON.parse(readFileSync(schemaPath, "utf8"));
   const syncedDate = catalog.updated_at || new Date().toISOString();
 

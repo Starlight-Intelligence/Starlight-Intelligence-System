@@ -1,6 +1,6 @@
 # Product Studio OS — Google Drive Sync Runbook
 
-> **Catalog:** `starlight-product-studio-os` · **Remote Root:** `gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)` · **Mode:** `STAGED_RCLONE_TIMEOUT_OR_AUTH_FALLBACK`
+> **Catalog:** `starlight-product-studio-os` · **Remote Root:** `gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)` · **Mode:** `STAGED_DRY_RUN`
 
 ## 1. Sync Posture & Safety Invariants
 
@@ -31,11 +31,10 @@ rclone lsf "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manife
 
 ## 4. Last Execution Evidence
 
-- **Mode:** `STAGED_RCLONE_TIMEOUT_OR_AUTH_FALLBACK`
+- **Mode:** `STAGED_DRY_RUN`
 - **Verified Local Manifest:** `true`
 - **Verified Remote Read-Back:** `false`
 - **Uploaded Files:** none (staged fallback)
 - **Read-Back Entries:** none
-- **Fallback Reason:** spawnSync rclone ETIMEDOUT
 
 **Built on SIP** — Starlight Product Studio OS Google Drive Projection

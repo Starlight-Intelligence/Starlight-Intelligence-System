@@ -25,7 +25,7 @@ import {
 
 const __dirname = resolve(fileURLToPath(import.meta.url), "..");
 const M1_CATALOG_PATH =
-  "C:/Users/frank/starlight/worktrees/agentic-ops-product-studio-os/studios/product-studio-os.catalog.json";
+  "C:/Users/frank/starlight/worktrees/agentic-ops-product-studio-os/studios/product-studio-os.proposal.yaml";
 const tempDirs = [];
 
 function makeTempDir(prefix) {
@@ -137,7 +137,7 @@ describe("Google Drive Product Studio Sync", () => {
             timedOut: false,
             error: null,
             stdout: [
-              "product-studio-os.catalog.json",
+              "product-studio-os.proposal.yaml",
               "product-studio-os.page.md",
               "product-studio-os.gdrive-manifest.json",
             ].join("\n"),
