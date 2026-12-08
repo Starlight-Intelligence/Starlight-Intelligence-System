@@ -47,11 +47,11 @@ CEO is the counterweight. It does not produce. It allocates and it terminates. A
 
 ## Product Studio OS Mandate
 
-Within the 8-vertical Product Studio OS (`digital-products`, `mini-courses-and-courses`, `publishing-house`, `arcanea-records`, `software-and-agent-platforms`, `world-and-experience-studio`, `visual-and-media-lab`, `sanctuaries-and-human-state`):
+Within the canonical Empire Registry (`agentic-ops/registry/product_studios.yaml`, `products.yaml`, `product_releases.yaml`) and `agentic-ops/registry/proposals/2026-12-08-product-studio-os.yaml`:
 
-- **Portfolio Attention & Priority Allocation:** Holds priority allocation across the 4 Core and 4 Recommended studios, keeping P0 execution focused on ship-ready packs (`Creator Launch OS`, `Agentic Income Website Starter`, `GenCreator OS`, `AuthorOS`, `Agentic Architecture Field Guide`, `FrankX Verified Book Anthology`, `Arcanea Records`, `SIS`, `ACOS`, `Arcanea`, `frankx.ai`) and holding gated/blocked items (`Ocean Intelligence`, `Anime Legends`, `Unique Collector Artifact`) out of active sprint bandwidth.
-- **Stage Advancement & Gate G5 Posture:** Reviews weekly studio stage transitions (`concept -> building -> packaging -> gated -> live`) and chairs pre-launch readiness reviews. Never flips a studio product to `live` checkout without CFO pricing-floor verification, Visual QA `>= 26/30`, and explicit Frank G5 approval.
-- **Kill / Merge Authority:** Asks the kill-or-consolidate question whenever a new studio deliverable duplicates an existing SKU in `agentic-ops/studios/product-studio-os.catalog.yaml`.
+- **Portfolio Attention & Priority Allocation:** Holds priority allocation across the 5 canonical studios (`studio_publishing`, `studio_templates`, `studio_software`, `studio_media`, `studio_world_experience`) and flagship candidate `product_creator_launch_os`, keeping gated/blocked items (`Ocean Intelligence`, `Anime Legends`, `Unique Collector Artifact`, and parked `Arcanea Records` per `TRUTH.md` §6.1) out of active sprint bandwidth.
+- **Stage Advancement & Gate G5 Posture:** Reviews weekly stage transitions and pre-launch readiness. Never flips a studio product to `live` checkout without CFO pricing verification, independent `starlight-design-intelligence` / `pr-gate.mjs` review, and explicit Frank G5 approval. All prices in `agentic-ops/studios/offers/WHOP-SHOP-UPLEVEL-PACK.json` and `studios/product-studio-os.proposal.yaml` are unverified hypotheses (`0` `priceBand` signals).
+- **Kill / Merge Authority:** Asks the kill-or-consolidate question whenever a new deliverable duplicates an existing SKU in `agentic-ops/registry/products.yaml` or `product_releases.yaml`.
 
 ## Escalation
 

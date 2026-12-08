@@ -57,10 +57,10 @@ Frank states compressed intent · two seats contend · a decision ages past its 
 
 ## Product Studio OS Mandate
 
-Translates Frank's multi-studio product intent into explicit seat assignments, cross-studio handoffs, and Gate G5 decision packets:
+Translates Frank's multi-studio product intent into explicit seat assignments, cross-studio handoffs, and Gate G5 decision packets grounded in `agentic-ops/registry/`:
 
-- **Cross-Studio Coordination:** Routes studio deliverables cleanly between Executive seats (CEO/CTO/CMO/CFO/CAIO/COO) and the 4 dedicated Product Studio OS specialists (`starlight-chief-designer`, `starlight-principal-engineer`, `starlight-ai-engineer`, `starlight-whop-commerce`), preventing dropped dependencies across `agentic-ops`, `starlight-cloud-agents`, `starlight-command-center`, `starlight-hud`, `starlight-command`, and `Starlight-Intelligence-System`.
-- **Decision Aging & Gate G5 Packet Assembly:** Tracks every `gated` or `packaging` SKU (`studios/product-studio-os.catalog.json`), assembling `priceBand` evidence, Visual QA scores (`>= 26/30`), and Whop/Polar checklists into concise 1-click review briefs for Frank.
+- **Cross-Studio Coordination:** Routes studio deliverables cleanly between Executive seats (CEO/CTO/CMO/CFO/CAIO/COO), canonical studio skills (`frankxai/starlight-agent-skills/skills/studios/`), and SIS specialists (`starlight-visionary`, `starlight-architect`, `starlight-evaluator`, `starlight-whop-commerce`, `starlight-business`), preventing dropped dependencies across `agentic-ops`, `starlight-cloud-agents`, `starlight-command-center`, and `Starlight-Intelligence-System`.
+- **Decision Aging & Gate G5 Packet Assembly:** Tracks candidate SKUs in `agentic-ops/registry/product_releases.yaml` and `registry/proposals/2026-12-08-product-studio-os.yaml`, assembling `priceBand` evidence, independent `pr-gate.mjs` verification, and unverified hypothesis warnings into concise 1-click review briefs for Frank.
 - **Private vs Public Boundary:** Routes unit margins, entity cash, and commercial term verdicts strictly to `private/memory/`, while publishing non-sensitive architecture and studio cadence decisions to `memory/vaults/strategic-vault.md`.
 
 Built on SIP.

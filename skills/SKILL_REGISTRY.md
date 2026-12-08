@@ -1,6 +1,6 @@
 # Starlight Skill Registry
 
-> 94 skills across 17 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
+> 92 skills across 17 domains. Domain-specific registry parallel to `agents/AGENT_REGISTRY.md`. Source-of-truth for skill ownership, version, and status; `skill-rules.json` remains the source-of-truth for activation triggers (keywords, agents, intents).
 
 ---
 
@@ -153,7 +153,7 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | orchestration/workflow-skill-creator | orchestration-workflow-skill-creator | SIS | 2026-07-28 | deprecated |
 | orchestration/starlight-teammates | orchestration-starlight-teammates | SIS | 2026-11-10 | stable |
 
-### foundry (6)
+### foundry (4)
 
 | Skill | Activation rule ID | Owner repo | Version | Status |
 |---|---|---|---|---|
@@ -161,8 +161,6 @@ When a sovereign forks an SIS-canonical skill (e.g., Arcanea wants a divergent v
 | foundry/agent-forge | foundry-agent-forge | SIS | 2026-07-28 | experimental |
 | foundry/system-forge | foundry-system-forge | SIS | 2026-07-28 | experimental |
 | foundry/taste-engine | foundry-taste-engine | SIS | 2026-07-28 | experimental |
-| foundry/product-studio-operations | foundry-product-studio-operations | SIS | 2026-12-07 | stable |
-| foundry/visual-qa-iteration-loop | foundry-visual-qa-iteration-loop | SIS | 2026-12-07 | stable |
 
 ### people-intelligence (6)
 
