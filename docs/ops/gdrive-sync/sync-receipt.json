@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": "gdrive",
+  "mode": "STAGED_DRY_RUN",
+  "catalogPath": "C:\\Users\\frank\\starlight\\worktrees\\agentic-ops-product-studio-os\\studios\\product-studio-os.proposal.yaml",
+  "remoteRoot": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)",
+  "manifestRemoteDir": "gdrive:03_PRODUCTS_&_BRANDS (Arcanea Labs)/_Product_Studio_OS_Manifest",
+  "studioCount": 8,
+  "productCount": 34,
+  "verifiedLocalManifest": true,
+  "verifiedReadBack": false,
+  "uploadedFiles": [],
+  "readBackEntries": [],
+  "fallbackReason": null,
+  "manifestSha256": "487c654bd2159750df147db22c9e90664f499ee074c4f43a3cd7ce732999895b",
+  "commandLog": [],
+  "syncedAt": "2026-12-08T03:35:14.138Z",
+  "artifacts": [
+    "C:\\Users\\frank\\starlight\\worktrees\\sis-product-studio-os\\docs\\ops\\gdrive-sync\\product-studio-os.gdrive-manifest.json",
+    "C:\\Users\\frank\\starlight\\worktrees\\sis-product-studio-os\\docs\\ops\\gdrive-sync\\DRIVE-SYNC-RUNBOOK.md",
+    "C:\\Users\\frank\\starlight\\worktrees\\sis-product-studio-os\\docs\\ops\\gdrive-sync\\sync-receipt.json"
+  ]
+}

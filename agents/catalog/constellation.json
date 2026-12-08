@@ -1,6 +1,6 @@
 {
   "schemaVersion": "starlight.specialist-constellation.v1",
-  "sourceDigest": "7d35ac2471cb4f6fa9b9b853b639dcdc2b1bbec1d24fc23ac06189db360c4d0b",
+  "sourceDigest": "65d47b41fc3f89b144f93512878fcad3e88684df42259ca12ca17dcd4dd5e5e0",
   "kind": "discovery-and-policy-projection",
   "execution": "No scheduler, delegation authority, runtime activation, or data access is created by an edge. Use the existing loop and work graph contracts.",
   "nodes": [
@@ -463,7 +463,7 @@
       "ontologyId": "agent:sis/starlight-caio",
       "source": {
         "path": "agents/executive/starlight-caio.md",
-        "sha256": "f441c82b474dc0d6fd42a72c3a517bb1612acb29742e6aa51e07228eb2ca3400"
+        "sha256": "a3ea8a7cc487aa99b4ea88c750be406000f17cbf17989c60dbcc7bf9d05a25e0"
       }
     },
     {
@@ -474,7 +474,7 @@
       "ontologyId": "agent:sis/starlight-ceo",
       "source": {
         "path": "agents/executive/starlight-ceo.md",
-        "sha256": "405ba748d447fe0d62b58be6ab0181e039d866f704d8c2724c877b6e7cfa94a1"
+        "sha256": "2cc495ed369091d270c41ad2def70c6eaa72e0b2e56fbfcf64af30fe6291d38d"
       }
     },
     {
@@ -485,7 +485,7 @@
       "ontologyId": "agent:sis/starlight-cfo",
       "source": {
         "path": "agents/executive/starlight-cfo.md",
-        "sha256": "111d87baf482ad9bbfd1006714e402a3ec6e524e448e1b989637f69e6615012a"
+        "sha256": "23067112c56a9935b50c1ed5b7d6d533be74ec2710a22bc758252b847298b1d8"
       }
     },
     {
@@ -496,7 +496,7 @@
       "ontologyId": "agent:sis/starlight-chief-of-staff",
       "source": {
         "path": "agents/executive/starlight-chief-of-staff.md",
-        "sha256": "806290df82b3e1502ba3a4448fac6988822336e29e9ade9c200527ede898f791"
+        "sha256": "abd57cc5c77e386bd460a1180dffc79276c8040738843ec502c97d56096b9c45"
       }
     },
     {
@@ -518,7 +518,7 @@
       "ontologyId": "agent:sis/starlight-cmo",
       "source": {
         "path": "agents/executive/starlight-cmo.md",
-        "sha256": "010bbc1f3161dae6b4f6ae16604270a8f027ac91e10f578fce3d2ea645ca5d7e"
+        "sha256": "ba143a0eab92b035ac378f31e6c17b084acaa76280cd9401c42e96a4348482a4"
       }
     },
     {
@@ -551,7 +551,7 @@
       "ontologyId": "agent:sis/starlight-coo",
       "source": {
         "path": "agents/executive/starlight-coo.md",
-        "sha256": "d7e7dbe78b36db926acbba795d5c09fdbb96d23175040e8bbe53e7c6885af5a3"
+        "sha256": "bc0b5e158a0e4e6e9d51cb9d535421b08036a798805ec965464299f8817743e5"
       }
     },
     {
@@ -628,7 +628,7 @@
       "ontologyId": "agent:sis/starlight-cto",
       "source": {
         "path": "agents/executive/starlight-cto.md",
-        "sha256": "f55c96052a43eca791a39ecda9590caed1043537b6b391349fcedf18dd8d3234"
+        "sha256": "ddf74fd6f9c171e46afb1e4fb7322a8e5d633b17c6d73fe3f394b20d586bbccc"
       }
     },
     {
@@ -1699,6 +1699,17 @@
       }
     },
     {
+      "id": "agent:starlight-whop-commerce",
+      "kind": "agent",
+      "label": "Whop commerce and funnel specialist",
+      "stableId": "starlight-whop-commerce",
+      "ontologyId": "agent:sis/starlight-whop-commerce",
+      "source": {
+        "path": "agents/starlight-whop-commerce.md",
+        "sha256": "8f4155556e3ebc573f606c22bdeb44cbc91fd798dc68c7ffcd26188e7ca29b4f"
+      }
+    },
+    {
       "id": "skill:business/digital-product-forge",
       "kind": "skill",
       "label": "business/digital-product-forge",
@@ -1732,6 +1743,15 @@
       "source": {
         "path": "skills/business/revenue-modeling.md",
         "sha256": "45199d1ba31c9be5b27ab51fd4941b2b3904eaf0fa1be0d3f70b8b021ae5769e"
+      }
+    },
+    {
+      "id": "skill:business/whop-offer-and-funnel-architecture",
+      "kind": "skill",
+      "label": "business/whop-offer-and-funnel-architecture",
+      "source": {
+        "path": "skills/business/whop-offer-and-funnel-architecture/SKILL.md",
+        "sha256": "840b014146402d522336ce34edc03609b9a9305b0d3457dae3bd007e5b520c3a"
       }
     },
     {
@@ -3420,6 +3440,13 @@
     },
     {
       "from": "agent:starlight-business",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-business.md"
+    },
+    {
+      "from": "agent:starlight-business",
       "to": "skill:crypto-intelligence",
       "relation": "uses-skill",
       "status": "declared",
@@ -3496,6 +3523,13 @@
       "sourceRef": "agents/catalog/contracts.json"
     },
     {
+      "from": "agent:starlight-cfo",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-cfo.md"
+    },
+    {
       "from": "agent:starlight-chief-of-staff",
       "to": "agent:starlight-evaluator",
       "relation": "requires-independent-review",
@@ -3543,6 +3577,13 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-cmo",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/executive/starlight-cmo.md"
     },
     {
       "from": "agent:starlight-code-is",
@@ -6220,6 +6261,13 @@
     },
     {
       "from": "agent:starlight-orchestrator",
+      "to": "agent:starlight-whop-commerce",
+      "relation": "can-route-to",
+      "status": "declared",
+      "sourceRef": "agents/starlight-orchestrator.md"
+    },
+    {
+      "from": "agent:starlight-orchestrator",
       "to": "agent:starlight-evaluator",
       "relation": "requires-independent-review",
       "status": "policy",
@@ -8198,6 +8246,41 @@
       "relation": "uses-skill",
       "status": "declared",
       "sourceRef": "agents/starlight-weaver.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "agent:starlight-evaluator",
+      "relation": "requires-independent-review",
+      "status": "policy",
+      "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:business/digital-product-forge",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:business/revenue-modeling",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:business/whop-offer-and-funnel-architecture",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
+    },
+    {
+      "from": "agent:starlight-whop-commerce",
+      "to": "skill:safety/mutation-approval",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-whop-commerce.md"
     }
   ],
   "swarmTemplates": [

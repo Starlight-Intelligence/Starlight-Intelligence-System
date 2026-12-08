@@ -191,9 +191,34 @@
       "id": "orchestration-cli-tool-router",
       "skill": "orchestration/cli-tool-router",
       "triggers": {
-        "keywords": ["/si", "/so", "route to cli", "send to cli", "which cli", "antigravity", "grok", "claude", "codex", "gemini", "opencode", "cursor", "generate image", "image tool", "dispatch"],
-        "agents": ["starlight-orchestrator", "starlight-prime", "starlight-voice-operator"],
-        "intents": ["cli-routing", "tool-routing", "image-generation", "agent-dispatch"]
+        "keywords": [
+          "/si",
+          "/so",
+          "route to cli",
+          "send to cli",
+          "which cli",
+          "antigravity",
+          "grok",
+          "claude",
+          "codex",
+          "gemini",
+          "opencode",
+          "cursor",
+          "generate image",
+          "image tool",
+          "dispatch"
+        ],
+        "agents": [
+          "starlight-orchestrator",
+          "starlight-prime",
+          "starlight-voice-operator"
+        ],
+        "intents": [
+          "cli-routing",
+          "tool-routing",
+          "image-generation",
+          "agent-dispatch"
+        ]
       },
       "priority": "high",
       "load_level": "core"
@@ -2486,8 +2511,7 @@
       },
       "priority": "medium",
       "load_level": "on-demand"
-    }
-,
+    },
     {
       "id": "intelligence-hermes-search",
       "skill": "intelligence/hermes-search",
@@ -2759,9 +2783,39 @@
       "id": "marine-intelligence-contribute",
       "skill": "marine-intelligence/contribute",
       "triggers": {
-        "keywords": ["marine", "ocean", "blue life commons", "species page", "cetacean", "whale", "dolphin", "pinniped", "seal", "sea lion", "sea turtle", "shark", "ray", "reef", "coral", "field mission", "marine conservation", "IUCN", "hydrophone", "citizen science"],
-        "agents": ["starlight-sentinel", "starlight-sage"],
-        "intents": ["marine-contribution", "species-documentation", "field-mission-design", "marine-research", "ethics-review"]
+        "keywords": [
+          "marine",
+          "ocean",
+          "blue life commons",
+          "species page",
+          "cetacean",
+          "whale",
+          "dolphin",
+          "pinniped",
+          "seal",
+          "sea lion",
+          "sea turtle",
+          "shark",
+          "ray",
+          "reef",
+          "coral",
+          "field mission",
+          "marine conservation",
+          "IUCN",
+          "hydrophone",
+          "citizen science"
+        ],
+        "agents": [
+          "starlight-sentinel",
+          "starlight-sage"
+        ],
+        "intents": [
+          "marine-contribution",
+          "species-documentation",
+          "field-mission-design",
+          "marine-research",
+          "ethics-review"
+        ]
       },
       "priority": "high",
       "load_level": "core"
@@ -2770,9 +2824,26 @@
       "id": "orchestration-sage-autonomous-execution",
       "skill": "orchestration/sage-autonomous-execution",
       "triggers": {
-        "keywords": ["goal", "sage", "/goal", "autonomous loop", "checkpoint", "rollback", "sentinel audit", "context compression"],
-        "agents": ["starlight-orchestrator", "starlight-sentinel", "starlight-sage"],
-        "intents": ["autonomous-goal", "checkpointing", "self-healing"]
+        "keywords": [
+          "goal",
+          "sage",
+          "/goal",
+          "autonomous loop",
+          "checkpoint",
+          "rollback",
+          "sentinel audit",
+          "context compression"
+        ],
+        "agents": [
+          "starlight-orchestrator",
+          "starlight-sentinel",
+          "starlight-sage"
+        ],
+        "intents": [
+          "autonomous-goal",
+          "checkpointing",
+          "self-healing"
+        ]
       },
       "priority": "critical",
       "load_level": "core"
@@ -2781,8 +2852,13 @@
       "id": "orchestration-agent-creator",
       "skill": "orchestration/agent-creator",
       "triggers": {
-        "keywords": ["agent-creator", "/agent-creator"],
-        "intents": ["legacy-agent-creation"]
+        "keywords": [
+          "agent-creator",
+          "/agent-creator"
+        ],
+        "intents": [
+          "legacy-agent-creation"
+        ]
       },
       "priority": "low",
       "load_level": "summary"
@@ -2791,8 +2867,13 @@
       "id": "orchestration-workflow-skill-creator",
       "skill": "orchestration/workflow-skill-creator",
       "triggers": {
-        "keywords": ["workflow-skill-creator", "/workflow-skill-creator"],
-        "intents": ["legacy-skill-creation"]
+        "keywords": [
+          "workflow-skill-creator",
+          "/workflow-skill-creator"
+        ],
+        "intents": [
+          "legacy-skill-creation"
+        ]
       },
       "priority": "low",
       "load_level": "summary"
@@ -2801,9 +2882,28 @@
       "id": "foundry-skill-forge",
       "skill": "foundry/skill-forge",
       "triggers": {
-        "keywords": ["forge skill", "/forge skill", "create a skill", "make this a skill", "package this workflow", "portable skill", "skill creator", "improve this skill"],
-        "agents": ["starlight-architect", "starlight-orchestrator", "starlight-prime", "starlight-sage"],
-        "intents": ["skill-creation", "workflow-distillation", "capability-compilation", "skill-evaluation"]
+        "keywords": [
+          "forge skill",
+          "/forge skill",
+          "create a skill",
+          "make this a skill",
+          "package this workflow",
+          "portable skill",
+          "skill creator",
+          "improve this skill"
+        ],
+        "agents": [
+          "starlight-architect",
+          "starlight-orchestrator",
+          "starlight-prime",
+          "starlight-sage"
+        ],
+        "intents": [
+          "skill-creation",
+          "workflow-distillation",
+          "capability-compilation",
+          "skill-evaluation"
+        ]
       },
       "priority": "high",
       "load_level": "core"
@@ -2812,9 +2912,27 @@
       "id": "foundry-agent-forge",
       "skill": "foundry/agent-forge",
       "triggers": {
-        "keywords": ["forge agent", "/forge agent", "create an agent", "agent creator", "workspace agent", "durable agent", "agent policy", "autonomy boundary"],
-        "agents": ["starlight-architect", "starlight-orchestrator", "starlight-prime"],
-        "intents": ["agent-creation", "agent-policy", "autonomy-design", "workspace-agent-design"]
+        "keywords": [
+          "forge agent",
+          "/forge agent",
+          "create an agent",
+          "agent creator",
+          "workspace agent",
+          "durable agent",
+          "agent policy",
+          "autonomy boundary"
+        ],
+        "agents": [
+          "starlight-architect",
+          "starlight-orchestrator",
+          "starlight-prime"
+        ],
+        "intents": [
+          "agent-creation",
+          "agent-policy",
+          "autonomy-design",
+          "workspace-agent-design"
+        ]
       },
       "priority": "high",
       "load_level": "core"
@@ -2823,9 +2941,29 @@
       "id": "foundry-system-forge",
       "skill": "foundry/system-forge",
       "triggers": {
-        "keywords": ["forge swarm", "/forge swarm", "forge vertical", "/forge vertical", "forge plugin", "/forge plugin", "capability compiler", "agent swarm", "multi-agent system", "skills plugin"],
-        "agents": ["starlight-architect", "starlight-orchestrator", "starlight-prime"],
-        "intents": ["swarm-design", "vertical-compilation", "plugin-packaging", "system-compilation"]
+        "keywords": [
+          "forge swarm",
+          "/forge swarm",
+          "forge vertical",
+          "/forge vertical",
+          "forge plugin",
+          "/forge plugin",
+          "capability compiler",
+          "agent swarm",
+          "multi-agent system",
+          "skills plugin"
+        ],
+        "agents": [
+          "starlight-architect",
+          "starlight-orchestrator",
+          "starlight-prime"
+        ],
+        "intents": [
+          "swarm-design",
+          "vertical-compilation",
+          "plugin-packaging",
+          "system-compilation"
+        ]
       },
       "priority": "high",
       "load_level": "core"
@@ -2834,9 +2972,27 @@
       "id": "foundry-taste-engine",
       "skill": "foundry/taste-engine",
       "triggers": {
-        "keywords": ["taste engine", "quality rubric", "hard rejection gates", "pairwise judge", "independent judge", "true taste", "world-class quality", "premium quality"],
-        "agents": ["starlight-weaver", "starlight-sentinel", "starlight-prime"],
-        "intents": ["taste-evaluation", "quality-judgment", "artifact-comparison", "preference-learning"]
+        "keywords": [
+          "taste engine",
+          "quality rubric",
+          "hard rejection gates",
+          "pairwise judge",
+          "independent judge",
+          "true taste",
+          "world-class quality",
+          "premium quality"
+        ],
+        "agents": [
+          "starlight-weaver",
+          "starlight-sentinel",
+          "starlight-prime"
+        ],
+        "intents": [
+          "taste-evaluation",
+          "quality-judgment",
+          "artifact-comparison",
+          "preference-learning"
+        ]
       },
       "priority": "high",
       "load_level": "core"
@@ -2937,6 +3093,37 @@
           "character-consistency",
           "brand-asset-pipeline",
           "studio-cockpit"
+        ]
+      },
+      "priority": "high",
+      "load_level": "core"
+    },
+    {
+      "id": "business-whop-offer-and-funnel-architecture",
+      "skill": "business/whop-offer-and-funnel-architecture",
+      "triggers": {
+        "keywords": [
+          "whop",
+          "whop pass",
+          "polar checkout",
+          "priceband",
+          "order bump",
+          "cltv ladder",
+          "gate g5",
+          "waitlist price discovery",
+          "30-day refund"
+        ],
+        "agents": [
+          "starlight-whop-commerce",
+          "starlight-cfo",
+          "starlight-cmo",
+          "starlight-business"
+        ],
+        "intents": [
+          "whop-storefront",
+          "offer-architecture",
+          "funnel-cltv",
+          "gate-g5-preflight"
         ]
       },
       "priority": "high",
@@ -3164,6 +3351,12 @@
       "vision-design-coherence",
       "vision-voice-anti-slop",
       "orchestration-context-engineering"
+    ],
+    "starlight-whop-commerce": [
+      "business-whop-offer-and-funnel-architecture",
+      "business-digital-product-forge",
+      "business-revenue-modeling",
+      "safety-mutation-approval"
     ]
   }
 }

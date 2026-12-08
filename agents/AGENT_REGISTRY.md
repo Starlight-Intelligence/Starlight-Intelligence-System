@@ -2,7 +2,7 @@
 
 The [specialist catalog](catalog/specialists.json) presents each agent by its descriptive role, purpose, expected artifact, and acceptance checks. Existing filenames, frontmatter identities, and Foundry ontology IDs remain intact; creative names are optional presentation aliases. The [catalog guide](../docs/agents/specialist-catalog.md) covers source validation, graph relationships, bounded loops, and portable instruction exports. This is the operational profile catalog; it does not establish that every agent has a running deployment.
 
-> One-hundred-fifty-four minds in the core registry. Nine universal intelligence layers + Domain Sub-Stack Tier (People + Sound + Music + Energy + Legal + Space + Marine + Longevity + Infrastructure + Partners + Research + Assets + Distribution) + Council Archetype Tier + Evaluator. One system. No hierarchy is permanent — only the mission is.
+> One-hundred-fifty-five minds in the core registry. Nine universal intelligence layers + Domain Sub-Stack Tier (People + Sound + Music + Energy + Legal + Space + Marine + Longevity + Infrastructure + Partners + Research + Assets + Distribution) + Council Archetype Tier + Evaluator + Whop Commerce Lead. One system. No hierarchy is permanent — only the mission is.
 >
 > **L99 Swarm Topology Update (2026-06-17):** Scaled swarm topology specifying Kings (policy locks), Queens (orchestration loops), Starlight Board, and Model Council consensus. The complete fleet of 150 agents is specified in the [Starlight 150 Agent Blueprint](../docs/AGENT_BLUEPRINT.md) and documented in the [Swarm Topology Strategy](../docs/swarm-topology.md).
 >
@@ -132,6 +132,16 @@ CFO is per-*entity* rather than per-company because cash pools at the legal enti
 
 Executive authority stops at every non-waivable clause: canon locks, the non-clinical boundary, payment fail-closed rules, homepage preservation contracts, URL/SEO approval gates. A seat can be overruled by a gate; a gate is never overruled by a seat.
 
+#### Product Studio OS Layer Matrix (Canonical 5 Studios + Staged Offers)
+
+| Layer | Owning Seats / Agents | Primary Artifacts & Gates |
+|---|---|---|
+| **Executive Governance** | CEO, CTO, CMO, CFO, CAIO, COO, Chief of Staff (`executive/starlight-*.md`) | Portfolio priority (`agentic-ops/registry/`), topology, register veto, fail-closed Gate G5, eval economics, durable sync receipts, decision packets |
+| **Design & Verification** | **Visionary** (`starlight-visionary.md`) + **Sentinel** (`starlight-sentinel.md`) | `starlight-design-intelligence` brand packs, independent `pr-gate.mjs` cross-harness verification, Sanctuaries compliance |
+| **Engineering & Local Apps** | **Architect** (`starlight-architect.md`) + **Code IS** (`starlight-code-is.md`) | `starlight-commerce-ops` Worker API, Observatory `/product-studio` (reading `agentic-ops/registry/`), Notion/Drive sync |
+| **Agentic AI & Evals** | **Evaluator** (`starlight-evaluator.md`) + **Orchestrator** (`starlight-orchestrator.md`) | BYOK skill packs (`starlight-agent-skills/skills/studios/`), independent `Maker != Checker` evaluation harnesses |
+| **Offers, Whop & CLTV** | **Whop Commerce Lead** (`starlight-whop-commerce.md`) + **Business** (`starlight-business.md`) | Staged Whop hypothesis packs (gated until 1 SKU passes Gate G5), 4-field `priceBand` waitlists |
+
 ### Excavation Tier
 
 | Agent | File | Domain | Leads When |
@@ -163,6 +173,7 @@ Executive authority stops at every non-waivable clause: canon locks, the non-cli
 | **Flow Director** | `starlight-flow-director.md` | Multimodal Visual Production | Directing Google Flow (`Omni 1.2 Flash`, `Nano Banana 2.1`, `Veo 3.1`), 3-ref Ingredient continuity, credit governance, and VIS v3 R2 DAM provenance |
 | **Anime Director** | `starlight-anime-director.md` | Anime & Character IP | Authoring locked 3-view character turnaround sheets (`AKASHI`, `KAGE`, `MIRA`, Guardian canon plates) and sakuga animation keyframes |
 | **Cinematic Web Architect** | `starlight-cinematic-web-architect.md` | Cinematic Web & Funnels | Translating mastered stills, SVG marks, and Flow motion clips into Next.js/Three.js/GSAP experiences with reduced-motion poster parity |
+| **Whop Commerce Lead** | `starlight-whop-commerce.md` | Marketplace Offers & CLTV | Staging Whop pass hypotheses (gated behind 1 SKU Gate G5 PASS), 4-field `priceBand` waitlists, and BYOK self-service adoption paths |
 
 ### Intelligence System Tiers (v7.4 beta — 5 new agents)
 

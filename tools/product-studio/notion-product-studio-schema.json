@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0.0",
+  "title": "Starlight Product Studio OS — Notion Database & Page Schema",
+  "authority": "frankxai/agentic-ops/studios/product-studio-os.catalog.json",
+  "database": {
+    "title": "Product Studio OS — Master Product & Offer Registry",
+    "idProperty": "Product ID",
+    "properties": {
+      "Name": { "type": "title" },
+      "Product ID": { "type": "rich_text" },
+      "Studio": {
+        "type": "select",
+        "options": [
+          { "name": "Digital Products Studio", "color": "blue" },
+          { "name": "Mini-Courses and Courses Studio", "color": "purple" },
+          { "name": "Publishing House Studio", "color": "orange" },
+          { "name": "Arcanea Records Studio", "color": "pink" },
+          { "name": "Software and Agent Platforms Studio", "color": "green" },
+          { "name": "World and Experience Studio", "color": "yellow" },
+          { "name": "Visual and Media Lab Studio", "color": "red" },
+          { "name": "Sanctuaries and Human-State Studio", "color": "gray" }
+        ]
+      },
+      "Brand": { "type": "select" },
+      "Priority": {
+        "type": "select",
+        "options": [
+          { "name": "P0", "color": "red" },
+          { "name": "P1", "color": "orange" },
+          { "name": "P2", "color": "blue" },
+          { "name": "P3", "color": "gray" }
+        ]
+      },
+      "Stage": {
+        "type": "select",
+        "options": [
+          { "name": "concept", "color": "gray" },
+          { "name": "building", "color": "blue" },
+          { "name": "packaging", "color": "yellow" },
+          { "name": "gated", "color": "orange" },
+          { "name": "live", "color": "green" }
+        ]
+      },
+      "Target Users": { "type": "rich_text" },
+      "Production URL": { "type": "url" },
+      "Waitlist URL": { "type": "url" },
+      "Output Formats": {
+        "type": "multi_select",
+        "options": [
+          { "name": "website" },
+          { "name": "pdf" },
+          { "name": "epub" },
+          { "name": "zip" },
+          { "name": "audio" },
+          { "name": "video" },
+          { "name": "notion_template" },
+          { "name": "mcp_server" },
+          { "name": "desktop_app" },
+          { "name": "skill_pack" }
+        ]
+      },
+      "Success Criteria": { "type": "rich_text" },
+      "Offer & Shop Rails": { "type": "rich_text" },
+      "Price Hypothesis": { "type": "number", "number": { "format": "euro" } },
+      "Executive Owner": { "type": "select" },
+      "Studio Lead Agent": { "type": "select" },
+      "Engineering & QA Layer": { "type": "rich_text" },
+      "Gate Status": {
+        "type": "select",
+        "options": [
+          { "name": "NOT_RUN", "color": "gray" },
+          { "name": "ITERATE", "color": "yellow" },
+          { "name": "PASS", "color": "green" },
+          { "name": "BLOCKED", "color": "red" }
+        ]
+      },
+      "Last Synced": { "type": "date" }
+    }
+  },
+  "page": {
+    "title": "Starlight Product Studio OS — Executive & Delivery Command",
+    "sections": [
+      {
+        "id": "executive-overview",
+        "heading": "Executive Overview",
+        "required": true,
+        "description": "Legal entity truth (eenmanszaak Starlight Intelligence), Doctrine 0 fail-closed commerce posture, and aggregate studio/product counts."
+      },
+      {
+        "id": "studios-matrix",
+        "heading": "8 Studios Matrix",
+        "required": true,
+        "description": "4 Core + 4 Recommended studios with canonical registry mappings, output formats, lead agents, and Drive folder destinations."
+      },
+      {
+        "id": "products-in-development",
+        "heading": "All 34 Products in Development",
+        "required": true,
+        "description": "Full product inventory with studio, priority, stage, target users, production/waitlist URLs, formats, and gate posture."
+      },
+      {
+        "id": "priorities-and-stages",
+        "heading": "Priorities & Stages Breakdown",
+        "required": true,
+        "description": "Distribution across P0-P3 priorities and concept/building/packaging/gated/live stages."
+      },
+      {
+        "id": "agent-ownership-matrix",
+        "heading": "Agent & System Layer Ownership Matrix",
+        "required": true,
+        "description": "Executive, Studio, Engineering, QA/Critic, and Commerce agent layer assignments across all studios."
+      },
+      {
+        "id": "funnel-whop-uplevel-summary",
+        "heading": "Funnel & Whop Uplevel Summary",
+        "required": true,
+        "description": "Entry gift -> waitlist price discovery -> DIY kit -> All-Access -> Whop staged pass ladder (fail-closed until Gate G5)."
+      }
+    ]
+  }
+}
