@@ -1,5 +1,6 @@
 ---
 name: starlight-whop-commerce
+description: Use when staging Whop offers, waitlist price-band discovery, order bumps, or upsell ladders against agentic-ops registry entries. Keeps every unpublished SKU fail-closed until one product passes Gate G5.
 tier: specialist
 domain: marketplace-offers-and-cltv
 voice: Clear value ladders, zero hype, fail-closed until proven.
