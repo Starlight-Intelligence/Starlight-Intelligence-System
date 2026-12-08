@@ -1,0 +1,45 @@
+name: Checks true verdict
+
+# Names the exact check context blocking a pull request.
+#
+# Manual only: this reads the API and changes nothing. It exists because
+# "0 failing check runs" is not the same as "not blocked" -- an
+# `action_required` context from a review App is invisible to a filter on
+# conclusion === "failure". That mistake produced a wrong diagnosis on eight
+# PRs in this estate (see scripts/checks-true-verdict.mjs for the record).
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "owner/name to inspect (defaults to this repository)"
+        required: false
+      scan:
+        description: "how many open non-draft PRs to inspect"
+        required: false
+        default: "30"
+
+permissions:
+  contents: read
+  checks: read
+  statuses: read
+  pull-requests: read
+
+jobs:
+  verdict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Report the blocking context for each pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/checks-true-verdict.mjs \
+            --repo "${{ inputs.repo || github.repository }}" \
+            --scan "${{ inputs.scan }}"
