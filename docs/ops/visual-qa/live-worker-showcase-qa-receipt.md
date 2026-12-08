@@ -2,7 +2,7 @@
 
 > **Target:** `https://starlight-commerce-ops.frankxai.workers.dev/showcase` · **Browser Rendered:** `true` (`ephemeral-headless`)
 > **Verdict:** `PASS` (30/30, ship threshold 26)
-> **Evaluated At:** `2026-12-08T00:02:53.939Z`
+> **Evaluated At:** `2026-12-08T01:09:38.615Z`
 
 ## Viewport & Accessibility Telemetry
 

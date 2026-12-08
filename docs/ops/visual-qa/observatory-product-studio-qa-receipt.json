@@ -1,5 +1,5 @@
 {
-  "target": "http://127.0.0.1:59513/product-studio",
+  "target": "http://127.0.0.1:4339/product-studio",
   "browserRendered": true,
   "cdpSource": "ephemeral-headless",
   "browserBinary": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -12,7 +12,7 @@
       "header": 1,
       "nav": 1,
       "main": 1,
-      "footer": 0
+      "footer": 1
     },
     "reducedMotionRulePresent": true,
     "lowContrastCount": 0
@@ -44,5 +44,5 @@
   "defects": [],
   "antiSlopHits": [],
   "truthViolations": [],
-  "evaluatedAt": "2026-12-07T17:05:54.757Z"
+  "evaluatedAt": "2026-12-08T01:11:57.925Z"
 }
