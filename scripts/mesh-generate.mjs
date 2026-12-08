@@ -467,15 +467,7 @@ function main() {
       const norm = (s) =>
         s.replace(/^(generated_at|measured_at|\s*"(generated_at|measured_at)"|\s+measured_at).*$/gm, '');
       if (norm(actual) !== norm(expected)) {
-        {
-          const a = norm(actual).split('\n');
-          const g = norm(expected).split('\n');
-          let d = 0;
-          while (d < Math.max(a.length, g.length) && a[d] === g[d]) d++;
-          failures.push(
-            `${file}: out of date at line ${d + 1} - committed=${JSON.stringify(a[d])} generated=${JSON.stringify(g[d])}`,
-          );
-        }
+        failures.push(`${file}: out of date — run npm run mesh:generate and commit`);
       }
     }
   } else {
