@@ -47,7 +47,7 @@
       "depends_on": [
         "Starlight-Intelligence-System"
       ],
-      "note": "CLAUDE.md advertises 75+ skills / 67 agents / 35+ commands and ships far more ÔÇö reconcile the docs against the measured block, not the reverse",
+      "note": "CLAUDE.md advertises 75+ skills / 67 agents / 35+ commands and ships far more — reconcile the docs against the measured block, not the reverse",
       "measured": {
         "skills": 20,
         "skills_unrooted": 5,
@@ -277,7 +277,7 @@
         "skills_code": 9,
         "agents_code": 9
       },
-      "note": "definitions live in code, not markdown ÔÇö outside the markdown counting contract",
+      "note": "definitions live in code, not markdown — outside the markdown counting contract",
       "measured": {
         "measured_at": "2026-10-05"
       }
@@ -298,7 +298,7 @@
       "name": "starlight-swarm",
       "section": "runtime",
       "role": "swarm-runtime",
-      "note": "queen/worker topology in src/swarm/ ÔÇö the executing mesh, distinct from this registry",
+      "note": "queen/worker topology in src/swarm/ — the executing mesh, distinct from this registry",
       "measured": {
         "skills_unrooted": 1,
         "installed_skills": 15,
@@ -529,7 +529,7 @@
       "name": "agentic-intelligence-system",
       "section": "canon",
       "role": "discovery-substrate",
-      "note": "ais-profile.yaml / llms.txt standard ÔÇö reconcile with reality.md + CLAUDE.md conventions",
+      "note": "ais-profile.yaml / llms.txt standard — reconcile with reality.md + CLAUDE.md conventions",
       "measured": {
         "measured_at": "2026-10-05"
       }
@@ -880,11 +880,11 @@
       "declare canonical_source in each mirror repo's README",
       "reconcile ais-profile.yaml / reality.md / CLAUDE.md agent-legibility standards",
       "regenerate the five awesome-* discovery lists from this mesh instead of hand-writing them",
-      "unify mind-intelligence-systems/repo-mesh.yaml with this mesh ÔÇö two parallel manifests, two schemas",
+      "unify mind-intelligence-systems/repo-mesh.yaml with this mesh — two parallel manifests, two schemas",
       "bring starlight-cosmos-engine code-defined skills/agents under a counting contract"
     ],
     "closed": [
-      "skills-governance: nothing audited the portfolio-wide skill surface ÔÇö closed 2026-07-30 by scripts/mesh-generate.mjs + the counting contract"
+      "skills-governance: nothing audited the portfolio-wide skill surface — closed 2026-07-30 by scripts/mesh-generate.mjs + the counting contract"
     ]
   },
   "unregistered_repos": []
