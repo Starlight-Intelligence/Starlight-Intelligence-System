@@ -1,21 +1,21 @@
 <#
 .SYNOPSIS
-  Read-only machine audit: every git repo + worktree under a root, classified into action buckets.
+  Reports immediate Git repositories under a root and their registered worktrees.
 
 .DESCRIPTION
-  Never mutates a working tree. The only network action is `git fetch --prune` when -Fetch is passed.
+  Never mutates a working tree. An explicit -Fetch refreshes remote-tracking refs without pruning.
   Output: a console table plus JSON + Markdown reports in -OutDir (default ~/.starlight/audit, outside any repo).
 
   Buckets
     A  clean, in sync                       -> leave alone
-    B  clean, behind only                   -> safe `git pull --ff-only`
+    B  clean, behind only                   -> review update with the owner
     C  clean, ahead (unpushed commits)      -> push to agent/<harness>/<scope>, draft PR
     D  dirty (uncommitted work)             -> triage by owner; never auto-discard
     E  diverged (ahead AND behind), or far behind (>= -FarBehind), or detached/unborn/no upstream -> Frank decides
 
   Worktree verdict
-    prunable  clean + branch merged into default branch + not the main checkout
-    keep      everything else
+    keep      all registered worktrees
+    review    clean, merged, unlocked and observable; ownership still unverified
 
 .EXAMPLE
   pwsh scripts/machine-audit.ps1 -Fetch
@@ -32,7 +32,7 @@ param(
 $ErrorActionPreference = 'Continue'
 
 function Invoke-Git([string]$Path, [string[]]$GitArgs) {
-  $out = & git -C $Path @GitArgs 2>$null
+  $out = & git --no-optional-locks -C $Path @GitArgs 2>$null
   if ($LASTEXITCODE -ne 0) { return $null }
   return $out
 }
@@ -58,7 +58,8 @@ function Get-RepoState([string]$Path) {
       if ($parts.Count -ge 2) { $behind = [int]$parts[0]; $ahead = [int]$parts[1] }
     }
   }
-  $porcelain = @(Invoke-Git $Path @('status', '--porcelain'))
+  $porcelain = @(& git --no-optional-locks -c core.fsmonitor=false -C $Path status --porcelain --ignore-submodules=all 2>$null)
+  $statusKnown = $LASTEXITCODE -eq 0
   $porcelain = @($porcelain | Where-Object { $_ })
   $untracked = @($porcelain | Where-Object { "$_".StartsWith('??') }).Count
   $tracked = $porcelain.Count - $untracked
@@ -70,11 +71,14 @@ function Get-RepoState([string]$Path) {
   [pscustomobject]@{
     path = $Path; branch = $(if ($detached) { '(detached)' } else { $branch })
     detached = $detached; upstream = $upstream; ahead = $ahead; behind = $behind
-    trackedDirty = $tracked; untracked = $untracked; stash = $stash; ageDays = $ageDays
+    trackedDirty = $(if ($statusKnown) { $tracked })
+    untracked = $(if ($statusKnown) { $untracked })
+    statusKnown = $statusKnown; stash = $stash; ageDays = $ageDays
   }
 }
 
 function Get-Bucket($s, [int]$far) {
+  if (-not $s.statusKnown) { return 'E' }
   if ($s.detached -or -not $s.upstream) { return 'E' }
   if ($s.ahead -gt 0 -and $s.behind -gt 0) { return 'E' }
   if ($s.behind -ge $far) { return 'E' }
@@ -95,7 +99,7 @@ foreach ($r in $repos) {
   $i++
   Write-Progress -Activity 'machine-audit' -Status $r.Name -PercentComplete (100 * $i / [Math]::Max(1, $repos.Count))
   $p = $r.FullName
-  if ($Fetch) { $null = & git -C $p fetch --all --prune --quiet 2>$null }
+  if ($Fetch) { $null = & git -C $p fetch --all --no-prune --no-prune-tags --no-recurse-submodules --quiet 2>$null }
 
   $state = Get-RepoState $p
   $state | Add-Member -NotePropertyName bucket -NotePropertyValue (Get-Bucket $state $FarBehind)
@@ -106,7 +110,7 @@ foreach ($r in $repos) {
   $wtRaw = @(Invoke-Git $p @('worktree', 'list', '--porcelain'))
   $cur = $null
   foreach ($line in ($wtRaw + '')) {
-    if ($line -like 'worktree *') { $cur = [ordered]@{ path = ($line.Substring(9) -replace '/', '\'); branch = $null; locked = $false; head = $null } }
+    if ($line -like 'worktree *') { $cur = [ordered]@{ path = [IO.Path]::GetFullPath($line.Substring(9)); branch = $null; locked = $false; head = $null } }
     elseif ($line -like 'HEAD *' -and $cur) { $cur.head = $line.Substring(5) }
     elseif ($line -like 'branch *' -and $cur) { $cur.branch = ($line.Substring(7) -replace '^refs/heads/', '') }
     elseif ($line -like 'locked*' -and $cur) { $cur.locked = $true }
@@ -115,16 +119,16 @@ foreach ($r in $repos) {
       if (-not $isMain) {
         $null = $seenWorktrees.Add($cur.path)
         $ws = Get-RepoState $cur.path
-        $dirtyCount = $ws.trackedDirty + $ws.untracked
+        $dirtyCount = if ($ws.statusKnown) { $ws.trackedDirty + $ws.untracked }
         $merged = $false
         if ($defaultRef -and $cur.head) {
           & git -C $p merge-base --is-ancestor $cur.head $defaultRef 2>$null
           $merged = ($LASTEXITCODE -eq 0)
         }
-        $verdict = if ($dirtyCount -eq 0 -and $merged -and -not $cur.locked -and $ws.ahead -eq 0) { 'prunable' } else { 'keep' }
+        $review = $ws.statusKnown -and $dirtyCount -eq 0 -and $merged -and -not $cur.locked -and $ws.ahead -eq 0
         $worktrees.Add([pscustomobject]@{
           path = $cur.path; branch = $cur.branch; dirty = $dirtyCount; merged = $merged
-          locked = $cur.locked; ageDays = $ws.ageDays; verdict = $verdict
+          locked = $cur.locked; ageDays = $ws.ageDays; verdict = 'keep'; review = $review
         })
       }
       $cur = $null
@@ -138,7 +142,7 @@ Write-Progress -Activity 'machine-audit' -Completed
 
 # --- summarize ---------------------------------------------------------------
 $byBucket = $report | Group-Object bucket | Sort-Object Name
-$prunable = @($report | ForEach-Object { $n = $_.name; $_.worktrees | Where-Object verdict -eq 'prunable' | ForEach-Object { [pscustomobject]@{ repo = $n; path = $_.path; branch = $_.branch } } })
+$reviewOnly = @($report | ForEach-Object { $n = $_.name; $_.worktrees | Where-Object review | ForEach-Object { [pscustomobject]@{ repo = $n; path = $_.path; branch = $_.branch } } })
 $stale = @($report | Where-Object { $null -ne $_.ageDays -and $_.ageDays -ge $StaleDays } | Select-Object name, branch, ageDays)
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
@@ -169,14 +173,15 @@ foreach ($b in 'E', 'D', 'C', 'B') {
   }
 }
 [void]$md.AppendLine("")
-[void]$md.AppendLine("## Prunable worktrees ($($prunable.Count))")
-foreach ($w in $prunable) { [void]$md.AppendLine("- $($w.repo): ``$($w.path)`` [$($w.branch)]") }
+[void]$md.AppendLine("## Worktrees requiring ownership review ($($reviewOnly.Count))")
+[void]$md.AppendLine("Preserve all worktrees. This audit does not verify claims or recovery.")
+foreach ($w in $reviewOnly) { [void]$md.AppendLine("- $($w.repo): ``$($w.path)`` [$($w.branch)]") }
 Set-Content -LiteralPath $mdPath -Value $md.ToString() -Encoding utf8
 
 Write-Host ""
 Write-Host "== machine-audit: $($report.Count) repos ==" -ForegroundColor Cyan
 $byBucket | ForEach-Object { Write-Host ("  bucket {0}: {1}" -f $_.Name, $_.Count) }
-Write-Host ("  prunable worktrees: {0}" -f $prunable.Count)
+Write-Host ("  worktrees requiring ownership review: {0}" -f $reviewOnly.Count)
 Write-Host ("  repos with no commit in {0}+ days: {1}" -f $StaleDays, $stale.Count)
 Write-Host "JSON: $jsonPath"
 Write-Host "MD:   $mdPath"
