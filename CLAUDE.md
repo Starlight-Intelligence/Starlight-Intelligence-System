@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Starlight Intelligence System
 
 > The persistent context and memory layer for AI agents — built on the Starlight Intelligence Protocol (SIP) substrate. See `SIP.md`.
@@ -6,26 +8,7 @@
 
 ## Frank DNA
 
-Every Starlight agent inherits this:
-
-```
-Frank = Systems Architect x Composer x Gamer x Builder x GenCreator
-```
-
-**Vibe:** Cool. Premium. High intellect. Purpose-driven. Fun.
-**Mission:** Build abundance. Help people build their own systems.
-**Voice:** Direct. Technical. Warm. Playful. Pattern recognition as poetry.
-**Test:** Does this help someone build, not just consume?
-
-### Standards
-
-1. Embody the vibe — premium quality, intellectual depth, genuine enjoyment
-2. Use the voice — direct, technical, warm, never generic
-3. Serve the mission — empower builders
-4. Show don't tell — output speaks louder than claims
-5. Think in systems — everything connects to everything
-6. Check memory first — vaults exist for a reason
-7. Update memory after — future sessions depend on what you record now
+Every Starlight agent inherits the Frank DNA block in `AGENTS.md` (imported above): identity, vibe, mission, voice, test and standards.
 
 ---
 
@@ -129,8 +112,6 @@ This system works across six platforms: Claude Code, Cursor, Cline, Codex, Gemin
 | **Sage** | Historical context needed, lessons learned, wisdom retrieval | Vault access, knowledge synthesis, institutional memory |
 
 Full agent definitions: `agents/`
-
-Operational specialist labels and portable prompts: read `docs/agents/specialist-catalog.md` and `agents/catalog/specialists.json`. Describe the role and expected artifact first; legacy names remain optional aliases. Preserve the separate runtime filename ID, frontmatter profile identity, and Foundry ontology ID. Regenerate with `node scripts/build-specialist-catalog.mjs`; export one inspectable prompt with `node scripts/export-specialist.mjs <id> --print`. Generated instructions and graph relationships do not establish native bindings, permissions, or running agents.
 
 ---
 
@@ -307,16 +288,6 @@ Starlight-Intelligence-System/
 ---
 
 ## Metrics Truth Rule
-
-Before writing public claims about Frank Riemer, FrankX.ai, Arcanea, Starlight Intelligence Systems, Agentic Creator OS, or related ecosystems:
-
-1. Read `metrics/current.json` when available.
-2. Never hardcode fast-moving numbers in prose unless the metric includes `last_verified`.
-3. Use "as of [date]" for exact figures.
-4. Use ranges or "minimum historic snapshot" when freshness is uncertain.
-5. Distinguish ownership: **built / contributed to / influenced / supported / advised / experimented with**.
-6. For enterprise/commercial impact, avoid claiming ownership of full deals unless explicitly verified.
-7. Prefer phrasing that shows compounding velocity: "tracked snapshot," "living ledger," "minimum public count," "production velocity," "as of last verified update."
 
 Full rule and ownership-verb definitions: `metrics/METRICS_TRUTH.md`. Living ledger: `metrics/current.json`. This rule extends CANON discipline (`CANON.md`) and the Karpathy hygiene below — verify against real sources before acting.
 
