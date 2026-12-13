@@ -1,0 +1,237 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-13T18:00:00Z",
+  "brand": {
+    "id": "starlight-intelligence",
+    "name": "Starlight Intelligence",
+    "description": "An AI systems project that builds an open protocol (SIP) and a reference system (SIS) for shared, attested memory across AI agents and tools.",
+    "promise": "Starlight gives people the intelligence, systems, and shared worlds they need to contribute meaningfully to the future.",
+    "audience": [
+      "builders",
+      "researchers",
+      "creators",
+      "operators",
+      "founders",
+      "educators"
+    ],
+    "domains": ["starlightintelligence.ai", "starlightintelligence.org"],
+    "sameAs": ["https://github.com/Starlight-Intelligence"],
+    "related": [
+      {
+        "id": "frankx",
+        "relation": "sibling",
+        "boundary": "FrankX is a personal creator brand. Do not use its voice for Starlight copy."
+      },
+      {
+        "id": "arcanea",
+        "relation": "sibling",
+        "boundary": "Arcanea canon (Guardians, realms, essences) is CC-BY-NC and stays out of Starlight copy unless the work explicitly composes Arcanea."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "Curious, confident, warm and playful. Lead with what a person wants to explore or make; keep facts, costs, permissions and recovery exact.",
+    "traits": ["curious", "confident", "warm", "playful"],
+    "rules": [
+      "Lead with the question, idea or thing the reader wants to make.",
+      "Use direct verbs and name the concrete consequence.",
+      "Write complete sentences with varied rhythm; fragments only in headlines.",
+      "Keep technical terms where they carry needed precision.",
+      "State cost, permissions, uncertainty and recovery explicitly.",
+      "Write public labels in sentence case."
+    ],
+    "modes": [
+      { "id": "horizon", "use": "Public institution, manifesto, research frontiers, major launches.", "tone": "Expansive and inviting; always show a place to begin." },
+      { "id": "operator", "use": "SIS, governance, agent operations, command surfaces.", "tone": "Calm, precise, readable." },
+      { "id": "academy", "use": "Learning, skill progression, mentors, portfolios.", "tone": "Generous and challenging." },
+      { "id": "cultural", "use": "Music, stories, gatherings.", "tone": "Expressive; preserves authorship and brand boundaries." }
+    ],
+    "lexicon": {
+      "prefer": [
+        { "use": "Different minds, working together", "insteadOf": "multi-agent orchestration" },
+        { "use": "Pick up where your best thinking left off", "insteadOf": "persistent context infrastructure" },
+        { "use": "See what your agents are doing", "insteadOf": "operational observability" },
+        { "use": "Your work goes with you", "insteadOf": "portable ownership" }
+      ],
+      "avoid": [
+        "unlock the power",
+        "revolutionize",
+        "game-changing",
+        "seamless",
+        "cutting-edge",
+        "world-class",
+        "synergy",
+        "leverage AI",
+        "in today's fast-paced"
+      ],
+      "protected": ["Starlight Intelligence Protocol", "SIP", "SIS", "Starlight Intelligence System"]
+    },
+    "examples": [
+      {
+        "context": "Run status, partial success",
+        "good": "The prototype works. Mobile needs one more pass. Here's the fix.",
+        "bad": "Our cutting-edge system seamlessly delivered a world-class prototype."
+      },
+      {
+        "context": "Failure and recovery",
+        "good": "The run stopped before publishing. Your draft is saved. Retry from the last step.",
+        "bad": "Something went wrong. Please try again later."
+      }
+    ],
+    "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/brand-packs/sis"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": [
+      "fully autonomous",
+      "scientifically proven",
+      "guaranteed ROI",
+      "unlimited",
+      "zero lock-in"
+    ],
+    "registry": [
+      {
+        "id": "sip-open-protocol",
+        "statement": "SIP and the SIS reference implementation are released under the MIT license.",
+        "state": "verified_live",
+        "evidence": ["https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/LICENSE"],
+        "asOf": "2026-12-13T00:00:00Z"
+      },
+      {
+        "id": "shared-memory-across-tools",
+        "statement": "Claude Code, Cursor, Codex, Gemini CLI and OpenCode can read and write the same local vaults through the SIS MCP server.",
+        "state": "verified_preview",
+        "evidence": ["https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/SETUP.md"],
+        "qualifier": "Runs locally; you bring your own tools and keys."
+      },
+      {
+        "id": "agent-count",
+        "statement": "SIS ships a source-counted agent registry.",
+        "state": "verified_live",
+        "evidence": ["https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/metrics/current.json"],
+        "qualifier": "Quote the dated number from metrics/current.json, never a remembered one."
+      },
+      {
+        "id": "brand-context-manifest",
+        "statement": "Brand Context Manifest is a draft open specification for agent-readable brand identity, voice, claims and permissions.",
+        "state": "in_development",
+        "qualifier": "Draft proposal, v0.1. Not endorsed by any standards body."
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Drafted with AI agents; reviewed by Starlight Intelligence."
+    },
+    "contentSignals": {
+      "search": "yes",
+      "ai-input": "yes",
+      "ai-train": "no"
+    },
+    "escalation": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/issues"
+  },
+  "design": {
+    "tokens": {
+      "href": "/brand/tokens.dtcg.json",
+      "format": "dtcg"
+    },
+    "core": {
+      "colors": {
+        "canvas": "#070a10",
+        "raised": "#0d1118",
+        "text": "#ede6d8",
+        "paper": "#efede7",
+        "ink": "#070a10",
+        "arrival": "#c9a15c",
+        "connection": "#82d8e6",
+        "star": "#e8c98c"
+      },
+      "fonts": {
+        "display": "Instrument Serif",
+        "sans": "Instrument Sans",
+        "mono": "IBM Plex Mono"
+      }
+    },
+    "rules": [
+      "Dark canvas with ivory reading text; paper and ink for long-form light pages.",
+      "Gold (arrival) marks the primary action; cyan (connection) marks links between agents, sources and people.",
+      "At most two visible backdrop-blur surfaces per view.",
+      "Motion settles to a static final frame under prefers-reduced-motion.",
+      "Logos are vector-first; an asset with unknown approval is not approved."
+    ],
+    "forbidden": [
+      "Fantasy illustration or cartoon styles",
+      "Noisy textures above 2.5% opacity",
+      "Purple-to-pink AI gradients as the primary surface"
+    ]
+  },
+  "assets": [
+    {
+      "id": "hero-banner",
+      "kind": "image",
+      "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/.github/assets/hero.svg",
+      "approval": "pending",
+      "provenance": "Repository asset; owner approval not recorded."
+    }
+  ],
+  "offers": [
+    {
+      "id": "sis-open-source",
+      "name": "Starlight Intelligence System (open source)",
+      "summary": "Fork the protocol and reference build and run it under your own name.",
+      "tier": "free",
+      "state": "verified_live",
+      "price": { "amount": 0, "currency": "EUR", "period": "once" },
+      "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System"
+    },
+    {
+      "id": "vertical-scaffold",
+      "name": "Vertical scaffold",
+      "summary": "One owner, one domain, one scaffolded system built on SIP.",
+      "tier": "free",
+      "state": "verified_preview",
+      "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/DELIVERY.md"
+    },
+    {
+      "id": "estate-commission",
+      "name": "Sovereign estate commission",
+      "summary": "Blueprint, build and run a production agent estate with a standing steward.",
+      "tier": "custom",
+      "audience": "Principals and organizations that want an ownable agent system",
+      "state": "in_development",
+      "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/DELIVERY.md"
+    }
+  ],
+  "capabilities": {
+    "llmsTxt": "/llms.txt",
+    "agentCard": "/.well-known/agent-card.json",
+    "aiCatalog": "/.well-known/ai-catalog.json",
+    "skills": [
+      {
+        "name": "brand-context-reader",
+        "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/main/agentic-web/skills/brand-context-reader",
+        "purpose": "Load and obey any brand's manifest before acting for it."
+      },
+      {
+        "name": "brand-copy-gate",
+        "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/main/agentic-web/skills/brand-copy-gate",
+        "purpose": "Block copy that breaks the claims policy or voice lexicon."
+      }
+    ]
+  },
+  "contact": {
+    "agents": "/.well-known/agent-card.json",
+    "humans": "https://starlightintelligence.ai/about",
+    "security": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/security/advisories/new"
+  }
+}
