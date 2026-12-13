@@ -59,6 +59,16 @@ jobs:
         run: |
           node agentic-web/design/tokens-to-css.mjs agentic-web/design/tokens.dtcg.json | diff - agentic-web/design/tokens.css
 
+      - name: Browser validator is built from the library
+        run: node agentic-web/validator/build.mjs --stdout | diff - agentic-web/validator/index.html
+
+      - name: Reference site assembles
+        run: |
+          out="$(mktemp -d)/site"
+          node agentic-web/site/build.mjs "$out"
+          diff "$out/.well-known/brand-context.json" agentic-web/bcm/examples/starlight.brand-context.json
+          test -f "$out/validate/index.html"
+
       - name: Sign, verify, reach L3
         run: |
           dir="$(mktemp -d)"
