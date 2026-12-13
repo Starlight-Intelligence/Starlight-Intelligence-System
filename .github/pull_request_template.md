@@ -14,6 +14,14 @@
 
 <!-- Add relevant screenshots, recordings, logs, or other evidence. Use "Not applicable" when no preview is needed. -->
 
+## Attribution
+
+<!-- Agents fill all three; humans write "human" for Agent-System. Use the same values as the commit trailers. -->
+
+- Agent-System: <claude|codex|cursor|grokbot|hermes|antigravity|omo|copilot|grok-build|jules|human>
+- Agent-Model: <model id, or unknown>
+- Agent-Machine: <hostname|box|cloud>
+
 ## Substrate gate
 
 **Board pre-pass link (optional for operational-tier changes):**
