@@ -1,0 +1,271 @@
+{
+  "$description": "Starlight Intelligence design tokens, W3C DTCG format (2025.10). Source: starlight-design-intelligence brand-packs/sis/site-tokens. Candidate status; owner approval pending.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0275,
+          0.0392,
+          0.0627
+        ],
+        "hex": "#070a10"
+      },
+      "$description": "Dark page substrate"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.0667,
+          0.0941
+        ],
+        "hex": "#0d1118"
+      },
+      "$description": "Raised panel on canvas"
+    },
+    "text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294,
+          0.902,
+          0.8471
+        ],
+        "hex": "#ede6d8"
+      },
+      "$description": "Ivory reading text on dark"
+    },
+    "paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.9294,
+          0.9059
+        ],
+        "hex": "#efede7"
+      },
+      "$description": "Light long-form substrate"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0275,
+          0.0392,
+          0.0627
+        ],
+        "hex": "#070a10"
+      },
+      "$description": "Reading text on paper"
+    },
+    "arrival": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7882,
+          0.6314,
+          0.3608
+        ],
+        "hex": "#c9a15c"
+      },
+      "$description": "Primary action, warm edge"
+    },
+    "arrival-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9412,
+          0.7843,
+          0.4941
+        ],
+        "hex": "#f0c87e"
+      },
+      "$description": "Primary action hover"
+    },
+    "connection": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5098,
+          0.8471,
+          0.902
+        ],
+        "hex": "#82d8e6"
+      },
+      "$description": "Links between agents, sources and people"
+    },
+    "star": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.7882,
+          0.549
+        ],
+        "hex": "#e8c98c"
+      },
+      "$description": "Star body"
+    },
+    "star-core": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.9647,
+          0.9216
+        ],
+        "hex": "#fbf6eb"
+      },
+      "$description": "Star core highlight"
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Instrument Serif",
+        "ui-serif",
+        "Georgia",
+        "serif"
+      ]
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Instrument Sans",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "IBM Plex Mono",
+        "ui-monospace",
+        "monospace"
+      ]
+    }
+  },
+  "size": {
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "lead": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1312,
+        "unit": "px"
+      }
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "panel": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    }
+  },
+  "motion": {
+    "micro": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      }
+    },
+    "base": {
+      "$type": "duration",
+      "$value": {
+        "value": 220,
+        "unit": "ms"
+      }
+    },
+    "system": {
+      "$type": "duration",
+      "$value": {
+        "value": 360,
+        "unit": "ms"
+      }
+    },
+    "explain": {
+      "$type": "duration",
+      "$value": {
+        "value": 640,
+        "unit": "ms"
+      }
+    },
+    "resolve": {
+      "$type": "duration",
+      "$value": {
+        "value": 1800,
+        "unit": "ms"
+      }
+    },
+    "ease-enter": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ]
+    },
+    "ease-exit": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ]
+    }
+  }
+}

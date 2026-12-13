@@ -1,0 +1,9 @@
+{
+  "$comment": "Illustrative. ARD / AI Catalog schemas are drafts (ARD v0.91, Aug 2026); re-check field names against the current draft before publishing.",
+  "publisher": { "name": "Starlight Intelligence", "url": "https://starlightintelligence.ai" },
+  "entries": [
+    { "kind": "brand-context", "url": "https://starlightintelligence.ai/.well-known/brand-context.json", "spec": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json" },
+    { "kind": "a2a-agent", "url": "https://starlightintelligence.ai/.well-known/agent-card.json" },
+    { "kind": "llms-txt", "url": "https://starlightintelligence.ai/llms.txt" }
+  ]
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Context Manifest validator</title>
+  <meta name="description" content="Paste a brand-context.json and see its conformance level, rule findings and how a piece of copy fares against it. Runs in your browser.">
+  <style>
+/*__TOKENS_CSS__*/
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-canvas); color: var(--color-text); font: var(--size-body)/1.55 var(--font-sans); }
+    .wrap { max-width: var(--size-container); margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px) 64px; }
+    header { padding: 40px 0 24px; }
+    .label { font: 500 var(--size-label)/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-connection); }
+    h1 { font: 400 clamp(2.25rem, 1.6rem + 3vw, 4.25rem)/1 var(--font-display); margin: 14px 0 12px; }
+    h2 { font: 400 1.75rem/1.1 var(--font-display); margin: 0 0 6px; }
+    .lead { max-width: 44rem; opacity: 0.85; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+    .panel { background: var(--color-raised); border: 1px solid rgb(237 230 216 / 0.14); border-radius: var(--radius-panel); padding: 24px; min-width: 0; }
+    .hint { font-size: 0.875rem; opacity: 0.7; margin: 0 0 14px; }
+    textarea, input[type=text] {
+      width: 100%; background: var(--color-canvas); color: var(--color-text);
+      border: 1px solid rgb(237 230 216 / 0.2); border-radius: var(--radius-control);
+      font: 13px/1.5 var(--font-mono); padding: 12px;
+    }
+    textarea { min-height: 300px; resize: vertical; }
+    #copy { min-height: 140px; font-family: var(--font-sans); font-size: 15px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+    select, button {
+      font: 500 0.9rem/1 var(--font-sans); border-radius: var(--radius-control); padding: 11px 16px; cursor: pointer;
+      border: 1px solid rgb(237 230 216 / 0.24); background: transparent; color: var(--color-text);
+    }
+    button.primary { background: var(--color-arrival); color: var(--color-ink); border-color: var(--color-arrival); }
+    button.primary:hover { background: var(--color-arrival-bright); }
+    :focus-visible { outline: 2px solid var(--color-connection); outline-offset: 2px; }
+    .level { display: inline-flex; align-items: center; gap: 10px; font: 500 0.95rem/1 var(--font-mono); padding: 10px 14px; border-radius: 999px; border: 1px solid currentColor; }
+    .level.ok { color: var(--color-connection); }
+    .level.bad { color: #f2a08a; }
+    ul.findings { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+    ul.findings li { display: grid; grid-template-columns: 44px 72px 1fr; gap: 10px; align-items: baseline; font-size: 0.92rem; padding: 10px 12px; border-radius: 10px; background: rgb(237 230 216 / 0.04); }
+    .id { font: 500 12px/1 var(--font-mono); color: var(--color-star); }
+    .sev { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    .sev.error { color: #f2a08a; } .sev.warning { color: var(--color-star); }
+    .cites { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .cites label { font: 12px/1 var(--font-mono); padding: 8px 10px; border: 1px solid rgb(237 230 216 / 0.18); border-radius: 999px; cursor: pointer; }
+    .cites input { margin-right: 6px; }
+    .ladder { display: flex; gap: 6px; margin-top: 14px; }
+    .ladder span { flex: 1; font: 11px/1 var(--font-mono); text-align: center; padding: 8px 4px; border-radius: 8px; background: rgb(237 230 216 / 0.05); opacity: 0.55; }
+    .ladder span.on { background: rgb(130 216 230 / 0.16); color: var(--color-connection); opacity: 1; }
+    footer { margin-top: 32px; font-size: 0.85rem; opacity: 0.7; }
+    a { color: var(--color-connection); }
+    code { font-family: var(--font-mono); font-size: 0.9em; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="label">Brand Context Manifest · v0.1 draft</span>
+    <h1>Check a brand-context.json</h1>
+    <p class="lead">Paste a manifest and see what an agent would make of it: its conformance level, every rule it trips, and how a piece of copy holds up. Everything runs in this page, with the same code as the <code>bcm</code> CLI.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="m-h">
+      <h2 id="m-h">1 · The manifest</h2>
+      <p class="hint">Served at <code>/.well-known/brand-context.json</code>. Start from an example or paste your own.</p>
+      <div class="row">
+        <select id="example" aria-label="Load an example"></select>
+        <button id="load">Load example</button>
+      </div>
+      <textarea id="manifest" spellcheck="false" aria-label="Manifest JSON"></textarea>
+      <div class="row">
+        <input type="text" id="origin" placeholder="Served from (optional), e.g. https://example.com" aria-label="Origin">
+      </div>
+      <div class="row"><button class="primary" id="check">Check manifest</button></div>
+      <div id="m-out" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="c-h">
+      <h2 id="c-h">2 · A piece of copy</h2>
+      <p class="hint">What an agent drafted. Tick the claims it relies on, then gate it against the manifest on the left.</p>
+      <textarea id="copy" aria-label="Copy to gate">Our seamless platform is fully autonomous and will revolutionize your brand.</textarea>
+      <div class="cites" id="cites" aria-label="Claims the copy cites"></div>
+      <div class="row">
+        <label><input type="checkbox" id="publish"> about to publish</label>
+        <button class="primary" id="gate">Gate copy</button>
+      </div>
+      <div id="c-out" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <footer>
+    Signature checks for L3 need a trusted key, so they stay in the CLI: <code>bcm check m.json --sig m.dsse.json --pub key.pub</code>.
+    Spec, schema and CLI live in <a href="https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/pull/712">the draft pull request</a>.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/*__BCM_LIB__*/
+
+const EXAMPLES = /*__EXAMPLES__*/{};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+for (const name of Object.keys(EXAMPLES)) {
+  const o = document.createElement("option"); o.textContent = name; $("example").append(o);
+}
+function loadExample() { $("manifest").value = EXAMPLES[$("example").value]; renderManifest(); }
+$("load").onclick = loadExample;
+
+function parse() {
+  try { return { m: JSON.parse($("manifest").value) }; }
+  catch (e) { return { error: e.message }; }
+}
+
+function findingsList(items) {
+  if (!items.length) return "<p class='hint' style='margin-top:12px'>No findings.</p>";
+  return "<ul class='findings'>" + items.map((f) =>
+    `<li><span class="id">${esc(f.id)}</span><span class="sev ${esc(f.level)}">${esc(f.level)}</span><span>${esc(f.message)}</span></li>`
+  ).join("") + "</ul>";
+}
+
+function renderManifest() {
+  const p = parse();
+  const out = $("m-out");
+  if (p.error) { out.innerHTML = `<p class="level bad">Not JSON</p><p class="hint">${esc(p.error)}</p>`; renderCites(null); return; }
+  const origin = $("origin").value.trim() || undefined;
+  const r = checkManifest(p.m, { origin });
+  const idx = LEVELS.indexOf(r.level);
+  const schema = r.schemaErrors.map((e) => ({ id: "schema", level: "error", message: typeof e === "string" ? e : `${e.path ?? ""} ${e.message ?? JSON.stringify(e)}`.trim() }));
+  out.innerHTML =
+    `<div class="row"><span class="level ${r.ok ? "ok" : "bad"}">${r.ok ? "PASS" : "FAIL"} · ${esc(r.level)}</span></div>` +
+    `<div class="ladder">${LEVELS.slice(1).map((l, i) => `<span class="${idx >= i + 1 ? "on" : ""}">${esc(l)}</span>`).join("")}</div>` +
+    findingsList([...schema, ...r.findings]);
+  renderCites(r.schemaErrors.length ? null : p.m);
+}
+
+function renderCites(m) {
+  const box = $("cites");
+  const prev = new Set([...box.querySelectorAll("input:checked")].map((i) => i.value));
+  box.innerHTML = "";
+  for (const c of m?.claims?.registry ?? []) {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" value="${esc(c.id)}"${prev.has(c.id) ? " checked" : ""}>${esc(c.id)} · ${esc(c.state)}`;
+    box.append(l);
+  }
+}
+
+function gate() {
+  const p = parse();
+  const out = $("c-out");
+  if (p.error) { out.innerHTML = "<p class='hint'>Fix the manifest first.</p>"; return; }
+  if (checkManifest(p.m).schemaErrors.length) { out.innerHTML = "<p class='hint'>The manifest fails its schema; gate it after it passes.</p>"; return; }
+  const cite = [...$("cites").querySelectorAll("input:checked")].map((i) => i.value);
+  const r = checkCopy(p.m, $("copy").value, { cite, publish: $("publish").checked });
+  out.innerHTML = `<div class="row"><span class="level ${r.ok ? "ok" : "bad"}">${r.ok ? "Ready to ship" : "Blocked"}</span></div>` + findingsList(r.findings);
+}
+
+$("check").onclick = renderManifest;
+$("origin").onchange = renderManifest;
+$("gate").onclick = gate;
+loadExample();
+gate();
+</script>
+</body>
+</html>

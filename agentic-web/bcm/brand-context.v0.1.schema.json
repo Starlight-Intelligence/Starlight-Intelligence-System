@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "title": "Brand Context Manifest v0.1",
+  "description": "What an AI agent must know, may say, and may do when it acts for a brand. Served at /.well-known/brand-context.json. Draft proposal; see agentic-web/bcm/SPEC.md.",
+  "type": "object",
+  "required": ["bcm", "brand", "voice", "claims", "agentPolicy", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "bcm": {
+      "description": "Spec version this manifest conforms to.",
+      "const": "0.1"
+    },
+    "updated": { "type": "string", "format": "date-time" },
+    "brand": { "$ref": "#/$defs/brand" },
+    "voice": { "$ref": "#/$defs/voice" },
+    "claims": { "$ref": "#/$defs/claims" },
+    "agentPolicy": { "$ref": "#/$defs/agentPolicy" },
+    "design": { "$ref": "#/$defs/design" },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+    "offers": { "type": "array", "items": { "$ref": "#/$defs/offer" } },
+    "capabilities": { "$ref": "#/$defs/capabilities" },
+    "contact": { "$ref": "#/$defs/contact" },
+    "extensions": {
+      "description": "Namespaced extensions. Keys MUST be reverse-DNS or a URL so they cannot collide.",
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    }
+  },
+  "$defs": {
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://" },
+    "ref": {
+      "description": "A URL, or a path relative to the manifest origin.",
+      "type": "string",
+      "pattern": "^(https://|/)"
+    },
+    "brand": {
+      "type": "object",
+      "required": ["id", "name", "domains"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable, lowercase brand id. Agents key caches and receipts on it.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": { "$ref": "#/$defs/nonEmpty" },
+        "legalEntity": { "$ref": "#/$defs/nonEmpty" },
+        "description": { "$ref": "#/$defs/nonEmpty" },
+        "promise": { "$ref": "#/$defs/nonEmpty" },
+        "audience": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" } },
+        "domains": {
+          "description": "Hostnames this manifest speaks for. The serving host MUST be listed.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$" }
+        },
+        "sameAs": { "type": "array", "items": { "$ref": "#/$defs/url" } },
+        "related": {
+          "description": "Sibling brands. An agent MUST NOT carry voice or canon across these boundaries.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "relation": { "enum": ["parent", "child", "sibling", "partner"] },
+              "manifest": { "$ref": "#/$defs/url" },
+              "boundary": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": ["traits", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "$ref": "#/$defs/nonEmpty" },
+        "traits": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmpty" }
+        },
+        "rules": {
+          "description": "Positive, checkable instructions. One sentence each.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmpty" }
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "use"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "use": { "$ref": "#/$defs/nonEmpty" },
+              "tone": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "lexicon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "prefer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["use"],
+                "additionalProperties": false,
+                "properties": {
+                  "use": { "$ref": "#/$defs/nonEmpty" },
+                  "insteadOf": { "$ref": "#/$defs/nonEmpty" }
+                }
+              }
+            },
+            "avoid": {
+              "description": "Phrases a copy gate flags. Case-insensitive substring match.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/nonEmpty" }
+            },
+            "protected": {
+              "description": "Terms that MUST be written exactly as given (product names, protocol terms).",
+              "type": "array",
+              "items": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["good"],
+            "additionalProperties": false,
+            "properties": {
+              "context": { "$ref": "#/$defs/nonEmpty" },
+              "good": { "$ref": "#/$defs/nonEmpty" },
+              "bad": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "source": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "claimState": {
+      "enum": ["verified_live", "verified_preview", "in_development", "vision", "unknown"]
+    },
+    "claims": {
+      "type": "object",
+      "required": ["default", "prohibitUnqualified"],
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "description": "State assumed for any claim not registered below. SHOULD be unknown.",
+          "$ref": "#/$defs/claimState"
+        },
+        "prohibitUnqualified": {
+          "description": "Phrases an agent MUST NOT publish without a registered claim whose state is verified_live.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/nonEmpty" }
+        },
+        "registry": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "statement", "state"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "statement": { "$ref": "#/$defs/nonEmpty" },
+              "state": { "$ref": "#/$defs/claimState" },
+              "evidence": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+              "asOf": { "type": "string", "format": "date-time" },
+              "qualifier": {
+                "description": "Wording an agent MUST attach when the state is not verified_live.",
+                "$ref": "#/$defs/nonEmpty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "agentPolicy": {
+      "type": "object",
+      "required": ["actions", "disclosure"],
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "description": "What a third-party agent may do in the brand's name. Absent action = deny.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "describe": { "$ref": "#/$defs/permission" },
+            "quote": { "$ref": "#/$defs/permission" },
+            "draft": { "$ref": "#/$defs/permission" },
+            "publish": { "$ref": "#/$defs/permission" },
+            "transact": { "$ref": "#/$defs/permission" },
+            "impersonate": { "const": "deny" }
+          }
+        },
+        "disclosure": {
+          "type": "object",
+          "required": ["aiGenerated"],
+          "additionalProperties": false,
+          "properties": {
+            "aiGenerated": { "enum": ["required", "recommended", "not-required"] },
+            "label": { "$ref": "#/$defs/nonEmpty" }
+          }
+        },
+        "contentSignals": {
+          "description": "Mirrors Cloudflare Content Signals so robots.txt and this manifest cannot disagree silently.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "search": { "enum": ["yes", "no"] },
+            "ai-input": { "enum": ["yes", "no"] },
+            "ai-train": { "enum": ["yes", "no"] }
+          }
+        },
+        "escalation": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "permission": { "enum": ["allow", "allow-with-review", "deny"] },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "description": "Design tokens in W3C DTCG format.",
+          "type": "object",
+          "required": ["href", "format"],
+          "additionalProperties": false,
+          "properties": {
+            "href": { "$ref": "#/$defs/ref" },
+            "format": { "const": "dtcg" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          }
+        },
+        "core": {
+          "description": "Inline subset so an agent with one request can still render on-brand.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "colors": {
+              "type": "object",
+              "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            },
+            "fonts": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" } },
+        "forbidden": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" } }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["id", "kind", "href", "approval"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "kind": { "enum": ["logo", "mark", "wordmark", "image", "font", "video", "audio", "other"] },
+        "href": { "$ref": "#/$defs/ref" },
+        "approval": {
+          "description": "unknown is not approved.",
+          "enum": ["approved", "pending", "unknown", "retired"]
+        },
+        "license": { "$ref": "#/$defs/nonEmpty" },
+        "provenance": { "$ref": "#/$defs/nonEmpty" },
+        "minPx": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "offer": {
+      "description": "Maps to schema.org Offer. Price fields are informative; checkout is authoritative.",
+      "type": "object",
+      "required": ["id", "name", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "$ref": "#/$defs/nonEmpty" },
+        "summary": { "$ref": "#/$defs/nonEmpty" },
+        "tier": { "enum": ["free", "entry", "core", "premium", "custom"] },
+        "audience": { "$ref": "#/$defs/nonEmpty" },
+        "state": { "$ref": "#/$defs/claimState" },
+        "price": {
+          "type": "object",
+          "required": ["currency"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "period": { "enum": ["once", "month", "year", "engagement"] },
+            "from": { "type": "boolean" }
+          }
+        },
+        "url": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "capabilities": {
+      "description": "Pointers into the rest of the agentic web. BCM composes these; it does not replace them.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "llmsTxt": { "$ref": "#/$defs/ref" },
+        "agentCard": { "description": "A2A Agent Card.", "$ref": "#/$defs/ref" },
+        "aiCatalog": { "description": "ARD / AI Catalog document.", "$ref": "#/$defs/ref" },
+        "mcpServers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": {
+              "url": { "$ref": "#/$defs/url" },
+              "card": { "$ref": "#/$defs/ref" },
+              "purpose": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "skills": {
+          "description": "Agent Skills (SKILL.md packages) that carry this brand's procedures.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "href"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "href": { "$ref": "#/$defs/ref" },
+              "purpose": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agents": { "$ref": "#/$defs/ref" },
+        "humans": { "$ref": "#/$defs/ref" },
+        "security": { "$ref": "#/$defs/ref" }
+      }
+    }
+  }
+}

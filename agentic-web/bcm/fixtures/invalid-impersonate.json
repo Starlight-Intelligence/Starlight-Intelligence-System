@@ -1,0 +1,34 @@
+{
+  "bcm": "0.1",
+  "updated": "2026-12-13T00:00:00Z",
+  "brand": {
+    "id": "example-studio",
+    "name": "Example Studio",
+    "domains": [
+      "example.com"
+    ]
+  },
+  "voice": {
+    "traits": [
+      "plain",
+      "friendly"
+    ],
+    "rules": [
+      "Say what the product does in the first sentence."
+    ]
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": []
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "impersonate": "allow"
+    },
+    "disclosure": {
+      "aiGenerated": "recommended"
+    }
+  }
+}

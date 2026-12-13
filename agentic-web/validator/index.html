@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Context Manifest validator</title>
+  <meta name="description" content="Paste a brand-context.json and see its conformance level, rule findings and how a piece of copy fares against it. Runs in your browser.">
+  <style>
+:root {
+  --color-canvas: #070a10;
+  --color-raised: #0d1118;
+  --color-text: #ede6d8;
+  --color-paper: #efede7;
+  --color-ink: #070a10;
+  --color-arrival: #c9a15c;
+  --color-arrival-bright: #f0c87e;
+  --color-connection: #82d8e6;
+  --color-star: #e8c98c;
+  --color-star-core: #fbf6eb;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --size-body: 16px;
+  --size-lead: 22px;
+  --size-label: 12px;
+  --size-container: 1312px;
+  --size-gutter: 12px;
+  --radius-panel: 24px;
+  --radius-control: 12px;
+  --motion-micro: 120ms;
+  --motion-base: 220ms;
+  --motion-system: 360ms;
+  --motion-explain: 640ms;
+  --motion-resolve: 1800ms;
+  --motion-ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-canvas); color: var(--color-text); font: var(--size-body)/1.55 var(--font-sans); }
+    .wrap { max-width: var(--size-container); margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px) 64px; }
+    header { padding: 40px 0 24px; }
+    .label { font: 500 var(--size-label)/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-connection); }
+    h1 { font: 400 clamp(2.25rem, 1.6rem + 3vw, 4.25rem)/1 var(--font-display); margin: 14px 0 12px; }
+    h2 { font: 400 1.75rem/1.1 var(--font-display); margin: 0 0 6px; }
+    .lead { max-width: 44rem; opacity: 0.85; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+    .panel { background: var(--color-raised); border: 1px solid rgb(237 230 216 / 0.14); border-radius: var(--radius-panel); padding: 24px; min-width: 0; }
+    .hint { font-size: 0.875rem; opacity: 0.7; margin: 0 0 14px; }
+    textarea, input[type=text] {
+      width: 100%; background: var(--color-canvas); color: var(--color-text);
+      border: 1px solid rgb(237 230 216 / 0.2); border-radius: var(--radius-control);
+      font: 13px/1.5 var(--font-mono); padding: 12px;
+    }
+    textarea { min-height: 300px; resize: vertical; }
+    #copy { min-height: 140px; font-family: var(--font-sans); font-size: 15px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+    select, button {
+      font: 500 0.9rem/1 var(--font-sans); border-radius: var(--radius-control); padding: 11px 16px; cursor: pointer;
+      border: 1px solid rgb(237 230 216 / 0.24); background: transparent; color: var(--color-text);
+    }
+    button.primary { background: var(--color-arrival); color: var(--color-ink); border-color: var(--color-arrival); }
+    button.primary:hover { background: var(--color-arrival-bright); }
+    :focus-visible { outline: 2px solid var(--color-connection); outline-offset: 2px; }
+    .level { display: inline-flex; align-items: center; gap: 10px; font: 500 0.95rem/1 var(--font-mono); padding: 10px 14px; border-radius: 999px; border: 1px solid currentColor; }
+    .level.ok { color: var(--color-connection); }
+    .level.bad { color: #f2a08a; }
+    ul.findings { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+    ul.findings li { display: grid; grid-template-columns: 44px 72px 1fr; gap: 10px; align-items: baseline; font-size: 0.92rem; padding: 10px 12px; border-radius: 10px; background: rgb(237 230 216 / 0.04); }
+    .id { font: 500 12px/1 var(--font-mono); color: var(--color-star); }
+    .sev { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    .sev.error { color: #f2a08a; } .sev.warning { color: var(--color-star); }
+    .cites { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .cites label { font: 12px/1 var(--font-mono); padding: 8px 10px; border: 1px solid rgb(237 230 216 / 0.18); border-radius: 999px; cursor: pointer; }
+    .cites input { margin-right: 6px; }
+    .ladder { display: flex; gap: 6px; margin-top: 14px; }
+    .ladder span { flex: 1; font: 11px/1 var(--font-mono); text-align: center; padding: 8px 4px; border-radius: 8px; background: rgb(237 230 216 / 0.05); opacity: 0.55; }
+    .ladder span.on { background: rgb(130 216 230 / 0.16); color: var(--color-connection); opacity: 1; }
+    footer { margin-top: 32px; font-size: 0.85rem; opacity: 0.7; }
+    a { color: var(--color-connection); }
+    code { font-family: var(--font-mono); font-size: 0.9em; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="label">Brand Context Manifest · v0.1 draft</span>
+    <h1>Check a brand-context.json</h1>
+    <p class="lead">Paste a manifest and see what an agent would make of it: its conformance level, every rule it trips, and how a piece of copy holds up. Everything runs in this page, with the same code as the <code>bcm</code> CLI.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="m-h">
+      <h2 id="m-h">1 · The manifest</h2>
+      <p class="hint">Served at <code>/.well-known/brand-context.json</code>. Start from an example or paste your own.</p>
+      <div class="row">
+        <select id="example" aria-label="Load an example"></select>
+        <button id="load">Load example</button>
+      </div>
+      <textarea id="manifest" spellcheck="false" aria-label="Manifest JSON"></textarea>
+      <div class="row">
+        <input type="text" id="origin" placeholder="Served from (optional), e.g. https://example.com" aria-label="Origin">
+      </div>
+      <div class="row"><button class="primary" id="check">Check manifest</button></div>
+      <div id="m-out" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="c-h">
+      <h2 id="c-h">2 · A piece of copy</h2>
+      <p class="hint">What an agent drafted. Tick the claims it relies on, then gate it against the manifest on the left.</p>
+      <textarea id="copy" aria-label="Copy to gate">Our seamless platform is fully autonomous and will revolutionize your brand.</textarea>
+      <div class="cites" id="cites" aria-label="Claims the copy cites"></div>
+      <div class="row">
+        <label><input type="checkbox" id="publish"> about to publish</label>
+        <button class="primary" id="gate">Gate copy</button>
+      </div>
+      <div id="c-out" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <footer>
+    Signature checks for L3 need a trusted key, so they stay in the CLI: <code>bcm check m.json --sig m.dsse.json --pub key.pub</code>.
+    Spec, schema and CLI live in <a href="https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/pull/712">the draft pull request</a>.
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+// A deliberately small JSON Schema 2020-12 checker. Zero dependencies.
+//
+// It exists for one job: prove in `node --test` that the published schema loads
+// strictly and that every fixture validates against it, on a machine with
+// nothing installed. It supports exactly the keywords the SIP graph schema uses
+// and REFUSES anything else — which is the point. A non-keyword smuggled into
+// the schema (v0.1.0 shipped `endpointMatrix` inside `$defs/edge`) fails here the
+// same way it fails in ajv's strict mode.
+//
+// If ajv is present in the tree, prefer it; see the test's validator loader.
+
+const KNOWN_KEYWORDS = new Set([
+  "$schema",
+  "$id",
+  "$defs",
+  "$ref",
+  "$comment",
+  "title",
+  "description",
+  "default",
+  "examples",
+  "type",
+  "enum",
+  "const",
+  "properties",
+  "required",
+  "additionalProperties",
+  "items",
+  "pattern",
+  "format",
+  "minLength",
+  "minimum",
+  "maximum",
+  "minItems",
+  "uniqueItems",
+  "allOf",
+  "anyOf",
+  "oneOf",
+  "if",
+  "then",
+  "else",
+]);
+
+// Keywords whose value is a map of name -> schema.
+const SCHEMA_MAPS = new Set(["properties", "$defs"]);
+// Keywords whose value is a single schema.
+const SCHEMA_VALUES = new Set(["items", "additionalProperties", "if", "then", "else"]);
+// Keywords whose value is a list of schemas.
+const SCHEMA_LISTS = new Set(["allOf", "anyOf", "oneOf"]);
+
+const DATE_TIME =
+  /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$/;
+
+function isPlainObject(v) {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+/**
+ * Throw if the schema uses a keyword this checker (and a strict ajv) does not
+ * know. Walks every subschema.
+ * @param {object} schema
+ * @param {string} [path]
+ */
+function assertStrict(schema, path = "#") {
+  if (!isPlainObject(schema)) return;
+  for (const [key, value] of Object.entries(schema)) {
+    if (!KNOWN_KEYWORDS.has(key)) {
+      throw new Error(`strict schema: unknown keyword "${key}" at ${path}`);
+    }
+    if (SCHEMA_MAPS.has(key) && isPlainObject(value)) {
+      for (const [name, sub] of Object.entries(value)) {
+        assertStrict(sub, `${path}/${key}/${name}`);
+      }
+    } else if (SCHEMA_LISTS.has(key) && Array.isArray(value)) {
+      value.forEach((sub, i) => assertStrict(sub, `${path}/${key}/${i}`));
+    } else if (SCHEMA_VALUES.has(key) && isPlainObject(value)) {
+      assertStrict(value, `${path}/${key}`);
+    }
+  }
+}
+
+function resolveRef(root, ref) {
+  if (!ref.startsWith("#/")) throw new Error(`only local $ref is supported: ${ref}`);
+  let cur = root;
+  for (const rawSeg of ref.slice(2).split("/")) {
+    const seg = rawSeg.replace(/~1/g, "/").replace(/~0/g, "~");
+    cur = cur?.[seg];
+    if (cur === undefined) throw new Error(`unresolvable $ref: ${ref}`);
+  }
+  return cur;
+}
+
+function typeOk(type, data) {
+  switch (type) {
+    case "object":
+      return isPlainObject(data);
+    case "array":
+      return Array.isArray(data);
+    case "string":
+      return typeof data === "string";
+    case "number":
+      return typeof data === "number";
+    case "integer":
+      return Number.isInteger(data);
+    case "boolean":
+      return typeof data === "boolean";
+    case "null":
+      return data === null;
+    default:
+      throw new Error(`unsupported type "${type}"`);
+  }
+}
+
+/**
+ * Validate `data` against `schema`. Returns a list of human-readable errors;
+ * empty means valid.
+ * @param {object|boolean} schema
+ * @param {unknown} data
+ * @param {{root?: object, path?: string}} [opts]
+ * @returns {string[]}
+ */
+function validate(schema, data, opts = {}) {
+  const root = opts.root ?? schema;
+  const path = opts.path ?? "$";
+  const errors = [];
+
+  if (schema === true || schema === undefined) return errors;
+  if (schema === false) return [`${path}: schema forbids any value`];
+
+  if (schema.$ref) {
+    errors.push(...validate(resolveRef(root, schema.$ref), data, { root, path }));
+  }
+
+  if (schema.type !== undefined) {
+    const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+    if (!types.some((t) => typeOk(t, data))) {
+      errors.push(`${path}: expected ${types.join(" or ")}`);
+      return errors; // further keywords would only echo the same mistake
+    }
+  }
+
+  if (schema.enum !== undefined && !schema.enum.some((v) => deepEqual(v, data))) {
+    errors.push(`${path}: ${JSON.stringify(data)} is not one of ${JSON.stringify(schema.enum)}`);
+  }
+  if (schema.const !== undefined && !deepEqual(schema.const, data)) {
+    errors.push(`${path}: expected const ${JSON.stringify(schema.const)}`);
+  }
+
+  if (typeof data === "string") {
+    if (typeof schema.minLength === "number" && data.length < schema.minLength) {
+      errors.push(`${path}: length ${data.length} is shorter than minimum ${schema.minLength}`);
+    }
+    if (schema.pattern && !new RegExp(schema.pattern).test(data)) {
+      errors.push(`${path}: "${data}" does not match /${schema.pattern}/`);
+    }
+    if (schema.format === "date-time" && !DATE_TIME.test(data)) {
+      errors.push(`${path}: "${data}" is not an RFC3339 date-time`);
+    }
+  }
+
+  if (typeof data === "number") {
+    if (typeof schema.minimum === "number" && data < schema.minimum) {
+      errors.push(`${path}: ${data} is less than minimum ${schema.minimum}`);
+    }
+    if (typeof schema.maximum === "number" && data > schema.maximum) {
+      errors.push(`${path}: ${data} is greater than maximum ${schema.maximum}`);
+    }
+  }
+
+  if (isPlainObject(data)) {
+    for (const key of schema.required ?? []) {
+      if (data[key] === undefined) errors.push(`${path}: missing required "${key}"`);
+    }
+    const props = schema.properties ?? {};
+    for (const [key, sub] of Object.entries(props)) {
+      if (data[key] !== undefined) {
+        errors.push(...validate(sub, data[key], { root, path: `${path}.${key}` }));
+      }
+    }
+    if (schema.additionalProperties === false) {
+      for (const key of Object.keys(data)) {
+        if (!(key in props)) errors.push(`${path}: additional property "${key}" is not allowed`);
+      }
+    } else if (isPlainObject(schema.additionalProperties)) {
+      for (const [key, value] of Object.entries(data)) {
+        if (key in props) continue;
+        errors.push(
+          ...validate(schema.additionalProperties, value, { root, path: `${path}.${key}` })
+        );
+      }
+    }
+  }
+
+  if (Array.isArray(data)) {
+    if (schema.items !== undefined) {
+      data.forEach((item, i) => {
+        errors.push(...validate(schema.items, item, { root, path: `${path}[${i}]` }));
+      });
+    }
+    if (typeof schema.minItems === "number" && data.length < schema.minItems) {
+      errors.push(`${path}: needs at least ${schema.minItems} items`);
+    }
+    if (schema.uniqueItems === true) {
+      const seen = new Set(data.map((d) => JSON.stringify(d)));
+      if (seen.size !== data.length) errors.push(`${path}: items are not unique`);
+    }
+  }
+
+  for (const sub of schema.allOf ?? []) {
+    errors.push(...validate(sub, data, { root, path }));
+  }
+  if (Array.isArray(schema.anyOf)) {
+    const branches = schema.anyOf.map((sub) => validate(sub, data, { root, path }));
+    if (!branches.some((b) => b.length === 0)) {
+      errors.push(`${path}: matches no anyOf branch (${branches.flat().slice(0, 3).join("; ")})`);
+    }
+  }
+  if (Array.isArray(schema.oneOf)) {
+    const passing = schema.oneOf.filter((sub) => validate(sub, data, { root, path }).length === 0);
+    if (passing.length !== 1) {
+      errors.push(`${path}: matches ${passing.length} oneOf branches, expected exactly 1`);
+    }
+  }
+
+  if (schema.if !== undefined) {
+    const ifErrors = validate(schema.if, data, { root, path });
+    if (ifErrors.length === 0) {
+      if (schema.then !== undefined) {
+        errors.push(...validate(schema.then, data, { root, path }));
+      }
+    } else if (schema.else !== undefined) {
+      errors.push(...validate(schema.else, data, { root, path }));
+    }
+  }
+
+  return errors;
+}
+
+function deepEqual(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+const LEVELS = ["none", "L1-discoverable", "L2-governed", "L3-verifiable"];
+
+const SCHEMA = {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "title": "Brand Context Manifest v0.1",
+  "description": "What an AI agent must know, may say, and may do when it acts for a brand. Served at /.well-known/brand-context.json. Draft proposal; see agentic-web/bcm/SPEC.md.",
+  "type": "object",
+  "required": ["bcm", "brand", "voice", "claims", "agentPolicy", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "bcm": {
+      "description": "Spec version this manifest conforms to.",
+      "const": "0.1"
+    },
+    "updated": { "type": "string", "format": "date-time" },
+    "brand": { "$ref": "#/$defs/brand" },
+    "voice": { "$ref": "#/$defs/voice" },
+    "claims": { "$ref": "#/$defs/claims" },
+    "agentPolicy": { "$ref": "#/$defs/agentPolicy" },
+    "design": { "$ref": "#/$defs/design" },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+    "offers": { "type": "array", "items": { "$ref": "#/$defs/offer" } },
+    "capabilities": { "$ref": "#/$defs/capabilities" },
+    "contact": { "$ref": "#/$defs/contact" },
+    "extensions": {
+      "description": "Namespaced extensions. Keys MUST be reverse-DNS or a URL so they cannot collide.",
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    }
+  },
+  "$defs": {
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://" },
+    "ref": {
+      "description": "A URL, or a path relative to the manifest origin.",
+      "type": "string",
+      "pattern": "^(https://|/)"
+    },
+    "brand": {
+      "type": "object",
+      "required": ["id", "name", "domains"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable, lowercase brand id. Agents key caches and receipts on it.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": { "$ref": "#/$defs/nonEmpty" },
+        "legalEntity": { "$ref": "#/$defs/nonEmpty" },
+        "description": { "$ref": "#/$defs/nonEmpty" },
+        "promise": { "$ref": "#/$defs/nonEmpty" },
+        "audience": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" } },
+        "domains": {
+          "description": "Hostnames this manifest speaks for. The serving host MUST be listed.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$" }
+        },
+        "sameAs": { "type": "array", "items": { "$ref": "#/$defs/url" } },
+        "related": {
+          "description": "Sibling brands. An agent MUST NOT carry voice or canon across these boundaries.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "relation": { "enum": ["parent", "child", "sibling", "partner"] },
+              "manifest": { "$ref": "#/$defs/url" },
+              "boundary": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": ["traits", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "$ref": "#/$defs/nonEmpty" },
+        "traits": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmpty" }
+        },
+        "rules": {
+          "description": "Positive, checkable instructions. One sentence each.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmpty" }
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "use"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "use": { "$ref": "#/$defs/nonEmpty" },
+              "tone": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "lexicon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "prefer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["use"],
+                "additionalProperties": false,
+                "properties": {
+                  "use": { "$ref": "#/$defs/nonEmpty" },
+                  "insteadOf": { "$ref": "#/$defs/nonEmpty" }
+                }
+              }
+            },
+            "avoid": {
+              "description": "Phrases a copy gate flags. Case-insensitive substring match.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/nonEmpty" }
+            },
+            "protected": {
+              "description": "Terms that MUST be written exactly as given (product names, protocol terms).",
+              "type": "array",
+              "items": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["good"],
+            "additionalProperties": false,
+            "properties": {
+              "context": { "$ref": "#/$defs/nonEmpty" },
+              "good": { "$ref": "#/$defs/nonEmpty" },
+              "bad": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "source": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "claimState": {
+      "enum": ["verified_live", "verified_preview", "in_development", "vision", "unknown"]
+    },
+    "claims": {
+      "type": "object",
+      "required": ["default", "prohibitUnqualified"],
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "description": "State assumed for any claim not registered below. SHOULD be unknown.",
+          "$ref": "#/$defs/claimState"
+        },
+        "prohibitUnqualified": {
+          "description": "Phrases an agent MUST NOT publish without a registered claim whose state is verified_live.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/nonEmpty" }
+        },
+        "registry": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "statement", "state"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "statement": { "$ref": "#/$defs/nonEmpty" },
+              "state": { "$ref": "#/$defs/claimState" },
+              "evidence": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+              "asOf": { "type": "string", "format": "date-time" },
+              "qualifier": {
+                "description": "Wording an agent MUST attach when the state is not verified_live.",
+                "$ref": "#/$defs/nonEmpty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "agentPolicy": {
+      "type": "object",
+      "required": ["actions", "disclosure"],
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "description": "What a third-party agent may do in the brand's name. Absent action = deny.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "describe": { "$ref": "#/$defs/permission" },
+            "quote": { "$ref": "#/$defs/permission" },
+            "draft": { "$ref": "#/$defs/permission" },
+            "publish": { "$ref": "#/$defs/permission" },
+            "transact": { "$ref": "#/$defs/permission" },
+            "impersonate": { "const": "deny" }
+          }
+        },
+        "disclosure": {
+          "type": "object",
+          "required": ["aiGenerated"],
+          "additionalProperties": false,
+          "properties": {
+            "aiGenerated": { "enum": ["required", "recommended", "not-required"] },
+            "label": { "$ref": "#/$defs/nonEmpty" }
+          }
+        },
+        "contentSignals": {
+          "description": "Mirrors Cloudflare Content Signals so robots.txt and this manifest cannot disagree silently.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "search": { "enum": ["yes", "no"] },
+            "ai-input": { "enum": ["yes", "no"] },
+            "ai-train": { "enum": ["yes", "no"] }
+          }
+        },
+        "escalation": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "permission": { "enum": ["allow", "allow-with-review", "deny"] },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "description": "Design tokens in W3C DTCG format.",
+          "type": "object",
+          "required": ["href", "format"],
+          "additionalProperties": false,
+          "properties": {
+            "href": { "$ref": "#/$defs/ref" },
+            "format": { "const": "dtcg" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          }
+        },
+        "core": {
+          "description": "Inline subset so an agent with one request can still render on-brand.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "colors": {
+              "type": "object",
+              "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            },
+            "fonts": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" } },
+        "forbidden": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" } }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["id", "kind", "href", "approval"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "kind": { "enum": ["logo", "mark", "wordmark", "image", "font", "video", "audio", "other"] },
+        "href": { "$ref": "#/$defs/ref" },
+        "approval": {
+          "description": "unknown is not approved.",
+          "enum": ["approved", "pending", "unknown", "retired"]
+        },
+        "license": { "$ref": "#/$defs/nonEmpty" },
+        "provenance": { "$ref": "#/$defs/nonEmpty" },
+        "minPx": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "offer": {
+      "description": "Maps to schema.org Offer. Price fields are informative; checkout is authoritative.",
+      "type": "object",
+      "required": ["id", "name", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "$ref": "#/$defs/nonEmpty" },
+        "summary": { "$ref": "#/$defs/nonEmpty" },
+        "tier": { "enum": ["free", "entry", "core", "premium", "custom"] },
+        "audience": { "$ref": "#/$defs/nonEmpty" },
+        "state": { "$ref": "#/$defs/claimState" },
+        "price": {
+          "type": "object",
+          "required": ["currency"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "period": { "enum": ["once", "month", "year", "engagement"] },
+            "from": { "type": "boolean" }
+          }
+        },
+        "url": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "capabilities": {
+      "description": "Pointers into the rest of the agentic web. BCM composes these; it does not replace them.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "llmsTxt": { "$ref": "#/$defs/ref" },
+        "agentCard": { "description": "A2A Agent Card.", "$ref": "#/$defs/ref" },
+        "aiCatalog": { "description": "ARD / AI Catalog document.", "$ref": "#/$defs/ref" },
+        "mcpServers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": {
+              "url": { "$ref": "#/$defs/url" },
+              "card": { "$ref": "#/$defs/ref" },
+              "purpose": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        },
+        "skills": {
+          "description": "Agent Skills (SKILL.md packages) that carry this brand's procedures.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "href"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "href": { "$ref": "#/$defs/ref" },
+              "purpose": { "$ref": "#/$defs/nonEmpty" }
+            }
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agents": { "$ref": "#/$defs/ref" },
+        "humans": { "$ref": "#/$defs/ref" },
+        "security": { "$ref": "#/$defs/ref" }
+      }
+    }
+  }
+};
+assertStrict(SCHEMA);
+function loadSchema() { return SCHEMA; }
+const VERIFIED = new Set(["verified_live", "verified_preview"]);
+const lower = (s) => s.toLowerCase();
+
+function duplicates(values) {
+  const seen = new Set();
+  const dup = new Set();
+  for (const v of values) (seen.has(v) ? dup : seen).add(v);
+  return [...dup];
+}
+
+/**
+ * Semantic rules the schema cannot express. Each finding has a stable id so a
+ * failure can be looked up in SPEC.md §7.
+ * @returns {{id:string, level:"error"|"warning", message:string}[]}
+ */
+function semanticFindings(m, opts = {}) {
+  const out = [];
+  const err = (id, message) => out.push({ id, level: "error", message });
+  const warn = (id, message) => out.push({ id, level: "warning", message });
+
+  if (opts.origin) {
+    const host = lower(new URL(opts.origin).hostname);
+    if (!m.brand.domains.map(lower).includes(host)) {
+      err("S1", `serving host ${host} is not listed in brand.domains`);
+    }
+  }
+
+  const claims = m.claims.registry ?? [];
+  for (const id of duplicates(claims.map((c) => c.id))) err("S2", `duplicate claim id "${id}"`);
+  for (const c of claims) {
+    if (VERIFIED.has(c.state) && !(c.evidence && c.evidence.length)) {
+      err("S3", `claim "${c.id}" is ${c.state} but cites no evidence`);
+    }
+    if (c.state !== "verified_live" && !c.qualifier) {
+      warn("S4", `claim "${c.id}" is ${c.state} and has no qualifier for agents to attach`);
+    }
+  }
+
+  const avoid = (m.voice.lexicon?.avoid ?? []).map(lower);
+  for (const [i, ex] of (m.voice.examples ?? []).entries()) {
+    const hit = avoid.find((p) => lower(ex.good).includes(p));
+    if (hit) err("S5", `voice.examples[${i}].good uses avoided phrase "${hit}"`);
+  }
+
+  const actions = m.agentPolicy.actions;
+  if (actions.publish && actions.publish !== "deny" && m.agentPolicy.disclosure.aiGenerated === "not-required") {
+    warn("S6", "agents may publish but AI disclosure is not required");
+  }
+  if (actions.transact && actions.transact !== "deny" && !m.agentPolicy.escalation) {
+    err("S7", "agents may transact but no escalation route is declared");
+  }
+
+  for (const o of m.offers ?? []) {
+    if (o.state === "verified_live" && !o.url) warn("S8", `offer "${o.id}" is live but has no url`);
+  }
+  for (const id of duplicates((m.offers ?? []).map((o) => o.id))) err("S2", `duplicate offer id "${id}"`);
+  for (const id of duplicates((m.assets ?? []).map((a) => a.id))) err("S2", `duplicate asset id "${id}"`);
+  for (const id of duplicates((m.capabilities?.skills ?? []).map((s) => s.name))) {
+    err("S2", `duplicate skill name "${id}"`);
+  }
+
+  const brandIds = new Set([m.brand.id, ...(m.brand.related ?? []).map((r) => r.id)]);
+  if (brandIds.size !== 1 + (m.brand.related ?? []).length) err("S9", "brand.related repeats an id or names the brand itself");
+
+  return out;
+}
+
+/** Highest level whose requirements hold. See SPEC.md §6. */
+function conformanceLevel(m, findings, { signatureVerified = false } = {}) {
+  if (findings.some((f) => f.level === "error")) return "none";
+  const l2 =
+    (m.claims.registry ?? []).length > 0 &&
+    m.agentPolicy.contentSignals !== undefined &&
+    m.voice.lexicon?.avoid !== undefined;
+  if (!l2) return "L1-discoverable";
+  const caps = m.capabilities ?? {};
+  const l3 =
+    Boolean(m.design?.tokens?.sha256) &&
+    Boolean(caps.agentCard || caps.aiCatalog || (caps.mcpServers ?? []).length) &&
+    signatureVerified;
+  return l3 ? "L3-verifiable" : "L2-governed";
+}
+
+/**
+ * Full check. `ok` means schema-valid with no semantic errors.
+ * @param {object} manifest
+ * @param {{origin?: string, signatureVerified?: boolean}} [opts]
+ */
+function checkManifest(manifest, opts = {}) {
+  const schemaErrors = validate(loadSchema(), manifest);
+  if (schemaErrors.length) {
+    return { ok: false, level: "none", schemaErrors, findings: [] };
+  }
+  const findings = semanticFindings(manifest, opts);
+  const level = conformanceLevel(manifest, findings, opts);
+  return { ok: level !== "none", level, schemaErrors, findings };
+}
+
+function findAll(haystack, needle) {
+  const hits = [];
+  const h = lower(haystack);
+  const n = lower(needle);
+  let i = h.indexOf(n);
+  while (i !== -1) {
+    hits.push(i);
+    i = h.indexOf(n, i + n.length);
+  }
+  return hits;
+}
+
+/**
+ * Gate copy against a manifest before an agent ships it.
+ * @param {object} m manifest
+ * @param {string} text
+ * @param {{cite?: string[], publish?: boolean}} [opts]
+ *   cite: claim ids the copy relies on; publish: the copy is about to go public.
+ */
+function checkCopy(m, text, opts = {}) {
+  const findings = [];
+  const cited = new Map((m.claims.registry ?? []).map((c) => [c.id, c]));
+  const cite = opts.cite ?? [];
+
+  for (const id of cite) {
+    const c = cited.get(id);
+    if (!c) {
+      findings.push({ id: "C1", level: "error", message: `cited claim "${id}" is not registered (default state: ${m.claims.default})` });
+    } else if (c.state !== "verified_live" && c.qualifier && !lower(text).includes(lower(c.qualifier))) {
+      findings.push({ id: "C2", level: "error", message: `claim "${id}" is ${c.state}; attach its qualifier: "${c.qualifier}"` });
+    }
+  }
+
+  const liveCited = cite.some((id) => cited.get(id)?.state === "verified_live");
+  for (const phrase of m.claims.prohibitUnqualified) {
+    if (findAll(text, phrase).length && !liveCited) {
+      findings.push({ id: "C3", level: "error", message: `"${phrase}" needs a cited verified_live claim` });
+    }
+  }
+
+  for (const phrase of m.voice.lexicon?.avoid ?? []) {
+    if (findAll(text, phrase).length) findings.push({ id: "C4", level: "error", message: `avoided phrase "${phrase}"` });
+  }
+
+  for (const p of m.voice.lexicon?.prefer ?? []) {
+    if (p.insteadOf && findAll(text, p.insteadOf).length) {
+      findings.push({ id: "C5", level: "warning", message: `prefer "${p.use}" over "${p.insteadOf}"` });
+    }
+  }
+
+  const isWordChar = (ch) => ch !== undefined && /[\p{L}\p{N}_]/u.test(ch);
+  for (const term of m.voice.lexicon?.protected ?? []) {
+    for (const i of findAll(text, term)) {
+      // Whole-word only: "SIP" must not fire inside "gossip".
+      if (isWordChar(text[i - 1]) || isWordChar(text[i + term.length])) continue;
+      const actual = text.slice(i, i + term.length);
+      if (actual !== term) {
+        findings.push({ id: "C6", level: "warning", message: `protected term written as "${actual}", expected "${term}"` });
+      }
+    }
+  }
+
+  if (opts.publish) {
+    const action = m.agentPolicy.actions.publish ?? "deny";
+    if (action === "deny") findings.push({ id: "C7", level: "error", message: "the manifest denies agent publishing" });
+    if (action === "allow-with-review") {
+      findings.push({ id: "C8", level: "warning", message: "publishing requires human review before release" });
+    }
+    const label = m.agentPolicy.disclosure.label;
+    if (m.agentPolicy.disclosure.aiGenerated === "required" && !(label && text.includes(label))) {
+      findings.push({ id: "C9", level: "error", message: `AI disclosure required${label ? `: "${label}"` : ""}` });
+    }
+  }
+
+  return { ok: !findings.some((f) => f.level === "error"), findings };
+}
+
+
+
+
+const EXAMPLES = {"Starlight (L2)":"{\n  \"$schema\": \"https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json\",\n  \"bcm\": \"0.1\",\n  \"updated\": \"2026-12-13T18:00:00Z\",\n  \"brand\": {\n    \"id\": \"starlight-intelligence\",\n    \"name\": \"Starlight Intelligence\",\n    \"description\": \"An AI systems project that builds an open protocol (SIP) and a reference system (SIS) for shared, attested memory across AI agents and tools.\",\n    \"promise\": \"Starlight gives people the intelligence, systems, and shared worlds they need to contribute meaningfully to the future.\",\n    \"audience\": [\n      \"builders\",\n      \"researchers\",\n      \"creators\",\n      \"operators\",\n      \"founders\",\n      \"educators\"\n    ],\n    \"domains\": [\"starlightintelligence.ai\", \"starlightintelligence.org\"],\n    \"sameAs\": [\"https://github.com/Starlight-Intelligence\"],\n    \"related\": [\n      {\n        \"id\": \"frankx\",\n        \"relation\": \"sibling\",\n        \"boundary\": \"FrankX is a personal creator brand. Do not use its voice for Starlight copy.\"\n      },\n      {\n        \"id\": \"arcanea\",\n        \"relation\": \"sibling\",\n        \"boundary\": \"Arcanea canon (Guardians, realms, essences) is CC-BY-NC and stays out of Starlight copy unless the work explicitly composes Arcanea.\"\n      }\n    ]\n  },\n  \"voice\": {\n    \"summary\": \"Curious, confident, warm and playful. Lead with what a person wants to explore or make; keep facts, costs, permissions and recovery exact.\",\n    \"traits\": [\"curious\", \"confident\", \"warm\", \"playful\"],\n    \"rules\": [\n      \"Lead with the question, idea or thing the reader wants to make.\",\n      \"Use direct verbs and name the concrete consequence.\",\n      \"Write complete sentences with varied rhythm; fragments only in headlines.\",\n      \"Keep technical terms where they carry needed precision.\",\n      \"State cost, permissions, uncertainty and recovery explicitly.\",\n      \"Write public labels in sentence case.\"\n    ],\n    \"modes\": [\n      { \"id\": \"horizon\", \"use\": \"Public institution, manifesto, research frontiers, major launches.\", \"tone\": \"Expansive and inviting; always show a place to begin.\" },\n      { \"id\": \"operator\", \"use\": \"SIS, governance, agent operations, command surfaces.\", \"tone\": \"Calm, precise, readable.\" },\n      { \"id\": \"academy\", \"use\": \"Learning, skill progression, mentors, portfolios.\", \"tone\": \"Generous and challenging.\" },\n      { \"id\": \"cultural\", \"use\": \"Music, stories, gatherings.\", \"tone\": \"Expressive; preserves authorship and brand boundaries.\" }\n    ],\n    \"lexicon\": {\n      \"prefer\": [\n        { \"use\": \"Different minds, working together\", \"insteadOf\": \"multi-agent orchestration\" },\n        { \"use\": \"Pick up where your best thinking left off\", \"insteadOf\": \"persistent context infrastructure\" },\n        { \"use\": \"See what your agents are doing\", \"insteadOf\": \"operational observability\" },\n        { \"use\": \"Your work goes with you\", \"insteadOf\": \"portable ownership\" }\n      ],\n      \"avoid\": [\n        \"unlock the power\",\n        \"revolutionize\",\n        \"game-changing\",\n        \"seamless\",\n        \"cutting-edge\",\n        \"world-class\",\n        \"synergy\",\n        \"leverage AI\",\n        \"in today's fast-paced\"\n      ],\n      \"protected\": [\"Starlight Intelligence Protocol\", \"SIP\", \"SIS\", \"Starlight Intelligence System\"]\n    },\n    \"examples\": [\n      {\n        \"context\": \"Run status, partial success\",\n        \"good\": \"The prototype works. Mobile needs one more pass. Here's the fix.\",\n        \"bad\": \"Our cutting-edge system seamlessly delivered a world-class prototype.\"\n      },\n      {\n        \"context\": \"Failure and recovery\",\n        \"good\": \"The run stopped before publishing. Your draft is saved. Retry from the last step.\",\n        \"bad\": \"Something went wrong. Please try again later.\"\n      }\n    ],\n    \"source\": \"https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/brand-packs/sis\"\n  },\n  \"claims\": {\n    \"default\": \"unknown\",\n    \"prohibitUnqualified\": [\n      \"fully autonomous\",\n      \"scientifically proven\",\n      \"guaranteed ROI\",\n      \"unlimited\",\n      \"zero lock-in\"\n    ],\n    \"registry\": [\n      {\n        \"id\": \"sip-open-protocol\",\n        \"statement\": \"SIP and the SIS reference implementation are released under the MIT license.\",\n        \"state\": \"verified_live\",\n        \"evidence\": [\"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/LICENSE\"],\n        \"asOf\": \"2026-12-13T00:00:00Z\"\n      },\n      {\n        \"id\": \"shared-memory-across-tools\",\n        \"statement\": \"Claude Code, Cursor, Codex, Gemini CLI and OpenCode can read and write the same local vaults through the SIS MCP server.\",\n        \"state\": \"verified_preview\",\n        \"evidence\": [\"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/SETUP.md\"],\n        \"qualifier\": \"Runs locally; you bring your own tools and keys.\"\n      },\n      {\n        \"id\": \"agent-count\",\n        \"statement\": \"SIS ships a source-counted agent registry.\",\n        \"state\": \"verified_live\",\n        \"evidence\": [\"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/metrics/current.json\"],\n        \"qualifier\": \"Quote the dated number from metrics/current.json, never a remembered one.\"\n      },\n      {\n        \"id\": \"brand-context-manifest\",\n        \"statement\": \"Brand Context Manifest is a draft open specification for agent-readable brand identity, voice, claims and permissions.\",\n        \"state\": \"in_development\",\n        \"qualifier\": \"Draft proposal, v0.1. Not endorsed by any standards body.\"\n      }\n    ]\n  },\n  \"agentPolicy\": {\n    \"actions\": {\n      \"describe\": \"allow\",\n      \"quote\": \"allow\",\n      \"draft\": \"allow\",\n      \"publish\": \"allow-with-review\",\n      \"transact\": \"deny\",\n      \"impersonate\": \"deny\"\n    },\n    \"disclosure\": {\n      \"aiGenerated\": \"required\",\n      \"label\": \"Drafted with AI agents; reviewed by Starlight Intelligence.\"\n    },\n    \"contentSignals\": {\n      \"search\": \"yes\",\n      \"ai-input\": \"yes\",\n      \"ai-train\": \"no\"\n    },\n    \"escalation\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/issues\"\n  },\n  \"design\": {\n    \"tokens\": {\n      \"href\": \"/brand/tokens.dtcg.json\",\n      \"format\": \"dtcg\"\n    },\n    \"core\": {\n      \"colors\": {\n        \"canvas\": \"#070a10\",\n        \"raised\": \"#0d1118\",\n        \"text\": \"#ede6d8\",\n        \"paper\": \"#efede7\",\n        \"ink\": \"#070a10\",\n        \"arrival\": \"#c9a15c\",\n        \"connection\": \"#82d8e6\",\n        \"star\": \"#e8c98c\"\n      },\n      \"fonts\": {\n        \"display\": \"Instrument Serif\",\n        \"sans\": \"Instrument Sans\",\n        \"mono\": \"IBM Plex Mono\"\n      }\n    },\n    \"rules\": [\n      \"Dark canvas with ivory reading text; paper and ink for long-form light pages.\",\n      \"Gold (arrival) marks the primary action; cyan (connection) marks links between agents, sources and people.\",\n      \"At most two visible backdrop-blur surfaces per view.\",\n      \"Motion settles to a static final frame under prefers-reduced-motion.\",\n      \"Logos are vector-first; an asset with unknown approval is not approved.\"\n    ],\n    \"forbidden\": [\n      \"Fantasy illustration or cartoon styles\",\n      \"Noisy textures above 2.5% opacity\",\n      \"Purple-to-pink AI gradients as the primary surface\"\n    ]\n  },\n  \"assets\": [\n    {\n      \"id\": \"hero-banner\",\n      \"kind\": \"image\",\n      \"href\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/.github/assets/hero.svg\",\n      \"approval\": \"pending\",\n      \"provenance\": \"Repository asset; owner approval not recorded.\"\n    }\n  ],\n  \"offers\": [\n    {\n      \"id\": \"sis-open-source\",\n      \"name\": \"Starlight Intelligence System (open source)\",\n      \"summary\": \"Fork the protocol and reference build and run it under your own name.\",\n      \"tier\": \"free\",\n      \"state\": \"verified_live\",\n      \"price\": { \"amount\": 0, \"currency\": \"EUR\", \"period\": \"once\" },\n      \"url\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System\"\n    },\n    {\n      \"id\": \"vertical-scaffold\",\n      \"name\": \"Vertical scaffold\",\n      \"summary\": \"One owner, one domain, one scaffolded system built on SIP.\",\n      \"tier\": \"free\",\n      \"state\": \"verified_preview\",\n      \"url\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/DELIVERY.md\"\n    },\n    {\n      \"id\": \"estate-commission\",\n      \"name\": \"Sovereign estate commission\",\n      \"summary\": \"Blueprint, build and run a production agent estate with a standing steward.\",\n      \"tier\": \"custom\",\n      \"audience\": \"Principals and organizations that want an ownable agent system\",\n      \"state\": \"in_development\",\n      \"url\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/DELIVERY.md\"\n    }\n  ],\n  \"capabilities\": {\n    \"llmsTxt\": \"/llms.txt\",\n    \"agentCard\": \"/.well-known/agent-card.json\",\n    \"aiCatalog\": \"/.well-known/ai-catalog.json\",\n    \"skills\": [\n      {\n        \"name\": \"brand-context-reader\",\n        \"href\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/main/agentic-web/skills/brand-context-reader\",\n        \"purpose\": \"Load and obey any brand's manifest before acting for it.\"\n      },\n      {\n        \"name\": \"brand-copy-gate\",\n        \"href\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/main/agentic-web/skills/brand-copy-gate\",\n        \"purpose\": \"Block copy that breaks the claims policy or voice lexicon.\"\n      }\n    ]\n  },\n  \"contact\": {\n    \"agents\": \"/.well-known/agent-card.json\",\n    \"humans\": \"https://starlightintelligence.ai/about\",\n    \"security\": \"https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/security/advisories/new\"\n  }\n}\n","Minimal (L1)":"{\n  \"bcm\": \"0.1\",\n  \"updated\": \"2026-12-13T00:00:00Z\",\n  \"brand\": { \"id\": \"example-studio\", \"name\": \"Example Studio\", \"domains\": [\"example.com\"] },\n  \"voice\": {\n    \"traits\": [\"plain\", \"friendly\"],\n    \"rules\": [\"Say what the product does in the first sentence.\"]\n  },\n  \"claims\": { \"default\": \"unknown\", \"prohibitUnqualified\": [] },\n  \"agentPolicy\": {\n    \"actions\": { \"describe\": \"allow\", \"quote\": \"allow\" },\n    \"disclosure\": { \"aiGenerated\": \"recommended\" }\n  }\n}\n","Broken: unevidenced claim":"{\n  \"bcm\": \"0.1\",\n  \"updated\": \"2026-12-13T00:00:00Z\",\n  \"brand\": {\n    \"id\": \"example-studio\",\n    \"name\": \"Example Studio\",\n    \"domains\": [\n      \"example.com\"\n    ]\n  },\n  \"voice\": {\n    \"traits\": [\n      \"plain\",\n      \"friendly\"\n    ],\n    \"rules\": [\n      \"Say what the product does in the first sentence.\"\n    ]\n  },\n  \"claims\": {\n    \"default\": \"unknown\",\n    \"prohibitUnqualified\": [],\n    \"registry\": [\n      {\n        \"id\": \"fast\",\n        \"statement\": \"Ships in a day.\",\n        \"state\": \"verified_live\"\n      }\n    ]\n  },\n  \"agentPolicy\": {\n    \"actions\": {\n      \"describe\": \"allow\",\n      \"quote\": \"allow\"\n    },\n    \"disclosure\": {\n      \"aiGenerated\": \"recommended\"\n    }\n  }\n}\n","Broken: transact without escalation":"{\n  \"bcm\": \"0.1\",\n  \"updated\": \"2026-12-13T00:00:00Z\",\n  \"brand\": {\n    \"id\": \"example-studio\",\n    \"name\": \"Example Studio\",\n    \"domains\": [\n      \"example.com\"\n    ]\n  },\n  \"voice\": {\n    \"traits\": [\n      \"plain\",\n      \"friendly\"\n    ],\n    \"rules\": [\n      \"Say what the product does in the first sentence.\"\n    ]\n  },\n  \"claims\": {\n    \"default\": \"unknown\",\n    \"prohibitUnqualified\": []\n  },\n  \"agentPolicy\": {\n    \"actions\": {\n      \"describe\": \"allow\",\n      \"quote\": \"allow\",\n      \"transact\": \"allow\"\n    },\n    \"disclosure\": {\n      \"aiGenerated\": \"recommended\"\n    }\n  }\n}\n","Broken: unknown field":"{\n  \"bcm\": \"0.1\",\n  \"updated\": \"2026-12-13T00:00:00Z\",\n  \"brand\": {\n    \"id\": \"example-studio\",\n    \"name\": \"Example Studio\",\n    \"domains\": [\n      \"example.com\"\n    ]\n  },\n  \"voice\": {\n    \"traits\": [\n      \"plain\",\n      \"friendly\"\n    ],\n    \"rules\": [\n      \"Say what the product does in the first sentence.\"\n    ]\n  },\n  \"claims\": {\n    \"default\": \"unknown\",\n    \"prohibitUnqualified\": []\n  },\n  \"agentPolicy\": {\n    \"actions\": {\n      \"describe\": \"allow\",\n      \"quote\": \"allow\"\n    },\n    \"disclosure\": {\n      \"aiGenerated\": \"recommended\"\n    }\n  },\n  \"surprise\": true\n}\n"};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+for (const name of Object.keys(EXAMPLES)) {
+  const o = document.createElement("option"); o.textContent = name; $("example").append(o);
+}
+function loadExample() { $("manifest").value = EXAMPLES[$("example").value]; renderManifest(); }
+$("load").onclick = loadExample;
+
+function parse() {
+  try { return { m: JSON.parse($("manifest").value) }; }
+  catch (e) { return { error: e.message }; }
+}
+
+function findingsList(items) {
+  if (!items.length) return "<p class='hint' style='margin-top:12px'>No findings.</p>";
+  return "<ul class='findings'>" + items.map((f) =>
+    `<li><span class="id">${esc(f.id)}</span><span class="sev ${esc(f.level)}">${esc(f.level)}</span><span>${esc(f.message)}</span></li>`
+  ).join("") + "</ul>";
+}
+
+function renderManifest() {
+  const p = parse();
+  const out = $("m-out");
+  if (p.error) { out.innerHTML = `<p class="level bad">Not JSON</p><p class="hint">${esc(p.error)}</p>`; renderCites(null); return; }
+  const origin = $("origin").value.trim() || undefined;
+  const r = checkManifest(p.m, { origin });
+  const idx = LEVELS.indexOf(r.level);
+  const schema = r.schemaErrors.map((e) => ({ id: "schema", level: "error", message: typeof e === "string" ? e : `${e.path ?? ""} ${e.message ?? JSON.stringify(e)}`.trim() }));
+  out.innerHTML =
+    `<div class="row"><span class="level ${r.ok ? "ok" : "bad"}">${r.ok ? "PASS" : "FAIL"} · ${esc(r.level)}</span></div>` +
+    `<div class="ladder">${LEVELS.slice(1).map((l, i) => `<span class="${idx >= i + 1 ? "on" : ""}">${esc(l)}</span>`).join("")}</div>` +
+    findingsList([...schema, ...r.findings]);
+  renderCites(r.schemaErrors.length ? null : p.m);
+}
+
+function renderCites(m) {
+  const box = $("cites");
+  const prev = new Set([...box.querySelectorAll("input:checked")].map((i) => i.value));
+  box.innerHTML = "";
+  for (const c of m?.claims?.registry ?? []) {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" value="${esc(c.id)}"${prev.has(c.id) ? " checked" : ""}>${esc(c.id)} · ${esc(c.state)}`;
+    box.append(l);
+  }
+}
+
+function gate() {
+  const p = parse();
+  const out = $("c-out");
+  if (p.error) { out.innerHTML = "<p class='hint'>Fix the manifest first.</p>"; return; }
+  if (checkManifest(p.m).schemaErrors.length) { out.innerHTML = "<p class='hint'>The manifest fails its schema; gate it after it passes.</p>"; return; }
+  const cite = [...$("cites").querySelectorAll("input:checked")].map((i) => i.value);
+  const r = checkCopy(p.m, $("copy").value, { cite, publish: $("publish").checked });
+  out.innerHTML = `<div class="row"><span class="level ${r.ok ? "ok" : "bad"}">${r.ok ? "Ready to ship" : "Blocked"}</span></div>` + findingsList(r.findings);
+}
+
+$("check").onclick = renderManifest;
+$("origin").onchange = renderManifest;
+$("gate").onclick = gate;
+loadExample();
+gate();
+</script>
+</body>
+</html>

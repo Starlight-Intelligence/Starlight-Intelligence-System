@@ -1,0 +1,81 @@
+# Brand Context Manifest + agentic-web kit. Zero dependencies, no install step.
+name: Agentic web
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - ".github/workflows/agentic-web.yml"
+      - "agentic-web/**"
+      - "protocol/lib/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/agentic-web.yml"
+      - "agentic-web/**"
+      - "protocol/lib/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentic-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bcm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: ["18", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Tests
+        run: node --test agentic-web/bcm/test/bcm.test.mjs
+
+      - name: Reference manifests pass; invalid fixtures fail
+        run: |
+          node agentic-web/bcm/bcm.mjs check agentic-web/bcm/examples/starlight.brand-context.json --origin https://starlightintelligence.ai
+          node agentic-web/bcm/bcm.mjs check agentic-web/bcm/examples/minimal.brand-context.json
+          for f in agentic-web/bcm/fixtures/invalid-*.json; do
+            if node agentic-web/bcm/bcm.mjs check "$f" --quiet; then echo "$f passed; it must fail" && exit 1; fi
+          done
+
+      - name: Landing template passes the copy gate
+        run: |
+          node agentic-web/bcm/bcm.mjs copy agentic-web/bcm/examples/starlight.brand-context.json \
+            agentic-web/design/templates/landing.html --cite brand-context-manifest --publish
+
+      - name: Generated CSS matches the DTCG tokens
+        run: |
+          node agentic-web/design/tokens-to-css.mjs agentic-web/design/tokens.dtcg.json | diff - agentic-web/design/tokens.css
+
+      - name: Browser validator is built from the library
+        run: node agentic-web/validator/build.mjs --stdout | diff - agentic-web/validator/index.html
+
+      - name: Reference site assembles
+        run: |
+          out="$(mktemp -d)/site"
+          node agentic-web/site/build.mjs "$out"
+          diff "$out/.well-known/brand-context.json" agentic-web/bcm/examples/starlight.brand-context.json
+          test -f "$out/validate/index.html"
+
+      - name: Sign, verify, reach L3
+        run: |
+          dir="$(mktemp -d)"
+          node protocol/sign.mjs keygen "$dir/keys"
+          sha="$(node agentic-web/bcm/bcm.mjs hash agentic-web/design/tokens.dtcg.json)"
+          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync(process.argv[1]));m.design.tokens.sha256=process.argv[2];fs.writeFileSync(process.argv[3],JSON.stringify(m,null,2)+"\n")' \
+            agentic-web/bcm/examples/starlight.brand-context.json "$sha" "$dir/m.json"
+          node agentic-web/bcm/bcm.mjs sign "$dir/m.json" --key "$dir/keys/sip-signing.key" --out "$dir/m.dsse.json"
+          node agentic-web/bcm/bcm.mjs check "$dir/m.json" --sig "$dir/m.dsse.json" --pub "$dir/keys/sip-signing.pub" --json \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);if(r.level!=="L3-verifiable"){console.error(r);process.exit(1)}console.log("L3-verifiable")})'
