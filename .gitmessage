@@ -1,0 +1,14 @@
+# <type>(<scope>): <summary>   (Conventional Commits: feat, fix, refactor, docs, chore, ...)
+#
+# Body: what changed and why. Lines starting with # are dropped by git.
+#
+# Agents: end the message with a trailer block (last paragraph), one per line:
+#   Agent-System: claude|codex|cursor|grokbot|hermes|antigravity|omo|copilot|grok-build|jules
+#   Agent-Model: <model id, or unknown>
+#   Agent-Machine: <hostname|box|cloud>
+# Easiest way, so the trailers are real git trailers:
+#   git commit --trailer "Agent-System: codex" --trailer "Agent-Model: unknown" --trailer "Agent-Machine: cloud" -m "..."
+# Check:  git log -1 --format=%(trailers)
+# Keep any native trailers too (Co-Authored-By, Claude-Session, ...).
+#
+# Enable this template once per clone:  git config commit.template .gitmessage

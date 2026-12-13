@@ -1,0 +1,132 @@
+# Band A drift check.
+#
+# Fails a PR when AGENTS.md carries a Band A fence that is not the one SIS main
+# publishes (or was hand-edited inside the fence). Cheap on purpose:
+#   - starts only on PRs that touch a rules file (path filter), never on drafts
+#   - one ubuntu job, no install and no build, a few seconds, 3 minute cap
+#   - reads one public file from SIS; uses no secret and no paid service
+#
+# Two ways to use it:
+#   1. Here in SIS: compares AGENTS.md with docs/architecture/agents-md/band-a.md
+#      in the same checkout (the generator test covers the same ground in npm test).
+#   2. In a sibling repo, as a reusable workflow (pin the ref to a commit once this lands):
+#        jobs:
+#          drift:
+#            uses: Starlight-Intelligence/Starlight-Intelligence-System/.github/workflows/band-a-drift.yml@main
+#      with a caller trigger of: pull_request: paths: ['AGENTS.md']
+#
+# Status: proposed (docs/architecture/AGENTS-MD-CONTRACT.md). Not policy until merged and ratified.
+
+name: Band A drift
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'GEMINI.md'
+      - 'docs/architecture/agents-md/**'
+      - 'scripts/agents-md-project.mjs'
+      - '.github/workflows/band-a-drift.yml'
+  workflow_call:
+    inputs:
+      sis-ref:
+        description: SIS ref whose band-a.md is the source of truth
+        type: string
+        default: main
+      agents-path:
+        description: Path of the AGENTS.md to check
+        type: string
+        default: AGENTS.md
+      require-fence:
+        description: Fail when the file has no Band A fence at all
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: band-a-drift-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drift:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare Band A with SIS main
+        env:
+          SIS_REF: ${{ inputs.sis-ref || 'main' }}
+          AGENTS_PATH: ${{ inputs.agents-path || 'AGENTS.md' }}
+          REQUIRE_FENCE: ${{ inputs.require-fence && 'true' || 'false' }}
+        run: |
+          cat > "$RUNNER_TEMP/band-a-drift.mjs" <<'BAND_A_DRIFT_EOF'
+          import { readFileSync, existsSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+
+          const lf = (s) => s.replace(/\r\n/g, '\n');
+          const sha12 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);
+          const file = process.env.AGENTS_PATH || 'AGENTS.md';
+          const ref = process.env.SIS_REF || 'main';
+          const requireFence = process.env.REQUIRE_FENCE === 'true';
+          const LOCAL = 'docs/architecture/agents-md/band-a.md';
+
+          let source;
+          let where;
+          if (existsSync(LOCAL)) {
+            source = readFileSync(LOCAL, 'utf8');
+            where = 'this repository (' + LOCAL + ')';
+          } else {
+            const url = 'https://raw.githubusercontent.com/Starlight-Intelligence/Starlight-Intelligence-System/' + ref + '/' + LOCAL;
+            const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+            if (!res.ok) {
+              console.log('::error::Cannot read the SIS Band A source (HTTP ' + res.status + ') at ' + url);
+              process.exit(1);
+            }
+            source = await res.text();
+            where = 'SIS ' + ref + ' (' + LOCAL + ')';
+          }
+          const want = sha12(lf(source).trim());
+
+          if (!existsSync(file)) {
+            console.log('::error file=' + file + '::' + file + ' is missing.');
+            process.exit(1);
+          }
+          const text = lf(readFileSync(file, 'utf8')).replace(/^﻿/, '');
+          const FENCE = /<!-- STARLIGHT:BAND-A:BEGIN v(\d+) sha=([0-9a-f]+)((?: src=sis@[0-9a-z]+)?)[^>]*-->\n([\s\S]*?)\n[ \t]*<!-- STARLIGHT:BAND-A:END -->/g;
+          const fences = [...text.matchAll(FENCE)];
+
+          if (fences.length === 0) {
+            const msg = file + ' has no Band A fence. Project it from SIS: node scripts/agents-md-project.mjs --target <this checkout> --write';
+            if (requireFence) { console.log('::error file=' + file + '::' + msg); process.exit(1); }
+            console.log('::notice file=' + file + '::' + msg + ' (not required here)');
+            process.exit(0);
+          }
+          if (fences.length > 1) {
+            console.log('::error file=' + file + '::' + fences.length + ' Band A fences; expected one.');
+            process.exit(1);
+          }
+          const [, , stamp, src, body] = fences[0];
+          let failed = false;
+          if (sha12(body.trim()) !== stamp) {
+            console.log('::error file=' + file + '::Band A was hand-edited inside the fence (body sha ' + sha12(body.trim()) + ', fence says ' + stamp + ').');
+            failed = true;
+          }
+          if (stamp !== want) {
+            console.log('::error file=' + file + '::Band A drift: fence says ' + stamp + ', ' + where + ' publishes ' + want + '. Re-project: node scripts/agents-md-project.mjs --target <this checkout> --write');
+            failed = true;
+          }
+          if (!src && !existsSync(LOCAL)) console.log('::warning file=' + file + '::Band A fence has no src=sis@<commit> stamp.');
+          console.log('band A: ' + file + ' sha=' + stamp + (src ? src : '') + ' | ' + where + ' sha=' + want + ' | ' + (failed ? 'FAIL' : 'ok'));
+          process.exit(failed ? 1 : 0);
+
+          BAND_A_DRIFT_EOF
+          node "$RUNNER_TEMP/band-a-drift.mjs"

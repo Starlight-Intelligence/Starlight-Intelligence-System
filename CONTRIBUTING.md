@@ -89,6 +89,10 @@ file-contract files listed above), follow the normal flow:
 - **Co-authorship** — when AI assistance contributed materially,
   include the appropriate `Co-Authored-By:` trailer.
 
+### Agent attribution
+
+Commits and PRs made by an agent carry three trailers so contribution can be traced per harness: `Agent-System`, `Agent-Model`, `Agent-Machine` (values in `.gitmessage`; the PR template has a matching Attribution section). Enable the commit template with `git config commit.template .gitmessage`. Proposed in the harness-attribution-stamp skill; not enforced by CI.
+
 ---
 
 ## Substrate-tier contributions
