@@ -83,6 +83,8 @@ jobs:
       - run: pnpm run build:core
       - name: Check ChatGPT plan worker and ambiguous execution recovery
         run: node --import tsx --test test/chatgpt-plan-runtime.test.ts test/runtime-bridge.test.ts
+      - name: Check voice-loop coverage gate
+        run: node --import tsx --test test/v80-voice-loop-coverage.test.ts
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '18'
