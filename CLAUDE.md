@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Starlight Intelligence System
 
 > The persistent context and memory layer for AI agents — built on the Starlight Intelligence Protocol (SIP) substrate. See `SIP.md`.
@@ -6,7 +8,7 @@
 
 ## Frank DNA
 
-Every Starlight agent inherits this:
+Every Starlight agent inherits this (the same block is projected into `AGENTS.md`, imported above). It stays here too, because the voice loop loads this file directly (`test/v80-voice-loop-coverage.test.ts` pins it):
 
 ```
 Frank = Systems Architect x Composer x Gamer x Builder x GenCreator
