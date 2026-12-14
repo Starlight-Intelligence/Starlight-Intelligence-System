@@ -6,7 +6,7 @@ writers:
 - navigator
 - prime
 readers: all
-last_consolidated: '2026-05-11'
+last_consolidated: '2026-12-14'
 ---
 
 # Strategic Vault
@@ -34,6 +34,7 @@ last_consolidated: '2026-05-11'
 | 2026-06-16 | SAGE Autonomous Goal Execution (SAGE) Framework | architecture | 0.95 |
 | 2026-06-17 | Estate Factory Night Decisions — Web4 Model, Factory Locked, REVISE Progress + Closure, Push/PR | strategy | 0.95 |
 | 2026-06-17 | Continue — Estate Army Deploy Stub + README Polish + MCP Sync + All-Works Verif | strategy | 0.95 |
+| 2026-12-14 | Second Brain 6-Plane Unification + ADR-016 + Operation First Light 6-Offer Ladder | strategy | 0.98 |
 
 ---
 
@@ -502,5 +503,31 @@ Core framework components implemented:
 **Debt the contract exposes, for the roster owner, not decided here:** backfill the 144 card descriptions (one sentence each from the Identity section; Sonnet work); frontmatter for the 37 Arcanea files; whether W5 (no boundary section) becomes an error once paid down; the 103 name-vs-file mismatches here, which the registry may depend on.
 
 **Falsifier carried forward:** if by 2026-11-30 the per-repo error counts above have not fallen on the installed repos, or the Stop hook has been opted out of in a repo's settings, the contract is prose and the vault should say so. The receipts are `agent-lint.py --all | tail -1` per repo and the `Stop` entry in each `.claude/settings.json`.
+
+**Built on SIP** — Starlight Intelligence Protocol v1.1.1
+
+---
+
+### [2026-12-14] Second Brain 6-Plane Unification, ADR-016 & Operation First Light Canon
+
+**Category:** strategy / architecture
+**Confidence:** 0.98
+**Source:** Google Drive canon exports (`ADR-016` 2026-12-10, `Operation First Light` 2026-12-11, `STARLIGHT-OP2027-R03` 2026-12-14), `C:/Users/frank/starlight/TRUTH.md`, `C:/Users/frank/starlight/OBJECTIVES.md`, `C:/Users/frank/starlight/repos/agentic-ops/registry/manifest.yaml`
+**Related:** `C:/Users/frank/starlight/repos/starlight-memory-vault`, `C:/Users/frank/second-brain/brain/_moc/HOME.md`
+
+**Decision (operational tier):** Unify Frank's second brain explicitly across six typed planes with non-overlapping authority:
+1. Canonical runtime agent memory (`starlight-memory-vault`: `544` atoms / `544` vectors on pooled HTTP daemon `:7317`, `0` blocked, `0` corrupt lines).
+2. Local session history & recall (`starlight-memory` Recall 0.2 `7fc87b5`: `773` Claude/Codex threads indexed in `C:/Users/frank/.starlight/recall/recall.db`).
+3. Human & Syncthing Second Brain (`second-brain/brain`: Obsidian MOCs, JSON Canvas 1.0, Base views, synced YogaBook ↔ Lenovo C940 `GRZOJTV`, with `private/` excluded).
+4. Repo institutional memory (this repo's `memory/vaults/`).
+5. Code & skills authority (`frankxai/claude-code-config`: `410` skills, `75` top-level / `90` total `.md` agents; `_intelligence` Web OS).
+6. Cloud projections (Notion & Google Drive strictly non-authoritative mirrors refreshed from local SSOT).
+
+**Approved Commercial & Architectural Canon (`ADR-016` + `Operation First Light`):**
+- One flagship self-service product per active site + one curated `/resources` hub + one shared commerce spine (`starlight-cloud` + Polar/Stripe; Lemon Squeezy ends 2027-03-31).
+- 6-offer ladder: `Agentic Creator OS` (`€149/€399`), `Starlight Engineering OS` (`€149/€249/€599`), `Agentic Income Blueprint` (`€69`), `Glass Core` (`€179/€499` on `gencreator.ai`), `Starlight Society` (`€79/mo` or `€690/yr`, Circle retention engine), `Living Intelligence` (`€2,500` 7-day / `€5,000` 14-day pilot, capped 2–3/month). Bundle: `Sovereign Builder Duo` (`€279`, 100% 60-day upgrade credit).
+- Preservation Ledger rule: historical offers remain preserved in `Possibility Space` (`COMPLEMENTARY_RESERVE`), never deleted.
+
+**Falsifier:** If YogaBook and C940 diverge via unguarded `.sync-conflict-*` writes into `starlight-memory-vault` or Obsidian claims drift from `TRUTH.md` / `ADR-016`, sync hygiene has regressed.
 
 **Built on SIP** — Starlight Intelligence Protocol v1.1.1

@@ -6,7 +6,7 @@ writers:
 - architect
 - sentinel
 readers: all
-last_consolidated: '2026-05-11'
+last_consolidated: '2026-12-14'
 ---
 
 # Technical Vault
@@ -32,6 +32,7 @@ last_consolidated: '2026-05-11'
 | 2026-06-14 | Double-Loop Visual Quality Control Pattern | process-pattern | 0.95 |
 | 2026-06-15 | SVD Double-Loop CLI Pipeline & Nested API Parsing | tool-pattern | 0.98 |
 | 2026-09-01 | Architecture Blueprint Manifest | architecture-contract | 0.98 |
+| 2026-12-14 | Agentic Web Performance & Provenance Thresholds (STARLIGHT-OP2027-R03) & Refero Design Lock | architecture-contract / web-perf | 0.92 |
 
 ---
 
@@ -330,3 +331,19 @@ establish contract behavior, not a real provider benchmark. Check telemetry RLS
 policy expressions together with effective grants. Live tenant mapping, issuer
 integration and independent review remain pending; no production or database
 changes were made.
+
+---
+
+### [2026-12-14] Agentic Web Performance, Provenance & Spec Budgets (STARLIGHT-OP2027-R03)
+
+**Category:** architecture-contract / web-perf
+**Confidence:** 0.92
+**Source:** `STARLIGHT-OP2027-R03` (2026-12-14, `review_state: partial`), `_intelligence/`, `design-agent-standards/DESIGN_TASTE.md` & `OUTCOMES.md`
+
+**Technical rules recorded for agentic web engineering:**
+- **Agent Skills & MCP Interop:** Enforce AAIF 6-field YAML frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) alongside local `skill-lint` gates. MCP spec baseline tracks `2026-07-28` stateless HTTP; keep tools read/write scoped with explicit human gates on side effects.
+- **3D / WebGPU & Core Web Vitals Budget:** 3D/WebGPU showcases require Draco geometry compression (`-90%`), KTX2 textures (`~10x` lower VRAM), `INP <= 200ms` (with reduced-motion static fallback), and SSR HTML + JSON-LD parity so agentic crawlers see identical semantic content.
+- **Provenance & Regulatory Compliance:** EU Product Liability Directive `2024/2853` (in force 2026-12-09) and EU AI Act Art 4/50 require C2PA 2.4 / CAWG 1.2 / SynthID provenance tracking on shipped agent-generated media and downloadable software packs.
+- **UI Verification Contract:** Ship UI artifacts with Refero-grounded style locks, `emil-design-eng` tactile easing (`cubic-bezier(0.23, 1, 0.32, 1)`, instant tab switches without transition jitter), WCAG AA contrast verification, and `OUTCOMES.md` `>= 26/30` independent inspection.
+
+**Built on SIP — Starlight Intelligence Protocol**
