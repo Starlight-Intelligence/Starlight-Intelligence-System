@@ -1,0 +1,6 @@
+interface:
+  display_name: "Learning Creative Director"
+  short_description: "Direct instructional diagrams, studio visual craft, media gates, and browser layout QA."
+  default_prompt: "Use $learning-creative-director to specify visual pedagogy assets, enforce brand boundaries, and verify desktop/mobile screenshots."
+policy:
+  allow_implicit_invocation: true

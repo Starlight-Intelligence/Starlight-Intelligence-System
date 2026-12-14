@@ -167,7 +167,7 @@ SIS integrates and aligns with the leading open multi-agent frameworks across th
 ## What you have access to
 
 - **154 named agents** across Core, Universal, and specialized Domain Vertical layers (including Space, Marine, Longevity, Legal, Crypto, and Partner adapters). Full registry: `agents/AGENT_REGISTRY.md`.
-- **91 auto-activating skill rules** across 17 domains (intelligence · orchestration · memory · integration · **foundry** · business · vision · health · relational · people-intelligence · sound-intelligence · music-is · energy · machine · crypto-intelligence · **safety** · **marine-intelligence**). Foundry adds skills-first capability compilation, agent necessity gates, system packaging, taste evaluation, and evidence receipts. Activation: `skills/skill-rules.json`.
+- **95 auto-activating skill rules** across 17 domains (intelligence · orchestration · memory · integration · **foundry** · business · vision · health · relational · people-intelligence · sound-intelligence · music-is · energy · machine · crypto-intelligence · **safety** · **marine-intelligence**). Foundry adds skills-first capability compilation, agent necessity gates, system packaging, taste evaluation, evidence receipts, and education/editorial/community routing. Activation: `skills/skill-rules.json`.
 - **6 semantic memory vaults** (Strategic ◆ · Technical ⬡ · Creative ✦ · Operational ▸ · Wisdom ◎ · Horizon ↗) — Event-sourced JSONL truth, SQLite FTS5 hybrid index, 90-day temporal half-life, contradiction detection, dreaming background promotion. SIS Memory Gateway v0.1 (SessionStore + per-harness loopback daemon + RRF hybrid unification, privacy drop on private tags) + Memory Engine v0.2 (pluggable embeddings). See memory/README.md, VAULT_ARCHITECTURE.md, src/gateway/*, src/embedding.ts. Dreaming pipeline + CONSOLIDATION_LOG + PROMOTION_QUEUE for observable compounding. Private mount: separate starlight-private-memory repo (2026-06-11). **2026-06-12:** Queen (via driver + surfaces) now drives visual palace recall + consolidation; gateway SessionStore as Queen loop state; 5 image_gen visuals (loop/gateway/palace/arch/heatmap/receipt) integrated as first-class artifacts. See operational-vault Queen Advance + tools/queen/queen-advance-2026-06-12.json.
 - **Sanitization Gateway (The Veil)** — Local-first PII and secret scrubbing. Automatic protection against data leakage in continuous capture workflows.
 - **Empirical Sandbox (The Proving Ground)** — Isolated execution environment for technical pattern validation. All code blocks in the Technical Vault are empirically grounded.
@@ -243,7 +243,7 @@ Operational specialist labels and portable prompts: read `docs/agents/specialist
 
 ## Skills (auto-activating)
 
-Skills fire based on context — keywords, active agent, detected intent. Activation rules live in `skills/skill-rules.json` (91 rules). Skill markdown definitions use a mixed layout: `skills/<domain>/<skill-name>.md` (54 legacy flat files) or `skills/<domain>/<skill-name>/SKILL.md` (37 directory packages), together matching the 91-rule count. New skills use directory packages. `EXEMPT_PHANTOMS` remains empty.
+Skills fire based on context — keywords, active agent, detected intent. Activation rules live in `skills/skill-rules.json` (95 rules). Skill markdown definitions use a mixed layout: `skills/<domain>/<skill-name>.md` (54 legacy flat files) or `skills/<domain>/<skill-name>/SKILL.md` (41 directory packages), together matching the 95-rule count. New skills use directory packages. `EXEMPT_PHANTOMS` remains empty.
 
 | Domain | Surface (sample) |
 |--------|------------------|
@@ -470,3 +470,15 @@ Four owned skills are canonical. Read on demand, never inlined.
 - `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
 
 Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.
+
+## Education, editorial and community routing
+
+Four flagship playbooks live in `skills/foundry/` (`load_level: "on-demand"` in `skills/skill-rules.json`) with the full 13-skill public bundle (`packs/education-editorial-community`) published in `frankxai/claude-skills-library`:
+
+- `foundry/academy-builder`: curriculum scoping, didactic reduction, runnable `starter`/`solution`/`test` labs, misconception checks.
+- `foundry/editorial-intelligence`: primary-source benchmarking, Mode A/B/C voice calibration, anti-slop protection, independent critique.
+- `foundry/community-builder`: Access-Group capacity topology, API-budget-guarded multi-domain bridges, draft-first Circle operations.
+- `foundry/learning-creative-director`: instructional diagrams, studio visual discipline, media gates, rendered browser QA.
+
+Keep public skills strictly separated from private estate voice dossiers and internal evaluation records (`frankxai/starlight-intelligence-academy`). Multi-harness install and routing tables live in `claude-skills-library/packs/education-editorial-community/ROUTING.md`.
+

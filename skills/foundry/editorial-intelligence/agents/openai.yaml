@@ -1,0 +1,6 @@
+interface:
+  display_name: "Editorial Intelligence"
+  short_description: "Benchmark, humanize, and independently review multi-brand prose without claim drift."
+  default_prompt: "Use $editorial-intelligence to triage this draft (Mode A/B/C), protect factual invariants, strip AI writing tells, and pass independent review."
+policy:
+  allow_implicit_invocation: true
