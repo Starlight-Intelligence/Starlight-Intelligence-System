@@ -84,6 +84,12 @@ PR source changes. A newer parsed, current-head invalid or blocking receipt revo
 an earlier pass. Stale-head receipts and comments without a recognized marker are
 skipped. Never overwrite a historical failed report to conceal the failure.
 
+GitHub blocks `pull_request_target` on public repositories by default (enforced
+2026-12-02), so PR events reach the gate through `merge-review-trigger.yml` (a
+no-op `pull_request` workflow) and the `workflow_run` trigger in
+`merge-review.yml`. The gate itself still runs from `main`, so a PR that changes
+the trigger workflow cannot change how its own review is evaluated.
+
 If the event was missed, dispatch `merge-review.yml` on `main` with the PR number.
 The workflow runs trusted default-branch code and reads PR metadata; it never
 executes PR source. Inspect the named check's conclusion: the enclosing workflow

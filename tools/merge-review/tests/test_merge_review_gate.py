@@ -529,5 +529,33 @@ class PostingAppTests(unittest.TestCase):
         self.assertEqual(len(calls), gate.MAX_EDIT_LOOKUPS)
         self.assertFalse(self.evaluate(comments))
 
+class WorkflowRunPrNumberTests(unittest.TestCase):
+    def setUp(self):
+        self.original = gate.api
+
+    def tearDown(self):
+        gate.api = self.original
+
+    def test_same_repo_pr_uses_the_payload_without_an_api_call(self):
+        gate.api = lambda *args, **kwargs: self.fail('no lookup expected')
+        run = {'pull_requests': [{'number': 715}], 'head_sha': HEAD}
+        self.assertEqual(gate.workflow_run_pr_number('o/r', run), 715)
+
+    def test_fork_pr_is_found_by_head_commit_when_exactly_one_open_pr_matches(self):
+        gate.api = lambda endpoint, *args, **kwargs: [
+            {'number': 9, 'state': 'open', 'head': {'sha': HEAD}},
+            {'number': 8, 'state': 'closed', 'head': {'sha': HEAD}},
+            {'number': 7, 'state': 'open', 'head': {'sha': 'b' * 40}}]
+        self.assertEqual(gate.workflow_run_pr_number('o/r', {'pull_requests': [], 'head_sha': HEAD}), 9)
+
+    def test_ambiguous_or_missing_pr_is_not_evaluated(self):
+        gate.api = lambda endpoint, *args, **kwargs: [
+            {'number': 9, 'state': 'open', 'head': {'sha': HEAD}},
+            {'number': 10, 'state': 'open', 'head': {'sha': HEAD}}]
+        self.assertIsNone(gate.workflow_run_pr_number('o/r', {'pull_requests': [], 'head_sha': HEAD}))
+        self.assertIsNone(gate.workflow_run_pr_number('o/r', {'pull_requests': []}))
+        self.assertIsNone(gate.workflow_run_pr_number('o/r', {'pull_requests': [], 'head_sha': 'not-a-sha'}))
+
+
 if __name__ == '__main__':
     unittest.main()

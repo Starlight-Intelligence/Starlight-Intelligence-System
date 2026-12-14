@@ -327,6 +327,24 @@ def api(endpoint, payload=None, paginate=False):
     return [item for page in data for item in page] if paginate else data
 
 
+def workflow_run_pr_number(repository, run):
+    """PR number for a completed 'Merge review trigger' run, or None.
+
+    Same-repo PRs arrive in run['pull_requests']. Fork PRs arrive empty, so look
+    the head commit up and accept only a single open PR whose head is that commit.
+    """
+    prs = run.get('pull_requests') or []
+    if prs:
+        return prs[0].get('number')
+    head = str(run.get('head_sha') or '')
+    if not re.fullmatch(r'[0-9a-f]{40}', head):
+        return None
+    pulls = api(f'repos/{repository}/commits/{head}/pulls?per_page=100')
+    matches = [item['number'] for item in pulls
+               if item.get('state') == 'open' and item.get('head', {}).get('sha') == head]
+    return matches[0] if len(matches) == 1 else None
+
+
 def main():
     repository = os.environ['GITHUB_REPOSITORY']
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
@@ -335,6 +353,8 @@ def main():
     value = (event.get('pull_request', {}).get('number')
              or (event.get('issue', {}).get('number') if event.get('issue', {}).get('pull_request') else None)
              or event.get('inputs', {}).get('pr'))
+    if value is None and event.get('workflow_run'):
+        value = workflow_run_pr_number(repository, event['workflow_run'])
     if value is None:
         return  # Ordinary issue comments are not PR review events.
     number = int(value)

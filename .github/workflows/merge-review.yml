@@ -1,8 +1,14 @@
 name: Merge review policy
 
+# GitHub blocks pull_request_target on public repositories by default (enforced
+# 2026-12-02), so the PR event arrives through workflow_run instead. This file is
+# still the default-branch copy: workflow_run runs the trusted workflow from main,
+# never the PR's version, which keeps the gate independent of the PR it judges.
+# The trigger workflow (merge-review-trigger.yml) is a no-op announcement.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, auto_merge_enabled, auto_merge_disabled]
+  workflow_run:
+    workflows: [Merge review trigger]
+    types: [completed]
   issue_comment:
     types: [created, edited, deleted]
   workflow_dispatch:
@@ -19,12 +25,15 @@ permissions:
   checks: write
 
 concurrency:
-  group: merge-review-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+  group: merge-review-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_sha || github.event.issue.number || inputs.pr }}
   cancel-in-progress: true
 
 jobs:
   evaluate:
-    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
+      || (github.event_name == 'issue_comment' && github.event.issue.pull_request)
+      || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
