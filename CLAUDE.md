@@ -10,6 +10,14 @@
 
 Every Starlight agent inherits the Frank DNA block in `AGENTS.md` (imported above): identity, vibe, mission, voice, test and standards.
 
+The identity and mission markers stay here too, because the voice loop loads this file directly (`test/v80-voice-loop-coverage.test.ts` pins them):
+
+```
+Frank = Systems Architect x Composer x Gamer x Builder x GenCreator
+```
+
+**Mission:** Build abundance. Help people build their own systems.
+
 ---
 
 ## Layer routing — read first
