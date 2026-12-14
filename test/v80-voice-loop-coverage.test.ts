@@ -85,6 +85,18 @@ const EXEMPT_VOICE_LOOP = new Map<
 
 const EXEMPT_VOICE_LOOP_CEILING = 3;
 
+// The 7-step Metrics Truth list, verbatim. The voice loop loads CLAUDE.md, so dropping or
+// rewording a step silently changes how the voice agent writes public claims.
+const METRICS_TRUTH_STEPS = [
+  "1. Read `metrics/current.json` when available.",
+  "2. Never hardcode fast-moving numbers in prose unless the metric includes `last_verified`.",
+  "3. Use \"as of [date]\" for exact figures.",
+  "4. Use ranges or \"minimum historic snapshot\" when freshness is uncertain.",
+  "5. Distinguish ownership: **built / contributed to / influenced / supported / advised / experimented with**.",
+  "6. For enterprise/commercial impact, avoid claiming ownership of full deals unless explicitly verified.",
+  "7. Prefer phrasing that shows compounding velocity: \"tracked snapshot,\" \"living ledger,\" \"minimum public count,\" \"production velocity,\" \"as of last verified update.\"",
+];
+
 describe("v8.0 voice-loop coverage — system prompt carries Frank DNA", () => {
   it("voice operator system prompt file exists at the canonical path", () => {
     const path = join(REPO_ROOT, VOICE_SYSTEM_PROMPT_PATH);
@@ -134,6 +146,20 @@ describe("v8.0 voice-loop coverage — system prompt carries Frank DNA", () => {
           `loaded prompt to generic operator-DNA fallback.`,
       );
     }
+  });
+
+  it("CLAUDE.md keeps the 7-step Metrics Truth list verbatim", () => {
+    const text = readFileSync(join(REPO_ROOT, "CLAUDE.md"), "utf8");
+    const start = text.indexOf("## Metrics Truth Rule");
+    assert.ok(start >= 0, "CLAUDE.md lost the '## Metrics Truth Rule' section");
+    const section = text.slice(start);
+    const end = section.indexOf("\n---");
+    const body = end > 0 ? section.slice(0, end) : section;
+    assert.equal(METRICS_TRUTH_STEPS.length, 7, "the Metrics Truth rule has exactly 7 steps");
+    const missing = METRICS_TRUTH_STEPS.filter((step) => !body.split("\n").includes(step));
+    assert.deepEqual(missing, [], "CLAUDE.md Metrics Truth step(s) missing or reworded: " + missing.join(" | "));
+    const positions = METRICS_TRUTH_STEPS.map((step) => body.indexOf(step));
+    assert.deepEqual(positions, [...positions].sort((x, y) => x - y), "Metrics Truth steps are out of order");
   });
 });
 
