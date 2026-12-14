@@ -51,6 +51,12 @@ const FRANK_DNA_MARKERS = [
   "Composer",
   "GenCreator",
   "Build abundance",
+  // The voice loop loads these lines too: identity, vibe, voice, test and the standards list.
+  "**Vibe:** Cool. Premium.",
+  "**Voice:** Direct. Technical. Warm.",
+  "**Test:** Does this help someone build",
+  "### Standards",
+  "7. Update memory after",
 ];
 
 // Code-reviewer I2 fix: tighten the test so it can't pass just because the
