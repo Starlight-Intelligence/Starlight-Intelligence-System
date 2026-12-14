@@ -25,4 +25,5 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: echo "PR #$PR_NUMBER at $HEAD_SHA is evaluated by Merge review policy (workflow_run)."
+        run: |
+          echo "PR number $PR_NUMBER at $HEAD_SHA is evaluated by Merge review policy (workflow_run)."
