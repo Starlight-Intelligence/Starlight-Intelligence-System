@@ -6,7 +6,7 @@ writers:
 - orchestrator
 - prime
 readers: all
-last_consolidated: '2026-05-11'
+last_consolidated: '2026-12-14'
 ---
 
 ## 2026-06-15 — Higgsfield Core Five Workspace Normalized
@@ -37,6 +37,7 @@ Operational note: Higgsfield MCP returned `OAuth authorization required` for `ba
 | Date | Entry | Category | Confidence |
 |------|-------|----------|------------|
 | 2026-10-11 | Sovereign Digital Product Forge, Visual Workspace Studio L99 & Multi-Brand Funnel Engine E2E Ship — Master catalog expanded to 36 products across 4 clusters, 26/26 test suites green, headless vector PDF compiler, offline visual studio workspace with GSAP micro-physics, 4 interactive inbound diagnostic funnels, automated quarterly competitive defense sweep, and post-download UpsellModal on frankx.ai web | product-forge / visual-workspace / funnels / l99 | 1.0 |
+| 2026-12-14 | Second Brain 6-Plane Audit, starlight-memory Recall 0.2 Sync, C940 Syncthing Bus & Cross-Harness PR Reviews | operations / memory / sync | 0.98 |
 | 2026-10-10 | Sovereign Durability, Robot Continuity, Starlight Queen & Modular Packs L99 Ship — Issues #348-#352 created, 3 subscription modular packs added to packs/available/, 4 new test suites (100% green), blockchain anchoring tool verified with Arweave CID, pricing page updated with solopreneur subscription surface and 1-day immersion | sovereign-durability / robotics / starlight-queen / modular-packs | 1.0 |
 | 2026-10-10 | Digital Product Forge & Multi-Brand Funnel Engine L99 Ship — Created C:\Users\frank\digital-product-forge, agy-products / agyprod integration in agy-tools.ps1, anti-slop humanizer linter (100% clean across 9 products), vector print compiler, master catalog (forge.config.json), and 4-tier funnel orchestrator across 20+ brands | product-forge / estate-funnels / l99 | 1.0 |
 | 2026-10-04 | Connected plugin preparation and portable package repair | plugin-ops | 0.96 |
@@ -1125,6 +1126,28 @@ Built on SIP — operational implementation record.
    - 41/41 passing tests in `npm run test:sovereign` (9 suites).
    - Full `npm test` 100% green across all operational, substrate, memory-provider, and Track D risk-dimension evals.
    - TypeScript compilation (`npm run build`) 100% clean with zero type errors.
+
+**Built on SIP — Starlight Intelligence Protocol v1.1.1**
+
+---
+
+### [2026-12-14] Second Brain E2E Audit, Recall 0.2 Index & C940 Syncthing Mesh
+
+**Category:** operations / memory / sync
+**Confidence:** 0.98
+**Source:** `starlight-memory` (`7fc87b5`), `starlight-memory-vault` (`:7317`), `second-brain/brain`, `pr-gate.mjs` runs
+
+1. **Canonical Runtime Memory & Recall 0.2:**
+   - `starlight-memory-vault` repaired to `544` distinct atoms / `544` vectors on `:7317` (`0` duplicate collisions, `0` blocked, `0` corrupt lines).
+   - `starlight-memory` fast-forwarded to `7fc87b5` (`Starlight Recall 0.2`); `recall.mjs sync` indexed `773` Claude/Codex sessions (`0` failures) into `C:/Users/frank/.starlight/recall/recall.db`.
+
+2. **Obsidian & YogaBook ↔ Lenovo C940 (`GRZOJTV`) Syncthing Mesh:**
+   - Live Tailscale/Syncthing peer (`100.74.27.0:22000`) verified; archived stale swarm-bus sync conflict and wrote `.stignore` in `second-brain/brain` excluding `.git`, `.obsidian/cache`, `*.sync-conflict-*`, and `private`.
+   - Operational `second-brain/brain/_moc/` cockpit upgraded with `MOC-Operation-2027-and-ADR-016.md`, native `Starlight-Second-Brain-Map.canvas`, and `.base` views; `private/` untouched.
+
+3. **Maker != Checker Cross-Harness Reviews (`pr-gate.mjs`):**
+   - `frankxai/frankx.ai-vercel-website#1476` (`@3981d605`): `antigravity/block` — `Contract Guard` failed due to mixed `.github/workflows/ci.yml` + `package.json` + homepage edits.
+   - `frankxai/gencreator.ai#459` (`@d6f05911`): `antigravity/block` — P1 `CreatorPack` CTA maps to `templates` rather than `creatorpack`, plus skipped CI jobs.
 
 **Built on SIP — Starlight Intelligence Protocol v1.1.1**
 
