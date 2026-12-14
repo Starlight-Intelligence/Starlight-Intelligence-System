@@ -1,0 +1,29 @@
+name: Merge review trigger
+
+# GitHub blocks pull_request_target on public repositories by default (enforced
+# 2026-12-02). This workflow only announces PR events; it holds no secrets, has a
+# read-only token and runs nothing from the PR. "Merge review policy" listens for
+# its completion through workflow_run and evaluates the PR with trusted code from
+# the default branch.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, auto_merge_enabled, auto_merge_disabled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: merge-review-trigger-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Announce the PR event
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "PR number $PR_NUMBER at $HEAD_SHA is evaluated by Merge review policy (workflow_run)."
