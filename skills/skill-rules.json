@@ -2868,7 +2868,7 @@
       "skill": "foundry/community-builder",
       "triggers": {
         "keywords": ["community builder", "circle spaces", "access group", "community onboarding", "peer clinic", "multidomain community"],
-        "agents": ["starlight-orchestrator", "starlight-community-steward", "starlight-relational"],
+        "agents": ["starlight-orchestrator", "starlight-concierge", "starlight-relational"],
         "intents": ["community-architecture", "onboarding-design", "staged-community-publishing"]
       },
       "priority": "high",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "starlight.specialist-constellation.v1",
-  "sourceDigest": "367e6034b0b3761df0eaff6879e7e9497cb36e57b2e175110ef9de82666183ba",
+  "sourceDigest": "5af2bc80c17ad923d9c7dc95c352b6efb48753ae235952f6661928fe22151f50",
   "kind": "discovery-and-policy-projection",
   "execution": "No scheduler, delegation authority, runtime activation, or data access is created by an edge. Use the existing loop and work graph contracts.",
   "nodes": [
@@ -3621,6 +3621,13 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-concierge",
+      "to": "skill:foundry/community-builder",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-concierge.md"
     },
     {
       "from": "agent:starlight-concierge",

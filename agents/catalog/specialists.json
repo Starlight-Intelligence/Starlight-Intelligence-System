@@ -1,7 +1,7 @@
 {
   "schemaVersion": "starlight.specialist-catalog.v1",
   "projection": "operational; original profiles and Foundry ontology IDs remain authoritative for their existing consumers",
-  "sourceDigest": "367e6034b0b3761df0eaff6879e7e9497cb36e57b2e175110ef9de82666183ba",
+  "sourceDigest": "5af2bc80c17ad923d9c7dc95c352b6efb48753ae235952f6661928fe22151f50",
   "count": 154,
   "naming": {
     "default": "descriptive-role",
@@ -1000,7 +1000,7 @@
     },
     {
       "path": "skills/skill-rules.json",
-      "sha256": "47fe7d4e2263a90fb9733aaeb1a797cc5550ac62ee60db744d265c7a7c2cc4b8"
+      "sha256": "95533e907d9a71407ebc8da05c6c36504952b71ab11a3f0206526be710b156dc"
     },
     {
       "path": "skills/sound-intelligence/audience-architecture.md",
@@ -6399,6 +6399,13 @@
       },
       "skills": [
         {
+          "id": "foundry/community-builder",
+          "source": {
+            "path": "skills/foundry/community-builder/SKILL.md",
+            "sha256": "7b75cef79950fcad29b4446f505aeb729c3a04635f8f4ee108140f6b466aa882"
+          }
+        },
+        {
           "id": "integration/idea-triage",
           "source": {
             "path": "skills/integration/idea-triage.md",
@@ -6450,12 +6457,16 @@
       "triggers": {
         "keywords": [
           "I want to create",
+          "access group",
           "advisors",
           "advisory board",
           "build a packet",
           "building a team",
           "can you help",
+          "circle spaces",
           "collaborators",
+          "community builder",
+          "community onboarding",
           "concierge",
           "connections",
           "contacts",
@@ -6472,6 +6483,7 @@
           "introductions",
           "mentees",
           "mentors",
+          "multidomain community",
           "my frameworks",
           "my team",
           "my voice",
@@ -6480,6 +6492,7 @@
           "organize my knowledge",
           "our team wants",
           "pass to claude code",
+          "peer clinic",
           "peers",
           "referrals",
           "relationships",
