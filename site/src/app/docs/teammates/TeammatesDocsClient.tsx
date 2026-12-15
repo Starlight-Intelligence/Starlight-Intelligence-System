@@ -21,15 +21,12 @@ import {
   Code2,
   FileCode2,
   Workflow,
-  Server,
-  Activity,
   UserCheck,
-  Scale,
 } from "lucide-react";
 import { GalaxyField } from "@/components/cinematic/GalaxyField";
 
 type Language = "typescript" | "curl" | "python";
-type ApiEndpoint = "dispatch" | "stream" | "sandbox" | "approve" | "heartbeat";
+type ApiEndpoint = "dispatch" | "stream" | "approve" | "heartbeat";
 
 interface CodeSnippet {
   typescript: string;
@@ -91,7 +88,7 @@ with httpx.Client() as client:
     title: "Server-Sent Events (SSE) Stream",
     method: "POST",
     path: "/api/teammates/stream",
-    desc: "Real-time execution stream yielding status, step progress, token output, and approval requests as the teammate reasons and acts in the microVM.",
+    desc: "Real-time execution stream yielding status, step progress, token output, and approval requests as the teammate reasons and acts.",
     snippets: {
       typescript: `// TypeScript: Consume SSE Execution Stream
 const res = await fetch("/api/teammates/stream", {
@@ -144,59 +141,6 @@ with httpx.Client() as client:
                 print(f"[{chunk.get('type')}]", chunk)`,
     },
   },
-  sandbox: {
-    title: "Empirical MicroVM Sandbox Execution",
-    method: "POST",
-    path: "/api/teammates/sandbox",
-    desc: "Run untrusted code in an ephemeral Firecracker MicroVM or local isolated runner with automatic process tree-killing and path confinement.",
-    snippets: {
-      typescript: `// TypeScript: Execute sandboxed script in MicroVM
-const res = await fetch("/api/teammates/sandbox", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    language: "typescript", // "javascript" | "typescript" | "python" | "bash"
-    provider: "microvm",    // "microvm" | "local" | "edge"
-    code: \`
-      import { cpus } from "node:os";
-      console.log("MicroVM Core count:", cpus().length);
-      console.log("SIP Invariant Check: PASSED");
-    \`,
-    timeoutMs: 8000,
-  }),
-});
-
-const sandboxRun = await res.json();
-console.log("Output:", sandboxRun.output);
-console.log("Duration:", sandboxRun.durationMs, "ms");`,
-      curl: `# cURL: Execute code in isolated MicroVM
-curl -X POST https://sis.starlightintelligence.org/api/teammates/sandbox \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "language": "python",
-    "provider": "microvm",
-    "code": "import sys\\nprint(f\\\"Python {sys.version} in Starlight Sandbox\\\")",
-    "timeoutMs": 5000
-  }'`,
-      python: `# Python: Run remote code in Starlight Sandbox
-import httpx
-
-code_to_test = """
-def calculate_vault_entropy():
-    return [x**2 for x in range(5)]
-print("Entropy values:", calculate_vault_entropy())
-"""
-
-res = httpx.post("https://sis.starlightintelligence.org/api/teammates/sandbox", json={
-    "language": "python",
-    "provider": "microvm",
-    "code": code_to_test,
-    "timeoutMs": 5000,
-})
-
-print(res.json()["output"])`,
-    },
-  },
   approve: {
     title: "Governance Invariant Gate Approval",
     method: "POST",
@@ -238,7 +182,7 @@ print("Receipt:", data["receipt"])`,
     title: "Autonomic Health & Telemetry",
     method: "GET",
     path: "/api/teammates/heartbeat",
-    desc: "1-second autonomic cadence pulse. Returns system latency jitter, active workflow states, sandbox memory pressure, and pending approvals.",
+    desc: "1-second autonomic cadence pulse. Returns system latency jitter, active workflow states, and pending approvals.",
     snippets: {
       typescript: `// TypeScript: Query autonomic heartbeat
 const res = await fetch("/api/teammates/heartbeat");
@@ -343,7 +287,7 @@ export function TeammatesDocsClient() {
           </h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-slate-400">
             The definitive developer & architectural reference for autonomous digital workers,
-            multi-model frontier orchestration, MicroVM sandboxes, and sovereign creator freedom paths.
+            multi-model frontier orchestration, and sovereign creator freedom paths.
           </p>
 
           {/* Quick Actions & Live Cockpit Jump */}
@@ -379,7 +323,7 @@ export function TeammatesDocsClient() {
               { label: "Overview", id: "overview" },
               { label: "REST & SSE API", id: "api-reference" },
               { label: "Frontier Models", id: "model-engine" },
-              { label: "MicroVM Security", id: "sandbox-security" },
+              { label: "Execution policy", id: "sandbox-security" },
               { label: "Fail-Closed Governance", id: "fail-closed" },
               { label: "AI Genius Framework", id: "freedom-path" },
               { label: "Field Manuals", id: "field-manuals" },
@@ -408,10 +352,8 @@ export function TeammatesDocsClient() {
             Autonomous Digital Workers on a Sovereign Substrate
           </h2>
           <p className="text-[15px] leading-relaxed text-slate-400">
-            Unlike ephemeral chat bots that forget everything when a browser tab closes,
-            <strong className="text-slate-200"> Starlight Teammates</strong> are persistent, stateful swarm nodes
-            anchored directly into the 6 Starlight semantic memory vaults. They reason autonomously, execute code in isolated
-            MicroVMs, and respect strict fail-closed governance invariants designed to protect your code, data, and finances.
+            <strong className="text-slate-200">Starlight Teammates</strong> use six memory vaults to
+            keep context across tasks. You can dispatch a task and follow its progress here.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
@@ -470,7 +412,6 @@ export function TeammatesDocsClient() {
               [
                 { id: "dispatch", label: "POST /api/teammates", badge: "Task Dispatch" },
                 { id: "stream", label: "POST /api/teammates/stream", badge: "SSE Stream" },
-                { id: "sandbox", label: "POST /api/teammates/sandbox", badge: "MicroVM Runner" },
                 { id: "approve", label: "POST /api/teammates/approve", badge: "Gate Resolve" },
                 { id: "heartbeat", label: "GET /api/teammates/heartbeat", badge: "Autonomic Pulse" },
               ] as const
@@ -613,70 +554,19 @@ export function TeammatesDocsClient() {
           </div>
         </section>
 
-        {/* SECTION: MicroVM & Sandbox Security */}
+        {/* SECTION: Execution policy */}
         <section id="sandbox-security" className="scroll-mt-8 space-y-6">
           <div className="flex items-center gap-2.5 font-mono text-[12px] text-emerald-400 uppercase tracking-wider">
             <Shield className="h-4 w-4" />
-            04 / Sandbox Security & Isolation
+            04 / Execution policy
           </div>
           <h2 className="font-serif text-3xl font-semibold text-white tracking-tight">
-            MicroVM Containment & The Veil
+            Web sandbox retired
           </h2>
           <p className="text-[15px] leading-relaxed text-slate-400">
-            Autonomous teammates require airtight security boundaries. Starlight deploys a multi-layered
-            isolation sandbox to ensure code execution never endangers the host operating system or leaks secrets.
+            The web sandbox no longer accepts code. Existing clients receive HTTP 410 Gone.
+            Remove sandbox calls from your integration and stop automatic retries.
           </p>
-
-          <div className="space-y-4">
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-              <h3 className="font-mono text-[14px] font-semibold text-white flex items-center gap-2">
-                <Lock className="h-4 w-4 text-emerald-400" />
-                The Veil: Local-First Credential & PII Scrubbing
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                All prompt text, tool invocations, and memory exports pass through <strong>The Veil</strong> prior to model dispatch.
-                High-entropy strings matching API tokens (Stripe, GitHub, AWS, Anthropic, OpenAI) are replaced with opaque cryptographic
-                digests. Private memory folders (<code className="text-slate-300">private/</code>, <code className="text-slate-300">memory/_audit/</code>)
-                are strictly excluded from network boundaries.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-              <h3 className="font-mono text-[14px] font-semibold text-white flex items-center gap-2">
-                <Server className="h-4 w-4 text-cyan-400" />
-                MicroVM Ephemeral Disks & Zero-Trace Teardown
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                Code dispatched via <code className="text-slate-300">/api/teammates/sandbox</code> runs inside ephemeral Firecracker MicroVMs
-                or isolated local jail directories created via <code className="text-slate-300">mkdtempSync()</code>. Upon script completion,
-                all scratch files, disk layers, and temporary outputs are unmounted and wiped recursively.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-              <h3 className="font-mono text-[14px] font-semibold text-white flex items-center gap-2">
-                <Activity className="h-4 w-4 text-purple-400" />
-                Process Tree-Killing & Timeout Enforcement
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                Long-running processes or infinite loops are terminated automatically after the specified timeout (default 10,000ms; max 15,000ms).
-                A recursive tree-killer issues <code className="text-slate-300">SIGKILL</code> to child and subchild processes, preventing
-                zombie tasks from consuming host CPU cycles.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-              <h3 className="font-mono text-[14px] font-semibold text-white flex items-center gap-2">
-                <Scale className="h-4 w-4 text-amber-400" />
-                Path Traversal & Environment Sanitization
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                Child processes do not inherit the host environment variables. Sensitive variables (<code className="text-slate-300">ANTHROPIC_API_KEY</code>, <code className="text-slate-300">DATABASE_URL</code>)
-                are stripped. Arguments containing path traversal escape sequences (<code className="text-slate-300">../</code>, <code className="text-slate-300">/etc/passwd</code>)
-                are rejected at the input boundary.
-              </p>
-            </div>
-          </div>
         </section>
 
         {/* SECTION: Fail-Closed Governance */}
@@ -762,7 +652,7 @@ export function TeammatesDocsClient() {
               </span>
               <h3 className="mt-1 font-mono text-[16px] font-bold text-white">AUTOMATE</h3>
               <p className="mt-2 text-[12px] text-slate-400 leading-relaxed">
-                Systemic digital workflows with verifiable contracts. Delegated to Starlight Teammates in MicroVMs.
+                Systemic digital workflows with verifiable contracts. Delegated to Starlight Teammates.
               </p>
             </div>
 
@@ -812,7 +702,7 @@ export function TeammatesDocsClient() {
                 <span className="font-mono text-[11px] text-cyan-400">docs/community/TEAMMATES_FIELD_MANUAL.md</span>
                 <h3 className="mt-1 font-mono text-[15px] font-semibold text-white">Teammates Field Manual</h3>
                 <p className="mt-2 text-[13px] text-slate-400 leading-relaxed">
-                  Complete operator manual for deploying autonomous digital workers, sandbox microVMs,
+                  Complete operator manual for deploying autonomous digital workers, task dispatch,
                   autonomic telemetry, and fail-closed security.
                 </p>
               </div>

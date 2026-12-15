@@ -13,7 +13,7 @@ export async function GET() {
       title: "Starlight Intelligence System (SIS) API",
       version: "8.5.2",
       description:
-        "Machine-readable OpenAPI schema for Starlight autonomous teammates, Firecracker microVM sandboxes, 6-vault memory substrate, governance approval gates, and genius execution paths.",
+        "Machine-readable OpenAPI schema for Starlight autonomous teammates, 6-vault memory substrate, governance approval gates, and genius execution paths.",
       contact: {
         name: "Starlight Intelligence Systems",
         url: "https://starlightintelligence.org",
@@ -35,7 +35,6 @@ export async function GET() {
     ],
     tags: [
       { name: "Teammates", description: "Autonomous digital workers and model router" },
-      { name: "Sandbox", description: "Isolated Firecracker microVM & empirical execution" },
       { name: "Vaults", description: "6-Vault sovereign memory substrate" },
       { name: "Genius", description: "Genius Profile and Freedom Path evaluation" },
       { name: "System", description: "Telemetry, autonomic heartbeat and OpenAPI docs" },
@@ -131,7 +130,7 @@ export async function GET() {
       "/api/teammates/stream": {
         post: {
           summary: "Stream teammate execution traces via SSE",
-          description: "Initiates real-time Server-Sent Events stream delivering step updates, microVM output, and final message chunks.",
+          description: "Initiates real-time Server-Sent Events stream delivering step updates, and final message chunks.",
           operationId: "streamTeammate",
           tags: ["Teammates"],
           requestBody: {
@@ -186,93 +185,6 @@ export async function GET() {
                       pendingApprovalsCount: { type: "integer" },
                       activeWorkflowsCount: { type: "integer" },
                       subsystems: { type: "object", additionalProperties: { type: "string" } },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-      "/api/teammates/sandbox": {
-        get: {
-          summary: "List supported sandbox environments",
-          description: "Returns available microVM execution engines and language runners.",
-          operationId: "getSandboxInfo",
-          tags: ["Sandbox"],
-          responses: {
-            "200": {
-              description: "Sandbox router status and available runners",
-              content: {
-                "application/json": {
-                  schema: {
-                    type: "object",
-                    properties: {
-                      status: { type: "string" },
-                      service: { type: "string" },
-                      attestation: { type: "string" },
-                      supportedLanguages: { type: "array", items: { type: "string" } },
-                      supportedProviders: {
-                        type: "array",
-                        items: {
-                          type: "object",
-                          properties: {
-                            id: { type: "string" },
-                            name: { type: "string" },
-                            default: { type: "boolean" },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-        post: {
-          summary: "Execute code in isolated sandbox",
-          description: "Executes code securely inside isolated Firecracker microVM or empirical sandbox with resource caps and security scrub.",
-          operationId: "executeSandbox",
-          tags: ["Sandbox"],
-          requestBody: {
-            required: true,
-            content: {
-              "application/json": {
-                schema: {
-                  type: "object",
-                  properties: {
-                    code: { type: "string", example: "console.log('Hello, Starlight!');" },
-                    language: {
-                      type: "string",
-                      enum: ["javascript", "typescript", "python", "bash"],
-                      default: "javascript",
-                    },
-                    provider: {
-                      type: "string",
-                      enum: ["microvm", "firecracker", "local", "edge"],
-                      default: "microvm",
-                    },
-                    timeoutMs: { type: "integer", default: 10000 },
-                  },
-                  required: ["code"],
-                },
-              },
-            },
-          },
-          responses: {
-            "200": {
-              description: "Execution result with stdout, stderr, and duration",
-              content: {
-                "application/json": {
-                  schema: {
-                    type: "object",
-                    properties: {
-                      success: { type: "boolean" },
-                      output: { type: "string" },
-                      durationMs: { type: "number" },
-                      providerUsed: { type: "string" },
-                      error: { type: "string" },
                     },
                   },
                 },
