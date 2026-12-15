@@ -8,6 +8,7 @@ autoInstallPeers: false
 
 # GHSA-g7r4-m6w7-qqqr affects the prior tsx transitive esbuild 0.28.0.
 overrides:
+  cross-spawn@<7.1.1: ^7.1.2
   esbuild: 0.28.2
   fast-uri: 3.1.8
   undici: "^7.30.1"
