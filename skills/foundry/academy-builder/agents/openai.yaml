@@ -1,0 +1,6 @@
+interface:
+  display_name: "Academy Builder"
+  short_description: "Build courses from didactic reduction to runnable tests and independent review."
+  default_prompt: "Use $academy-builder to scope a learning unit, build runnable starter/solution/test proofs, and pass independent review before staging."
+policy:
+  allow_implicit_invocation: true

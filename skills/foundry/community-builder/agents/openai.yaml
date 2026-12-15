@@ -1,0 +1,6 @@
+interface:
+  display_name: "Community Builder"
+  short_description: "Architect Access Groups, arrival copy, API-budget gateways, and draft-first community operations."
+  default_prompt: "Use $community-builder to structure community spaces, stage human-centered onboarding/discussion drafts, and verify multi-domain API limits."
+policy:
+  allow_implicit_invocation: true

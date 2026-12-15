@@ -2842,6 +2842,50 @@
       "load_level": "core"
     },
     {
+      "id": "foundry-academy-builder",
+      "skill": "foundry/academy-builder",
+      "triggers": {
+        "keywords": ["academy", "curriculum", "didactic reduction", "flagship module", "formative check", "lesson plan", "course review"],
+        "agents": ["starlight-orchestrator", "starlight-architect", "starlight-weaver"],
+        "intents": ["curriculum-design", "lesson-production", "academy-build", "assessment-design"]
+      },
+      "priority": "high",
+      "load_level": "on-demand"
+    },
+    {
+      "id": "foundry-editorial-intelligence",
+      "skill": "foundry/editorial-intelligence",
+      "triggers": {
+        "keywords": ["editorial", "brand voice", "humanizer", "anti-slop", "reference library", "copy edit", "rewrite copy"],
+        "agents": ["starlight-weaver", "starlight-sentinel", "starlight-prime"],
+        "intents": ["editorial-calibration", "voice-alignment", "anti-slop-audit", "benchmark-research"]
+      },
+      "priority": "high",
+      "load_level": "on-demand"
+    },
+    {
+      "id": "foundry-community-builder",
+      "skill": "foundry/community-builder",
+      "triggers": {
+        "keywords": ["community builder", "circle spaces", "access group", "community onboarding", "peer clinic", "multidomain community"],
+        "agents": ["starlight-orchestrator", "starlight-concierge", "starlight-relational"],
+        "intents": ["community-architecture", "onboarding-design", "staged-community-publishing"]
+      },
+      "priority": "high",
+      "load_level": "on-demand"
+    },
+    {
+      "id": "foundry-learning-creative-director",
+      "skill": "foundry/learning-creative-director",
+      "triggers": {
+        "keywords": ["visual pedagogy", "lesson diagram", "svg diagram", "screenshot qa", "learning visual", "dual coding"],
+        "agents": ["starlight-weaver", "starlight-architect", "starlight-sentinel"],
+        "intents": ["visual-direction", "diagram-design", "layout-qa"]
+      },
+      "priority": "high",
+      "load_level": "on-demand"
+    },
+    {
       "id": "business-digital-product-forge",
       "skill": "business/digital-product-forge",
       "triggers": {
