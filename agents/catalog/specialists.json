@@ -1,7 +1,7 @@
 {
   "schemaVersion": "starlight.specialist-catalog.v1",
   "projection": "operational; original profiles and Foundry ontology IDs remain authoritative for their existing consumers",
-  "sourceDigest": "7d35ac2471cb4f6fa9b9b853b639dcdc2b1bbec1d24fc23ac06189db360c4d0b",
+  "sourceDigest": "367e6034b0b3761df0eaff6879e7e9497cb36e57b2e175110ef9de82666183ba",
   "count": 154,
   "naming": {
     "default": "descriptive-role",
@@ -723,8 +723,24 @@
       "sha256": "b92c4695978d889f9f5a96f7ee2c56522f581cd061d9227757fa890351d1f40c"
     },
     {
+      "path": "skills/foundry/academy-builder/SKILL.md",
+      "sha256": "0b477808f6e55ceca83c07f985328245a8d793887953fc53721ed21fabb2ff36"
+    },
+    {
       "path": "skills/foundry/agent-forge/SKILL.md",
       "sha256": "dd9d6de6cea6537bf24419f11b58d721bba39e9af7712e7eeee02d4638e80f79"
+    },
+    {
+      "path": "skills/foundry/community-builder/SKILL.md",
+      "sha256": "7b75cef79950fcad29b4446f505aeb729c3a04635f8f4ee108140f6b466aa882"
+    },
+    {
+      "path": "skills/foundry/editorial-intelligence/SKILL.md",
+      "sha256": "7d5d7c2e5ff70babab6a382f90fc38143fb7f8fca87561fa35dec4407936be51"
+    },
+    {
+      "path": "skills/foundry/learning-creative-director/SKILL.md",
+      "sha256": "ee33bf7457d5ec3eb7a726d80784981730b851bf23701542ca8416f542de3081"
     },
     {
       "path": "skills/foundry/skill-forge/SKILL.md",
@@ -984,7 +1000,7 @@
     },
     {
       "path": "skills/skill-rules.json",
-      "sha256": "7d687f1e0817b83150f6048da7591ccfd42c9a2c4a2b32237f802d1f78120a87"
+      "sha256": "47fe7d4e2263a90fb9733aaeb1a797cc5550ac62ee60db744d265c7a7c2cc4b8"
     },
     {
       "path": "skills/sound-intelligence/audience-architecture.md",
@@ -4757,10 +4773,24 @@
           }
         },
         {
+          "id": "foundry/academy-builder",
+          "source": {
+            "path": "skills/foundry/academy-builder/SKILL.md",
+            "sha256": "0b477808f6e55ceca83c07f985328245a8d793887953fc53721ed21fabb2ff36"
+          }
+        },
+        {
           "id": "foundry/agent-forge",
           "source": {
             "path": "skills/foundry/agent-forge/SKILL.md",
             "sha256": "dd9d6de6cea6537bf24419f11b58d721bba39e9af7712e7eeee02d4638e80f79"
+          }
+        },
+        {
+          "id": "foundry/learning-creative-director",
+          "source": {
+            "path": "skills/foundry/learning-creative-director/SKILL.md",
+            "sha256": "ee33bf7457d5ec3eb7a726d80784981730b851bf23701542ca8416f542de3081"
           }
         },
         {
@@ -4889,6 +4919,7 @@
           "Nansen",
           "STACK.md",
           "Solscan",
+          "academy",
           "across all IS",
           "agent creator",
           "agent fleet",
@@ -4910,14 +4941,17 @@
           "connected",
           "contract interaction",
           "council scan",
+          "course review",
           "create a skill",
           "create an agent",
           "cross-IS",
           "cross-brand stack",
           "cross-is",
           "crypto intelligence",
+          "curriculum",
           "custom GPTs",
           "dedup",
+          "didactic reduction",
           "disk usage",
           "dispatch swarm",
           "dispatch teammate",
@@ -4931,6 +4965,7 @@
           "domain stack",
           "domain trading",
           "domain valuation",
+          "dual coding",
           "durable agent",
           "ecosystem",
           "emergent",
@@ -4941,12 +4976,14 @@
           "expertise into product",
           "external",
           "feedback",
+          "flagship module",
           "fleet status",
           "forge agent",
           "forge plugin",
           "forge skill",
           "forge swarm",
           "forge vertical",
+          "formative check",
           "full IS sweep",
           "full portfolio",
           "gencreator stack",
@@ -4962,7 +4999,10 @@
           "intelligence vertical",
           "large files",
           "launch swarm",
+          "learning visual",
           "lease domain",
+          "lesson diagram",
+          "lesson plan",
           "make this a skill",
           "multi-agent system",
           "my own intelligence system",
@@ -4981,6 +5021,7 @@
           "run swarm",
           "run the workflow",
           "run workflow",
+          "screenshot qa",
           "search manager",
           "sell domain",
           "skill creator",
@@ -4995,6 +5036,7 @@
           "starlight-architect",
           "storage emergency",
           "sub-stack",
+          "svg diagram",
           "swarm",
           "swarm health",
           "swarm status",
@@ -5013,6 +5055,7 @@
           "validator econ",
           "validator economics",
           "vertical architecture",
+          "visual pedagogy",
           "wallet flow",
           "wealth composition layer fork",
           "web3 domain",
@@ -13292,10 +13335,24 @@
           }
         },
         {
+          "id": "foundry/academy-builder",
+          "source": {
+            "path": "skills/foundry/academy-builder/SKILL.md",
+            "sha256": "0b477808f6e55ceca83c07f985328245a8d793887953fc53721ed21fabb2ff36"
+          }
+        },
+        {
           "id": "foundry/agent-forge",
           "source": {
             "path": "skills/foundry/agent-forge/SKILL.md",
             "sha256": "dd9d6de6cea6537bf24419f11b58d721bba39e9af7712e7eeee02d4638e80f79"
+          }
+        },
+        {
+          "id": "foundry/community-builder",
+          "source": {
+            "path": "skills/foundry/community-builder/SKILL.md",
+            "sha256": "7b75cef79950fcad29b4446f505aeb729c3a04635f8f4ee108140f6b466aa882"
           }
         },
         {
@@ -13532,6 +13589,8 @@
           "MCP",
           "MCP routing",
           "STACK.md",
+          "academy",
+          "access group",
           "across all IS",
           "activate queen visual",
           "agent",
@@ -13572,11 +13631,14 @@
           "check daemons",
           "checkpoint",
           "cinematic",
+          "circle spaces",
           "claude",
           "claws",
           "codex",
           "collaborate",
+          "community builder",
           "community lead",
+          "community onboarding",
           "computer teams",
           "concurrent",
           "connect",
@@ -13587,6 +13649,7 @@
           "coordinate",
           "coordinator",
           "council scan",
+          "course review",
           "cover",
           "cover art",
           "create a skill",
@@ -13598,10 +13661,12 @@
           "cross-repo lead",
           "cross-vault",
           "crypto intelligence",
+          "curriculum",
           "cursor",
           "custom GPTs",
           "dashboard alive",
           "decay sweep",
+          "didactic reduction",
           "digital product",
           "digital products",
           "dispatch",
@@ -13634,6 +13699,7 @@
           "external",
           "find me",
           "find pattern",
+          "flagship module",
           "fleet status",
           "forge",
           "forge agent",
@@ -13641,6 +13707,7 @@
           "forge skill",
           "forge swarm",
           "forge vertical",
+          "formative check",
           "frankx.ai/music",
           "frequency cap",
           "fresh context",
@@ -13678,6 +13745,7 @@
           "leak audit",
           "lease domain",
           "lemon squeezy",
+          "lesson plan",
           "letta",
           "look up",
           "lyric video",
@@ -13697,6 +13765,7 @@
           "multi-agent",
           "multi-agent system",
           "multi-source",
+          "multidomain community",
           "my own intelligence system",
           "n8n",
           "nano banana",
@@ -13710,6 +13779,7 @@
           "package this workflow",
           "parallel",
           "pass to claude code",
+          "peer clinic",
           "pick the right agent",
           "pipeline",
           "playlist pitch",
@@ -14208,6 +14278,13 @@
           }
         },
         {
+          "id": "foundry/editorial-intelligence",
+          "source": {
+            "path": "skills/foundry/editorial-intelligence/SKILL.md",
+            "sha256": "7d5d7c2e5ff70babab6a382f90fc38143fb7f8fca87561fa35dec4407936be51"
+          }
+        },
+        {
           "id": "foundry/skill-forge",
           "source": {
             "path": "skills/foundry/skill-forge/SKILL.md",
@@ -14538,6 +14615,7 @@
           "context",
           "continuity",
           "copy",
+          "copy edit",
           "council scan",
           "create a skill",
           "create an agent",
@@ -14577,6 +14655,7 @@
           "drop",
           "durable agent",
           "ecosystem",
+          "editorial",
           "emergent",
           "engagement",
           "engine version",
@@ -14628,6 +14707,7 @@
           "hire bar",
           "hiring",
           "holistic",
+          "humanizer",
           "ideal candidate",
           "image tool",
           "improve this skill",
@@ -14724,6 +14804,7 @@
           "recall",
           "recruit",
           "recruiting",
+          "reference library",
           "refuse",
           "relatedness",
           "release cadence baseline",
@@ -14738,6 +14819,7 @@
           "retire persona",
           "retrieve",
           "revise",
+          "rewrite copy",
           "roadmap",
           "route the work",
           "route this to",
@@ -14922,6 +15004,13 @@
       },
       "skills": [
         {
+          "id": "foundry/community-builder",
+          "source": {
+            "path": "skills/foundry/community-builder/SKILL.md",
+            "sha256": "7b75cef79950fcad29b4446f505aeb729c3a04635f8f4ee108140f6b466aa882"
+          }
+        },
+        {
           "id": "intelligence/pattern-recognition",
           "source": {
             "path": "skills/intelligence/pattern-recognition/SKILL.md",
@@ -14953,14 +15042,18 @@
       "unresolvedSkills": [],
       "triggers": {
         "keywords": [
+          "access group",
           "advisors",
           "advisory board",
           "alliance",
           "alliance candidate",
           "alliance readiness",
           "building a team",
+          "circle spaces",
           "co-founder",
           "collaborators",
+          "community builder",
+          "community onboarding",
           "connections",
           "contacts",
           "equity partner",
@@ -14969,11 +15062,13 @@
           "joint venture",
           "mentees",
           "mentors",
+          "multidomain community",
           "my team",
           "network",
           "partner with",
           "partnership",
           "partnership and relationship planner",
+          "peer clinic",
           "peers",
           "planner",
           "ready for alliance",
@@ -16423,6 +16518,20 @@
           }
         },
         {
+          "id": "foundry/editorial-intelligence",
+          "source": {
+            "path": "skills/foundry/editorial-intelligence/SKILL.md",
+            "sha256": "7d5d7c2e5ff70babab6a382f90fc38143fb7f8fca87561fa35dec4407936be51"
+          }
+        },
+        {
+          "id": "foundry/learning-creative-director",
+          "source": {
+            "path": "skills/foundry/learning-creative-director/SKILL.md",
+            "sha256": "ee33bf7457d5ec3eb7a726d80784981730b851bf23701542ca8416f542de3081"
+          }
+        },
+        {
           "id": "foundry/taste-engine",
           "source": {
             "path": "skills/foundry/taste-engine/SKILL.md",
@@ -16610,6 +16719,7 @@
           "alliance candidate",
           "alliance readiness",
           "anti-pattern",
+          "anti-slop",
           "api key",
           "apply changes",
           "are all agents running",
@@ -16619,6 +16729,7 @@
           "autonomy",
           "benchmark substrates",
           "blue life commons",
+          "brand voice",
           "burning out",
           "burnout",
           "buy domain",
@@ -16638,6 +16749,7 @@
           "computer teams",
           "confirm",
           "context compression",
+          "copy edit",
           "coral",
           "correlation",
           "council scan",
@@ -16672,6 +16784,8 @@
           "domain trading",
           "domain valuation",
           "dopamine",
+          "dual coding",
+          "editorial",
           "embedding",
           "engagement",
           "equity partner",
@@ -16701,6 +16815,7 @@
           "hiring",
           "holacracy",
           "houses-as-sub-systems",
+          "humanizer",
           "hydrophone",
           "ideal candidate",
           "independent judge",
@@ -16714,8 +16829,10 @@
           "large files",
           "launch swarm",
           "leak audit",
+          "learning visual",
           "lease domain",
           "leaving",
+          "lesson diagram",
           "letta",
           "marine",
           "marine conservation",
@@ -16768,6 +16885,7 @@
           "recruiting",
           "recurring",
           "reef",
+          "reference library",
           "relatedness",
           "rename",
           "reorg",
@@ -16778,6 +16896,7 @@
           "retain",
           "retention",
           "reviewer",
+          "rewrite copy",
           "role clarity",
           "role design",
           "rollback",
@@ -16788,6 +16907,7 @@
           "run workflow",
           "sage",
           "screenpipe",
+          "screenshot qa",
           "sea lion",
           "sea turtle",
           "seal",
@@ -16816,6 +16936,7 @@
           "structured interview",
           "succession",
           "successor",
+          "svg diagram",
           "swap memory backend",
           "swarm",
           "swarm health",
@@ -16835,6 +16956,7 @@
           "true taste",
           "trust on the team",
           "upload",
+          "visual pedagogy",
           "voice operator alive",
           "wealth composition layer fork",
           "web3 domain",
@@ -20312,6 +20434,27 @@
       },
       "skills": [
         {
+          "id": "foundry/academy-builder",
+          "source": {
+            "path": "skills/foundry/academy-builder/SKILL.md",
+            "sha256": "0b477808f6e55ceca83c07f985328245a8d793887953fc53721ed21fabb2ff36"
+          }
+        },
+        {
+          "id": "foundry/editorial-intelligence",
+          "source": {
+            "path": "skills/foundry/editorial-intelligence/SKILL.md",
+            "sha256": "7d5d7c2e5ff70babab6a382f90fc38143fb7f8fca87561fa35dec4407936be51"
+          }
+        },
+        {
+          "id": "foundry/learning-creative-director",
+          "source": {
+            "path": "skills/foundry/learning-creative-director/SKILL.md",
+            "sha256": "ee33bf7457d5ec3eb7a726d80784981730b851bf23701542ca8416f542de3081"
+          }
+        },
+        {
           "id": "foundry/taste-engine",
           "source": {
             "path": "skills/foundry/taste-engine/SKILL.md",
@@ -20401,6 +20544,7 @@
         "keywords": [
           "/music-name",
           "6-axis test",
+          "academy",
           "activate queen visual",
           "animelegends",
           "anti-slop",
@@ -20413,25 +20557,33 @@
           "colors",
           "commit message",
           "copy",
+          "copy edit",
           "council scan",
+          "course review",
           "creator",
+          "curriculum",
           "deep dive",
           "delve",
           "design system",
           "designer",
+          "didactic reduction",
           "doesn't feel premium",
           "domain scan",
           "don't use git",
+          "dual coding",
           "editorial",
+          "flagship module",
           "flow dam",
           "flow ingredients",
           "flow studio",
+          "formative check",
           "founder",
           "game-changer",
           "google flow",
           "handover",
           "hard rejection gates",
           "harness",
+          "humanizer",
           "inconsistent across surfaces",
           "independent judge",
           "is this name available",
@@ -20439,6 +20591,9 @@
           "just want to publish",
           "l99 vision",
           "label name",
+          "learning visual",
+          "lesson diagram",
+          "lesson plan",
           "leverage",
           "looks generic",
           "memorability",
@@ -20466,9 +20621,12 @@
           "queen motion",
           "queen swarms",
           "queen visual",
+          "reference library",
           "rename",
+          "rewrite copy",
           "sacred-visions",
           "scenebuilder",
+          "screenshot qa",
           "scroll swarm",
           "seamless",
           "searchability",
@@ -20478,6 +20636,7 @@
           "starlight weaver",
           "starlight-weaver",
           "strategist",
+          "svg diagram",
           "swarm canvas",
           "swarm visual skill",
           "synergize",
@@ -20495,6 +20654,7 @@
           "vis-media",
           "visual composition queen",
           "visual identity",
+          "visual pedagogy",
           "visual skill queen",
           "voice",
           "voice rules",

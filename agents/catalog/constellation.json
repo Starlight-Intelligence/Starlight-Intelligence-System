@@ -1,6 +1,6 @@
 {
   "schemaVersion": "starlight.specialist-constellation.v1",
-  "sourceDigest": "7d35ac2471cb4f6fa9b9b853b639dcdc2b1bbec1d24fc23ac06189db360c4d0b",
+  "sourceDigest": "367e6034b0b3761df0eaff6879e7e9497cb36e57b2e175110ef9de82666183ba",
   "kind": "discovery-and-policy-projection",
   "execution": "No scheduler, delegation authority, runtime activation, or data access is created by an edge. Use the existing loop and work graph contracts.",
   "nodes": [
@@ -1816,12 +1816,48 @@
       }
     },
     {
+      "id": "skill:foundry/academy-builder",
+      "kind": "skill",
+      "label": "foundry/academy-builder",
+      "source": {
+        "path": "skills/foundry/academy-builder/SKILL.md",
+        "sha256": "0b477808f6e55ceca83c07f985328245a8d793887953fc53721ed21fabb2ff36"
+      }
+    },
+    {
       "id": "skill:foundry/agent-forge",
       "kind": "skill",
       "label": "foundry/agent-forge",
       "source": {
         "path": "skills/foundry/agent-forge/SKILL.md",
         "sha256": "dd9d6de6cea6537bf24419f11b58d721bba39e9af7712e7eeee02d4638e80f79"
+      }
+    },
+    {
+      "id": "skill:foundry/community-builder",
+      "kind": "skill",
+      "label": "foundry/community-builder",
+      "source": {
+        "path": "skills/foundry/community-builder/SKILL.md",
+        "sha256": "7b75cef79950fcad29b4446f505aeb729c3a04635f8f4ee108140f6b466aa882"
+      }
+    },
+    {
+      "id": "skill:foundry/editorial-intelligence",
+      "kind": "skill",
+      "label": "foundry/editorial-intelligence",
+      "source": {
+        "path": "skills/foundry/editorial-intelligence/SKILL.md",
+        "sha256": "7d5d7c2e5ff70babab6a382f90fc38143fb7f8fca87561fa35dec4407936be51"
+      }
+    },
+    {
+      "id": "skill:foundry/learning-creative-director",
+      "kind": "skill",
+      "label": "foundry/learning-creative-director",
+      "source": {
+        "path": "skills/foundry/learning-creative-director/SKILL.md",
+        "sha256": "ee33bf7457d5ec3eb7a726d80784981730b851bf23701542ca8416f542de3081"
       }
     },
     {
@@ -3119,7 +3155,21 @@
     },
     {
       "from": "agent:starlight-architect",
+      "to": "skill:foundry/academy-builder",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-architect.md"
+    },
+    {
+      "from": "agent:starlight-architect",
       "to": "skill:foundry/agent-forge",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-architect.md"
+    },
+    {
+      "from": "agent:starlight-architect",
+      "to": "skill:foundry/learning-creative-director",
       "relation": "uses-skill",
       "status": "declared",
       "sourceRef": "agents/starlight-architect.md"
@@ -6248,7 +6298,21 @@
     },
     {
       "from": "agent:starlight-orchestrator",
+      "to": "skill:foundry/academy-builder",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-orchestrator.md"
+    },
+    {
+      "from": "agent:starlight-orchestrator",
       "to": "skill:foundry/agent-forge",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-orchestrator.md"
+    },
+    {
+      "from": "agent:starlight-orchestrator",
+      "to": "skill:foundry/community-builder",
       "relation": "uses-skill",
       "status": "declared",
       "sourceRef": "agents/starlight-orchestrator.md"
@@ -6549,6 +6613,13 @@
     },
     {
       "from": "agent:starlight-prime",
+      "to": "skill:foundry/editorial-intelligence",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-prime.md"
+    },
+    {
+      "from": "agent:starlight-prime",
       "to": "skill:foundry/skill-forge",
       "relation": "uses-skill",
       "status": "declared",
@@ -6770,6 +6841,13 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-relational",
+      "to": "skill:foundry/community-builder",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-relational.md"
     },
     {
       "from": "agent:starlight-relational",
@@ -7166,6 +7244,20 @@
     {
       "from": "agent:starlight-sentinel",
       "to": "skill:crypto-intelligence",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-sentinel.md"
+    },
+    {
+      "from": "agent:starlight-sentinel",
+      "to": "skill:foundry/editorial-intelligence",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-sentinel.md"
+    },
+    {
+      "from": "agent:starlight-sentinel",
+      "to": "skill:foundry/learning-creative-director",
       "relation": "uses-skill",
       "status": "declared",
       "sourceRef": "agents/starlight-sentinel.md"
@@ -8114,6 +8206,27 @@
       "relation": "requires-independent-review",
       "status": "policy",
       "sourceRef": "agents/catalog/contracts.json"
+    },
+    {
+      "from": "agent:starlight-weaver",
+      "to": "skill:foundry/academy-builder",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-weaver.md"
+    },
+    {
+      "from": "agent:starlight-weaver",
+      "to": "skill:foundry/editorial-intelligence",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-weaver.md"
+    },
+    {
+      "from": "agent:starlight-weaver",
+      "to": "skill:foundry/learning-creative-director",
+      "relation": "uses-skill",
+      "status": "declared",
+      "sourceRef": "agents/starlight-weaver.md"
     },
     {
       "from": "agent:starlight-weaver",
