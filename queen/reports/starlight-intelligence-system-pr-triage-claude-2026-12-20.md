@@ -15,13 +15,14 @@ Nothing closed, nothing merged. Budget after: still 43. The one gate-clear PR (#
 | branch deleted on origin | 0 | all 43 heads live |
 | zero diff vs origin/main (`git diff --shortstat origin/main...head`) | 0 | none |
 | superseded by a newer PR on the same files | 3 | #690, #701 by #725 (same OpenAI rules renewal files, newer date); #698 by #725 (same two mesh files) |
-| CI red, ignoring `independent-review-policy` | 29 | see below |
-| CI green except missing independent review | 14 | #610 #620 #639 #643 #645 #648 #651 #654 #661 #677 #690 #701 #714 #721 (the 3 with no red at all: #687 #705 #712 #713 #715 #716 #725) |
+| CI red on a check other than independent-review-policy | 20 | all but the 23 below |
+| red only on independent-review-policy | 15 | #577 #610 #620 #639 #643 #645 #648 #651 #654 #661 #677 #690 #691 #701 #714 |
+| no red check at all | 8 | #687 #705 #712 #713 #715 #716 #721 #725 |
 | merge-conflicted (DIRTY) | 5 | #527 #534 #577 #639 #651 |
 
 Red checks, by name:
-- `harness` red on 20 PRs. origin/main fixed the mesh drift in e4ef28f1 (#689), so reds older than that are probably stale. Re-run before judging.
-- `independent-review-policy` red on 36 PRs. This is the missing cross-provider review, not a code fault.
+- `harness` red on 15 PRs. origin/main fixed the mesh drift in e4ef28f1 (#689), so reds older than that are probably stale. Re-run before judging.
+- `independent-review-policy` red on 33 PRs. This is the missing cross-provider review, not a code fault.
 - Other reds: contracts-and-compiler (#627 #628 #658 #703 #719), image-dependencies (#488 #632), design-contract (#534), evaluate (#656), loop-kernel (#695), reference-checks and visual-baseline (#658), Starlight Review (#527).
 
 Gate (`pr-gate verify`) on the green-or-near-green set: #725 CLEAR (claude pass at 275582c). #687 #705 #712 #713 #715 #716 #721 BLOCKED, no signoff.
