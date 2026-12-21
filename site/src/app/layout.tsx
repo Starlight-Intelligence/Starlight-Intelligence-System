@@ -32,15 +32,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://starlightintelligence.org"),
   title: {
     default:
-      "Starlight Intelligence — Multi-agent architecture for humans and their agents · Built on SIP",
+      "Starlight Intelligence — Multi-agent architecture for humans & agents",
     template: "%s — Starlight Intelligence",
   },
   description:
-    "A multi-agent design and architecture system: named agents, skills, orchestration, durable memory, governance, and an open protocol. Founders and their agent fleets share one substrate — the human holds the keys.",
+    "Multi-agent architecture for humans & agents: named agents, skills, orchestration, durable memory, governance, open protocol. One substrate: humans hold the keys.",
   alternates: { canonical: "/" },
   openGraph: {
     title:
-      "Starlight Intelligence — Multi-agent architecture for humans and their agents · Built on SIP",
+      "Starlight Intelligence — Multi-agent architecture for humans & agents",
     description:
       "Agent design, orchestration, durable memory, governance, evals, and an open protocol. One substrate for founders and their agent fleets — the human holds the keys.",
     url: "https://starlightintelligence.org",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Starlight Intelligence — Multi-agent architecture for humans and their agents · Built on SIP",
+      "Starlight Intelligence — Multi-agent architecture for humans & agents",
     description:
       "Agent design, orchestration, durable memory, governance, evals, and an open protocol. One substrate for founders and their agent fleets — the human holds the keys.",
   },
