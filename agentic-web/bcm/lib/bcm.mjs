@@ -33,6 +33,31 @@ export function loadSchema() {
   return cachedSchema;
 }
 
+/**
+ * The smallest honest manifest for a brand: L1, every claim `unknown`, agents
+ * may describe and quote, everything else denied. `bcm init` writes this.
+ * @param {{name: string, domain: string, id?: string, now?: Date}} p
+ */
+export function starterManifest({ name, domain, id, now = new Date() }) {
+  const host = String(domain).trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").toLowerCase();
+  const slug = (id ?? name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "brand";
+  return {
+    $schema: "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+    bcm: BCM_VERSION,
+    updated: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
+    brand: { id: slug, name: String(name).trim(), domains: [host] },
+    voice: {
+      traits: ["plain", "specific"],
+      rules: [`Say what ${String(name).trim()} does in the first sentence.`],
+    },
+    claims: { default: "unknown", prohibitUnqualified: [] },
+    agentPolicy: {
+      actions: { describe: "allow", quote: "allow", impersonate: "deny" },
+      disclosure: { aiGenerated: "recommended" },
+    },
+  };
+}
+
 const VERIFIED = new Set(["verified_live", "verified_preview"]);
 const lower = (s) => s.toLowerCase();
 

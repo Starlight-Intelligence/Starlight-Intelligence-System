@@ -4,7 +4,7 @@
 **Editors:** Starlight Intelligence.
 **License:** Specification text CC-BY-4.0; schema and reference code MIT.
 **Schema:** [`brand-context.v0.1.schema.json`](brand-context.v0.1.schema.json) (JSON Schema 2020-12)
-**Reference implementation:** [`bcm.mjs`](bcm.mjs) (Node 18+, zero dependencies)
+**Reference implementation:** [`bcm.mjs`](bcm.mjs) (Node 20+, zero dependencies)
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals.
 
@@ -126,6 +126,15 @@ Copy gate findings (`bcm copy`):
 | C7 | error | Publishing is denied. |
 | C8 | warning | Publishing requires human review. |
 | C9 | error | Required AI disclosure label missing. |
+
+Transport findings (`bcm check --url`):
+
+| ID | Level | Finding |
+|---|---|---|
+| T1 | warning | The manifest is not served with a JSON content type. |
+| T2 | warning | The well-known URL redirects to another host; rules run against the final host. |
+
+A non-2xx response is a read error (exit 2), not a finding.
 
 ## 8. Signing
 

@@ -1,25 +1,24 @@
 #!/usr/bin/env node
-// bcm — Brand Context Manifest reference CLI. Zero dependencies, offline.
-//
-//   node agentic-web/bcm/bcm.mjs check <manifest.json> [--origin https://host] [--sig <env.json> --pub <key.pub>] [--json]
-//   node agentic-web/bcm/bcm.mjs copy  <manifest.json> <text|.html|-> [--cite id,id] [--publish] [--json]
-//   node agentic-web/bcm/bcm.mjs sign  <manifest.json> --key <ed25519.key> [--out <envelope.json>]
-//   node agentic-web/bcm/bcm.mjs hash  <file>
-//
-// Exit 0 pass, 1 fail, 2 usage or read error. Generate a key pair with
-// `node protocol/sign.mjs keygen <dir>`; the BCM envelope uses the same Ed25519 keys.
+// bcm — Brand Context Manifest reference CLI. Zero dependencies, offline except `check --url`.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { checkCopy, checkManifest, sha256Hex, signManifest, verifyManifest } from "./lib/bcm.mjs";
+import { WELL_KNOWN_PATH, checkCopy, checkManifest, sha256Hex, signManifest, starterManifest, verifyManifest } from "./lib/bcm.mjs";
 
-const USAGE = readFileSync(new URL(import.meta.url), "utf8")
-  .split("\n")
-  .slice(1, 10)
-  .map((l) => l.replace(/^\/\/ ?/, ""))
-  .join("\n");
+const USAGE = `bcm — Brand Context Manifest v0.1
+
+  bcm init  --name "<brand>" --domain <host> [--id <slug>] [--out <file>] [--force]
+  bcm check <manifest.json> [--origin https://host] [--sig <env.json> --pub <key.pub>] [--json]
+  bcm check --url https://host [--json]      fetch and check the served /.well-known/brand-context.json
+  bcm copy  <manifest.json> <text|.html|-> [--cite id,id] [--publish] [--json]
+  bcm sign  <manifest.json> --key <ed25519.key> [--out <envelope.json>]
+  bcm hash  <file>
+
+Exit 0 pass, 1 fail, 2 usage or read error. Generate an Ed25519 key pair with
+\`node protocol/sign.mjs keygen <dir>\` (repo) or any tool that writes PKCS8/SPKI PEM.
+Spec: https://github.com/Starlight-Intelligence/starlight-intelligence-system/blob/main/agentic-web/bcm/SPEC.md`;
 
 function parse(argv) {
   const pos = [];
@@ -28,7 +27,7 @@ function parse(argv) {
     const a = argv[i];
     if (a.startsWith("--")) {
       const name = a.slice(2);
-      const boolean = ["json", "publish", "quiet"].includes(name);
+      const boolean = ["json", "publish", "quiet", "force"].includes(name);
       flags[name] = boolean ? true : argv[++i];
     } else pos.push(a);
   }
@@ -53,10 +52,46 @@ function report(result, flags, render) {
   return result.ok ? 0 : 1;
 }
 
-export function main(argv) {
+export async function main(argv) {
   const { pos, flags } = parse(argv);
   const [cmd, ...rest] = pos;
   try {
+    if (cmd === "init") {
+      if (!flags.name || !flags.domain) throw new Error("init needs --name and --domain");
+      const out = resolve(flags.out ?? "brand-context.json");
+      if (existsSync(out) && !flags.force) throw new Error(`${out} exists; pass --force to overwrite`);
+      const m = starterManifest({ name: flags.name, domain: flags.domain, id: flags.id });
+      writeFileSync(out, JSON.stringify(m, null, 2) + "\n");
+      const result = checkManifest(m, { origin: `https://${m.brand.domains[0]}` });
+      console.log(`wrote ${out} — ${result.ok ? "PASS" : "FAIL"}, conformance ${result.level}`);
+      console.log(`serve it at https://${m.brand.domains[0]}${WELL_KNOWN_PATH}, then run: bcm check --url https://${m.brand.domains[0]}`);
+      return result.ok ? 0 : 1;
+    }
+
+    if (cmd === "check" && flags.url) {
+      const origin = new URL(flags.url).origin;
+      const target = origin + WELL_KNOWN_PATH;
+      const res = await fetch(target, { headers: { accept: "application/json" }, redirect: "follow" });
+      const transport = [];
+      if (!res.ok) throw new Error(`GET ${target} returned ${res.status}`);
+      const finalOrigin = new URL(res.url || target).origin;
+      const type = (res.headers.get("content-type") ?? "").split(";")[0].trim();
+      if (!/^application\/([a-z.+-]*\+)?json$/.test(type)) {
+        transport.push({ id: "T1", level: "warning", message: `served as "${type || "no content-type"}", expected application/json` });
+      }
+      if (finalOrigin !== origin) {
+        transport.push({ id: "T2", level: "warning", message: `redirected to ${finalOrigin}; checked against the final host` });
+      }
+      const result = checkManifest(JSON.parse(await res.text()), { origin: finalOrigin });
+      result.findings.unshift(...transport);
+      result.url = res.url || target;
+      return report(result, flags, () => {
+        for (const e of result.schemaErrors) console.log(`  schema  ${e}`);
+        for (const f of result.findings) console.log(`  ${f.level.padEnd(7)} ${f.id} ${f.message}`);
+        console.log(`${result.ok ? "PASS" : "FAIL"} ${result.url} — conformance ${result.level}`);
+      });
+    }
+
     if (cmd === "check" && rest[0]) {
       const bytes = readFileSync(resolve(rest[0]));
       const manifest = JSON.parse(bytes.toString("utf8"));
@@ -114,5 +149,5 @@ export function main(argv) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  process.exitCode = main(process.argv.slice(2));
+  process.exitCode = await main(process.argv.slice(2));
 }

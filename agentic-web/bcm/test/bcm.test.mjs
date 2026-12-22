@@ -12,6 +12,7 @@ import {
   loadSchema,
   sha256Hex,
   signManifest,
+  starterManifest,
   verifyManifest,
 } from "../lib/bcm.mjs";
 
@@ -177,4 +178,38 @@ test("A2A agent card template links back to the manifest", () => {
   }
   const ext = card.capabilities.extensions.find((e) => e.uri.includes("/ext/brand-context/"));
   assert.ok(ext, "agent card does not declare the brand-context extension");
+});
+
+test("init: the starter manifest is L1 for its own host and fails on any other", () => {
+  const m = starterManifest({ name: "Acme Coffee", domain: "https://WWW.Acme.coffee/about", now: new Date("2026-12-22T00:00:00Z") });
+  assert.equal(m.brand.id, "acme-coffee");
+  assert.deepEqual(m.brand.domains, ["www.acme.coffee"]);
+  assert.equal(m.updated, "2026-12-22T00:00:00Z");
+  assert.equal(m.claims.default, "unknown");
+  for (const a of ["draft", "publish", "transact"]) assert.equal(m.agentPolicy.actions[a], undefined, `${a} must stay denied`);
+  const own = checkManifest(m, { origin: "https://www.acme.coffee" });
+  assert.equal(own.ok, true);
+  assert.equal(own.level, "L1-discoverable");
+  const other = checkManifest(m, { origin: "https://evil.example" });
+  assert.equal(other.ok, false);
+  assert.ok(other.findings.some((f) => f.id === "S1"));
+});
+
+test("dist: the single-file CLI gives the same verdicts as the library", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const dist = join(root, "dist", "bcm.mjs");
+  const run = (args) => {
+    try {
+      return { code: 0, out: JSON.parse(execFileSync(process.execPath, [dist, ...args], { encoding: "utf8" })) };
+    } catch (e) {
+      return { code: e.status, out: e.stdout ? JSON.parse(e.stdout) : null };
+    }
+  };
+  for (const f of ["examples/starlight.brand-context.json", "examples/minimal.brand-context.json", ...readdirSync(join(root, "fixtures")).map((x) => `fixtures/${x}`)]) {
+    const lib = checkManifest(JSON.parse(read(f)));
+    const cli = run(["check", join(root, f), "--json"]);
+    assert.equal(cli.out.ok, lib.ok, f);
+    assert.equal(cli.out.level, lib.level, f);
+    assert.equal(cli.code, lib.ok ? 0 : 1, f);
+  }
 });

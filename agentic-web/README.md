@@ -4,7 +4,7 @@ Agents now have open contracts for tools (MCP), for each other (A2A), for page a
 
 This directory fills that gap with a draft open standard, the **Brand Context Manifest (BCM)**, and builds the Starlight brand on top of it as the reference implementation. Every layer below reads the same manifest, so a skill, a page and a post all follow one source of truth.
 
-> **Status:** draft proposal, v0.1. Not endorsed by any standards body. The reference checker, signer and copy gate run today with zero dependencies on Node 18+.
+> **Status:** draft proposal, v0.1. Not endorsed by any standards body. The reference checker, signer and copy gate run today with zero dependencies on Node 20+.
 
 ## The stack
 
@@ -42,6 +42,10 @@ This directory fills that gap with a draft open standard, the **Brand Context Ma
 | Web design | [`design/`](design/) | W3C DTCG tokens, a generator to CSS, a landing template that passes the copy gate | CI diff of generated CSS; copy gate on the page |
 | Content | [`content/`](content/) | Pillar-to-atom system, weekly cadence, templates with a gate line on every atom | Each atom records its gate result |
 | Business | [`business/`](business/) | Offer ladder with honest states, pricing method, product spec template, GTM playbook | Offers and claims land in the manifest and pass `bcm check` |
+
+## Publish your own in five minutes
+
+Follow [`bcm/QUICKSTART.md`](bcm/QUICKSTART.md): one downloaded file, `init`, upload, `check --url`. CI runs that path end to end on every change.
 
 ## Try it in one minute
 
