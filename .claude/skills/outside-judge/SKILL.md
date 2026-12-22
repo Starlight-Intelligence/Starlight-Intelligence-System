@@ -64,6 +64,25 @@ Gap:      <what this does NOT prove>
 The `Gap` line is mandatory. Work without a stated gap reads as overselling, and overselling is the
 failure mode this skill exists to prevent.
 
+## Judging an assistant, a recommender or a decision tool
+
+Its maker cannot write its exam. These steps changed the verdict on real work on 22 December 2026.
+
+1. **Blind questions.** A separate agent writes them and fixes the expected outcomes without opening the
+   system. It includes cases that must be refused or sent to a person, and innocent cases that look alike.
+2. **Freeze, then run.** Record file hashes before the first run. Report that first run, whatever it
+   says. If a model is involved, run it at least twice. Once you fix something the set exposed, the set is
+   training material and a new claim needs a new set.
+3. **Count the costly miss on its own.** One total hides it. A member assistant passed all 30 of its
+   maker's questions, then missed 17 of 22 blind messages that needed a person.
+4. **Compare with what people would use instead.** Include a plain assistant with no tools and the
+   simplest rule that could work. If the plain assistant wins, say so and change what the thing is for.
+5. **Let a model read, and let code decide.** When rules miss meaning, have a model return a choice from
+   fixed lists. Code still checks access, facts and the final wording. Either may stop an action; neither
+   may overrule the other. A missing or broken reading must lead to a question, not a guess.
+
+Gap to state every time: question writer, reader and maker from one provider share blind spots.
+
 ## When you cannot judge
 
 Say the rung and the gap, then name the cheapest path to a real judge:
