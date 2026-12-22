@@ -86,6 +86,10 @@ Its maker cannot write its exam. These steps changed the verdict on real work on
    verified by code before it is shown won 14 to 6.
 7. **Attack it as a stranger would.** Ask what the model can see of its host. The `claude` command tells
    the model the signed-in email address, and one friendly question printed it. Do not serve strangers with it.
+8. **Test a skill against the same model without it.** Instructions can make a model worse. A website
+   review skill that only let the model look at screenshots found 11 and 11 of 20 planted faults; the same
+   model with no skill found 19 and 18. After the skill told it to use the page, a new blind set gave 18
+   and 17 with the skill against 16 and 15 without.
 
 Gap to state every time: question writer, reader and maker from one provider share blind spots.
 
