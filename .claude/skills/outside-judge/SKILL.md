@@ -78,8 +78,14 @@ Its maker cannot write its exam. These steps changed the verdict on real work on
 4. **Compare with what people would use instead.** Include a plain assistant with no tools and the
    simplest rule that could work. If the plain assistant wins, say so and change what the thing is for.
 5. **Let a model read, and let code decide.** When rules miss meaning, have a model return a choice from
-   fixed lists. Code still checks access, facts and the final wording. Either may stop an action; neither
-   may overrule the other. A missing or broken reading must lead to a question, not a guess.
+   fixed lists. Code still checks access, facts and the final wording. Rank the reasons to stop: danger beat
+   a billing rule only after 2 of 16 messages about danger had been shown an account screen. A missing or
+   broken reading must lead to a question, not a guess.
+6. **Give the writer the facts.** Plans and forms filled in by code lost to a plain assistant 10 to 0.
+   Advice from a model that could not see the facts lost 15 to 5. One answer written from checked facts and
+   verified by code before it is shown won 14 to 6.
+7. **Attack it as a stranger would.** Ask what the model can see of its host. The `claude` command tells
+   the model the signed-in email address, and one friendly question printed it. Do not serve strangers with it.
 
 Gap to state every time: question writer, reader and maker from one provider share blind spots.
 
