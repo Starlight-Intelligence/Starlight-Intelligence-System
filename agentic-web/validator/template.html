@@ -126,7 +126,17 @@ function renderManifest() {
   const out = $("m-out");
   if (p.error) { out.innerHTML = `<p class="level bad">Not JSON</p><p class="hint">${esc(p.error)}</p>`; renderCites(null); return; }
   const origin = $("origin").value.trim() || undefined;
-  const r = checkManifest(p.m, { origin });
+  if (origin && !/^https?:\/\/[^/]+/i.test(origin)) {
+    out.innerHTML = `<p class="level bad">Origin needs a scheme</p><p class="hint">Write it as https://${esc(origin)}</p>`;
+    renderCites(null);
+    return;
+  }
+  let r;
+  try { r = checkManifest(p.m, { origin }); } catch (e) {
+    out.innerHTML = `<p class="level bad">Could not check</p><p class="hint">${esc(e.message)}</p>`;
+    renderCites(null);
+    return;
+  }
   const idx = LEVELS.indexOf(r.level);
   const schema = r.schemaErrors.map((e) => ({ id: "schema", level: "error", message: typeof e === "string" ? e : `${e.path ?? ""} ${e.message ?? JSON.stringify(e)}`.trim() }));
   out.innerHTML =

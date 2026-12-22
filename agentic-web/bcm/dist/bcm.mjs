@@ -785,6 +785,12 @@ function findAll(haystack, needle) {
  */
 function checkCopy(m, text, opts = {}) {
   const findings = [];
+  // A manifest that fails `bcm check` cannot vouch for claims or permissions.
+  const manifest = checkManifest(m);
+  if (!manifest.ok) {
+    const why = manifest.schemaErrors.length ? "schema errors" : manifest.findings.filter((f) => f.level === "error").map((f) => f.id).join(", ");
+    return { ok: false, findings: [{ id: "C0", level: "error", message: `the manifest fails bcm check (${why}); fix it before gating copy` }] };
+  }
   const cited = new Map((m.claims.registry ?? []).map((c) => [c.id, c]));
   const cite = opts.cite ?? [];
 
@@ -792,7 +798,9 @@ function checkCopy(m, text, opts = {}) {
     const c = cited.get(id);
     if (!c) {
       findings.push({ id: "C1", level: "error", message: `cited claim "${id}" is not registered (default state: ${m.claims.default})` });
-    } else if (c.state !== "verified_live" && c.qualifier && !lower(text).includes(lower(c.qualifier))) {
+    } else if (c.state !== "verified_live" && !c.qualifier) {
+      findings.push({ id: "C2", level: "error", message: `claim "${id}" is ${c.state} and has no qualifier; register one before citing it` });
+    } else if (c.state !== "verified_live" && !lower(text).includes(lower(c.qualifier))) {
       findings.push({ id: "C2", level: "error", message: `claim "${id}" is ${c.state}; attach its qualifier: "${c.qualifier}"` });
     }
   }
@@ -910,13 +918,18 @@ function parse(argv) {
 }
 
 // Visible text only: drop <style>/<script> blocks and tags, decode the few entities pages use.
+const BLOCK = "address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|td|th|tr|ul";
+
+// Visible text only: drop <style>/<script>, break lines at block elements, join
+// inline elements (<strong>, <a>, <span>) so a phrase split by markup stays whole.
 function htmlToText(html) {
   return html
     .replace(/<(style|script)[\s\S]*?<\/\1>/gi, "")
-    .replace(/<[^>]+>/g, "\n")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-    .replace(/\n\s*\n+/g, "\n")
-    .trim();
+    .replace(new RegExp(`<\\/?(?:${BLOCK})\\b[^>]*>`, "gi"), "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+    .split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean)
+    .join("\n");
 }
 
 const readJson = (p) => JSON.parse(readFileSync(resolve(p), "utf8"));

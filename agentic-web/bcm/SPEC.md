@@ -117,8 +117,9 @@ Copy gate findings (`bcm copy`):
 
 | ID | Level | Finding |
 |---|---|---|
+| C0 | error | The manifest itself fails `bcm check`; nothing else is gated. |
 | C1 | error | Cited claim is not registered. |
-| C2 | error | Cited non-live claim without its qualifier. |
+| C2 | error | Cited non-live claim without its qualifier, or a cited non-live claim that has none registered. |
 | C3 | error | Prohibited phrase without a cited `verified_live` claim. |
 | C4 | error | Avoided phrase. |
 | C5 | warning | A `prefer` replacement applies. |

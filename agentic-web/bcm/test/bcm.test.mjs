@@ -213,3 +213,24 @@ test("dist: the single-file CLI gives the same verdicts as the library", async (
     assert.equal(cli.code, lib.ok ? 0 : 1, f);
   }
 });
+
+test("copy gate: an invalid manifest vouches for nothing (C0)", () => {
+  const bad = JSON.parse(read("fixtures/invalid-unevidenced-claim.json"));
+  const ids = (bad.claims.registry ?? []).map((c) => c.id);
+  const r = checkCopy(bad, "Anything at all.", { cite: ids, publish: true });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.findings.map((f) => f.id), ["C0"]);
+});
+
+test("copy gate: a cited non-live claim with no registered qualifier is blocked (C2)", () => {
+  const m = JSON.parse(read("examples/starlight.brand-context.json"));
+  const c = m.claims.registry.find((x) => x.state !== "verified_live" && x.qualifier);
+  delete c.qualifier;
+  const r = checkCopy(m, c.statement, { cite: [c.id] });
+  assert.ok(r.findings.some((f) => f.id === "C2" && f.level === "error"), JSON.stringify(r.findings));
+});
+
+test("html: inline markup does not split a phrase; blocks still break lines", async () => {
+  const { htmlToText } = await import("../bcm.mjs");
+  assert.equal(htmlToText("<p>Our <strong>fully</strong> autonomous agents.</p><p>Next&nbsp;line</p>"), "Our fully autonomous agents.\nNext line");
+});
