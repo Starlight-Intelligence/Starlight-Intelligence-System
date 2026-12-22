@@ -34,6 +34,8 @@ function parse(argv) {
   return { pos, flags };
 }
 
+const ENTITIES = { nbsp: " ", lt: "<", gt: ">", quot: '"', apos: "'", amp: "&", rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", ndash: "\u2013", mdash: "\u2014" };
+
 // Visible text only: drop <style>/<script> blocks and tags, decode the few entities pages use.
 const BLOCK = "address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|td|th|tr|ul";
 
@@ -44,7 +46,9 @@ export function htmlToText(html) {
     .replace(/<(style|script)[\s\S]*?<\/\1>/gi, "")
     .replace(new RegExp(`<\\/?(?:${BLOCK})\\b[^>]*>`, "gi"), "\n")
     .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&(nbsp|lt|gt|quot|apos|amp|rsquo|lsquo|rdquo|ldquo|ndash|mdash);/g, (_, n) => ENTITIES[n])
     .split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean)
     .join("\n");
 }

@@ -233,4 +233,5 @@ test("copy gate: a cited non-live claim with no registered qualifier is blocked 
 test("html: inline markup does not split a phrase; blocks still break lines", async () => {
   const { htmlToText } = await import("../bcm.mjs");
   assert.equal(htmlToText("<p>Our <strong>fully</strong> autonomous agents.</p><p>Next&nbsp;line</p>"), "Our fully autonomous agents.\nNext line");
+  assert.equal(htmlToText("<p>In today&#x27;s market, fully&#160;autonomous &amp; more</p>"), "In today's market, fully autonomous & more");
 });
