@@ -214,7 +214,6 @@
   ],
   "capabilities": {
     "llmsTxt": "/llms.txt",
-    "agentCard": "/.well-known/agent-card.json",
     "aiCatalog": "/.well-known/ai-catalog.json",
     "skills": [
       {
@@ -230,7 +229,6 @@
     ]
   },
   "contact": {
-    "agents": "/.well-known/agent-card.json",
     "humans": "https://starlightintelligence.ai/about",
     "security": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/security/advisories/new"
   }
