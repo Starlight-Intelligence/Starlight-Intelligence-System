@@ -1,7 +1,7 @@
 {
   "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
   "bcm": "0.1",
-  "updated": "2026-12-13T18:00:00Z",
+  "updated": "2026-12-23T20:00:00Z",
   "brand": {
     "id": "starlight-intelligence",
     "name": "Starlight Intelligence",
@@ -147,24 +147,24 @@
     },
     "core": {
       "colors": {
-        "canvas": "#070a10",
-        "raised": "#0d1118",
-        "text": "#ede6d8",
-        "paper": "#efede7",
-        "ink": "#070a10",
-        "arrival": "#c9a15c",
-        "connection": "#82d8e6",
-        "star": "#e8c98c"
+        "canvas": "#04070c",
+        "raised": "#0e1522",
+        "text": "#f5f8ff",
+        "paper": "#eef2f9",
+        "ink": "#0a0f18",
+        "arrival": "#ffd9b0",
+        "connection": "#3fd3f2",
+        "star": "#a8d4ff"
       },
       "fonts": {
-        "display": "Instrument Serif",
+        "display": "Instrument Sans",
         "sans": "Instrument Sans",
         "mono": "IBM Plex Mono"
       }
     },
     "rules": [
-      "Dark canvas with ivory reading text; paper and ink for long-form light pages.",
-      "Gold (arrival) marks the primary action; cyan (connection) marks links between agents, sources and people.",
+      "Night canvas with starlight reading text; paper and ink for daylight sections and long-form pages.",
+      "One filled starlight button per view is the primary action. Pearl (connection) marks focus and live state; ember (arrival) marks something blocked, missing or failed, always with words.",
       "At most two visible backdrop-blur surfaces per view.",
       "Motion settles to a static final frame under prefers-reduced-motion.",
       "Logos are vector-first; an asset with unknown approval is not approved."
@@ -177,11 +177,18 @@
   },
   "assets": [
     {
-      "id": "hero-banner",
+      "id": "glass-star",
+      "kind": "logo",
+      "href": "/brand/glass-mark@2x.webp",
+      "approval": "approved",
+      "provenance": "Founder-selected on 2026-12-23: https://starlightintelligence.ai/brand/identity.json. Dark backgrounds only."
+    },
+    {
+      "id": "glass-star-night",
       "kind": "image",
-      "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/.github/assets/hero.svg",
-      "approval": "pending",
-      "provenance": "Repository asset; owner approval not recorded."
+      "href": "/brand/glass-night-mobile.webp",
+      "approval": "approved",
+      "provenance": "Night scene from the same identity decision. Words go beside it, never over it."
     }
   ],
   "offers": [
