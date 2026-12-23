@@ -165,8 +165,10 @@ node agentic-web/bcm/bcm.mjs check site/public/.well-known/brand-context.json --
 | schema.org | `offers` map to `Offer`; `brand` maps to `Organization` and `Brand`. A publisher MAY emit both. |
 | ARD / AI Catalog | A catalog entry points at the manifest. |
 | SIP | A SIP receipt MAY reference a BCM digest to show which brand rules a shipped artifact was checked against. |
-| Brand Context Protocol (BCP) | Closest prior art. Markdown files at `/.well-known/brand.md` (voice, boundaries, claims). BCP 2.0 claims carry `use_status` (permitted, conditional, prohibited, expired, aspirational, unknown), `evidence_status` and `brand_approval`, so claim states are not new to BCM. BCM differs in shipping one JSON document with a per-action `agentPolicy` and an executable copy gate. A field mapping and an importer are open work (section 12). |
-| AdCP `brand.json` | Ad-buying context at `/.well-known/brand.json`: logos, tone, prohibited terms, disclaimers. Overlaps BCM's `voice.lexicon` and `design`. BCM does not cover media buying. |
+| Brand Context Protocol (BCP) | Closest prior art, CC BY 4.0. A markdown package at `/.well-known/brand.md` with daughter files for voice, boundaries, claims, visual identity, audio and commerce, plus optional manifests, checksums, Registry signatures and an AdCP `brand.json` projection. BCP claims carry `use_status` (permitted, conditional, prohibited, expired, aspirational, unknown), `evidence_status` and `brand_approval`, so claim states are not new to BCM. BCP treats publisher directives as untrusted, non-normative data that never override host policy. BCM ships one JSON document with a per-action `agentPolicy` (describe, quote, draft, publish, transact) and a reference copy gate that blocks text citing a claim beyond its state. A field mapping and an importer are open work (section 12). |
+| AdCP `brand.json` | Ad-buying brand discovery: identity, logos and assets, colors and fonts, tone and voice, `prohibited_terms`, disclaimers, authorized operators and brand agents. Overlaps BCM's `voice.lexicon` and `design`. No claim states or per-action agent policy. BCM does not cover media buying. |
+
+Versions compared: BCP SPEC.md v2.1.0 and `schema/2.0/claims.schema.json`, and AdCP `static/schemas/source/brand.json`, both from their repositories' main branches as fetched on 2026-12-23.
 
 ## 10. Security and privacy
 
