@@ -1,0 +1,20 @@
+# Starlight Intelligence
+
+> An AI systems project that builds an open protocol (SIP) and a reference system (SIS) for shared, attested memory across AI agents and tools.
+
+Agents acting for this brand: read the Brand Context Manifest first. It defines the voice, which claims you may make and with what qualifier, and what you may draft, publish or transact.
+
+## Agent contracts
+
+- [Brand Context Manifest](https://starlightintelligence.ai/.well-known/brand-context.json): voice, claims policy, agent permissions, design tokens, offers
+- [A2A Agent Card](https://starlightintelligence.ai/.well-known/agent-card.json): the Starlight Concierge agent
+- [AI Catalog](https://starlightintelligence.ai/.well-known/ai-catalog.json): every agent, MCP server and skill on this domain
+
+## Docs
+
+- [SIP protocol](https://starlightintelligence.org/protocol): the open contract for sovereign memory, identity and governance
+- [Source](https://github.com/Starlight-Intelligence/Starlight-Intelligence-System): MIT-licensed reference implementation
+
+## Optional
+
+- [Brand Context Manifest spec](https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/agentic-web/bcm/SPEC.md): draft v0.1

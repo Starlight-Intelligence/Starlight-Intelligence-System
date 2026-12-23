@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starlight Intelligence — agent-ready brand kit</title>
+  <meta name="description" content="Publish one file that tells AI agents how your brand sounds, what it may claim and what agents may do for it.">
+  <link rel="brand-context" type="application/json" href="/.well-known/brand-context.json">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
+  <link rel="stylesheet" href="../tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-canvas);
+      color: var(--color-text);
+      font: var(--size-body)/1.6 var(--font-sans);
+      letter-spacing: 0.01em;
+    }
+    .wrap { max-width: var(--size-container); margin: 0 auto; padding: 0 clamp(16px, 4vw, 64px); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+    .label { font: 500 var(--size-label)/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-connection); }
+    h1 { font: 400 clamp(3rem, 2rem + 5vw, 7.5rem)/0.92 var(--font-display); margin: 12vh 0 24px; max-width: 14ch; }
+    .lead { font-size: var(--size-lead); max-width: 38rem; color: var(--color-text); opacity: 0.86; }
+    .actions { display: flex; gap: 16px; flex-wrap: wrap; margin: 40px 0 14vh; }
+    .btn {
+      display: inline-block; padding: 14px 22px; border-radius: var(--radius-control);
+      font: 500 1rem/1 var(--font-sans); text-decoration: none;
+      transition: background var(--motion-base) var(--motion-ease-enter);
+    }
+    .btn-primary { background: var(--color-arrival); color: var(--color-ink); }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--color-arrival-bright); }
+    .btn-quiet { color: var(--color-text); border: 1px solid rgb(237 230 216 / 0.24); }
+    :focus-visible { outline: 2px solid var(--color-connection); outline-offset: 3px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding-bottom: 10vh; }
+    .card { background: var(--color-raised); border: 1px solid rgb(237 230 216 / 0.14); border-radius: var(--radius-panel); padding: 28px; }
+    .card h2 { font: 400 1.75rem/1.1 var(--font-display); margin: 12px 0; }
+    .card p { margin: 0; opacity: 0.82; }
+    .state { font: 500 var(--size-label)/1 var(--font-mono); letter-spacing: 0.08em; color: var(--color-star); }
+    footer { border-top: 1px solid rgb(237 230 216 / 0.14); padding: 32px 0 48px; font-size: 0.875rem; opacity: 0.72; }
+    a { color: var(--color-connection); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="label">Starlight Intelligence</span>
+      <a class="label" href="/.well-known/brand-context.json">Manifest</a>
+    </header>
+
+    <main>
+      <h1>Tell every agent who it speaks for.</h1>
+      <p class="lead">
+        Publish one file with your voice, the claims you can prove and what agents may do in your name.
+        Agents load it, check their copy against it and stop before they overstep.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/agentic-web/bcm/SPEC.md">Read the draft spec</a>
+        <a class="btn btn-quiet" href="https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/main/agentic-web/web-kit">Copy the web kit</a>
+      </div>
+
+      <section class="grid" aria-label="What the manifest carries">
+        <article class="card">
+          <span class="state">Voice</span>
+          <h2>Sound like yourself</h2>
+          <p>Traits, rules, words to avoid and terms to protect. The copy gate flags drift before it ships.</p>
+        </article>
+        <article class="card">
+          <span class="state">Claims</span>
+          <h2>Say only what is true</h2>
+          <p>Every claim carries a state from live to vision, with evidence. Preview claims ship with their qualifier.</p>
+        </article>
+        <article class="card">
+          <span class="state">Permissions</span>
+          <h2>Draft, yes. Transact, ask first.</h2>
+          <p>Describe, quote, draft, publish and transact are separate grants. Anything not granted is denied.</p>
+        </article>
+        <article class="card">
+          <span class="state">In development</span>
+          <h2>Brand Context Manifest v0.1</h2>
+          <p>Draft proposal, v0.1. Not endorsed by any standards body. Feedback through GitHub issues.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>Drafted with AI agents; reviewed by Starlight Intelligence.</p>
+      <p>Specification text CC-BY-4.0. Schema and reference code MIT.</p>
+    </footer>
+  </div>
+</body>
+</html>

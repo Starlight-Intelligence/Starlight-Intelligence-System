@@ -1,0 +1,5 @@
+# Content Signals mirror agentPolicy.contentSignals in /.well-known/brand-context.json.
+# `bcm check` does not read this file; keep the two in step by hand until the web-kit linter lands.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /

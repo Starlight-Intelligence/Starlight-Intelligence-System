@@ -1,0 +1,357 @@
+{
+  "$description": "Starlight Intelligence design tokens, W3C DTCG format (2025.10). Values from the founder-selected identity of 2026-12-23, published at https://starlightintelligence.ai/brand/identity.json.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0157,
+          0.0275,
+          0.0471
+        ],
+        "hex": "#04070c"
+      },
+      "$description": "Night page background"
+    },
+    "deep": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0314,
+          0.051,
+          0.0863
+        ],
+        "hex": "#080d16"
+      },
+      "$description": "Lowest tile on canvas"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0549,
+          0.0824,
+          0.1333
+        ],
+        "hex": "#0e1522"
+      },
+      "$description": "Raised panel on canvas"
+    },
+    "lift": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.1176,
+          0.1804
+        ],
+        "hex": "#151e2e"
+      },
+      "$description": "Highest panel, menus"
+    },
+    "text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9725,
+          1.0
+        ],
+        "hex": "#f5f8ff"
+      },
+      "$description": "Reading text on night, and the one filled button"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6627,
+          0.7059,
+          0.7765
+        ],
+        "hex": "#a9b4c6"
+      },
+      "$description": "Supporting text on night"
+    },
+    "paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9333,
+          0.949,
+          0.9765
+        ],
+        "hex": "#eef2f9"
+      },
+      "$description": "Daylight sections and long-form pages"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0392,
+          0.0588,
+          0.0941
+        ],
+        "hex": "#0a0f18"
+      },
+      "$description": "Reading text on daylight"
+    },
+    "muted-on-paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2941,
+          0.3451,
+          0.4314
+        ],
+        "hex": "#4b586e"
+      },
+      "$description": "Supporting text on daylight"
+    },
+    "arrival": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.851,
+          0.6902
+        ],
+        "hex": "#ffd9b0"
+      },
+      "$description": "Something needs attention: blocked, missing or failed. Always with words"
+    },
+    "arrival-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.902,
+          0.7961
+        ],
+        "hex": "#ffe6cb"
+      },
+      "$description": "Hover on an attention control"
+    },
+    "connection": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2471,
+          0.8275,
+          0.949
+        ],
+        "hex": "#3fd3f2"
+      },
+      "$description": "Focus rings, live state and agent activity on night"
+    },
+    "connection-on-paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0431,
+          0.451,
+          0.5882
+        ],
+        "hex": "#0b7396"
+      },
+      "$description": "Links and live state on daylight"
+    },
+    "star": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6588,
+          0.8314,
+          1.0
+        ],
+        "hex": "#a8d4ff"
+      },
+      "$description": "Links and small emphasis on night"
+    },
+    "star-core": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8118,
+          0.9059,
+          1.0
+        ],
+        "hex": "#cfe7ff"
+      },
+      "$description": "Link hover on night"
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Instrument Sans",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Instrument Sans",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "IBM Plex Mono",
+        "ui-monospace",
+        "monospace"
+      ]
+    }
+  },
+  "size": {
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "lead": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      }
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "stage": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "motion": {
+    "micro": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      }
+    },
+    "base": {
+      "$type": "duration",
+      "$value": {
+        "value": 220,
+        "unit": "ms"
+      }
+    },
+    "system": {
+      "$type": "duration",
+      "$value": {
+        "value": 360,
+        "unit": "ms"
+      }
+    },
+    "explain": {
+      "$type": "duration",
+      "$value": {
+        "value": 640,
+        "unit": "ms"
+      }
+    },
+    "resolve": {
+      "$type": "duration",
+      "$value": {
+        "value": 1800,
+        "unit": "ms"
+      }
+    },
+    "ease-enter": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.22,
+        1,
+        0.36,
+        1
+      ]
+    },
+    "ease-exit": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ]
+    }
+  }
+}

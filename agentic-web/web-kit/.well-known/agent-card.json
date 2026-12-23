@@ -1,0 +1,45 @@
+{
+  "name": "Starlight Concierge",
+  "description": "Answers questions about Starlight Intelligence, SIP and SIS, and routes people to the right starting point. Speaks for the brand within its Brand Context Manifest.",
+  "version": "0.1.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://starlightintelligence.ai/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0.0"
+    }
+  ],
+  "provider": {
+    "organization": "Starlight Intelligence",
+    "url": "https://starlightintelligence.ai"
+  },
+  "documentationUrl": "https://starlightintelligence.org/protocol",
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "text/markdown"],
+  "capabilities": {
+    "streaming": false,
+    "extensions": [
+      {
+        "uri": "https://starlightintelligence.org/ext/brand-context/v0.1",
+        "description": "This agent obeys the Brand Context Manifest at params.manifest: voice, claims policy and agent permissions.",
+        "required": false,
+        "params": { "manifest": "https://starlightintelligence.ai/.well-known/brand-context.json" }
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "explain-starlight",
+      "name": "Explain Starlight",
+      "description": "Explains SIP, SIS and the open-source offer, citing only registered claims.",
+      "tags": ["starlight", "sip", "memory", "open-source"],
+      "examples": ["What does SIP do that MCP does not?", "How do I run SIS locally?"]
+    },
+    {
+      "id": "route-intake",
+      "name": "Route an inbound request",
+      "description": "Sorts a request into substrate, alliance, vertical or estate routes and names the next step.",
+      "tags": ["intake", "routing"]
+    }
+  ]
+}
