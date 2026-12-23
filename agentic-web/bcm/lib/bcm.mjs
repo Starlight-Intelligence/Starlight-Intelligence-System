@@ -61,6 +61,37 @@ export function starterManifest({ name, domain, id, now = new Date() }) {
 const VERIFIED = new Set(["verified_live", "verified_preview"]);
 const lower = (s) => s.toLowerCase();
 
+/**
+ * JSON.parse keeps the last of two equal keys, so `"publish": "deny"` could be
+ * silently overridden by a second `"publish"`. Manifests must be unambiguous:
+ * parse, then refuse any object that repeats a key.
+ * @param {string} text
+ */
+export function parseManifestText(text) {
+  const value = JSON.parse(text);
+  const stack = [];
+  let expectKey = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      let j = i + 1;
+      while (text[j] !== '"') j += text[j] === "\\" ? 2 : 1;
+      const top = stack[stack.length - 1];
+      if (top instanceof Set && expectKey) {
+        const key = JSON.parse(text.slice(i, j + 1));
+        if (top.has(key)) throw new Error(`duplicate key "${key}"; each key may appear once per object`);
+        top.add(key);
+        expectKey = false;
+      }
+      i = j;
+    } else if (ch === "{") { stack.push(new Set()); expectKey = true; }
+    else if (ch === "[") stack.push(null);
+    else if (ch === "}" || ch === "]") stack.pop();
+    else if (ch === "," && stack[stack.length - 1] instanceof Set) expectKey = true;
+  }
+  return value;
+}
+
 function duplicates(values) {
   const seen = new Set();
   const dup = new Set();
@@ -172,13 +203,14 @@ function findAll(haystack, needle) {
  * Gate copy against a manifest before an agent ships it.
  * @param {object} m manifest
  * @param {string} text
- * @param {{cite?: string[], publish?: boolean}} [opts]
- *   cite: claim ids the copy relies on; publish: the copy is about to go public.
+ * @param {{cite?: string[], publish?: boolean, origin?: string}} [opts]
+ *   cite: claim ids the copy relies on; publish: the copy is about to go public;
+ *   origin: the host the copy will appear on (S1 must hold there too).
  */
 export function checkCopy(m, text, opts = {}) {
   const findings = [];
   // A manifest that fails `bcm check` cannot vouch for claims or permissions.
-  const manifest = checkManifest(m);
+  const manifest = checkManifest(m, { origin: opts.origin });
   if (!manifest.ok) {
     const why = manifest.schemaErrors.length ? "schema errors" : manifest.findings.filter((f) => f.level === "error").map((f) => f.id).join(", ");
     return { ok: false, findings: [{ id: "C0", level: "error", message: `the manifest fails bcm check (${why}); fix it before gating copy` }] };

@@ -5,14 +5,16 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { WELL_KNOWN_PATH, checkCopy, checkManifest, sha256Hex, signManifest, starterManifest, verifyManifest } from "./lib/bcm.mjs";
+import { WELL_KNOWN_PATH, checkCopy, checkManifest, parseManifestText, sha256Hex, signManifest, starterManifest, verifyManifest } from "./lib/bcm.mjs";
+
+const MAX_MANIFEST_BYTES = 1024 * 1024;
 
 const USAGE = `bcm — Brand Context Manifest v0.1
 
   bcm init  --name "<brand>" --domain <host> [--id <slug>] [--out <file>] [--force]
   bcm check <manifest.json> [--origin https://host] [--sig <env.json> --pub <key.pub>] [--json]
   bcm check --url https://host [--json]      fetch and check the served /.well-known/brand-context.json
-  bcm copy  <manifest.json> <text|.html|-> [--cite id,id] [--publish] [--json]
+  bcm copy  <manifest.json> <text|.html|-> [--cite id,id] [--publish] [--origin https://host] [--json]
   bcm sign  <manifest.json> --key <ed25519.key> [--out <envelope.json>]
   bcm hash  <file>
 
@@ -35,15 +37,17 @@ function parse(argv) {
 }
 
 const ENTITIES = { nbsp: " ", lt: "<", gt: ">", quot: '"', apos: "'", amp: "&", rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", ndash: "\u2013", mdash: "\u2014" };
-
-// Visible text only: drop <style>/<script> blocks and tags, decode the few entities pages use.
 const BLOCK = "address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|td|th|tr|ul";
 
-// Visible text only: drop <style>/<script>, break lines at block elements, join
-// inline elements (<strong>, <a>, <span>) so a phrase split by markup stays whole.
+// Visible text only: drop comments and non-rendered elements (<head>, <title>,
+// <template>, <style>, <script>), collapse source whitespace, break lines only at
+// block elements, and join inline elements so a phrase split by markup or by a
+// source line break stays whole.
 export function htmlToText(html) {
   return html
-    .replace(/<(style|script)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(head|title|template|style|script|noscript)\b[\s\S]*?<\/\1\s*>/gi, "")
+    .replace(/\s+/g, " ")
     .replace(new RegExp(`<\\/?(?:${BLOCK})\\b[^>]*>`, "gi"), "\n")
     .replace(/<[^>]+>/g, "")
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -53,7 +57,19 @@ export function htmlToText(html) {
     .join("\n");
 }
 
+async function readCapped(res, limit) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of res.body) {
+    size += chunk.length;
+    if (size > limit) throw new Error(`manifest is larger than ${limit} bytes; refusing to read further`);
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 const readJson = (p) => JSON.parse(readFileSync(resolve(p), "utf8"));
+const readManifest = (p) => parseManifestText(readFileSync(resolve(p), "utf8"));
 
 function report(result, flags, render) {
   if (flags.json) console.log(JSON.stringify(result, null, 2));
@@ -84,14 +100,14 @@ export async function main(argv) {
       const transport = [];
       if (!res.ok) throw new Error(`GET ${target} returned ${res.status}`);
       const finalOrigin = new URL(res.url || target).origin;
-      const type = (res.headers.get("content-type") ?? "").split(";")[0].trim();
+      const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
       if (!/^application\/([a-z.+-]*\+)?json$/.test(type)) {
         transport.push({ id: "T1", level: "warning", message: `served as "${type || "no content-type"}", expected application/json` });
       }
       if (finalOrigin !== origin) {
         transport.push({ id: "T2", level: "warning", message: `redirected to ${finalOrigin}; checked against the final host` });
       }
-      const result = checkManifest(JSON.parse(await res.text()), { origin: finalOrigin });
+      const result = checkManifest(parseManifestText(await readCapped(res, MAX_MANIFEST_BYTES)), { origin: finalOrigin });
       result.findings.unshift(...transport);
       result.url = res.url || target;
       return report(result, flags, () => {
@@ -103,7 +119,7 @@ export async function main(argv) {
 
     if (cmd === "check" && rest[0]) {
       const bytes = readFileSync(resolve(rest[0]));
-      const manifest = JSON.parse(bytes.toString("utf8"));
+      const manifest = parseManifestText(bytes.toString("utf8"));
       let signatureVerified = false;
       let signature;
       if (flags.sig) {
@@ -121,11 +137,11 @@ export async function main(argv) {
     }
 
     if (cmd === "copy" && rest[0] && rest[1]) {
-      const manifest = readJson(rest[0]);
+      const manifest = readManifest(rest[0]);
       let text = rest[1] === "-" ? readFileSync(0, "utf8") : readFileSync(resolve(rest[1]), "utf8");
       if (/\.html?$/i.test(rest[1])) text = htmlToText(text);
       const cite = flags.cite ? String(flags.cite).split(",").filter(Boolean) : [];
-      const result = checkCopy(manifest, text, { cite, publish: Boolean(flags.publish) });
+      const result = checkCopy(manifest, text, { cite, publish: Boolean(flags.publish), origin: flags.origin });
       return report(result, flags, () => {
         for (const f of result.findings) console.log(`  ${f.level.padEnd(7)} ${f.id} ${f.message}`);
         console.log(`${result.ok ? "PASS" : "FAIL"} copy gate (${manifest.brand.id})`);
@@ -134,7 +150,7 @@ export async function main(argv) {
 
     if (cmd === "sign" && rest[0] && flags.key) {
       const bytes = readFileSync(resolve(rest[0]));
-      const check = checkManifest(JSON.parse(bytes.toString("utf8")));
+      const check = checkManifest(parseManifestText(bytes.toString("utf8")));
       if (!check.ok) {
         console.error("bcm: refusing to sign a manifest that fails `bcm check`");
         return 1;

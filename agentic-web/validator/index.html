@@ -732,6 +732,37 @@ function loadSchema() { return SCHEMA; }
 const VERIFIED = new Set(["verified_live", "verified_preview"]);
 const lower = (s) => s.toLowerCase();
 
+/**
+ * JSON.parse keeps the last of two equal keys, so `"publish": "deny"` could be
+ * silently overridden by a second `"publish"`. Manifests must be unambiguous:
+ * parse, then refuse any object that repeats a key.
+ * @param {string} text
+ */
+function parseManifestText(text) {
+  const value = JSON.parse(text);
+  const stack = [];
+  let expectKey = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      let j = i + 1;
+      while (text[j] !== '"') j += text[j] === "\\" ? 2 : 1;
+      const top = stack[stack.length - 1];
+      if (top instanceof Set && expectKey) {
+        const key = JSON.parse(text.slice(i, j + 1));
+        if (top.has(key)) throw new Error(`duplicate key "${key}"; each key may appear once per object`);
+        top.add(key);
+        expectKey = false;
+      }
+      i = j;
+    } else if (ch === "{") { stack.push(new Set()); expectKey = true; }
+    else if (ch === "[") stack.push(null);
+    else if (ch === "}" || ch === "]") stack.pop();
+    else if (ch === "," && stack[stack.length - 1] instanceof Set) expectKey = true;
+  }
+  return value;
+}
+
 function duplicates(values) {
   const seen = new Set();
   const dup = new Set();
@@ -843,13 +874,14 @@ function findAll(haystack, needle) {
  * Gate copy against a manifest before an agent ships it.
  * @param {object} m manifest
  * @param {string} text
- * @param {{cite?: string[], publish?: boolean}} [opts]
- *   cite: claim ids the copy relies on; publish: the copy is about to go public.
+ * @param {{cite?: string[], publish?: boolean, origin?: string}} [opts]
+ *   cite: claim ids the copy relies on; publish: the copy is about to go public;
+ *   origin: the host the copy will appear on (S1 must hold there too).
  */
 function checkCopy(m, text, opts = {}) {
   const findings = [];
   // A manifest that fails `bcm check` cannot vouch for claims or permissions.
-  const manifest = checkManifest(m);
+  const manifest = checkManifest(m, { origin: opts.origin });
   if (!manifest.ok) {
     const why = manifest.schemaErrors.length ? "schema errors" : manifest.findings.filter((f) => f.level === "error").map((f) => f.id).join(", ");
     return { ok: false, findings: [{ id: "C0", level: "error", message: `the manifest fails bcm check (${why}); fix it before gating copy` }] };
@@ -926,7 +958,7 @@ function loadExample() { $("manifest").value = EXAMPLES[$("example").value]; ren
 $("load").onclick = loadExample;
 
 function parse() {
-  try { return { m: JSON.parse($("manifest").value) }; }
+  try { return { m: parseManifestText($("manifest").value) }; }
   catch (e) { return { error: e.message }; }
 }
 
@@ -940,7 +972,7 @@ function findingsList(items) {
 function renderManifest() {
   const p = parse();
   const out = $("m-out");
-  if (p.error) { out.innerHTML = `<p class="level bad">Not JSON</p><p class="hint">${esc(p.error)}</p>`; renderCites(null); return; }
+  if (p.error) { out.innerHTML = `<p class="level bad">Not a valid manifest file</p><p class="hint">${esc(p.error)}</p>`; renderCites(null); return; }
   const origin = $("origin").value.trim() || undefined;
   if (origin && !/^https?:\/\/[^/]+/i.test(origin)) {
     out.innerHTML = `<p class="level bad">Origin needs a scheme</p><p class="hint">Write it as https://${esc(origin)}</p>`;
@@ -973,18 +1005,33 @@ function renderCites(m) {
   }
 }
 
+function readOrigin() {
+  const origin = $("origin").value.trim() || undefined;
+  if (origin && !/^https?:\/\/[^/]+/i.test(origin)) return { error: `Write the origin as https://${origin}` };
+  return { origin };
+}
+
 function gate() {
   const p = parse();
   const out = $("c-out");
   if (p.error) { out.innerHTML = "<p class='hint'>Fix the manifest first.</p>"; return; }
-  if (checkManifest(p.m).schemaErrors.length) { out.innerHTML = "<p class='hint'>The manifest fails its schema; gate it after it passes.</p>"; return; }
+  const o = readOrigin();
+  if (o.error) { out.innerHTML = `<p class='hint'>${esc(o.error)}</p>`; return; }
   const cite = [...$("cites").querySelectorAll("input:checked")].map((i) => i.value);
-  const r = checkCopy(p.m, $("copy").value, { cite, publish: $("publish").checked });
-  out.innerHTML = `<div class="row"><span class="level ${r.ok ? "ok" : "bad"}">${r.ok ? "Ready to ship" : "Blocked"}</span></div>` + findingsList(r.findings);
+  let r;
+  try { r = checkCopy(p.m, $("copy").value, { cite, publish: $("publish").checked, origin: o.origin }); }
+  catch (e) { out.innerHTML = `<p class="level bad">Could not check</p><p class="hint">${esc(e.message)}</p>`; return; }
+  const review = r.ok && r.findings.some((f) => f.id === "C8");
+  const verdict = !r.ok ? ["bad", "Blocked"] : review ? ["bad", "Human review required"] : ["ok", "Ready to ship"];
+  out.innerHTML = `<div class="row"><span class="level ${verdict[0]}">${verdict[1]}</span></div>` + findingsList(r.findings);
 }
 
+// Any edit makes the shown verdicts stale: clear them until the next check.
+const STALE = "<p class='hint'>Changed since the last check. Run it again.</p>";
+for (const id of ["manifest", "origin"]) $(id).addEventListener("input", () => { $("m-out").innerHTML = STALE; $("c-out").innerHTML = STALE; });
+for (const id of ["copy", "publish", "cites"]) $(id).addEventListener(id === "copy" ? "input" : "change", () => { $("c-out").innerHTML = STALE; });
+
 $("check").onclick = renderManifest;
-$("origin").onchange = renderManifest;
 $("gate").onclick = gate;
 loadExample();
 gate();

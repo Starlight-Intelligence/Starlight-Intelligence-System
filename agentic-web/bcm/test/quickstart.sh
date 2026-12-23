@@ -7,11 +7,12 @@
 set -euo pipefail
 src="${1:-$(cd "$(dirname "$0")/.." && pwd)/dist/bcm.mjs}"
 start=$(date +%s)
-work="$(mktemp -d)"; trap 'kill "${server:-0}" 2>/dev/null || true; rm -rf "$work"' EXIT
+work="$(mktemp -d)"; server=""
+trap '[[ -n "$server" ]] && kill "$server" 2>/dev/null; rm -rf "$work"' EXIT
 cd "$work"
 
 # Step 1. Get the CLI (one file).
-if [[ "$src" == http* ]]; then curl -fsSL "$src" -o bcm.mjs; else cp "$src" bcm.mjs; fi
+if [[ "$src" == http* ]]; then curl -fsSL "$src" -o bcm.mjs; else cp "$src" bcm.mjs || { echo "no CLI at $src" >&2; exit 1; }; fi
 
 # Step 2. Write a manifest for your brand.
 node bcm.mjs init --name "Quickstart Bakery" --domain bakery.test

@@ -12,6 +12,7 @@ import {
   loadSchema,
   sha256Hex,
   signManifest,
+  parseManifestText,
   starterManifest,
   verifyManifest,
 } from "../lib/bcm.mjs";
@@ -234,4 +235,25 @@ test("html: inline markup does not split a phrase; blocks still break lines", as
   const { htmlToText } = await import("../bcm.mjs");
   assert.equal(htmlToText("<p>Our <strong>fully</strong> autonomous agents.</p><p>Next&nbsp;line</p>"), "Our fully autonomous agents.\nNext line");
   assert.equal(htmlToText("<p>In today&#x27;s market, fully&#160;autonomous &amp; more</p>"), "In today's market, fully autonomous & more");
+});
+
+test("html: a disclosure only in <title> does not count, and a phrase wrapped over source lines is found", async () => {
+  const { htmlToText } = await import("../bcm.mjs");
+  const page = "<html><head><title>AI-generated</title></head><body><!-- AI-generated --><p>Our fully\n   autonomous agents</p></body></html>";
+  const text = htmlToText(page);
+  assert.equal(text, "Our fully autonomous agents");
+});
+
+test("manifest: duplicate keys are refused, so a second key cannot override a deny", () => {
+  assert.throws(() => parseManifestText('{"a":{"publish":"deny","publish":"allow"}}'), /duplicate key "publish"/);
+  assert.deepEqual(parseManifestText('{"a":[{"k":1},{"k":2}],"b":"\\"k\\""}'), { a: [{ k: 1 }, { k: 2 }], b: '"k"' });
+  const m = read("examples/starlight.brand-context.json");
+  assert.deepEqual(parseManifestText(m), JSON.parse(m));
+});
+
+test("copy gate: copy for a host the manifest does not list is blocked (C0 via S1)", () => {
+  const m = JSON.parse(read("examples/starlight.brand-context.json"));
+  const r = checkCopy(m, "Hello.", { origin: "https://wrong.example" });
+  assert.equal(r.ok, false);
+  assert.equal(r.findings[0].id, "C0");
 });

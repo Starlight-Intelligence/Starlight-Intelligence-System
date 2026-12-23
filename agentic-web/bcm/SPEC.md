@@ -135,7 +135,9 @@ Transport findings (`bcm check --url`):
 | T1 | warning | The manifest is not served with a JSON content type. |
 | T2 | warning | The well-known URL redirects to another host; rules run against the final host. |
 
-A non-2xx response is a read error (exit 2), not a finding.
+A non-2xx response, a body over 1 MiB, or a JSON object that repeats a key is a read error (exit 2), not a finding. Repeated keys are refused because parsers disagree on which one wins, and a second `"publish"` must never be able to override a `deny`.
+
+The copy gate reads visible text only: it drops comments and the `head`, `title`, `template`, `style`, `script` and `noscript` elements, and joins inline markup and source line breaks. It does not render CSS or run scripts, so text hidden by styling still counts as shown; pair it with a rendered-text check before it decides alone.
 
 ## 8. Signing
 

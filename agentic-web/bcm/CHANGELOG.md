@@ -16,7 +16,8 @@ First public draft.
 ### Reference tools
 - `bcm init` writes the smallest honest manifest (L1).
 - `bcm check` for a file, or `--url` for what a host actually serves.
-- `bcm copy` gates copy against the manifest; `bcm sign` and `bcm hash` for L3.
+- `bcm copy` gates copy against the manifest (refuses to vouch from an invalid manifest, C0; `--origin` checks the host); `bcm sign` and `bcm hash` for L3.
+- Manifests that repeat a JSON key are refused; `check --url` reads at most 1 MiB.
 - `dist/bcm.mjs`: the whole CLI in one file, Node 20+, no dependencies.
 - Browser validator built from the same library code.
 
