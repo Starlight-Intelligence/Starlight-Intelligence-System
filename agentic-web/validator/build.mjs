@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds validator/index.html: a single self-contained page that runs the same
-// schema validator, semantic rules (S1–S9), conformance levels and copy gate (C1–C9)
+// schema validator, semantic rules (S1–S11), conformance levels and copy gate (C0–C9)
 // as the `bcm` CLI. The code is copied from the library at build time, never retyped,
 // so CI can diff the output and the browser can't drift from the CLI.
 //
@@ -11,7 +11,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -40,7 +40,8 @@ const examples = {
   "Broken: unknown field": read("agentic-web/bcm/fixtures/invalid-unknown-field.json"),
 };
 
-const lib = `
+// Also inlined by site/build.mjs, so the site runs the same rules as the CLI.
+export const lib = `
 ${jsonschema}
 ${levels}
 const SCHEMA = ${schema.trim()};
@@ -49,11 +50,15 @@ function loadSchema() { return SCHEMA; }
 ${rules}
 `;
 
-const template = readFileSync(join(here, "template.html"), "utf8");
-const html = template
-  .replace("/*__BCM_LIB__*/", () => lib.replace(/<\/script/gi, "<\\/script"))
-  .replace("/*__EXAMPLES__*/{}", () => JSON.stringify(examples).replace(/<\/script/gi, "<\\/script"))
-  .replace("/*__TOKENS_CSS__*/", () => read("agentic-web/design/tokens.css"));
+export function buildValidator() {
+  const template = readFileSync(join(here, "template.html"), "utf8");
+  return template
+    .replace("/*__BCM_LIB__*/", () => lib.replace(/<\/script/gi, "<\\/script"))
+    .replace("/*__EXAMPLES__*/{}", () => JSON.stringify(examples).replace(/<\/script/gi, "<\\/script"))
+    .replace("/*__TOKENS_CSS__*/", () => read("agentic-web/design/tokens.css"));
+}
 
-if (process.argv.includes("--stdout")) process.stdout.write(html);
-else writeFileSync(join(here, "index.html"), html);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  if (process.argv.includes("--stdout")) process.stdout.write(buildValidator());
+  else writeFileSync(join(here, "index.html"), buildValidator());
+}

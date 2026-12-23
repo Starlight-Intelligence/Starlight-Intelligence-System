@@ -40,7 +40,7 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Tests
-        run: node --test agentic-web/bcm/test/bcm.test.mjs
+        run: node --test agentic-web/bcm/test/bcm.test.mjs agentic-web/site/test/site.test.mjs
 
       - name: Single-file CLI is built from the sources
         run: node agentic-web/bcm/build-dist.mjs --stdout | diff - agentic-web/bcm/dist/bcm.mjs

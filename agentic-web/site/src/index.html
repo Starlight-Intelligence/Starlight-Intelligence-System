@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+  <title>Starlight Intelligence: tell every agent who it speaks for</title>
+  <meta name="description" content="One file tells AI agents how your brand sounds, what it can prove and what they may do in your name. See ours, test it, then publish yours.">
+  <link rel="preload" as="image" href="/brand/glass-night-1672.webp" media="(min-width: 1200px)" fetchpriority="high">
+  <script type="application/ld+json">{{jsonld}}</script>
+  <script defer src="/app.js"></script>
+</head>
+<body class="home">
+  {{header}}
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-h">
+      <picture class="scene">
+        <source media="(min-width: 1200px)" srcset="/brand/glass-night-1672.webp" width="1672" height="941">
+        <img src="/brand/glass-night-mobile.webp" width="846" height="901" alt="">
+      </picture>
+      <div class="wrap hero-copy">
+        <h1 id="hero-h">Tell every agent who it speaks for</h1>
+        <p class="lead">One file says how you sound, what you can prove and what an agent may do in your name. This site runs on ours.<span class="js-only"> Switch to Agent, up top, to see what they read.</span></p>
+        <div class="actions">
+          <a class="btn" href="/validate/">Check a manifest</a>
+          <a class="quiet" href="/spec/">Read the draft spec</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap selfcheck" aria-label="This site checks itself">
+      <p class="selfcheck-line" id="selfcheck" role="status"><span class="chip">Self-check</span> <span id="selfcheck-text">Your browser can run our manifest through the same rules as the command line. It needs JavaScript.</span></p>
+      <a class="selfcheck-link" href="/.well-known/brand-context.json"><code>/.well-known/brand-context.json</code></a>
+      <div class="src" data-path="brand" data-pick="name,description,promise,domains"></div>
+    </section>
+
+    <section class="wrap gate-section" id="gate" aria-labelledby="gate-h">
+      <div class="section-head">
+        <h2 id="gate-h" class="chapter">Try to put words in our mouth</h2>
+        <p>Write something an agent might say for Starlight. The gate reads our manifest and answers as you type. Nothing leaves this page.</p>
+      </div>
+      <div class="gate" id="gate-tool" hidden>
+        <div class="gate-in">
+          <div class="samples" role="group" aria-label="Start from an example" id="samples"></div>
+          <label for="draft">The draft</label>
+          <textarea id="draft" rows="5" spellcheck="true"></textarea>
+          <div class="gate-row">
+            <div class="field">
+              <label for="cite">Claim it relies on</label>
+              <select id="cite"><option value="">None</option></select>
+            </div>
+            <label class="check"><input type="checkbox" id="publishing"> Ready to publish</label>
+          </div>
+        </div>
+        <div class="gate-out">
+          <div aria-live="polite" id="verdict-live">
+            <p class="verdict" id="verdict"></p>
+            <p class="verdict-why" id="verdict-why"></p>
+          </div>
+          <ul class="findings" id="findings"></ul>
+          <button type="button" class="btn-line" id="repair" hidden>Show a version that passes</button>
+        </div>
+      </div>
+      <p class="nojs" id="gate-fallback">The live gate needs JavaScript. The same check runs in a terminal: <code>node bcm.mjs copy brand-context.json draft.txt</code></p>
+      <div class="src" data-path="voice" data-pick="traits,rules,lexicon"></div>
+    </section>
+
+    <section class="paper" id="claims" aria-labelledby="claims-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="claims-h">What we can prove today</h2>
+          <p>Every claim carries its state. When something isn’t finished, the caveat travels with it, word for word.</p>
+        </div>
+        <ul class="claims">
+{{claims}}
+        </ul>
+        <div class="src" data-path="claims"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="permissions" aria-labelledby="perm-h">
+      <div class="section-head">
+        <h2 id="perm-h">How far an agent may go</h2>
+        <p>Six actions, each with its own answer. Anything we haven’t granted is refused.</p>
+      </div>
+      <ol class="lanes">
+{{lanes}}
+      </ol>
+      <p class="after">Not sure? <a href="{{escalation}}">Ask a person first</a>.</p>
+      <div class="src" data-path="agentPolicy"></div>
+    </section>
+
+    <section class="wrap" id="files" aria-labelledby="files-h">
+      <div class="files">
+        <div class="files-head">
+          <h2 id="files-h">Everything an agent can fetch</h2>
+          <p>These are the real files, served from this address. Open any of them.</p>
+        </div>
+        <ul class="filelist">
+{{files}}
+        </ul>
+      </div>
+      <div class="src" data-path="capabilities"></div>
+    </section>
+
+    <section class="paper" id="publish" aria-labelledby="publish-h">
+      <div class="wrap publish">
+        <div>
+          <h2 id="publish-h" class="chapter">Now write yours</h2>
+          <p class="lead">You need Node 20 and a site you can put a file on. The first version claims nothing and lets agents describe and quote you. Everything else starts as a no.</p>
+          <a class="btn btn-ink" href="/quickstart/">Follow the quickstart</a>
+        </div>
+        <ol class="steps">
+          <li><h3>Get the tool</h3><pre><code>curl -fsSLO <span data-origin>{{origin}}</span>/bcm.mjs</code></pre></li>
+          <li><h3>Write the file</h3><pre><code>node bcm.mjs init --name "Your Brand" --domain yourbrand.com</code></pre></li>
+          <li><h3>Upload it, then check it</h3><pre><code>node bcm.mjs check --url https://yourbrand.com</code></pre></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap" id="offers" aria-labelledby="offers-h">
+      <div class="section-head">
+        <h2 id="offers-h">Build it with us, or without us</h2>
+      </div>
+      <ul class="offers">
+{{offers}}
+      </ul>
+      <div class="src" data-path="offers"></div>
+    </section>
+  </main>
+  {{footer}}
+</body>
+</html>

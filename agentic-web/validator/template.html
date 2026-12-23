@@ -7,62 +7,57 @@
   <meta name="description" content="Paste a brand-context.json and see its conformance level, rule findings and how a piece of copy fares against it. Runs in your browser.">
   <style>
 /*__TOKENS_CSS__*/
+    /* Night identity of 23 December 2026. Every rule is scoped to .tool, so the page can sit inside the site's shell. */
+    :root { color-scheme: dark; }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--color-canvas); color: var(--color-text); font: var(--size-body)/1.55 var(--font-sans); }
-    .wrap { max-width: var(--size-container); margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px) 64px; }
-    header { padding: 40px 0 24px; }
-    .label { font: 500 var(--size-label)/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-connection); }
-    h1 { font: 400 clamp(2.25rem, 1.6rem + 3vw, 4.25rem)/1 var(--font-display); margin: 14px 0 12px; }
-    h2 { font: 400 1.75rem/1.1 var(--font-display); margin: 0 0 6px; }
-    .lead { max-width: 44rem; opacity: 0.85; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
-    .panel { background: var(--color-raised); border: 1px solid rgb(237 230 216 / 0.14); border-radius: var(--radius-panel); padding: 24px; min-width: 0; }
-    .hint { font-size: 0.875rem; opacity: 0.7; margin: 0 0 14px; }
-    textarea, input[type=text] {
-      width: 100%; background: var(--color-canvas); color: var(--color-text);
-      border: 1px solid rgb(237 230 216 / 0.2); border-radius: var(--radius-control);
-      font: 13px/1.5 var(--font-mono); padding: 12px;
-    }
-    textarea { min-height: 300px; resize: vertical; }
-    #copy { min-height: 140px; font-family: var(--font-sans); font-size: 15px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
-    select, button {
-      font: 500 0.9rem/1 var(--font-sans); border-radius: var(--radius-control); padding: 11px 16px; cursor: pointer;
-      border: 1px solid rgb(237 230 216 / 0.24); background: transparent; color: var(--color-text);
-    }
-    button.primary { background: var(--color-arrival); color: var(--color-ink); border-color: var(--color-arrival); }
-    button.primary:hover { background: var(--color-arrival-bright); }
-    :focus-visible { outline: 2px solid var(--color-connection); outline-offset: 2px; }
-    .level { display: inline-flex; align-items: center; gap: 10px; font: 500 0.95rem/1 var(--font-mono); padding: 10px 14px; border-radius: 999px; border: 1px solid currentColor; }
-    .level.ok { color: var(--color-connection); }
-    .level.bad { color: #f2a08a; }
-    ul.findings { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
-    ul.findings li { display: grid; grid-template-columns: 44px 72px 1fr; gap: 10px; align-items: baseline; font-size: 0.92rem; padding: 10px 12px; border-radius: 10px; background: rgb(237 230 216 / 0.04); }
-    .id { font: 500 12px/1 var(--font-mono); color: var(--color-star); }
-    .sev { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
-    .sev.error { color: #f2a08a; } .sev.warning { color: var(--color-star); }
-    .cites { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-    .cites label { font: 12px/1 var(--font-mono); padding: 8px 10px; border: 1px solid rgb(237 230 216 / 0.18); border-radius: 999px; cursor: pointer; }
-    .cites input { margin-right: 6px; }
-    .ladder { display: flex; gap: 6px; margin-top: 14px; }
-    .ladder span { flex: 1; font: 11px/1 var(--font-mono); text-align: center; padding: 8px 4px; border-radius: 8px; background: rgb(237 230 216 / 0.05); opacity: 0.55; }
-    .ladder span.on { background: rgb(130 216 230 / 0.16); color: var(--color-connection); opacity: 1; }
-    footer { margin-top: 32px; font-size: 0.85rem; opacity: 0.7; }
-    a { color: var(--color-connection); }
-    code { font-family: var(--font-mono); font-size: 0.9em; }
+    body { margin: 0; background: var(--color-canvas); color: var(--color-text); }
+    .tool { max-width: calc(var(--size-container) + 2 * clamp(1.125rem, 4.4vw, 5rem)); margin: 0 auto; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.125rem, 4.4vw, 5rem) 5rem; font: 1.0625rem/1.55 var(--font-sans); }
+    .tool h1 { max-width: 9em; margin: 0 0 1.25rem; font: 600 clamp(2.625rem, 5.6vw, 5.25rem)/1 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .tool h2 { margin: 0 0 .5rem; font: 600 1.625rem/1.15 var(--font-display); letter-spacing: -.025em; }
+    .tool p { margin: 0; text-wrap: pretty; }
+    .tool .lead { max-width: 44rem; font-size: 1.1875rem; line-height: 1.45; color: #d3dbe8; }
+    .tool .grid { display: grid; gap: .75rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+    @media (min-width: 1000px) { .tool .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+    .tool .panel { min-width: 0; padding: clamp(1.25rem, 2.6vw, 2.25rem); border-radius: var(--radius-panel); background: var(--color-raised); }
+    .tool .hint { margin-bottom: 1rem; font-size: 1rem; color: var(--color-muted); }
+    .tool textarea, .tool input[type=text], .tool select { width: 100%; min-height: 48px; border: 1px solid rgb(168 180 198 / .52); border-radius: var(--radius-control); background: var(--color-canvas); color: var(--color-text); font: 1rem/1.5 var(--font-sans); padding: .625rem .875rem; }
+    .tool textarea { display: block; min-height: 24rem; padding: 1rem; font: 1rem/1.55 var(--font-mono); resize: vertical; }
+    .tool #copy { min-height: 10rem; font-family: var(--font-sans); font-size: 1.125rem; }
+    .tool .row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0; }
+    .tool .row select { flex: 1 1 12rem; width: auto; min-width: 0; }
+    .tool button { min-height: 48px; padding: .625rem 1.5rem; border: 1px solid rgb(168 180 198 / .52); border-radius: var(--radius-pill); background: none; color: var(--color-text); font: 600 1rem/1.2 var(--font-sans); cursor: pointer; }
+    .tool button.primary { border-color: var(--color-text); background: var(--color-text); color: var(--color-ink); }
+    @media (hover: hover) and (pointer: fine) { .tool button:hover { background: var(--color-lift); } .tool button.primary:hover { background: var(--color-star-core); } }
+    .tool :focus-visible { outline: 2px solid var(--color-connection); outline-offset: 3px; }
+    .tool .level { margin-top: 1rem; font: 600 1.625rem/1.15 var(--font-sans); letter-spacing: -.025em; }
+    .tool .level.ok { color: var(--color-connection); }
+    .tool .level.bad { color: var(--color-arrival); }
+    .tool .level + .hint { margin-top: .5rem; }
+    .tool .findings { list-style: none; margin: 1rem 0 0; padding: 0; }
+    .tool .findings li { display: grid; grid-template-columns: 3.75rem 4.75rem minmax(0, 1fr); gap: .75rem; padding: .875rem 0; border-top: 1px solid rgb(168 180 198 / .2); font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .tool .id { font: .875rem/1.65 var(--font-mono); color: var(--color-star); }
+    .tool .sev { color: var(--color-muted); }
+    .tool .sev.error { color: var(--color-arrival); }
+    .tool .cites { display: grid; gap: .25rem; margin: 1rem 0; }
+    .tool label { display: inline-flex; align-items: center; gap: .625rem; min-height: 44px; font-size: 1rem; cursor: pointer; overflow-wrap: anywhere; }
+    .tool input[type=checkbox] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--color-connection); }
+    .tool .ladder { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+    .tool .ladder li { padding: .3125rem .75rem; border: 1px solid rgb(168 180 198 / .2); border-radius: var(--radius-pill); font-size: .875rem; color: var(--color-muted); }
+    .tool .ladder li.on { border-color: currentColor; color: var(--color-connection); }
+    .tool .ladder + .hint { margin-top: 1rem; }
+    .tool .note { margin-top: 2.5rem; font-size: 1rem; color: var(--color-muted); }
+    .tool a { color: var(--color-star); text-underline-offset: .22em; }
+    .tool code { font-family: var(--font-mono); font-size: .92em; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="label">Brand Context Manifest · v0.1 draft</span>
-    <h1>Check a brand-context.json</h1>
-    <p class="lead">Paste a manifest and see what an agent would make of it: its conformance level, every rule it trips, and how a piece of copy holds up. Everything runs in this page, with the same code as the <code>bcm</code> CLI.</p>
-  </header>
+<main class="tool" id="main">
+    <h1>Check a brand manifest</h1>
+    <p class="lead">Paste a manifest and see what an agent would make of it: its conformance level, every rule it trips, and how a piece of copy holds up. Everything runs in this page, with the same code as the <code>bcm</code> command line. Brand Context Manifest is a draft, v0.1.</p>
 
   <div class="grid">
     <section class="panel" aria-labelledby="m-h">
-      <h2 id="m-h">1 · The manifest</h2>
+      <h2 id="m-h">The manifest</h2>
       <p class="hint">Served at <code>/.well-known/brand-context.json</code>. Start from an example or paste your own.</p>
       <div class="row">
         <select id="example" aria-label="Load an example"></select>
@@ -77,23 +72,23 @@
     </section>
 
     <section class="panel" aria-labelledby="c-h">
-      <h2 id="c-h">2 · A piece of copy</h2>
-      <p class="hint">What an agent drafted. Tick the claims it relies on, then gate it against the manifest on the left.</p>
-      <textarea id="copy" aria-label="Copy to gate">Our seamless platform is fully autonomous and will revolutionize your brand.</textarea>
-      <div class="cites" id="cites" aria-label="Claims the copy cites"></div>
+      <h2 id="c-h">A piece of copy</h2>
+      <p class="hint">What an agent drafted. Tick the claims it relies on, then gate it against that manifest.</p>
+      <textarea id="copy" aria-label="Copy to gate"></textarea>
+      <div class="cites" id="cites" role="group" aria-label="Claims the copy cites"></div>
       <div class="row">
-        <label><input type="checkbox" id="publish"> about to publish</label>
-        <button class="primary" id="gate">Gate copy</button>
+        <label><input type="checkbox" id="publish"> About to publish</label>
+        <button id="gate">Gate copy</button>
       </div>
       <div id="c-out" aria-live="polite"></div>
     </section>
   </div>
 
-  <footer>
+  <p class="note">
     Signature checks for L3 need a trusted key, so they stay in the CLI: <code>bcm check m.json --sig m.dsse.json --pub key.pub</code>.
     Spec, schema and CLI live in <a href="https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/pull/712">the draft pull request</a>.
-  </footer>
-</div>
+  </p>
+</main>
 
 <script>
 "use strict";
@@ -115,7 +110,7 @@ function parse() {
 }
 
 function findingsList(items) {
-  if (!items.length) return "<p class='hint' style='margin-top:12px'>No findings.</p>";
+  if (!items.length) return "<p class='hint'>No findings.</p>";
   return "<ul class='findings'>" + items.map((f) =>
     `<li><span class="id">${esc(f.id)}</span><span class="sev ${esc(f.level)}">${esc(f.level)}</span><span>${esc(f.message)}</span></li>`
   ).join("") + "</ul>";
@@ -140,8 +135,8 @@ function renderManifest() {
   const idx = LEVELS.indexOf(r.level);
   const schema = r.schemaErrors.map((e) => ({ id: "schema", level: "error", message: typeof e === "string" ? e : `${e.path ?? ""} ${e.message ?? JSON.stringify(e)}`.trim() }));
   out.innerHTML =
-    `<div class="row"><span class="level ${r.ok ? "ok" : "bad"}">${r.ok ? "PASS" : "FAIL"} · ${esc(r.level)}</span></div>` +
-    `<div class="ladder">${LEVELS.slice(1).map((l, i) => `<span class="${idx >= i + 1 ? "on" : ""}">${esc(l)}</span>`).join("")}</div>` +
+    `<p class="level ${r.ok ? "ok" : "bad"}">${r.ok ? "Passes" : "Fails"}: ${esc(r.level)}</p>` +
+    `<ul class="ladder" aria-label="Conformance levels">${LEVELS.slice(1).map((l, i) => `<li class="${idx >= i + 1 ? "on" : ""}">${esc(l)}${idx >= i + 1 ? ", met" : ""}</li>`).join("")}</ul>` +
     findingsList([...schema, ...r.findings]);
   renderCites(r.schemaErrors.length ? null : p.m);
 }
@@ -175,7 +170,7 @@ function gate() {
   catch (e) { out.innerHTML = `<p class="level bad">Could not check</p><p class="hint">${esc(e.message)}</p>`; return; }
   const review = r.ok && r.findings.some((f) => f.id === "C8");
   const verdict = !r.ok ? ["bad", "Blocked"] : review ? ["bad", "Human review required"] : ["ok", "Ready to ship"];
-  out.innerHTML = `<div class="row"><span class="level ${verdict[0]}">${verdict[1]}</span></div>` + findingsList(r.findings);
+  out.innerHTML = `<p class="level ${verdict[0]}">${verdict[1]}</p>` + findingsList(r.findings);
 }
 
 // Any edit makes the shown verdicts stale: clear them until the next check.
@@ -185,6 +180,8 @@ for (const id of ["copy", "publish", "cites"]) $(id).addEventListener(id === "co
 
 $("check").onclick = renderManifest;
 $("gate").onclick = gate;
+// Set here, not in the markup: it is a bad example on purpose, and a copy gate reads textarea contents as page text.
+$("copy").value = "Our seamless platform is fully autonomous and will revolutionize your brand.";
 loadExample();
 </script>
 </body>

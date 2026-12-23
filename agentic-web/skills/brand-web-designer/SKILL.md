@@ -23,7 +23,7 @@ A static page (HTML plus CSS custom properties generated from the DTCG tokens) t
 
 1. Load the manifest with brand-context-reader. Note `design.rules` and `design.forbidden`.
 2. Map tokens to CSS custom properties (`--color-canvas`, `--font-display`, and so on). Use the colour `hex` member; keep units from dimension tokens.
-3. Start from `agentic-web/design/templates/landing.html`. Structure: one clear promise, one primary action in the arrival color, proof that cites registered claims, offers from `offers[]` with their state, and the AI disclosure where required.
+3. Start from `agentic-web/design/templates/landing.html`. Structure: one clear promise, one primary action in the primary color, proof that cites registered claims, offers from `offers[]` with their state, and the AI disclosure where required.
 4. Use only assets whose `approval` is `approved`. Use text or a neutral placeholder otherwise.
 5. Check contrast for every text and background pair against WCAG 2.2 AA (4.5:1 body, 3:1 large text).
 6. Respect `prefers-reduced-motion`: motion settles to its final frame.
