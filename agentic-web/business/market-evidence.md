@@ -21,7 +21,7 @@ The category "brand context for agents" has formed in the last six months, and e
 ## Positioning that follows
 
 1. **Own the file, not the service.** Rainbrand and Brandfetch prove demand for agent-readable brand data. Both are hosted. BCM is the publisher-owned, signed file those services can import, the way `robots.txt` sits under every crawler.
-2. **Lead with what nobody else carries.** Design tokens are crowded (Brandfetch, OnBrand, Figma). Claim states with evidence, and an agent permission policy that denies by default, appear in no listed product. Those go first in every pitch.
+2. **Lead with what nobody else carries.** Design tokens are crowded (Brandfetch, OnBrand, Figma). Claim states also exist in Brand Context Protocol (`use_status`), so the lead is the executable copy gate and a per-action agent policy that denies by default, which we did not find in BCP or AdCP `brand.json`. Recheck before any public "only" claim.
 3. **Make adoption cheap for the competitors.** Ship an importer note in the RFC tracker addressed to MCP-based brand services: read BCM when present, fall back to scraping when absent.
 4. **Follow the AGENTS.md path.** One file, one well-known path, a validator, and reference adopters. Governance before a neutral home is chosen stays an open decision.
 

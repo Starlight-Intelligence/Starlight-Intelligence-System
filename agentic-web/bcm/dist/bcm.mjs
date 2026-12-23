@@ -320,6 +320,11 @@ const SCHEMA = {
       "type": "string",
       "pattern": "^(https://|/)"
     },
+    "contactRef": {
+      "description": "A URL, a path relative to the manifest origin, or a mailto: address.",
+      "type": "string",
+      "pattern": "^(https://|/|mailto:)"
+    },
     "brand": {
       "type": "object",
       "required": ["id", "name", "domains"],
@@ -509,7 +514,7 @@ const SCHEMA = {
             "ai-train": { "enum": ["yes", "no"] }
           }
         },
-        "escalation": { "$ref": "#/$defs/ref" }
+        "escalation": { "$ref": "#/$defs/contactRef" }
       }
     },
     "permission": { "enum": ["allow", "allow-with-review", "deny"] },
@@ -583,7 +588,7 @@ const SCHEMA = {
           "properties": {
             "amount": { "type": "number", "minimum": 0 },
             "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
-            "period": { "enum": ["once", "month", "year", "engagement"] },
+            "period": { "enum": ["once", "month", "quarter", "year", "engagement"] },
             "from": { "type": "boolean" }
           }
         },
@@ -631,9 +636,9 @@ const SCHEMA = {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "agents": { "$ref": "#/$defs/ref" },
-        "humans": { "$ref": "#/$defs/ref" },
-        "security": { "$ref": "#/$defs/ref" }
+        "agents": { "$ref": "#/$defs/contactRef" },
+        "humans": { "$ref": "#/$defs/contactRef" },
+        "security": { "$ref": "#/$defs/contactRef" }
       }
     }
   }

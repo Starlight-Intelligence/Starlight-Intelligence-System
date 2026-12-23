@@ -1,8 +1,8 @@
 # Starlight for the agentic web
 
-Agents now have open contracts for tools (MCP), for each other (A2A), for page actions (WebMCP), for discovery (ARD, AI Catalog) and for reading (llms.txt, Content Signals). None of them tells an agent **who it speaks for**: the voice, the claims it can prove, and what it may do in a brand's name.
+Agents now have open contracts for tools (MCP), for each other (A2A), for page actions (WebMCP), for discovery (ARD, AI Catalog) and for reading (llms.txt, Content Signals). None of them tells an agent **who it speaks for**: the voice, the claims it can prove, and what it may do in a brand's name. Two brand-level formats do exist, Brand Context Protocol (`/.well-known/brand.md`) and AdCP's `brand.json`; see [SPEC section 9](bcm/SPEC.md#9-relationship-to-other-standards).
 
-This directory fills that gap with a draft open standard, the **Brand Context Manifest (BCM)**, and builds the Starlight brand on top of it as the reference implementation. Every layer below reads the same manifest, so a skill, a page and a post all follow one source of truth.
+This directory proposes a draft open standard, the **Brand Context Manifest (BCM)**, and builds the Starlight brand on top of it as the reference implementation. Every layer below reads the same manifest, so a skill, a page and a post all follow one source of truth.
 
 > **Status:** draft proposal, v0.1. Not endorsed by any standards body. The reference checker, signer and copy gate run today with zero dependencies on Node 20+.
 
@@ -62,11 +62,11 @@ node protocol/sign.mjs keygen ./keys
 node agentic-web/bcm/bcm.mjs sign agentic-web/bcm/examples/starlight.brand-context.json --key keys/sip-signing.key --out bcm.dsse.json
 ```
 
-## Why this is the right gap
+## What BCM adds
 
 - **It composes.** BCM binds into A2A through the existing `AgentExtension` mechanism, sits next to llms.txt and ARD at a well-known path, points at DTCG tokens, and lists SKILL.md packages. It replaces none of them.
 - **It is checkable.** Every field drives a rule or a gate. Brand philosophy stays in the linked brand book.
-- **Claims have states.** `verified_live`, `verified_preview`, `in_development`, `vision`, `unknown`. Agents attach qualifiers to anything not live. This comes straight from the Starlight brand pack's claims policy and generalizes to any brand.
+- **Claims have states that gate copy.** Brand Context Protocol also gives claims a use status; BCM adds a checker that blocks copy citing a claim beyond its state. States: `verified_live`, `verified_preview`, `in_development`, `vision`, `unknown`. Agents attach qualifiers to anything not live. This comes straight from the Starlight brand pack's claims policy and generalizes to any brand.
 - **It narrows, never grants.** A manifest can stop an agent from publishing or transacting. It can never give an agent more than its principal did.
 
 ## How the Starlight brands use it

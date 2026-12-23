@@ -10,7 +10,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 
 ## 1. The problem
 
-Agents already have contracts for tools (MCP), for each other (A2A), for page actions (WebMCP), for discovery (ARD and AI Catalog drafts) and for reading content (llms.txt, Content Signals). None of them tells an agent who it is speaking for.
+Agents already have contracts for tools (MCP), for each other (A2A), for page actions (WebMCP), for discovery (ARD and AI Catalog drafts) and for reading content (llms.txt, Content Signals). None of them tells an agent who it is speaking for. Two brand-level formats exist (section 9); BCM's contribution is a claim model and agent policy that a reference checker turns into a gate.
 
 When an agent drafts a launch post, answers a buyer, or builds a landing page for a brand, it needs to know four things that today live in PDFs and Notion pages:
 
@@ -165,6 +165,8 @@ node agentic-web/bcm/bcm.mjs check site/public/.well-known/brand-context.json --
 | schema.org | `offers` map to `Offer`; `brand` maps to `Organization` and `Brand`. A publisher MAY emit both. |
 | ARD / AI Catalog | A catalog entry points at the manifest. |
 | SIP | A SIP receipt MAY reference a BCM digest to show which brand rules a shipped artifact was checked against. |
+| Brand Context Protocol (BCP) | Closest prior art. Markdown files at `/.well-known/brand.md` (voice, boundaries, claims). BCP 2.0 claims carry `use_status` (permitted, conditional, prohibited, expired, aspirational, unknown), `evidence_status` and `brand_approval`, so claim states are not new to BCM. BCM differs in shipping one JSON document with a per-action `agentPolicy` and an executable copy gate. A field mapping and an importer are open work (section 12). |
+| AdCP `brand.json` | Ad-buying context at `/.well-known/brand.json`: logos, tone, prohibited terms, disclaimers. Overlaps BCM's `voice.lexicon` and `design`. BCM does not cover media buying. |
 
 ## 10. Security and privacy
 
@@ -180,6 +182,9 @@ Changes land through the RFC process in [`GOVERNANCE.md`](GOVERNANCE.md). Minor 
 **Exit criteria for v1.0:** two independent publishers at L2, two independent agent implementations of section 5, IANA well-known registration filed, and a conformance suite that runs outside this repository.
 
 ## 12. Open questions
+
+- **Alignment with BCP and AdCP.** Whether BCM stays separate, maps onto Brand Context Protocol, or proposes its claim gate and agent policy upstream is undecided. A field mapping comes first.
+- **Queued for v0.2 from adopter feedback.** Guidance for an undecided `ai-train` stance; whole-word matching for `voice.lexicon.avoid`; a place for non-A2A discovery files; marking an MCP server as requiring auth; evidence marked self-published or independent; and whether `verified_live` claims must carry qualifiers.
 
 1. Should claim registries be externalized (a separate `/.well-known/brand-claims.json`) for brands with hundreds of claims?
 2. Should `agentPolicy` support per-agent or per-principal grants, or stay brand-wide?
