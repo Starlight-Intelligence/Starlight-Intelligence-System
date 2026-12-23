@@ -748,6 +748,9 @@ function semanticFindings(m, opts = {}) {
   if (actions.transact && actions.transact !== "deny" && !m.agentPolicy.escalation) {
     err("S7", "agents may transact but no escalation route is declared");
   }
+  if (m.agentPolicy.disclosure.aiGenerated === "required" && !m.agentPolicy.disclosure.label) {
+    err("S11", "AI disclosure is required but no disclosure.label says what to write");
+  }
 
   for (const o of m.offers ?? []) {
     if (o.state === "verified_live" && !o.url) warn("S8", `offer "${o.id}" is live but has no url`);

@@ -36,7 +36,7 @@ This directory fills that gap with a draft open standard, the **Brand Context Ma
 
 | Layer | Directory | What it does | Proof |
 |---|---|---|---|
-| Standard | [`bcm/`](bcm/) | Spec, JSON Schema, semantic rules S1–S10, copy-gate findings C1–C9, Ed25519/DSSE signing, conformance levels | `node --test agentic-web/bcm/test/bcm.test.mjs` |
+| Standard | [`bcm/`](bcm/) | Spec, JSON Schema, semantic rules S1–S11, copy-gate findings C0–C9, transport findings T1–T2, Ed25519/DSSE signing, conformance levels | `node --test agentic-web/bcm/test/bcm.test.mjs` |
 | Web kit | [`web-kit/`](web-kit/) | Drop-in well-known files for any site, with the A2A AgentExtension binding | Test: served manifest equals the reference |
 | Skills | [`skills/`](skills/) | Six Agent Skills that load the manifest instead of copying brand rules into prompts | `python3 .claude/ci/agent-lint.py agentic-web/skills` |
 | Web design | [`design/`](design/) | W3C DTCG tokens, a generator to CSS, a landing template that passes the copy gate | CI diff of generated CSS; copy gate on the page |

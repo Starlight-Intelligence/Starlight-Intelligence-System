@@ -106,7 +106,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 for (const name of Object.keys(EXAMPLES)) {
   const o = document.createElement("option"); o.textContent = name; $("example").append(o);
 }
-function loadExample() { $("manifest").value = EXAMPLES[$("example").value]; renderManifest(); }
+function loadExample() { $("manifest").value = EXAMPLES[$("example").value]; renderManifest(); gate(); }
 $("load").onclick = loadExample;
 
 function parse() {
@@ -186,7 +186,6 @@ for (const id of ["copy", "publish", "cites"]) $(id).addEventListener(id === "co
 $("check").onclick = renderManifest;
 $("gate").onclick = gate;
 loadExample();
-gate();
 </script>
 </body>
 </html>

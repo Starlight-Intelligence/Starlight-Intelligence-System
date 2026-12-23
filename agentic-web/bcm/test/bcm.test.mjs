@@ -257,3 +257,11 @@ test("copy gate: copy for a host the manifest does not list is blocked (C0 via S
   assert.equal(r.ok, false);
   assert.equal(r.findings[0].id, "C0");
 });
+
+test("S11: required disclosure without a label is an error", () => {
+  const m = JSON.parse(read("examples/starlight.brand-context.json"));
+  delete m.agentPolicy.disclosure.label;
+  const r = checkManifest(m);
+  assert.equal(r.ok, false);
+  assert.ok(r.findings.some((f) => f.id === "S11"));
+});

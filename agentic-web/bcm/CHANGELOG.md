@@ -10,7 +10,7 @@ First public draft.
 - Discovery at `/.well-known/brand-context.json`, plus `<link rel="brand-context">` and `llms.txt` pointers.
 - Document: `brand`, `voice` (traits, rules, lexicon, examples), `claims` with five states (`verified_live`, `verified_preview`, `in_development`, `vision`, `unknown`), `agentPolicy` (deny by default, disclosure, content signals, escalation), `design` (W3C DTCG tokens), `offers`, `capabilities`.
 - Conformance levels L1 Discoverable, L2 Governed, L3 Verifiable.
-- Semantic rules S1–S10, copy-gate findings C1–C9, transport findings T1–T2.
+- Semantic rules S1–S11, copy-gate findings C0–C9, transport findings T1–T2.
 - Signing: DSSE v1 envelope, Ed25519, payload type `application/vnd.brand-context+json`.
 
 ### Reference tools

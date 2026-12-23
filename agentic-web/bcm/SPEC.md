@@ -112,6 +112,7 @@ Rules the schema cannot express. IDs are stable so tools can cite them.
 | S8 | warning | A live offer has no URL. |
 | S9 | error | `brand.related` repeats an id or names the brand itself. |
 | S10 | warning | A supplied signature failed verification. |
+| S11 | error | AI disclosure is `required` but no `disclosure.label` is given, so no copy could satisfy C9. |
 
 Copy gate findings (`bcm copy`):
 
