@@ -40,6 +40,7 @@ This directory proposes a draft open standard, the **Brand Context Manifest (BCM
 | Web kit | [`web-kit/`](web-kit/) | Drop-in well-known files for any site, with the A2A AgentExtension binding | Test: served manifest equals the reference |
 | Skills | [`skills/`](skills/) | Six Agent Skills that load the manifest instead of copying brand rules into prompts | `python3 .claude/ci/agent-lint.py agentic-web/skills` |
 | Web design | [`design/`](design/) | W3C DTCG tokens, a generator to CSS, a landing template that passes the copy gate | CI diff of generated CSS; copy gate on the page |
+| Site | [`site/`](site/) | The Starlight site, built from the manifest: live copy gate, claims with their states, permissions, and the manifest and schema at their published paths | `node --test agentic-web/site/test/site.test.mjs` |
 | Content | [`content/`](content/) | Pillar-to-atom system, weekly cadence, templates with a gate line on every atom | Each atom records its gate result |
 | Business | [`business/`](business/) | Offer ladder with honest states, pricing method, product spec template, GTM playbook | Offers and claims land in the manifest and pass `bcm check` |
 

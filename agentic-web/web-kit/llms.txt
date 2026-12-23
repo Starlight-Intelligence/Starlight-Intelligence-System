@@ -7,8 +7,7 @@ Agents acting for this brand: read the Brand Context Manifest first. It defines 
 ## Agent contracts
 
 - [Brand Context Manifest](https://starlightintelligence.ai/.well-known/brand-context.json): voice, claims policy, agent permissions, design tokens, offers
-- [A2A Agent Card](https://starlightintelligence.ai/.well-known/agent-card.json): the Starlight Concierge agent
-- [AI Catalog](https://starlightintelligence.ai/.well-known/ai-catalog.json): every agent, MCP server and skill on this domain
+- [AI Catalog](https://starlightintelligence.ai/.well-known/ai-catalog.json): the agent-readable resources on this domain
 
 ## Docs
 

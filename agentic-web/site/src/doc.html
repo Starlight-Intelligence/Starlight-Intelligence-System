@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+  <title>{{title}} | Starlight Intelligence</title>
+  <meta name="description" content="{{description}}">
+</head>
+<body class="doc">
+  {{header}}
+  <main id="main" class="paper">
+    <div class="wrap doc-grid">
+      <nav class="toc toc-wide" aria-labelledby="toc-h">
+        <h2 id="toc-h">On this page</h2>
+        <ul>
+{{toc}}
+        </ul>
+      </nav>
+      <nav class="toc toc-narrow" aria-label="On this page">
+        <details><summary>On this page</summary>
+        <ul>
+{{toc}}
+        </ul></details>
+      </nav>
+      <article class="prose">
+{{body}}
+      </article>
+    </div>
+  </main>
+  {{footer}}
+</body>
+</html>
