@@ -65,3 +65,9 @@ never a blanket footer. `/sip-attest` refuses otherwise.
 - **Never commit secrets, credentials, or `.env` files.**
 - **Verify before claiming.** Any statement about current state — versions, deploy status,
   file contents, counts — requires same-turn verification or an explicit "unverified" prefix.
+
+## Character references
+
+For recurring characters, resolve the exact owner, stable ID, version, rights and intended use before generation or placement. Use the [VIS retrieval contract](https://github.com/frankxai/visual-intelligence/blob/main/skills/visual-canon-retrieval/SKILL.md) and [continuity checks](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/main/playbooks/character-canon-retrieval.md). Preserve source and attachment hashes in private receipts. Missing or conflicting originals block the character slot. Keep candidates, rejected variants and vendor guests separate from approved references.
+
+For FrankX Mini Me, resolve `host.frank` V5 (`AST-MF-V5-SHEET`) and `mini-cast-model` as separate anchors. Retire the October host sheet even when a historical manifest verifies it. Use clear sky or steel-blue visible eyes, swept warm brown curls, full trimmed beard and black crew neck. Amsterdam governs Living Worlds styling and opaque sunglasses only. Distinguish Nilo, Brio and Riff from unnamed robots and provider mascots. Verify the actual model inputs and inspect every output crop. Reference approval never grants publication.
