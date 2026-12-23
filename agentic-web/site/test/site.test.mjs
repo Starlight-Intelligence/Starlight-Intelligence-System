@@ -103,6 +103,17 @@ test("bcm check --url reads the site over HTTP with the right content type", asy
   } finally { server.close(); }
 });
 
+test("security.txt is current, and an origin adds a sitemap of real pages", () => {
+  const expires = /^Expires: (.+)$/m.exec(read(out, ".well-known/security.txt"))[1];
+  assert.ok(new Date(expires) > new Date());
+  assert.ok(!existsSync(join(out, "sitemap.xml")));
+  const p = join(dir, "origin");
+  build(p, ["--origin", "https://starlightintelligence.ai"]);
+  const urls = [...read(p, "sitemap.xml").matchAll(/<loc>([^<]+)</g)].map((x) => new URL(x[1]).pathname);
+  assert.equal(urls.length, PAGES.length);
+  for (const u of urls) assert.ok(existsSync(join(p, u, "index.html")), u);
+});
+
 test("the Markdown renderer escapes HTML and refuses what it cannot render", () => {
   assert.equal(render("a <b> `x < y` **c** [d](https://e.example/?a=1&b=2)").html, '<p>a &lt;b&gt; <code>x &lt; y</code> <strong>c</strong> <a href="https://e.example/?a=1&amp;b=2">d</a></p>');
   assert.throws(() => render("[x](javascript:alert)"), /unsupported link/);

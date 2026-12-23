@@ -9,7 +9,7 @@ node --test agentic-web/site/test/site.test.mjs
 
 | Option | Use |
 |---|---|
-| `--origin` | Address written into canonical links and commands |
+| `--origin` | Address written into canonical links, the sitemap and commands. Without it there is no sitemap |
 | `--ref` | Git ref that source links point to (default `main`) |
 | `--preview-host` | Adds a host to `brand.domains` in the built copy, so rule S1 passes there. Repeatable |
 

@@ -234,6 +234,8 @@ section.wrap:not(.selfcheck), .paper > .wrap { padding-block: var(--band); }
   .top-in { flex-wrap: wrap; padding-block: .875rem; }
   .top nav { order: 3; flex-basis: 100%; }
   .top nav ul { gap: 1.375rem; }
+  .home .top { position: relative; }
+  .home .hero-copy { padding-top: 2.25rem; }
 }
 @media (max-width: 420px) { .reader button { padding-inline: .75rem; } .home-link { gap: .5rem; font-size: 1rem; line-height: 1.1; } .home-link span { max-width: 6rem; } }
 @media (prefers-reduced-motion: no-preference) {

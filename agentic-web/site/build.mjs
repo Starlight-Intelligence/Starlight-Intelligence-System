@@ -58,7 +58,10 @@ if (hosts.length) served = JSON.stringify({ ...m, brand: { ...m.brand, domains: 
 write(".well-known/brand-context.json", served);
 copy("web-kit/.well-known/ai-catalog.json", ".well-known/ai-catalog.json");
 copy("web-kit/llms.txt", "llms.txt");
-copy("web-kit/robots.txt", "robots.txt");
+write("robots.txt", read("web-kit", "robots.txt").trimEnd() + (opt.origin ? `\n\nSitemap: ${opt.origin}/sitemap.xml` : "") + "\n");
+if (opt.origin) write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/spec/", "/quickstart/", "/validate/"].map((p) => `  <url><loc>${opt.origin}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+// RFC 9116 needs an expiry in the future, so each build renews it for 180 days.
+write(".well-known/security.txt", `Contact: ${m.contact.security}\nExpires: ${new Date(Date.now() + 180 * 864e5).toISOString().slice(0, 10)}T00:00:00Z\nPreferred-Languages: en\n`);
 copy("design/tokens.css", "tokens.css");
 copy("design/tokens.dtcg.json", "brand/tokens.dtcg.json");
 // The schema's $id is https://starlightintelligence.org/schemas/<this file>; same path here.
@@ -80,6 +83,7 @@ const parts = (path, title) => ({
   header: fill(src("header.html"), { markw: 44, markh: 40, reader: path === "/" ? READER : "" }).replace(`<a href="${path}">`, `<a href="${path}" aria-current="page">`),
   footer: fill(src("footer.html"), {
     bigw: 118, bigh: 107, promise: esc(m.brand.promise), repo: REPO, security: esc(m.contact.security),
+    contact: esc(m.contact.humans), legal: `https://${m.brand.domains[0]}`,
     disclosure: esc(m.agentPolicy.disclosure.label), bcmqualifier: esc(claim("brand-context-manifest").qualifier),
   }),
 });
@@ -141,6 +145,8 @@ const offers = m.offers.map((o) => {
 const jsonld = JSON.stringify({
   "@context": "https://schema.org", "@type": "Organization", name: m.brand.name, description: m.brand.description,
   url: `https://${m.brand.domains[0]}`, sameAs: m.brand.sameAs,
+  logo: `https://${m.brand.domains[0]}/brand/glass-mark-256.webp`,
+  contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: m.contact.humans },
 }).replace(/</g, "\\u003c");
 
 const homeTitle = "Tell every agent who it speaks for";
