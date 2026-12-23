@@ -41,6 +41,7 @@ This directory proposes a draft open standard, the **Brand Context Manifest (BCM
 | Skills | [`skills/`](skills/) | Six Agent Skills that load the manifest instead of copying brand rules into prompts | `python3 .claude/ci/agent-lint.py agentic-web/skills` |
 | Web design | [`design/`](design/) | W3C DTCG tokens, a generator to CSS, a landing template that passes the copy gate | CI diff of generated CSS; copy gate on the page |
 | Content | [`content/`](content/) | Pillar-to-atom system, weekly cadence, templates with a gate line on every atom | Each atom records its gate result |
+| Audit | [`audit/`](audit/) | Scores how well agents can identify, trust and act for any brand from its public site; CLI and MCP server, evidence for every check | `node --test agentic-web/audit/test/audit.test.mjs` |
 | Business | [`business/`](business/) | Offer ladder with honest states, pricing method, product spec template, GTM playbook | Offers and claims land in the manifest and pass `bcm check` |
 
 ## Publish your own in five minutes
