@@ -26,7 +26,8 @@ A site that serves the kit in `agentic-web/web-kit/`, adapted to the brand, with
 3. Keep `agentPolicy.contentSignals` and the robots.txt `Content-Signal` line identical.
 4. Pin design tokens: `node agentic-web/bcm/bcm.mjs hash <tokens.json>` into `design.tokens.sha256`.
 5. Validate: `node agentic-web/bcm/bcm.mjs check <manifest> --origin https://{host}`. Aim for L2; L3 needs a signature.
-6. After deploy, fetch each URL and confirm a 200 with the right content type, and that the served manifest bytes match the repository file.
+6. Audit the build before launch: `node agentic-web/audit/audit.mjs https://{host} --via http://localhost:{port}`. Fix from the top of its list.
+7. After deploy, fetch each URL and confirm a 200 with the right content type, and that the served manifest bytes match the repository file. Run the audit again on the live URL and keep the report.
 
 ## Done when
 
