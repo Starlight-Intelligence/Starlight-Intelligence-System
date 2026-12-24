@@ -24,6 +24,7 @@ last_consolidated: '2026-05-11'
 
 | Date | Entry | Category | Confidence |
 |------|-------|----------|------------|
+| 2026-12-24 | Starlight 4-rung product ladder, blue-ocean positioning, and 3-host architecture | strategy | 0.95 |
 | 2026-02-10 | Starlight Intelligence System Architecture Decision | architecture | 0.95 |
 | 2026-02-10 | Ecosystem Integration Strategy | integration | 0.90 |
 | 2026-06-10 | SIS Claws Architecture Decision | architecture | 0.95 |
@@ -502,5 +503,35 @@ Core framework components implemented:
 **Debt the contract exposes, for the roster owner, not decided here:** backfill the 144 card descriptions (one sentence each from the Identity section; Sonnet work); frontmatter for the 37 Arcanea files; whether W5 (no boundary section) becomes an error once paid down; the 103 name-vs-file mismatches here, which the registry may depend on.
 
 **Falsifier carried forward:** if by 2026-11-30 the per-repo error counts above have not fallen on the installed repos, or the Stop hook has been opted out of in a repo's settings, the contract is prose and the vault should say so. The receipts are `agent-lint.py --all | tail -1` per repo and the `Stop` entry in each `.claude/settings.json`.
+
+**Built on SIP** — Starlight Intelligence Protocol v1.1.1
+
+---
+
+### [2026-12-24] Starlight 4-rung product ladder, blue-ocean positioning, and 3-host web architecture
+
+**Category:** strategy
+**Confidence:** 0.95
+**Source:** `starlight/TRUTH.md` (§1, §2, §6.15), `starlight/ops/TASTE_FEEDBACK_LEDGER.jsonl` (2026-12-23), and `starlight-design-intelligence` brand-pack alignment
+**Related:** `brand-packs/sis/PRODUCT-MARKETING.md`, `brand-packs/academy/PRODUCT-MARKETING.md`, `STACK.md`
+
+**Decision:** Consolidate public positioning, offers, and web hosts around one ladder, one proof rule, and three clear domains.
+
+1. **Four-rung product ladder (`TRUTH.md` §2, §6.15):**
+   - **Free — Starlight Kernel:** open-source substrate (contracts, memory boundaries, and receipt checks).
+   - **Do it yourself — Multi-agent Ops:** €149–199 playbooks (€349 all-access, ruled 2026-10-22), BYOK inside the buyer's own coding agent. Waitlist-first until gate PASS.
+   - **Done for you — Managed agent teams on Cloudflare:** isolated customer tenants on Workers for Platforms with hard spend caps and a Kernel receipt per outcome; fixed scope, setup fee plus monthly set by Frank (including the proposed €4,500 10-day Foundry ramp; no hourly billing and no live checkout yet).
+   - **Founder collaborators (`founder-collaborator-circle`):** max **3** application-only founder-led companies (ruled 2026-11-29); default fee + small upside, agent-delivered on the tenant platform, Frank at a fixed monthly decision block plus a quarterly deep session. Every collaboration emits reusable product artifacts.
+
+2. **Blue-ocean positioning vs. category leaders (Anthropic, OpenAI, Cursor, Linear, Vercel, Cloudflare):**
+   - We do not compete on foundation model weights, IDE chrome, or generic cloud hosting.
+   - We own vendor-neutral, BYOK multi-agent operations: cross-vendor verification (`maker != checker`), durable memory vaults, reproducible failure drills, and isolated Cloudflare tenant delivery with Kernel receipts.
+
+3. **Three-host web architecture:**
+   - **`starlightintelligence.ai`** — product, commercial front door, and waitlist demand capture (Orbital Glass signature + "The Studio" cinematic first screen selected 2026-12-23, single logo in the first screen, max 1 preview note).
+   - **`starlightintelligence.academy`** — single consolidated applied operator and engineering gym (retiring 6 competing names). Core loop: 2-minute card → build in your own coding agent (BYOK) → second-vendor verification with browser quote-checking. Progression: free production drills → live arena and fault-injection labs → Orchestrator Lab guided cohort (naming under review per 2026-12-24 ledger).
+   - **`docs.starlightintelligence.ai`** — specifications, contracts, receipts, revision hashes, and technical caveats.
+
+4. **Real-workflow proof rule:** Every demo, walkthrough, and artifact must be a real recorded multi-agent run, a real diff/receipt, or a real interactive tool. Fictional stand-ins (`ceramics studio`, `climbing gym cancellation`, `Kestrel`, `Salt Gate`, `Harbour Bakery`, `"Made-up example"`) are banned.
 
 **Built on SIP** — Starlight Intelligence Protocol v1.1.1
