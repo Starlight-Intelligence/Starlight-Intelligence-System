@@ -1140,14 +1140,14 @@ Built on SIP — operational implementation record.
 
 **Five measured root causes of website underperformance (2026-12-24):**
 1. **Defensive hero copy:** public pages led with disclaimers, proof riddles, and preview boilerplate instead of a concrete offer and recognizable product scene.
-2. **Route sprawl and direct-hit 404s:** roughly **95 routes** on `starlightintelligence.ai` and **55 routes** on `starlightintelligence.academy`, plus direct-hit 404s on `/foundry` and `/library`.
+2. **Route sprawl and direct-hit 404s:** **95** `page.tsx` routes on `starlightintelligence.ai` `origin/main` and **57** `page.tsx` routes on `starlightintelligence.academy` `origin/main`, plus direct-hit 404s on `/foundry` and `/library`.
 3. **Inside-out navigation:** menus mirrored internal repo and system structure rather than the buyer's 4-rung ladder and learner's 3-step progression.
 4. **Zero live checkouts:** `0/27` registry products can complete a purchase today (`TRUTH.md` §5, re-measured 2026-12-09).
-5. **Colliding offer PRs:** **8** overlapping offer PRs competing on copy, pricing, and route ownership without a single canonical ladder.
+5. **Colliding offer PRs:** **8 active PRs audited** (5 competing/colliding offers plus `#558` flagship, `#557` CI/Missions, and `#536` concierge preview) without a single canonical ladder.
 
 **Operational constraints and active alignment:**
 - **Disk ceiling:** approximately **21.5 GiB free** measured on 2026-12-24. Treat disk as tight: re-measure via `df -h /c` before creating new worktrees, builds, or caches, and avoid leaving duplicate `node_modules` installs behind.
 - **Cloudflare CI and runtime migration:** align MCP endpoints, edge data (`D1`/`KV`/`Vectorize`/`R2`), agent sandboxes, and isolated tenant delivery with the 2026-10-22 Stack ruling under **`SI#557`** and **`SI#556`**.
 
-**Built on SIP — Starlight Intelligence Protocol v1.1.1**
+**Built on SIP: Starlight Intelligence Protocol v1.1.1**
 
