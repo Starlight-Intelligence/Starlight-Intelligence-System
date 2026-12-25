@@ -535,3 +535,19 @@ Core framework components implemented:
 4. **Real-workflow proof rule:** Every demo, walkthrough, and artifact must be a real recorded multi-agent run, a real diff/receipt, or a real interactive tool. Fictional stand-ins (`ceramics studio`, `climbing gym cancellation`, `Kestrel`, `Salt Gate`, `Harbour Bakery`, `"Made-up example"`) are banned.
 
 **Built on SIP: Starlight Intelligence Protocol v1.1.1**
+
+---
+
+### [2026-12-25] Method authority rule, private-Kernel claim gate, and Verne sea walk gallery direction
+
+**Category:** strategy / method / taste
+**Confidence:** 0.95
+**Source:** `brand-packs/sis/METHOD.md` (`SDI#193`), `starlight/ops/TASTE_FEEDBACK_LEDGER.jsonl` (`taste-starlight-my2aevc6`, `taste-starlight-my2b0gas`), and live GitHub PR state on 2026-12-25
+**Related:** `SDI#190`, `SDI#193`, `SI#548`, `SI#561`, `SI#562`, `SI#563`, `arcanea#887`
+
+1. **Method authority rule (`taste-starlight-my2aevc6`, `brand-packs/sis/METHOD.md`):** Every capability page must name its technique, published source, and exact implementation file. Gimmick imperatives (for example, `"Take a part out. See what breaks."`) are banned. `"We use"`, `"we follow"`, and `"built on"` are allowed; `"partner"`, `"certified"`, and `"endorsed"` are banned without written evidence.
+2. **Private-Kernel public-claim gate:** `starlight-kernel` is a private repository as of 2026-12-25. Do not claim open source, MIT/Apache-2.0 public release, link GitHub, or print clone commands on public pages until repository visibility is public.
+3. **Gallery direction locked (`taste-starlight-my2b0gas`):** Frank selected `"Verne sea walk, in oil"` for the full picture collection (lush luminous oil, visible brushwork, deep teal and turquoise with copper and coral, four small divers for scale).
+4. **Live PR state update:** `SI#548` merged on `main` at `44a898cc` (2026-12-25T01:16:30Z). Urgent P0s tracked for immediate review: `SI#562` (OpenAI key guard), `SI#563` (DeepSeek `1214` cutover before 2026-12-28 deprecation), and `arcanea#887` (Gemini image cutover before 2026-12-28 shutdown).
+
+**Built on SIP: Starlight Intelligence Protocol v1.1.1**

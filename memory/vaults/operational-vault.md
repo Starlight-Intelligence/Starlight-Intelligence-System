@@ -1151,3 +1151,20 @@ Built on SIP — operational implementation record.
 
 **Built on SIP: Starlight Intelligence Protocol v1.1.1**
 
+---
+
+### [2026-12-25] Urgent Dec 28 model cutovers, key guard, private-Kernel gate, and merged SI#548
+
+**Category:** ops / security / deadlines
+**Confidence:** 0.95
+**Source:** Live GitHub PR state and `brand-packs/sis/METHOD.md` (`SDI#193`) inspected 2026-12-25
+**Related:** `SDI#193`, `SI#548`, `SI#561`, `SI#562`, `SI#563`, `arcanea#887`
+
+- **P0 before 2026-12-28:** Merge `SI#563` (DeepSeek `@cf/deepseek-ai/deepseek-v4.1-flash-1017` to `deepseek-v4.1-flash-1214`) and `arcanea#887` (replacing expiring `google/gemini-3.1-flash-image-preview` and `gemini-3-pro-image-preview` plus retired `gemini-2.0-flash` references).
+- **P0 security:** Merge `SI#562` (OpenAI key guard preventing another provider's key from being sent to OpenAI).
+- **Public trust fix:** `starlight-kernel` is private on 2026-12-25. Public pages must not call it open source, link GitHub, or print clone commands until visibility changes (`brand-packs/sis/METHOD.md`, `SDI#193`).
+- **Merged state:** `SI#548` merged on `main` at `44a898cc` (2026-12-25T01:16:30Z). Reconcile visibility against the 4-rung ladder in follow-up.
+- **Creative direction locked:** `"Verne sea walk, in oil"` (`taste-starlight-my2b0gas`).
+
+**Built on SIP: Starlight Intelligence Protocol v1.1.1**
+
