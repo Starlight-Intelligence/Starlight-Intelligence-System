@@ -470,3 +470,13 @@ Four owned skills are canonical. Read on demand, never inlined.
 - `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
 
 Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.
+
+## Current estate truth alignment (`TRUTH.md`)
+
+When older repository notes disagree with `C:/Users/frank/starlight/TRUTH.md`, `TRUTH.md` governs:
+
+- **Operator and entity:** Frank left Oracle in June 2026 and builds full-time under one Netherlands eenmanszaak (KvK-registered, trade name "Starlight Intelligence"). No consulting/hourly business and no active BV exist.
+- **Product ladder:** Free Starlight Kernel (open source) -> DIY Multi-agent Ops (€149–199, €349 all-access, waitlist-first until gate PASS) -> DFY managed agent teams in isolated Cloudflare tenants (Kernel receipt per outcome, fixed scope, setup + monthly set by Frank) -> max 3 application-only founder collaborators (`founder-collaborator-circle`, ruled 2026-11-29).
+- **Multi-tenant rule (superseded 2026-10-22):** Multi-tenant products are allowed when the tenant pays first, runs isolated on Cloudflare Workers for Platforms, enforces a hard spend cap, supports self-serve signup/export/delete, and passes the release gate.
+- **Commerce and stack:** Polar is the first digital-goods rail; Stripe stays frozen until a subscription bundle passes the release gate. Stack splits across Vercel (Next.js public sites, previews, AI SDK), Cloudflare (MCP, D1/KV/Vectorize/R2, sandboxes, isolated multi-tenant platform), and Google (Gemini models).
+- **Web surfaces and proof:** Three hosts (`starlightintelligence.ai`, `starlightintelligence.academy`, `docs.starlightintelligence.ai`). Public copy uses sentence case, Orbital Glass + "The Studio" direction, max 1 preview note per marketing page, and real recorded workflows only (no fictional stand-ins). Technical caveats live on `docs.starlightintelligence.ai`.

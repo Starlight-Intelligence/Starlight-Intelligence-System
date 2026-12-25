@@ -24,6 +24,7 @@ last_consolidated: '2026-05-11'
 
 | Date | Entry | Category | Confidence |
 |------|-------|----------|------------|
+| 2026-12-24 | Starlight 4-rung product ladder, blue-ocean positioning, and 3-host architecture | strategy | 0.95 |
 | 2026-02-10 | Starlight Intelligence System Architecture Decision | architecture | 0.95 |
 | 2026-02-10 | Ecosystem Integration Strategy | integration | 0.90 |
 | 2026-06-10 | SIS Claws Architecture Decision | architecture | 0.95 |
@@ -504,3 +505,49 @@ Core framework components implemented:
 **Falsifier carried forward:** if by 2026-11-30 the per-repo error counts above have not fallen on the installed repos, or the Stop hook has been opted out of in a repo's settings, the contract is prose and the vault should say so. The receipts are `agent-lint.py --all | tail -1` per repo and the `Stop` entry in each `.claude/settings.json`.
 
 **Built on SIP** — Starlight Intelligence Protocol v1.1.1
+
+---
+
+### [2026-12-24] Starlight 4-rung product ladder, blue-ocean positioning, and 3-host web architecture
+
+**Category:** strategy
+**Confidence:** 0.95
+**Source:** `starlight/TRUTH.md` (§1, §2, §6.15), `starlight/ops/TASTE_FEEDBACK_LEDGER.jsonl` (2026-12-23), and `starlight-design-intelligence` brand-pack alignment
+**Related:** `brand-packs/sis/PRODUCT-MARKETING.md`, `brand-packs/academy/PRODUCT-MARKETING.md`, `STACK.md`
+
+**Decision:** Consolidate public positioning, offers, and web hosts around one ladder, one proof rule, and three clear domains.
+
+1. **Four-rung product ladder (`TRUTH.md` §2, §6.15):**
+   - **Free (Starlight Kernel):** open-source substrate (contracts, memory boundaries, and receipt checks).
+   - **Do it yourself (Multi-agent Ops):** €149–199 playbooks (€349 all-access, ruled 2026-10-22), BYOK inside the buyer's own coding agent. Waitlist-first until gate PASS.
+   - **Done for you (Managed agent teams on Cloudflare):** isolated customer tenants on Workers for Platforms with hard spend caps and a Kernel receipt per outcome; fixed scope, setup fee plus monthly set by Frank (including the €4,500 ex VAT 10-day Foundry ramp approved 2026-12-22 in `SI#547`, open reconciliation against `TRUTH.md` §6.15, `#556` invented-scenario ban, and `ACAD#142` Founder's Circle band; no hourly billing and no live checkout yet).
+   - **Founder collaborators (`founder-collaborator-circle`):** max **3** application-only founder-led companies (ruled 2026-11-29); default fee + small upside, agent-delivered on the tenant platform, Frank at a fixed monthly decision block plus a quarterly deep session. Every collaboration emits reusable product artifacts.
+
+2. **Blue-ocean positioning vs. category leaders (Anthropic, OpenAI, Cursor, Linear, Vercel, Cloudflare):**
+   - We do not compete on foundation model weights, IDE chrome, or generic cloud hosting.
+   - We own vendor-neutral, BYOK multi-agent operations: cross-vendor verification (`maker != checker`), durable memory vaults, reproducible failure drills, and isolated Cloudflare tenant delivery with Kernel receipts.
+
+3. **Three-host web architecture:**
+   - **`starlightintelligence.ai`:** product, commercial front door, and waitlist demand capture (Orbital Glass signature + "The Studio" cinematic first screen selected 2026-12-23, single logo in the first screen, max 1 preview note).
+   - **`starlightintelligence.academy`:** single consolidated applied operator and engineering gym (retiring 6 competing names). Core loop: 2-minute card → build in your own coding agent (BYOK) → second-vendor verification with browser quote-checking. Progression: free production drills → live arena and fault-injection labs → Orchestrator Lab guided cohort (naming under review per 2026-12-24 ledger).
+   - **`docs.starlightintelligence.ai`:** specifications, contracts, receipts, revision hashes, and technical caveats.
+
+4. **Real-workflow proof rule:** Every demo, walkthrough, and artifact must be a real recorded multi-agent run, a real diff/receipt, or a real interactive tool. Fictional stand-ins (`ceramics studio`, `climbing gym cancellation`, `Kestrel`, `Salt Gate`, `Harbour Bakery`, `"Made-up example"`) are banned.
+
+**Built on SIP: Starlight Intelligence Protocol v1.1.1**
+
+---
+
+### [2026-12-25] Method authority rule, private-Kernel claim gate, and Verne sea walk gallery direction
+
+**Category:** strategy / method / taste
+**Confidence:** 0.95
+**Source:** `brand-packs/sis/METHOD.md` (`SDI#193`), `starlight/ops/TASTE_FEEDBACK_LEDGER.jsonl` (`taste-starlight-my2aevc6`, `taste-starlight-my2b0gas`), and live GitHub PR state on 2026-12-25
+**Related:** `SDI#190`, `SDI#193`, `SI#548`, `SI#561`, `SI#562`, `SI#563`, `arcanea#887`
+
+1. **Method authority rule (`taste-starlight-my2aevc6`, `brand-packs/sis/METHOD.md`):** Every capability page must name its technique, published source, and exact implementation file. Gimmick imperatives (for example, `"Take a part out. See what breaks."`) are banned. `"We use"`, `"we follow"`, and `"built on"` are allowed; `"partner"`, `"certified"`, and `"endorsed"` are banned without written evidence.
+2. **Private-Kernel public-claim gate:** `starlight-kernel` is a private repository as of 2026-12-25. Do not claim open source, MIT/Apache-2.0 public release, link GitHub, or print clone commands on public pages until repository visibility is public.
+3. **Gallery direction locked (`taste-starlight-my2b0gas`):** Frank selected `"Verne sea walk, in oil"` for the full picture collection (lush luminous oil, visible brushwork, deep teal and turquoise with copper and coral, four small divers for scale).
+4. **Live PR state update:** `SI#548` merged on `main` at `44a898cc` (2026-12-25T01:16:30Z). Urgent P0s tracked for immediate review: `SI#562` (OpenAI key guard), `SI#563` (DeepSeek `1214` cutover before 2026-12-28 deprecation), and `arcanea#887` (Gemini image cutover before 2026-12-28 shutdown).
+
+**Built on SIP: Starlight Intelligence Protocol v1.1.1**

@@ -36,6 +36,7 @@ Operational note: Higgsfield MCP returned `OAuth authorization required` for `ba
 
 | Date | Entry | Category | Confidence |
 |------|-------|----------|------------|
+| 2026-12-24 | Website underperformance root causes, disk ceiling, and Cloudflare migration alignment (`SI#557`, `SI#556`) | ops-audit / infra / web | 0.95 |
 | 2026-10-11 | Sovereign Digital Product Forge, Visual Workspace Studio L99 & Multi-Brand Funnel Engine E2E Ship — Master catalog expanded to 36 products across 4 clusters, 26/26 test suites green, headless vector PDF compiler, offline visual studio workspace with GSAP micro-physics, 4 interactive inbound diagnostic funnels, automated quarterly competitive defense sweep, and post-download UpsellModal on frankx.ai web | product-forge / visual-workspace / funnels / l99 | 1.0 |
 | 2026-10-10 | Sovereign Durability, Robot Continuity, Starlight Queen & Modular Packs L99 Ship — Issues #348-#352 created, 3 subscription modular packs added to packs/available/, 4 new test suites (100% green), blockchain anchoring tool verified with Arweave CID, pricing page updated with solopreneur subscription surface and 1-day immersion | sovereign-durability / robotics / starlight-queen / modular-packs | 1.0 |
 | 2026-10-10 | Digital Product Forge & Multi-Brand Funnel Engine L99 Ship — Created C:\Users\frank\digital-product-forge, agy-products / agyprod integration in agy-tools.ps1, anti-slop humanizer linter (100% clean across 9 products), vector print compiler, master catalog (forge.config.json), and 4-tier funnel orchestrator across 20+ brands | product-forge / estate-funnels / l99 | 1.0 |
@@ -1127,4 +1128,43 @@ Built on SIP — operational implementation record.
    - TypeScript compilation (`npm run build`) 100% clean with zero type errors.
 
 **Built on SIP — Starlight Intelligence Protocol v1.1.1**
+
+---
+
+### [2026-12-24] Website underperformance root causes, disk ceiling, and Cloudflare migration alignment
+
+**Category:** ops-audit / infra / web
+**Confidence:** 0.95
+**Source:** 2026-12-24 estate audit and `TRUTH.md` (§2, §5)
+**Related:** `SI#557`, `SI#556`, `memory/vaults/strategic-vault.md` (2026-12-24)
+
+**Five measured root causes of website underperformance (2026-12-24):**
+1. **Defensive hero copy:** public pages led with disclaimers, proof riddles, and preview boilerplate instead of a concrete offer and recognizable product scene.
+2. **Route sprawl and direct-hit 404s:** **95** `page.tsx` routes on `starlightintelligence.ai` `origin/main` and **57** `page.tsx` routes on `starlightintelligence.academy` `origin/main`, plus direct-hit 404s on `/foundry` and `/library`.
+3. **Inside-out navigation:** menus mirrored internal repo and system structure rather than the buyer's 4-rung ladder and learner's 3-step progression.
+4. **Zero live checkouts:** `0/27` registry products can complete a purchase today (`TRUTH.md` §5, re-measured 2026-12-09).
+5. **Colliding offer PRs:** **8 active PRs audited** (5 competing/colliding offers plus `#558` flagship, `#557` CI/Missions, and `#536` concierge preview) without a single canonical ladder.
+
+**Operational constraints and active alignment:**
+- **Disk ceiling:** approximately **21.5 GiB free** measured on 2026-12-24. Treat disk as tight: re-measure via `df -h /c` before creating new worktrees, builds, or caches, and avoid leaving duplicate `node_modules` installs behind.
+- **Cloudflare CI and runtime migration:** align MCP endpoints, edge data (`D1`/`KV`/`Vectorize`/`R2`), agent sandboxes, and isolated tenant delivery with the 2026-10-22 Stack ruling under **`SI#557`** and **`SI#556`**.
+
+**Built on SIP: Starlight Intelligence Protocol v1.1.1**
+
+---
+
+### [2026-12-25] Urgent Dec 28 model cutovers, key guard, private-Kernel gate, and merged SI#548
+
+**Category:** ops / security / deadlines
+**Confidence:** 0.95
+**Source:** Live GitHub PR state and `brand-packs/sis/METHOD.md` (`SDI#193`) inspected 2026-12-25
+**Related:** `SDI#193`, `SI#548`, `SI#561`, `SI#562`, `SI#563`, `arcanea#887`
+
+- **P0 before 2026-12-28:** Merge `SI#563` (DeepSeek `@cf/deepseek-ai/deepseek-v4.1-flash-1017` to `deepseek-v4.1-flash-1214`) and `arcanea#887` (replacing expiring `google/gemini-3.1-flash-image-preview` and `gemini-3-pro-image-preview` plus retired `gemini-2.0-flash` references).
+- **P0 security:** Merge `SI#562` (OpenAI key guard preventing another provider's key from being sent to OpenAI).
+- **Public trust fix:** `starlight-kernel` is private on 2026-12-25. Public pages must not call it open source, link GitHub, or print clone commands until visibility changes (`brand-packs/sis/METHOD.md`, `SDI#193`).
+- **Merged state:** `SI#548` merged on `main` at `44a898cc` (2026-12-25T01:16:30Z). Reconcile visibility against the 4-rung ladder in follow-up.
+- **Creative direction locked:** `"Verne sea walk, in oil"` (`taste-starlight-my2b0gas`).
+
+**Built on SIP: Starlight Intelligence Protocol v1.1.1**
 

@@ -1,9 +1,9 @@
 <!-- STARLIGHT-EDITORIAL:START -->
 # Starlight Intelligence voice
 
-Read `.starlight/voice/context.md` and `VOICE.json` in that directory before public copy or agent dialogue. Use curiosity, confidence, warmth, and occasional wit. Show powerful intelligence through concrete work and recognizable agent teamwork. Keep technical facts, sources, costs, authority, status, and recovery exact.
+Read `brand-packs/sis/PRODUCT-MARKETING.md`, `brand-packs/sis/COPY.md` (in `starlight-design-intelligence`), and `.starlight/voice/context.md` before public copy or agent dialogue. Lead with the concrete capability, the real workflow, and the four-rung ladder (`TRUTH.md` §2, §6.15): Free Starlight Kernel, DIY Multi-agent Ops (€149–199 / €349 all-access, waitlist-first), DFY managed agent teams on Cloudflare, and max 3 founder collaborators.
 
-This replaces the older sober/institutional public-copy default. Examples remain proposed copy. See the managed voice block below for exact source and proposal status.
+Use Orbital Glass + "The Studio" visual direction, single logo in the first screen, sentence case, >= 16px body text, and at most **1** preview note on marketing pages. Technical caveats, revision hashes, and open limits live on `docs.starlightintelligence.ai`. Every example must be a real recorded run, diff/receipt, or interactive artifact (zero fictional stand-ins). Keep technical facts, sources, costs, authority, status, and recovery exact.
 <!-- STARLIGHT-EDITORIAL:END -->
 
 

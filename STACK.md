@@ -97,17 +97,17 @@ Stance: Notion for human authority, Git for version-controlled state, Supabase f
 
 Stance: Keep the harness thin. The power is in the file contract and the command taxonomy, not in an agent framework.
 
-### L4 — Infrastructure
-- **Frontend:** Vercel + Next.js for web surfaces (arcanea.ai, frankx.ai, starlightintelligence.org).
-- **Backend / auth / DB:** Supabase.
-- **Edge / proxy:** Cloudflare for DNS + DDoS + Workers where latency matters.
-- **Automation:** n8n self-hosted on Railway for cross-service workflows.
+### L4: Infrastructure (`TRUTH.md` §2, ruled 2026-10-22)
+- **Public web and previews:** Vercel + Next.js + AI SDK (`starlightintelligence.ai`, `starlightintelligence.academy`, `frankx.ai`, `arcanea.ai`). Technical specs, contracts, receipts, and caveats live on `docs.starlightintelligence.ai`.
+- **Edge, MCP, data, and multi-tenant runtime:** Cloudflare: MCP endpoints, D1/KV/Vectorize/R2 (R2 is the media default), agent sandboxes and containers, x402 and WebMCP, new Vite/Void apps, and isolated multi-tenant delivery on **Workers for Platforms** (allowed when the tenant pays first, enforces a hard spend cap, supports self-serve signup/export/delete, and passes the release gate; supersedes older "no multi-tenant SaaS" wording).
+- **Models:** Google Gemini alongside Anthropic and OpenAI in multi-vendor verification (`maker != checker`).
+- **Legacy / per-vertical opt-in:** Supabase (Postgres/auth/pgvector) and Railway (n8n) remain supported only where an existing vertical deploys them; one primitive per job per product.
 
-### L5 — Distribution
-- **Long-form:** GitHub Pages / Next.js-rendered canonical docs at each vertical's domain.
+### L5: Distribution and commerce (`TRUTH.md` §2, §5a.6)
+- **Long-form and docs:** `docs.starlightintelligence.ai` for specs, contracts, receipts, and caveats; Next.js canonical pages per domain.
 - **Creator distribution:** Postiz (self-hosted) + Blotato — multi-platform orchestration.
 - **Newsletter:** choice left to vertical (FrankX uses its own stack).
-- **Commerce:** LemonSqueezy for digital product launches. Gumroad discouraged — SIP artifacts should not be listed there by default (thin positioning risk).
+- **Commerce:** Multi-marketplace: **Polar, Whop, Stripe, Etsy, Gumroad** (Gumroad storefront root measured 404 on 2026-12-09) plus owned sites. **Polar** is the first rail for digital goods; **Stripe** stays frozen until a subscription bundle passes the release gate. Pre-launch surfaces stay **waitlist-first** (`packages/demand-capture/`) until they hold a fresh gate PASS. (Supersedes earlier LemonSqueezy-default and Polar-only notes.)
 
 ### L6 — Attestation + audit
 - **Primary:** `/sip-attest` command generates the Built on SIP block at artifact ship time.
