@@ -1,0 +1,101 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-26T14:00:00Z",
+  "brand": {
+    "id": "arcanea",
+    "name": "Arcanea",
+    "legalEntity": "Starlight Intelligence (eenmanszaak, Netherlands)",
+    "description": "An AI worldbuilding studio for writers, game makers, musicians, and visual artists creating persistent worlds, characters, stories, and taste-scored media.",
+    "promise": "Create worlds, characters, and stories with AI while keeping visual continuity and your own canon.",
+    "audience": ["fantasy authors", "game developers", "worldbuilders", "musicians", "visual artists"],
+    "domains": ["www.arcanea.ai", "arcanea.ai", "arcanea.academy", "akamoto.io"],
+    "related": [
+      {
+        "id": "starlight-intelligence",
+        "relation": "sibling",
+        "boundary": "Keep enterprise infrastructure terms and cloud governance jargon out of Arcanea creative copy."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "Vivid, confident, craft-driven creative studio voice. Direct verbs naming what creators make; mythic lore stays inside the world.",
+    "traits": ["vivid", "imaginative", "crafted", "direct"],
+    "rules": [
+      "Open Offer and Category copy with explicit AI creative verbs (create worlds, characters, and stories with AI).",
+      "Show real Crystal A emblem masters and curated Tier-B artwork; never hand-redraw relic or gate art in SVG.",
+      "Keep one logo mark in the first screen (header or hero, never both).",
+      "Lead Arcanea MCP descriptions with automated taste scoring, never supplier model counts."
+    ],
+    "lexicon": {
+      "prefer": [
+        { "use": "Create worlds, characters, and stories with AI", "insteadOf": "Build a world that remembers" },
+        { "use": "Gemini TASTE scorer", "insteadOf": "226 models" }
+      ],
+      "avoid": [
+        "Build a world that remembers",
+        "Salt Gate",
+        "226 models",
+        "npx @frankxai/arcanea-mcp",
+        "Workers for Platforms",
+        "SLA uptime"
+      ],
+      "protected": ["Arcanea", "Author Studio", "Chronicles of Arcanea", "Arcanea Records"]
+    },
+    "examples": [
+      {
+        "context": "Homepage hero headline",
+        "good": "Create worlds, characters, and stories with AI. Keep style and canon consistent across every chapter and scene.",
+        "bad": "Build a world that remembers."
+      }
+    ],
+    "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/brand-packs/arcanea"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": ["published on npm", "226 proprietary models", "copyright ownership of raw AI output"],
+    "registry": [
+      {
+        "id": "arcanea-author-studio",
+        "statement": "Arcanea Author Studio supports drafting and organizing canon-consistent stories.",
+        "state": "verified_preview",
+        "evidence": ["https://www.arcanea.ai"],
+        "qualifier": "Public preview at www.arcanea.ai; feature availability varies by surface and paid checkout is not open."
+      },
+      {
+        "id": "arcanea-waitlist-only",
+        "statement": "Paid Arcanea plans and packs are not currently open for self-serve checkout.",
+        "state": "verified_live",
+        "evidence": ["https://www.arcanea.ai"],
+        "asOf": "2026-12-26T00:00:00Z"
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Drafted with AI agents; reviewed by Arcanea."
+    },
+    "contentSignals": { "search": "yes", "ai-input": "yes", "ai-train": "no" },
+    "escalation": "https://www.arcanea.ai"
+  },
+  "offers": [
+    {
+      "id": "arcanea-web-app",
+      "name": "Arcanea Worldbuilding Studio",
+      "summary": "Public preview for creating cohesive worlds, characters, stories, and curated visual assets. Paid checkout is not currently open.",
+      "tier": "entry",
+      "state": "verified_preview",
+      "url": "https://www.arcanea.ai"
+    }
+  ],
+  "contact": { "humans": "https://www.arcanea.ai" }
+}

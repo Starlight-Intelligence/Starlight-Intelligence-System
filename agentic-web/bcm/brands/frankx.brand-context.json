@@ -1,0 +1,118 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-26T14:00:00Z",
+  "brand": {
+    "id": "frankx",
+    "name": "FrankX",
+    "legalEntity": "Starlight Intelligence (eenmanszaak, Netherlands)",
+    "description": "Personal site, AI architecture field notes, evaluated prompt patterns, books, and music by AI architect Frank Riemer.",
+    "promise": "Tools, field notes, and music from AI architect Frank Riemer for builders designing real AI systems.",
+    "audience": ["ai architects", "technical builders", "solo founders", "creators"],
+    "domains": ["www.frankx.ai", "frankx.ai"],
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frank-x-riemer/",
+      "https://x.com/frankx_ai",
+      "https://suno.com/@frankx"
+    ],
+    "related": [
+      {
+        "id": "starlight-intelligence",
+        "relation": "sibling",
+        "boundary": "Starlight Intelligence is the institutional protocol and verification project. Do not use corporate 'we' in FrankX first-person essays."
+      },
+      {
+        "id": "arcanea",
+        "relation": "sibling",
+        "boundary": "Keep Arcanea mythology (Guardians, Gates, Realms) out of FrankX copy."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "One alert person speaking to another: direct, technical, warm, ambitious, and honest about failures. First person only for Frank's lived work.",
+    "traits": ["direct", "technical", "warm", "honest"],
+    "rules": [
+      "Name AI explicitly on Offer and Category lines while keeping personal warmth.",
+      "Refer to Oracle strictly as past employment (ended June 2026) and never imply partnership or endorsement.",
+      "Use Tech palette (emerald/cyan) for systems content and Soul palette (amber/gold) for contemplative essays and music.",
+      "Date every model or capability forecast and attribute the forecaster."
+    ],
+    "lexicon": {
+      "prefer": [{ "use": "AI Architect", "insteadOf": "Senior AI Architect" }],
+      "avoid": [
+        "delve",
+        "unlock the power",
+        "game-changing",
+        "revolutionary",
+        "a sovereign agent fleet",
+        "in one hour",
+        "take a part out. see what breaks"
+      ],
+      "protected": ["FrankX", "Agentic Creator OS", "ACOS", "Build Your AI Team"]
+    },
+    "examples": [
+      {
+        "context": "Opening a field note",
+        "good": "Here is the multi-agent workflow I ran, the mistake the second reviewer caught, and the step I still do by hand.",
+        "bad": "Transform your future with a next-generation intelligence substrate."
+      }
+    ],
+    "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/brand-packs/frankx"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": ["Oracle partner", "endorsed by Oracle", "guaranteed income", "clinically proven"],
+    "registry": [
+      {
+        "id": "independent-project",
+        "statement": "FrankX is an independent project unaffiliated with and unendorsed by Oracle.",
+        "state": "verified_live",
+        "evidence": ["https://www.frankx.ai/media-kit"],
+        "asOf": "2026-12-23T00:00:00Z"
+      },
+      {
+        "id": "acos-apache",
+        "statement": "Agentic Creator OS source software is published under Apache-2.0.",
+        "state": "verified_live",
+        "evidence": ["https://github.com/frankxai/agentic-creator-os"],
+        "asOf": "2026-12-23T00:00:00Z"
+      },
+      {
+        "id": "creative-ai-toolkit",
+        "statement": "Creative AI Toolkit bundles evaluated prompt patterns and workflows for builders.",
+        "state": "in_development",
+        "evidence": ["https://www.frankx.ai"],
+        "qualifier": "Early-access waitlist only; paid checkout is not currently open."
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Drafted with AI agents; reviewed by FrankX."
+    },
+    "contentSignals": { "search": "yes", "ai-input": "yes", "ai-train": "no" },
+    "escalation": "https://www.frankx.ai/media-kit"
+  },
+  "offers": [
+    {
+      "id": "acos-open",
+      "name": "Agentic Creator OS",
+      "summary": "Open-source creator operating system for Claude Code and coding agents.",
+      "tier": "free",
+      "state": "verified_live",
+      "price": { "amount": 0, "currency": "EUR", "period": "once" },
+      "url": "https://www.frankx.ai/acos"
+    }
+  ],
+  "contact": { "humans": "https://www.frankx.ai/about" }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-26T14:00:00Z",
+  "brand": {
+    "id": "gencreator",
+    "name": "GenCreator",
+    "legalEntity": "Starlight Intelligence (eenmanszaak, Netherlands)",
+    "description": "An AI media studio and editorial workflow toolkit turning long-form expertise into voice-faithful newsletters, posts, scripts, and finished visual editions.",
+    "promise": "Turn your long-form writing into AI-assisted videos, posts, newsletters, and visual editions that still sound like you.",
+    "audience": ["solo expert creators", "designers", "indie publishers", "boutique creative studios"],
+    "domains": ["gencreator.ai", "gencreator.community"],
+    "related": [
+      {
+        "id": "starlight-intelligence",
+        "relation": "sibling",
+        "boundary": "Preserve GenCreator warm paper/ink Territory B Swiss colophon identity; never apply Starlight dark cosmic glass."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "Editorial studio clarity, warm paper/ink craft, visual output first. Zero form walls and zero generic AI phrasing.",
+    "traits": ["editorial", "visual-first", "sharp", "human"],
+    "rules": [
+      "Name AI media workflows or editorial kits explicitly in Offer and Category openings.",
+      "Show finished visual media on a canvas rather than text-in/text-out form walls.",
+      "Route all community invitations to Circle (Skool is parked)."
+    ],
+    "lexicon": {
+      "prefer": [{ "use": "editorial AI media workflow", "insteadOf": "content automation engine" }],
+      "avoid": ["orbital glass", "deep cosmic", "skool.com", "unlock the power", "seamless", "not this, not that"],
+      "protected": ["GenCreator", "Territory B"]
+    },
+    "examples": [
+      {
+        "context": "GenCreator headline",
+        "good": "AI media studio and editorial templates that turn one essay into a finished launch edition in your own voice.",
+        "bad": "Orbit into a cosmic content matrix powered by next-gen agents."
+      }
+    ],
+    "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/brand-packs/gencreator"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": ["viral guaranteed", "10x engagement", "automated studio staff"],
+    "registry": [
+      {
+        "id": "gencreator-studio-waitlist",
+        "statement": "GenCreator Studio and template packs are in active development.",
+        "state": "in_development",
+        "evidence": ["https://gencreator.ai"],
+        "qualifier": "Early-access waitlist only; paid checkout is not currently open."
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Drafted with AI agents; reviewed by GenCreator."
+    },
+    "contentSignals": { "search": "yes", "ai-input": "yes", "ai-train": "no" },
+    "escalation": "https://gencreator.ai"
+  },
+  "offers": [
+    {
+      "id": "gencreator-templates",
+      "name": "GenCreator editorial and media templates",
+      "summary": "Reusable AI studio workflows keeping voice fidelity and finished visual craft.",
+      "tier": "entry",
+      "state": "in_development",
+      "url": "https://gencreator.ai"
+    }
+  ],
+  "contact": { "humans": "https://gencreator.ai" }
+}

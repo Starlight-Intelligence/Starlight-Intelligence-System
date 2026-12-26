@@ -1,27 +1,32 @@
 {
   "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
   "bcm": "0.1",
-  "updated": "2026-12-23T20:00:00Z",
+  "updated": "2026-12-26T14:00:00Z",
   "brand": {
     "id": "starlight-intelligence",
     "name": "Starlight Intelligence",
-    "description": "An AI systems project that builds an open protocol (SIP) and a reference system (SIS) for shared, attested memory across AI agents and tools.",
-    "promise": "Starlight gives people the intelligence, systems, and shared worlds they need to contribute meaningfully to the future.",
+    "legalEntity": "Starlight Intelligence (eenmanszaak, Netherlands)",
+    "description": "An AI engineering project building an open memory and handoff protocol (SIP), a local MCP reference system (SIS), and cross-vendor verification workflows for developers working across coding agents.",
+    "promise": "Share local memory vaults across Claude Code, Cursor, Codex, Gemini CLI, and OpenCode in preview, and structure multi-agent AI workflows with explicit contracts and cross-vendor review.",
     "audience": [
-      "builders",
-      "researchers",
-      "creators",
-      "operators",
-      "founders",
-      "educators"
+      "multi-agent engineering leads",
+      "staff developers",
+      "technical founders",
+      "solo operators",
+      "ai capability facilitators"
     ],
-    "domains": ["starlightintelligence.ai", "starlightintelligence.org"],
+    "domains": ["starlightintelligence.ai", "starlightintelligence.org", "docs.starlightintelligence.ai"],
     "sameAs": ["https://github.com/Starlight-Intelligence"],
     "related": [
       {
+        "id": "starlight-academy",
+        "relation": "child",
+        "boundary": "Starlight Intelligence Academy teaches applied AI engineering drills and facilitator labs. Keep curriculum grading keys out of public marketing pages."
+      },
+      {
         "id": "frankx",
         "relation": "sibling",
-        "boundary": "FrankX is a personal creator brand. Do not use its voice for Starlight copy."
+        "boundary": "FrankX is a personal founder and creator brand. Do not use corporate Starlight voice for FrankX first-person notes."
       },
       {
         "id": "arcanea",
@@ -31,28 +36,28 @@
     ]
   },
   "voice": {
-    "summary": "Curious, confident, warm and playful. Lead with what a person wants to explore or make; keep facts, costs, permissions and recovery exact.",
-    "traits": ["curious", "confident", "warm", "playful"],
+    "summary": "Senior, exact, ambitious, and warm. Open Offer and Category copy with explicit AI outcomes; place deeper Intelligence and Visionaries belief language on About, manifesto, and community-ethos surfaces backed by verifiable systems.",
+    "traits": ["senior", "exact", "ambitious", "warm"],
     "rules": [
-      "Lead with the question, idea or thing the reader wants to make.",
-      "Use direct verbs and name the concrete consequence.",
-      "Write complete sentences with varied rhythm; fragments only in headlines.",
-      "Keep technical terms where they carry needed precision.",
-      "State cost, permissions, uncertainty and recovery explicitly.",
-      "Write public labels in sentence case."
+      "Name AI, agents, models, or the workflow artifact inside the first 35 words on Offer and Category copy.",
+      "State the method, published source, and implementation file when explaining how a system works.",
+      "Separate verified live capabilities from previews and in-development plans beside the claim.",
+      "Distinguish tested 5-tool local MCP shared-memory preview interoperability (Claude Code, Cursor, Codex, Gemini CLI, OpenCode) from broader BYOK workflow guidance (Antigravity, Hermes, Grok).",
+      "Keep deeper Intelligence philosophy anchored to concrete work and never as a buyer ICP.",
+      "State cost, permissions, uncertainty, and recovery explicitly.",
+      "Write public labels in sentence case with body text 16px or larger."
     ],
     "modes": [
-      { "id": "horizon", "use": "Public institution, manifesto, research frontiers, major launches.", "tone": "Expansive and inviting; always show a place to begin." },
+      { "id": "horizon", "use": "Public institution, manifesto, research frontiers, major launches.", "tone": "Expansive and grounded; every belief links to a concrete system or dated result." },
       { "id": "operator", "use": "SIS, governance, agent operations, command surfaces.", "tone": "Calm, precise, readable." },
-      { "id": "academy", "use": "Learning, skill progression, mentors, portfolios.", "tone": "Generous and challenging." },
-      { "id": "cultural", "use": "Music, stories, gatherings.", "tone": "Expressive; preserves authorship and brand boundaries." }
+      { "id": "academy", "use": "Learning, skill progression, mentors, portfolios.", "tone": "Generous and peer-level." }
     ],
     "lexicon": {
       "prefer": [
-        { "use": "Different minds, working together", "insteadOf": "multi-agent orchestration" },
-        { "use": "Pick up where your best thinking left off", "insteadOf": "persistent context infrastructure" },
-        { "use": "See what your agents are doing", "insteadOf": "operational observability" },
-        { "use": "Your work goes with you", "insteadOf": "portable ownership" }
+        { "use": "AI agent team with cross-vendor verification", "insteadOf": "autonomous swarm" },
+        { "use": "shared local memory vaults", "insteadOf": "persistent context infrastructure" },
+        { "use": "acceptance contract hashed before execution", "insteadOf": "vibe check" },
+        { "use": "hard spend cap and isolated branch", "insteadOf": "safe autonomy" }
       ],
       "avoid": [
         "unlock the power",
@@ -63,9 +68,12 @@
         "world-class",
         "synergy",
         "leverage AI",
-        "in today's fast-paced"
+        "in today's fast-paced",
+        "take a part out. see what breaks",
+        "family of visionaries",
+        "github.com/Starlight-Intelligence/starlight-kernel"
       ],
-      "protected": ["Starlight Intelligence Protocol", "SIP", "SIS", "Starlight Intelligence System"]
+      "protected": ["Starlight Intelligence Protocol", "SIP", "SIS", "Starlight Intelligence System", "Starlight Kernel"]
     },
     "examples": [
       {
@@ -88,7 +96,9 @@
       "scientifically proven",
       "guaranteed ROI",
       "unlimited",
-      "zero lock-in"
+      "zero lock-in",
+      "Oracle partner",
+      "Starlight Holding BV"
     ],
     "registry": [
       {
@@ -100,7 +110,7 @@
       },
       {
         "id": "shared-memory-across-tools",
-        "statement": "Claude Code, Cursor, Codex, Gemini CLI and OpenCode can read and write the same local vaults through the SIS MCP server.",
+        "statement": "Claude Code, Cursor, Codex, Gemini CLI, and OpenCode can read and write the same local vaults through the SIS MCP server.",
         "state": "verified_preview",
         "evidence": ["https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/SETUP.md"],
         "qualifier": "Runs locally; you bring your own tools and keys."
@@ -114,9 +124,16 @@
       },
       {
         "id": "brand-context-manifest",
-        "statement": "Brand Context Manifest is a draft open specification for agent-readable brand identity, voice, claims and permissions.",
+        "statement": "Brand Context Manifest is a draft open specification for agent-readable brand identity, voice, claims, and permissions.",
         "state": "in_development",
         "qualifier": "Draft proposal, v0.1. Not endorsed by any standards body."
+      },
+      {
+        "id": "commercial-offers-waitlist",
+        "statement": "Managed agent teams and paid playbooks on starlightintelligence.ai are currently waitlist-only with no open checkout.",
+        "state": "verified_live",
+        "evidence": ["https://starlightintelligence.ai"],
+        "asOf": "2026-12-26T00:00:00Z"
       }
     ]
   },
@@ -164,6 +181,7 @@
     },
     "rules": [
       "Night canvas with starlight reading text; paper and ink for daylight sections and long-form pages.",
+      "Single-Orbit Glass Star logo mark appears once in the first screen (header or hero, never both).",
       "One filled starlight button per view is the primary action. Pearl (connection) marks focus and live state; ember (arrival) marks something blocked, missing or failed, always with words.",
       "At most two visible backdrop-blur surfaces per view.",
       "Motion settles to a static final frame under prefers-reduced-motion.",
@@ -181,7 +199,7 @@
       "kind": "logo",
       "href": "/brand/glass-mark@2x.webp",
       "approval": "approved",
-      "provenance": "Founder-selected on 2026-12-23: https://starlightintelligence.ai/brand/identity.json. Dark backgrounds only."
+      "provenance": "Founder-selected single-orbit glass star mark. Dark backgrounds only."
     },
     {
       "id": "glass-star-night",
@@ -202,21 +220,22 @@
       "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System"
     },
     {
-      "id": "vertical-scaffold",
-      "name": "Vertical scaffold",
-      "summary": "One owner, one domain, one scaffolded system built on SIP.",
-      "tier": "free",
-      "state": "verified_preview",
-      "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/DELIVERY.md"
+      "id": "multi-agent-ops-playbook",
+      "name": "Multi-agent Ops playbook",
+      "summary": "BYOK playbook for running multi-agent engineering workflows with acceptance contracts and cross-vendor review.",
+      "tier": "core",
+      "audience": "Developers and engineering leads running two or more coding agents",
+      "state": "in_development",
+      "url": "https://starlightintelligence.ai/multi-agent-ops"
     },
     {
-      "id": "estate-commission",
-      "name": "Sovereign estate commission",
-      "summary": "Blueprint, build and run a production agent estate with a standing steward.",
+      "id": "managed-agent-teams",
+      "name": "Managed agent teams on Cloudflare",
+      "summary": "Isolated customer tenant on Workers for Platforms with hard spend caps and outcome receipts.",
       "tier": "custom",
-      "audience": "Principals and organizations that want an ownable agent system",
+      "audience": "Founders and teams wanting done-for-you agent operations",
       "state": "in_development",
-      "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/DELIVERY.md"
+      "url": "https://starlightintelligence.ai/about"
     }
   ],
   "capabilities": {
@@ -225,12 +244,12 @@
     "skills": [
       {
         "name": "brand-context-reader",
-        "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/main/agentic-web/skills/brand-context-reader",
+        "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/0b56b72dac200c32a8b4321df5f6b06a5b1d3194/agentic-web/skills/brand-context-reader",
         "purpose": "Load and obey any brand's manifest before acting for it."
       },
       {
         "name": "brand-copy-gate",
-        "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/main/agentic-web/skills/brand-copy-gate",
+        "href": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/0b56b72dac200c32a8b4321df5f6b06a5b1d3194/agentic-web/skills/brand-copy-gate",
         "purpose": "Block copy that breaks the claims policy or voice lexicon."
       }
     ]

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-26T14:00:00Z",
+  "brand": {
+    "id": "agentic-income",
+    "name": "Agentic Income",
+    "legalEntity": "Starlight Intelligence (eenmanszaak, Netherlands)",
+    "description": "Commercial architecture and unit-economics kits helping builders turn proven AI workflows into self-serve digital products with honest fee math and clean delivery rails.",
+    "promise": "Package proven AI workflows into BYOK digital products with transparent payment-rail fees, private delivery, and clear maintenance limits.",
+    "audience": ["technical product builders", "solo operators", "creators with one proven skill"],
+    "domains": ["agenticincome.ai", "agenticpassiveincome.com"],
+    "related": [
+      {
+        "id": "starlight-intelligence",
+        "relation": "sibling",
+        "boundary": "Keep income hype strictly banned; mirror Polar/Stripe financial calm."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "Calm, exact, financially honest commercial operator. Real fee ranges, zero income guarantees, zero fake urgency.",
+    "traits": ["calm", "exact", "transparent", "commercial"],
+    "rules": [
+      "Name AI digital products, workflow kits, or BYOK economics inside the first 35 words of Offer/Category copy.",
+      "Never state Polar fees as 4% flat (working rate is roughly 5.3% to 6.5% depending on mix).",
+      "Never promise revenue, MRR, passive income, or guaranteed conversions."
+    ],
+    "lexicon": {
+      "prefer": [{ "use": "self-serve AI digital product", "insteadOf": "automated passive income" }],
+      "avoid": [
+        "4% flat",
+        "96% margin",
+        "automated passive income",
+        "make money while you sleep",
+        "frankx.gumroad.com",
+        "guaranteed ROI"
+      ],
+      "protected": ["Agentic Income", "Claims Guard", "Operating Desk"]
+    },
+    "examples": [
+      {
+        "context": "Fee transparency",
+        "good": "Plan around ~5.3% to 6.5% total Polar fees plus private digital delivery and maintenance time, never a headline 4% estimate.",
+        "bad": "Keep 96% profit automatically on every passive AI sale."
+      }
+    ],
+    "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/brand-packs/agentic-income"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": ["4% flat", "96% margin", "guaranteed income", "passive income guarantee"],
+    "registry": [
+      {
+        "id": "agentic-income-waitlist-only",
+        "statement": "Agentic Income kits are currently waitlist-only at agenticincome.ai with no open self-serve checkout.",
+        "state": "verified_live",
+        "evidence": ["https://agenticincome.ai"],
+        "asOf": "2026-12-26T00:00:00Z"
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Drafted with AI agents; reviewed by Agentic Income."
+    },
+    "contentSignals": { "search": "yes", "ai-input": "yes", "ai-train": "no" },
+    "escalation": "https://agenticincome.ai"
+  },
+  "offers": [
+    {
+      "id": "operating-desk",
+      "name": "Agentic Income Operating Desk",
+      "summary": "Early-access waitlist for BYOK digital-product operating kits. Paid checkout is not currently open.",
+      "tier": "entry",
+      "state": "in_development",
+      "url": "https://agenticincome.ai"
+    }
+  ],
+  "contact": { "humans": "https://agenticincome.ai" }
+}

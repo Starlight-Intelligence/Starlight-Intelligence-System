@@ -1,0 +1,133 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-26T14:00:00Z",
+  "brand": {
+    "id": "starlight-academy",
+    "name": "Starlight Intelligence Academy",
+    "legalEntity": "Starlight Intelligence (eenmanszaak, Netherlands)",
+    "description": "An applied AI engineering gym and educator network teaching multi-agent architecture, fault-injection drills, cross-vendor verification, and durable human capabilities.",
+    "promise": "Practice multi-agent AI engineering with real failing starters, deterministic checks, and second-vendor review in your own coding tool.",
+    "audience": [
+      "software engineers",
+      "technical founders",
+      "ai capability facilitators",
+      "internal enablement leads"
+    ],
+    "domains": ["starlightintelligence.academy", "challenges.starlightintelligence.academy"],
+    "related": [
+      {
+        "id": "starlight-intelligence",
+        "relation": "parent",
+        "boundary": "Starlight Intelligence owns protocol specs and managed infrastructure. Academy teaches applied skills and facilitator transfer."
+      },
+      {
+        "id": "ai-architect-academy",
+        "relation": "sibling",
+        "boundary": "aiarchitectacademy.com is a separate brand. Never redirect Starlight Academy visitors or conflate its trade-name status."
+      },
+      {
+        "id": "arcanea",
+        "relation": "sibling",
+        "boundary": "Arcanea Academy teaches creative worldbuilding. Keep mythic lore out of applied engineering drills."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "Generous, rigorous, peer-level educator. Teach real tools, versions, failure modes, and limits with zero quiz-funnel gimmicks.",
+    "traits": ["rigorous", "generous", "peer-level", "practical"],
+    "rules": [
+      "Name AI, coding agents, or the concrete engineering artifact in the first 35 words of Offer and Category copy.",
+      "Follow Worked Example -> Faded Scaffold -> Unseen Fault/Change Drill -> Peer Defense.",
+      "Keep answer keys, rubric thresholds, and delayed change twists strictly out of learner handouts (Two-Room Rule).",
+      "Never sell courses by brevity ('in one hour', '12 minutes') or invent fake startup scenarios."
+    ],
+    "lexicon": {
+      "prefer": [
+        { "use": "applied AI engineering drill", "insteadOf": "quick AI exercise" },
+        { "use": "cross-vendor verification", "insteadOf": "santa loop" },
+        { "use": "Two-Room Rule", "insteadOf": "hidden rubric" }
+      ],
+      "avoid": [
+        "in one hour",
+        "helper",
+        "climbing gym cancellation",
+        "Harbour Bakery",
+        "Salt Gate",
+        "santa loop",
+        "certified master",
+        "unlock your potential"
+      ],
+      "protected": ["Starlight Intelligence Academy", "Two-Room Rule", "Build Your AI Team"]
+    },
+    "examples": [
+      {
+        "context": "Academy front page opening",
+        "good": "Practice multi-agent AI engineering with real failing starters and deterministic checks in Claude Code, Codex, Cursor, OpenCode, Hermes, or Grok.",
+        "bad": "Master AI tools in one hour with our fun beginner quiz."
+      }
+    ],
+    "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/brand-packs/academy"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": [
+      "certified master",
+      "accredited degree",
+      "guaranteed job",
+      "in one hour"
+    ],
+    "registry": [
+      {
+        "id": "challenge-desk-live",
+        "statement": "The Challenge Desk runs free self-paced AI team challenges without an email wall.",
+        "state": "verified_live",
+        "evidence": ["https://challenges.starlightintelligence.academy"],
+        "asOf": "2026-12-25T00:00:00Z"
+      },
+      {
+        "id": "guided-cohorts-waitlist",
+        "statement": "Guided team cohorts are announced via waitlist only; paid enrollment is not currently open.",
+        "state": "verified_preview",
+        "evidence": ["https://challenges.starlightintelligence.academy"],
+        "qualifier": "Waitlist-only; live enrollment and checkout are not open."
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Drafted with AI agents; reviewed by Starlight Intelligence Academy."
+    },
+    "contentSignals": { "search": "yes", "ai-input": "yes", "ai-train": "no" },
+    "escalation": "https://starlightintelligence.academy"
+  },
+  "offers": [
+    {
+      "id": "free-production-drills",
+      "name": "Free browser AI engineering drills",
+      "summary": "Interactive fault-injection and verification drills runnable without an account.",
+      "tier": "free",
+      "state": "verified_live",
+      "price": { "amount": 0, "currency": "EUR", "period": "once" },
+      "url": "https://starlightintelligence.academy"
+    },
+    {
+      "id": "build-your-ai-team",
+      "name": "Build Your AI Team cohort",
+      "summary": "Four-week applied AI team cohort building one verified workflow on your own keys.",
+      "tier": "core",
+      "state": "in_development",
+      "url": "https://challenges.starlightintelligence.academy"
+    }
+  ],
+  "contact": { "humans": "https://starlightintelligence.academy" }
+}
