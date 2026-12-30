@@ -20,7 +20,7 @@ An `AGENTS.md` carries generated bands and one hand-written band.
 
 ### Band A: inherited (generated, never hand-edited)
 
-The shared rules: Frank's DNA, the five behavioural guardrails, decision discipline, the branch and PR protocol, multi-agent coordination, the attestation clause, and the non-waivable safety rules.
+The shared rules: the standard of work, what an agent does without asking, what needs Frank, and the limits that hold in every repo.
 
 - **Source:** `docs/architecture/agents-md/band-a.md`, authored by hand. It is not scraped from `CLAUDE.md` or `VOICES.md`; `VOICES.md` stays the voice authority.
 - **Fence:** the band sits at the top of `AGENTS.md` between these markers:
