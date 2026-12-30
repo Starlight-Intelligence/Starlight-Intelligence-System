@@ -23,7 +23,7 @@ Schedule cross-platform amplification drops for a released song via the OpenClaw
 
 ## Behavior
 
-Invokes `music-is/amplification-mesh` skill (Senior tier, Sonnet 4.6) → `music-amplifier` agent.
+Invokes `music-is/amplification-mesh` skill (Senior tier, Sonnet) → `music-amplifier` agent.
 
 ### Per-Claw drop generation
 
@@ -78,4 +78,4 @@ T+4w     Claw-X drop 3
 
 ---
 
-**Built on SIP** — `/music-amplify` · Senior tier (Sonnet 4.6) · Voice-lock + frequency-cap + AI-disclosure structural · Phase 3 autonomous target
+**Built on SIP** — `/music-amplify` · Senior tier (Sonnet) · Voice-lock + frequency-cap + AI-disclosure structural · Phase 3 autonomous target

@@ -23,14 +23,14 @@ Capture a Suno-generated song into the Music IS catalog as a draft row, queue as
 
 ## Behavior
 
-Invokes `music-is/song-intake` skill (Mechanical tier, Haiku 4.5):
+Invokes `music-is/song-intake` skill (Mechanical tier, Haiku):
 
 1. Validates persona (must be active in `verticals/music-is/labels/<label>/personas/<persona>/CANON.md`)
 2. Extracts Suno metadata (title, prompt, BPM, duration, structure tags)
 3. Generates song-id: `<persona>_<YYYYMMDD>_<short-slug>`
 4. Writes `catalog/master.csv` draft row + `catalog/draft/<song-id>.md`
 5. Registers in persona's `releases-index.md`
-6. Dispatches `music-producer` (Sonnet 4.6) to queue asset render bundle (cover + motion + Canvas; +Higgsfield for cinematic-grade labels)
+6. Dispatches `music-producer` (Sonnet) to queue asset render bundle (cover + motion + Canvas; +Higgsfield for cinematic-grade labels)
 7. Returns: catalog row written, draft md path, asset queue status, next-step suggestion
 
 ## Refusals

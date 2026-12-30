@@ -6,7 +6,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Agent
 
 # /music-persona — Spawn a persona
 
-Spawn a new persona under one of the four labels (frank-riemer, franks-vibes, arcanea, nona). Persona-keeper (Opus 4.7) gates spawn; refused if any of the 5 canon dimensions is incomplete.
+Spawn a new persona under one of the four labels (frank-riemer, franks-vibes, arcanea, nona). Persona-keeper (Opus) gates spawn; refused if any of the 5 canon dimensions is incomplete.
 
 ## Usage
 
@@ -23,7 +23,7 @@ Spawn a new persona under one of the four labels (frank-riemer, franks-vibes, ar
 
 ## Behavior
 
-Invokes `music-is/persona-canon` skill (Apex tier, Opus 4.7).
+Invokes `music-is/persona-canon` skill (Apex tier, Opus).
 
 Required spawn input (refused if incomplete):
 
@@ -58,4 +58,4 @@ Scaffolds:
 
 ---
 
-**Built on SIP** — `/music-persona` · Apex tier (Opus 4.7) · 5-dimension canon required · multiplication-discipline enforced
+**Built on SIP** — `/music-persona` · Apex tier (Opus) · 5-dimension canon required · multiplication-discipline enforced
