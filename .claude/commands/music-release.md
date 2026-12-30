@@ -22,7 +22,7 @@ Run the green-light gate on a draft song. On GREEN-LIGHT, parallel dispatch to d
 
 ## Behavior
 
-Invokes `music-is/release-gate` skill (Apex tier, Opus 4.7) — `music-curator` agent.
+Invokes `music-is/release-gate` skill (Apex tier, Opus) — `music-curator` agent.
 
 ### Gate checks (all must pass)
 
@@ -80,4 +80,4 @@ Per DECISIONS.md D14:
 
 ---
 
-**Built on SIP** — `/music-release` · Apex tier (Opus 4.7) · Non-waivable structural gate · Override-discipline tracked
+**Built on SIP** — `/music-release` · Apex tier (Opus) · Non-waivable structural gate · Override-discipline tracked

@@ -23,7 +23,7 @@ Generate a per-use-case sync-licensing pitch dossier for a released (or release-
 
 ## Behavior
 
-Invokes `music-is/distribution-flow` skill (Senior tier, Sonnet 4.6) — composes with sound-intelligence/sync-licensing patterns.
+Invokes `music-is/distribution-flow` skill (Senior tier, Sonnet) — composes with sound-intelligence/sync-licensing patterns.
 
 ### Dossier output
 
@@ -63,4 +63,4 @@ Invokes `music-is/distribution-flow` skill (Senior tier, Sonnet 4.6) — compose
 
 ---
 
-**Built on SIP** — `/music-sync-pitch` · Senior tier (Sonnet 4.6) · Cascade-preserved · Composes sound-intelligence/sync-licensing
+**Built on SIP** — `/music-sync-pitch` · Senior tier (Sonnet) · Cascade-preserved · Composes sound-intelligence/sync-licensing

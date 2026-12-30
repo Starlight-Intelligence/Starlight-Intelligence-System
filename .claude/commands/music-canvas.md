@@ -21,7 +21,7 @@ Generate the short-form video assets (Spotify Canvas, YT Short, IG Reel, TikTok 
 
 ## Behavior
 
-Invokes `music-is/asset-render` skill (Senior tier, Sonnet 4.6 orchestrate) → external engines.
+Invokes `music-is/asset-render` skill (Senior tier, Sonnet orchestrate) → external engines.
 
 ### Output formats
 
@@ -63,4 +63,4 @@ Invokes `music-is/asset-render` skill (Senior tier, Sonnet 4.6 orchestrate) → 
 
 ---
 
-**Built on SIP** — `/music-canvas` · Senior tier (Sonnet 4.6) orchestrates Remotion + Seedance · Persona + label DNA-locked
+**Built on SIP** — `/music-canvas` · Senior tier (Sonnet) orchestrates Remotion + Seedance · Persona + label DNA-locked

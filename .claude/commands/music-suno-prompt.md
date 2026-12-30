@@ -23,7 +23,7 @@ Generate 3-5 candidate Suno prompts grounded in (1) local knowledge corpus at `v
 
 ## Behavior
 
-Invokes `music-is/suno-prompt` skill (Senior tier, Sonnet 4.6).
+Invokes `music-is/suno-prompt` skill (Senior tier, Sonnet).
 
 ### Grounding sources (read in order)
 
@@ -64,4 +64,4 @@ Invokes `music-is/suno-prompt` skill (Senior tier, Sonnet 4.6).
 
 ---
 
-**Built on SIP** — `/music-suno-prompt` · Senior tier (Sonnet 4.6) · Grounded synthesis only · No vibes-prompting
+**Built on SIP** — `/music-suno-prompt` · Senior tier (Sonnet) · Grounded synthesis only · No vibes-prompting

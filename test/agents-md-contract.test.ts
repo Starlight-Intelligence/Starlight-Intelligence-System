@@ -29,7 +29,7 @@ describe("AGENTS.md Band A contract", () => {
 
   it("check mode never writes, and fails on a hand-edit inside the fence", () => {
     const file = copyOfAgentsMd();
-    const edited = readFileSync(file, "utf8").replace("### The five guardrails", "### The six guardrails");
+    const edited = readFileSync(file, "utf8").replace("### The standard", "### The hand-edited standard");
     writeFileSync(file, edited);
     const r = run(file);
     assert.equal(r.code, 1);

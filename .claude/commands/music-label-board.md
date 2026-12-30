@@ -22,7 +22,7 @@ Multi-persona portfolio scorecard for one or all of the four labels (frank-rieme
 
 ## Behavior
 
-Invokes `music-is/catalog-systems` skill (Mechanical tier, Haiku 4.5) → `music-archivist` agent.
+Invokes `music-is/catalog-systems` skill (Mechanical tier, Haiku) → `music-archivist` agent.
 
 ### Per-label rollup
 
