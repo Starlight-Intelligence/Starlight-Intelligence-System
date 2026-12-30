@@ -155,10 +155,10 @@ And configure its activation rule inside `skills/skill-rules.json`:
 
 ### 4. Ecosystem Swarm & Multi-Harness Alignment
 
-SIS integrates and aligns with the leading open multi-agent frameworks across the Frank ecosystem:
-* **ruflow / claude-flow v3** (`C:\Users\frank\arcanea-flow\`): Connect-not-absorb via the Memory Bus contract (`transmissions/channels/arcanea-flow-channel.md`). High-velocity swarm coordination, RuVector embeddings, Q-learning router, MoE (8 experts), ReasoningBank adaptive learning loops, and hive-mind blackboard patterns. Swarm execution outputs stream into the Memory Bus with SIP attribution before write.
-* **oh-my-openagent (OmO)** (`C:\Users\frank\oh-my-openagent\`): Multi-Harness Agent OS coordinating across OpenCode and Codex CLI runtimes. Provides Team Mode (parallel multi-agent delegation across 11 roles), Boulder work-state tracking (`.omo/boulder.json`), background workers, and heterogeneous model routing (Kimi K2.6, GPT-5.5, Claude, Codex, Pi).
-* **Hermes Agent** (`C:\Users\frank\hermes\`): Isolated agent profiles with dedicated config, skills, memory, and sessions. Powers the GenCreator 6-Pillar CoE Guardians (Strategy, Governance, Talent, Technology, Data, Ethics) and acts as the deep provenance search backbone (`starlight-hermes`, `skills/orchestration/hermes-swarm`).
+SIS integrates and aligns with the leading open multi-agent frameworks across the Frank ecosystem. The `~/` paths are local checkouts on the operator machine; no task in this repo needs them:
+* **ruflow / claude-flow v3** (`~/arcanea-flow/`): Connect-not-absorb via the Memory Bus contract (`transmissions/channels/arcanea-flow-channel.md`). High-velocity swarm coordination, RuVector embeddings, Q-learning router, MoE (8 experts), ReasoningBank adaptive learning loops, and hive-mind blackboard patterns. Swarm execution outputs stream into the Memory Bus with SIP attribution before write.
+* **oh-my-openagent (OmO)** (`~/oh-my-openagent/`): Multi-Harness Agent OS coordinating across OpenCode and Codex CLI runtimes. Provides Team Mode (parallel multi-agent delegation across 11 roles), Boulder work-state tracking (`.omo/boulder.json`), background workers, and heterogeneous model routing (Kimi K2.6, GPT-5.5, Claude, Codex, Pi).
+* **Hermes Agent** (`~/hermes/`): Isolated agent profiles with dedicated config, skills, memory, and sessions. Powers the GenCreator 6-Pillar CoE Guardians (Strategy, Governance, Talent, Technology, Data, Ethics) and acts as the deep provenance search backbone (`starlight-hermes`, `skills/orchestration/hermes-swarm`).
 * **OpenClaw & Kiloclaw**: Security-first personal AI agent runtimes, signed SIS Claws (`frankxai/sis-*-claw`), cryptographic hash verification, zero auto-load of untrusted community hubs, and deployable modular stacks for business, creators, and wealth.
 * **Google Antigravity & Gemini CLI**: High-context agent pairing, terminal sandbox, reactive messaging, native artifacts, and subagent orchestration (`.antigravity/instructions.md`, `swarm-protocol.md`).
 
@@ -389,13 +389,13 @@ Cross-repo memory recall via Cross-Repo Indexer (520+ atoms across 22 `~/.claude
 
 ## Design Taste Kernel
 
-For any site, app, landing page, dashboard, visual identity, brand, motion, media, social, or frontend task, apply the shared Design Taste Kernel before handoff:
+For any site, app, landing page, dashboard, visual identity, brand, motion, media, social, or frontend task, apply the shared Design Taste Kernel before handoff. On this machine the files sit under `~/starlight/repos/`; elsewhere, use the public kernel in [starlight-design-intelligence](https://github.com/Starlight-Intelligence/starlight-design-intelligence):
 
-- C:\Users\frank\starlight\repos\DESIGN_TASTE.md
-- C:\Users\frank\starlight\repos\WEB_EXPERIENCE_STANDARD.md
-- C:\Users\frank\starlight\repos\MOTION_TASTE_RUBRIC.md
-- C:\Users\frank\starlight\repos\MULTI_AGENT_DESIGN_COUNCIL.md
-- C:\Users\frank\starlight\repos\VISUAL_QA_GATE.md
+- `DESIGN_TASTE.md`
+- `WEB_EXPERIENCE_STANDARD.md`
+- `MOTION_TASTE_RUBRIC.md`
+- `MULTI_AGENT_DESIGN_COUNCIL.md`
+- `VISUAL_QA_GATE.md`
 
 When motion, scroll, generated media, GIF/video, or premium polish matters, route through the Motion Design Studio plugin/skills and verify the result visually.
 
@@ -470,3 +470,7 @@ Four owned skills are canonical. Read on demand, never inlined.
 - `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
 
 Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.
+
+## Review policy
+
+The independent reviewer is always a different provider from the maker: Codex reviews Claude's pull requests, at the exact head SHA. "Review evidence and release routing" in this file holds the full rules. A Claude review of Claude's own work never counts as the independent review.
