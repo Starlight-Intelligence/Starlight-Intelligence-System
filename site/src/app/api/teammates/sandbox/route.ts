@@ -105,8 +105,8 @@ export async function POST(req: Request) {
 
       // Attempt execution with child_process
       try {
-        let bin = runner.bin;
-        let args = runner.args(scriptPath);
+        const bin = runner.bin;
+        const args = runner.args(scriptPath);
 
         // On Windows or environments where bash/python might not be directly in PATH:
         if (lang === "typescript") {
@@ -120,7 +120,7 @@ export async function POST(req: Request) {
               env: { ...process.env, NODE_ENV: "test" },
             });
             success = true;
-          } catch (tsErr: any) {
+          } catch {
             // Fallback to node directly
             output = execFileSync("node", [scriptPath], {
               cwd: sandboxDir,
@@ -139,7 +139,8 @@ export async function POST(req: Request) {
           });
           success = true;
         }
-      } catch (execErr: any) {
+      } catch (error) {
+        const execErr = error as Error & { code?: string; stdout?: string | Buffer; stderr?: string | Buffer };
         // Capture stdout/stderr from process error
         const stdout = execErr.stdout?.toString?.() || "";
         const stderr = execErr.stderr?.toString?.() || "";

@@ -59,6 +59,12 @@ export const FRONTIER_MODELS: FrontierModelDef[] = [
   },
 ];
 
+function defaultModelFor(tier: ModelTier): FrontierModelId {
+  if (tier === "light") return "gemini-4-argon";
+  if (tier === "frontier") return "claude-opus-5-5";
+  return "claude-sonnet-5-5";
+}
+
 interface TeammateWorkspaceProps {
   teammate: Teammate;
   onSendMessage: (teammateId: string, content: string, tier?: ModelTier, modelId?: string) => void;
@@ -75,11 +81,9 @@ export function TeammateWorkspace({
   isStreaming = false,
 }: TeammateWorkspaceProps) {
   const [inputMessage, setInputMessage] = useState("");
-  const [selectedModelId, setSelectedModelId] = useState<FrontierModelId>(() => {
-    if (teammate.modelTier === "light") return "gemini-4-argon";
-    if (teammate.modelTier === "frontier") return "claude-opus-5-5";
-    return "claude-sonnet-5-5";
-  });
+  const [selectedModelId, setSelectedModelId] = useState<FrontierModelId>(() =>
+    defaultModelFor(teammate.modelTier)
+  );
   const [selectedTier, setSelectedTier] = useState<ModelTier>(teammate.modelTier);
   const [showSidecar, setShowSidecar] = useState(true);
   const [isSandboxOpen, setIsSandboxOpen] = useState(false);
@@ -89,18 +93,14 @@ export function TeammateWorkspace({
   const activeModel =
     FRONTIER_MODELS.find((m) => m.id === selectedModelId) || FRONTIER_MODELS[0];
 
-  React.useEffect(() => {
-    if (teammate.modelTier === "light") {
-      setSelectedModelId("gemini-4-argon");
-      setSelectedTier("light");
-    } else if (teammate.modelTier === "frontier") {
-      setSelectedModelId("claude-opus-5-5");
-      setSelectedTier("frontier");
-    } else {
-      setSelectedModelId("claude-sonnet-5-5");
-      setSelectedTier("standard");
-    }
-  }, [teammate.id, teammate.modelTier]);
+  // Reset the model choice during render when another teammate, or tier, is shown.
+  const teammateKey = `${teammate.id}:${teammate.modelTier}`;
+  const [shownKey, setShownKey] = useState(teammateKey);
+  if (shownKey !== teammateKey) {
+    setShownKey(teammateKey);
+    setSelectedModelId(defaultModelFor(teammate.modelTier));
+    setSelectedTier(teammate.modelTier);
+  }
 
   React.useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

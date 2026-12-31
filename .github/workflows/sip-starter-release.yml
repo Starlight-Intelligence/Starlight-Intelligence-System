@@ -54,6 +54,9 @@ jobs:
           npm install --global pnpm@11.5.0
           pnpm install --frozen-lockfile
           pnpm run build:core
+          # `npm run verify` lints and builds these two; each has its own lockfile.
+          (cd site && npx --yes pnpm@10.33.0 install --frozen-lockfile)
+          (cd console && pnpm install --frozen-lockfile)
 
       - name: Verify repository
         run: npm run verify
