@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { simulateRun } from "./simulate";
 
 export interface TeammateDto {
   id: string;
@@ -22,8 +23,8 @@ export const TEAMMATES: TeammateDto[] = [
     role: "Autonomous Ecosystem Operator & CIO",
     domain: "orchestration",
     voice: "queen",
-    status: "waiting_approval",
-    unreadCount: 1,
+    status: "idle",
+    unreadCount: 0,
     lastActive: "Just now",
     defaultTier: "standard",
     activeModels: ["claude-sonnet-5-5", "claude-opus-5-5", "gemini-4-argon", "gpt-6-1-sol"],
@@ -50,7 +51,7 @@ export const TEAMMATES: TeammateDto[] = [
     role: "Code Quality, CI/CD & Sentinel Guardian",
     domain: "safety",
     voice: "sentinel",
-    status: "running",
+    status: "idle",
     unreadCount: 0,
     lastActive: "Active now",
     defaultTier: "standard",
@@ -90,6 +91,7 @@ export const TEAMMATES: TeammateDto[] = [
 
 export async function GET() {
   return NextResponse.json({
+    simulated: true,
     teammates: TEAMMATES,
     count: TEAMMATES.length,
     substrate: "SIP v8.3",
@@ -99,119 +101,23 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { teammateId, prompt, tier = "standard", model } = body;
-
-    const teammate = TEAMMATES.find((t) => t.id === teammateId) || TEAMMATES[0];
-
-    // Resolve model based on specific model parameter or tier
-    const MODEL_MAP: Record<string, string> = {
-      "claude-sonnet-5-5": "Claude Sonnet 5.5",
-      "gemini-4-argon": "Gemini 4 Argon",
-      "claude-opus-5-5": "Claude Opus 5.5",
-      "gpt-6-1-sol": "GPT-6.1 Sol",
-    };
-
-    const modelUsed =
-      (model && MODEL_MAP[model]) ||
-      (tier === "frontier"
-        ? "Claude Opus 5.5"
-        : tier === "light"
-        ? "Gemini 4 Argon"
-        : "Claude Sonnet 5.5");
-
-    const isFinancial = /pay|invoice|spend|buy|purchase|credit/i.test(prompt);
-    const isDeployOrMerge = /deploy|merge\s*to\s*main|release|publish/i.test(prompt);
-
-    if (isFinancial) {
-      return NextResponse.json({
-        success: true,
-        message: {
-          id: `msg-${Date.now()}`,
-          sender: "teammate",
-          content: `Suspended execution per SIP Fail-Closed Invariant §5. Financial operation requires explicit human signature.`,
-          timestamp: "Just now",
-          executionTree: [
-            {
-              id: `step-${Date.now()}`,
-              summary: "Financial operation detected — halted at governance gate",
-              durationMs: 25,
-              status: "pending",
-              tool: "the-veil",
-              output: "Halted before fund transfer. Approval card emitted to cockpit.",
-            },
-          ],
-          approvalRequest: {
-            id: `gate-${Date.now()}`,
-            type: "FINANCIAL",
-            title: "Authorize Budget Allocation / Payment",
-            description: prompt,
-            consequences: "Transfers funds from connected account. Non-reversible without manual refund.",
-            status: "pending",
-          },
-        },
-      });
-    }
-
-    if (isDeployOrMerge) {
-      return NextResponse.json({
-        success: true,
-        message: {
-          id: `msg-${Date.now()}`,
-          sender: "teammate",
-          content: `Staged changes verified via ${modelUsed}. Awaiting your confirmation to merge and deploy live.`,
-          timestamp: "Just now",
-          executionTree: [
-            {
-              id: `step-git-${Date.now()}`,
-              summary: `Sentinel verified branch diff via ${modelUsed}`,
-              durationMs: 310,
-              status: "success",
-              tool: "github",
-              output: "0 vulnerabilities found. Ready for merge.",
-            },
-          ],
-          approvalRequest: {
-            id: `gate-${Date.now()}`,
-            type: "GIT_MERGE",
-            title: "Approve Live Production Release",
-            description: prompt,
-            consequences: "Merges pull request and updates production endpoint on Cloudflare/Vercel.",
-            details: {
-              Model: modelUsed,
-              Target: "main",
-              Gate: "Sentinel Security Pass",
-            },
-            status: "pending",
-          },
-        },
-      });
-    }
+    const { teammateId, prompt = "", tier, model } = await req.json();
+    const teammate = TEAMMATES.find((t) => t.id === teammateId) ?? TEAMMATES[0];
+    const run = simulateRun({ teammate, prompt: String(prompt), tier, model });
 
     return NextResponse.json({
       success: true,
+      simulated: true,
       message: {
         id: `msg-${Date.now()}`,
         sender: "teammate",
-        content: `Acknowledged: "${prompt}". Completed task cleanly with ${modelUsed} (${tier} tier). All 6 vaults updated with execution receipt.`,
+        content: run.content,
         timestamp: "Just now",
-        executionTree: [
-          {
-            id: `step-exec-${Date.now()}`,
-            summary: `Executed autonomous action tree in microVM via ${modelUsed}`,
-            durationMs: 410,
-            status: "success",
-            command: `si-dispatch --teammate=${teammate.id} --tier=${tier}`,
-            tool: "sandbox-microvm",
-            output: "0 errors. Memory consolidated into Operational Vault.",
-          },
-        ],
+        executionTree: run.steps,
+        approvalRequest: run.approvalRequest,
       },
     });
   } catch (error) {
-    return NextResponse.json(
-      { success: false, error: (error as Error).message },
-      { status: 400 }
-    );
+    return NextResponse.json({ success: false, error: (error as Error).message }, { status: 400 });
   }
 }

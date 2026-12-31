@@ -2,7 +2,7 @@ export type ModelTier = "light" | "standard" | "frontier";
 
 export type TeammateStatus = "idle" | "running" | "waiting_approval";
 
-export type ExecutionStepStatus = "success" | "running" | "error" | "pending";
+export type ExecutionStepStatus = "success" | "running" | "error" | "pending" | "simulated";
 
 export interface ExecutionStep {
   id: string;
@@ -100,21 +100,8 @@ export interface FrontierModelDef {
 
 export interface AutonomicHeartbeatData {
   tick: number;
-  status: "healthy" | "degraded" | "evaluating";
-  latencyMs: number;
-  pulse: "active" | "pulsing" | "idle";
   lastHeartbeat: string;
-  pendingApprovalsCount: number;
-  activeWorkflowsCount: number;
-  telemetry?: {
-    tick: number;
-    pulse: string;
-    status: string;
-    latencyMs: number;
-    frequency: string;
-    memoryPressure: string;
-    substrate: string;
-  };
+  telemetry: { tick: number; uptimeSeconds: number };
 }
 
 export interface SandboxExecutionResponse {

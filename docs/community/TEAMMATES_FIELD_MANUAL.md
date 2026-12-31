@@ -5,6 +5,8 @@
 > **Substrate Attestation:** Built on SIP (Starlight Intelligence Protocol) § 3 & § 5  
 > **Target Audience:** Systems Architects, Fleet Operators, Sovereign Creators, Technical Founders
 
+> **Status: design.** This manual describes how Teammates are meant to work. The Teammates pages and API on the website are an interactive demo: no model is called, no tool runs and nothing is saved. Every answer is marked `simulated: true`.
+
 ---
 
 ## 1. Executive Architecture & Mission
@@ -115,6 +117,8 @@ Before any prompt or memory record reaches an external model provider or runner:
 - High-entropy strings matching API keys (Stripe, GitHub, OpenAI, Anthropic, AWS, GCP, Vercel) are redacted into opaque markers (`[REDACTED_SECRET:KEY_HASH]`).
 - Personal Identifiable Information (PII) including emails, phone numbers, and private paths are masked.
 - Substrate-private directories (`private/`, `memory/_audit/`, `memory/mempalace/`) are dropped from outward exports.
+
+> **Status: design only.** The website has no isolated runner, so `/api/teammates/sandbox` answers 503 and runs nothing. Sections 4.2 to 4.4 describe the intended design, not current behavior.
 
 ### 4.2 Sandboxed Execution Providers
 The sandbox router supports three execution backends:

@@ -5,25 +5,14 @@ import Link from "next/link";
 import {
   Workflow,
   Scale,
-  Sparkles,
   Play,
-  CheckCircle2,
-  AlertCircle,
-  Clock,
-  Terminal,
-  Cpu,
-  Shield,
-  Layers,
   Bot,
-  Zap,
   RefreshCw,
-  ChevronRight,
   Copy,
   Check,
   Split,
-  Sliders,
-  ExternalLink,
 } from "lucide-react";
+import { SimulationBanner } from "@/components/teammates/SimulationBanner";
 import { AutonomicHeartbeatPill } from "@/components/teammates/AutonomicHeartbeatPill";
 import { AgentExecutionTree } from "@/components/teammates/AgentExecutionTree";
 import type { ExecutionStep } from "@/components/teammates/types";
@@ -35,7 +24,6 @@ interface WorkflowItem {
   description: string;
   pipeline: string;
   stepCount: number;
-  estimatedDurationMs: number;
   steps: Array<{
     id: string;
     name: string;
@@ -49,27 +37,18 @@ interface CouncilModelViewpoint {
   provider: "anthropic" | "google" | "openai";
   model: string;
   modelDisplayName: string;
-  avatarColor: string;
   role: string;
   content: string;
-  durationMs: number;
 }
 
 interface CouncilResponse {
-  prompt: string;
-  timestamp: string;
   viewpoints: CouncilModelViewpoint[];
-  agreements: string[];
-  divergences: string[];
-  agreementIndex: number;
-  consensusText: string;
-  recommendation: string;
-  attestation: string;
+  summary: string;
 }
 
 const PRESET_COUNCIL_PROMPTS = [
   "State Persistence & Memory Fault Tolerance across autonomous multi-agent swarms",
-  "MicroVM Sandbox Isolation vs Local Container execution trade-offs for code tasks",
+  "Separate runner or local container for untrusted code tasks",
   "Fail-closed financial invariants and autonomous git merge authorization thresholds",
 ];
 
@@ -86,9 +65,7 @@ export default function WorkflowsStudioPage() {
   const [activeExecutionTree, setActiveExecutionTree] = useState<ExecutionStep[]>([]);
   const [workflowRunSummary, setWorkflowRunSummary] = useState<{
     runId: string;
-    durationMs: number;
     summary: string;
-    attestation: string;
   } | null>(null);
 
   // Council Consensus State
@@ -97,7 +74,6 @@ export default function WorkflowsStudioPage() {
   );
   const [isEvaluatingCouncil, setIsEvaluatingCouncil] = useState<boolean>(false);
   const [councilResult, setCouncilResult] = useState<CouncilResponse | null>(null);
-  const [selectedModelTab, setSelectedModelTab] = useState<string>("all");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   // Fetch initial workflows
@@ -136,7 +112,7 @@ export default function WorkflowsStudioPage() {
         currentWf.steps.map((s, idx) => ({
           id: `step-opt-${idx}`,
           summary: `${s.name} (${s.agent})`,
-          durationMs: idx === 0 ? 300 : 0,
+          durationMs: 0,
           status: idx === 0 ? "running" : "pending",
           tool: s.agent,
         }))
@@ -158,9 +134,7 @@ export default function WorkflowsStudioPage() {
         setActiveExecutionTree(data.executionTree || []);
         setWorkflowRunSummary({
           runId: data.runId,
-          durationMs: data.durationMs,
           summary: data.summary,
-          attestation: data.attestation,
         });
       }
     } catch {
@@ -200,10 +174,9 @@ export default function WorkflowsStudioPage() {
     }
   };
 
-  const activeWf = workflows.find((w) => w.id === selectedWorkflowId) || workflows[0];
-
   return (
     <div className="min-h-screen bg-[#07090e] text-zinc-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
+      <SimulationBanner />
       {/* Top Header Bar */}
       <header className="border-b border-white/[0.08] bg-[#0c0e17]/80 backdrop-blur-md sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -222,7 +195,7 @@ export default function WorkflowsStudioPage() {
             </h1>
           </div>
           <span className="rounded-full bg-indigo-500/10 border border-indigo-500/30 px-2 py-0.5 text-[10px] font-mono text-indigo-300">
-            SIP § 3 Sovereign Orchestration
+            Demo
           </span>
         </div>
 
@@ -280,14 +253,14 @@ export default function WorkflowsStudioPage() {
               <div>
                 <h2 className="text-lg font-semibold text-zinc-100 flex items-center gap-2">
                   <Workflow className="h-5 w-5 text-indigo-400" />
-                  Autonomous Execution Pipelines
+                  Workflow designs
                 </h2>
                 <p className="text-xs text-zinc-400 mt-0.5">
-                  Multi-agent swarms with empirical verification gates, SAGE self-healing, and memory vault settlement.
+                  The steps each multi-agent workflow is designed to take. This demo lists them and runs none.
                 </p>
               </div>
               <span className="text-xs font-mono text-zinc-500">
-                {workflows.length} Registered Workflows
+                {workflows.length} workflows
               </span>
             </div>
 
@@ -313,10 +286,6 @@ export default function WorkflowsStudioPage() {
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[11px] font-mono uppercase tracking-wider text-indigo-400 font-semibold">
                         {wf.category.replace("-", " ")}
-                      </span>
-                      <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        {(wf.estimatedDurationMs / 1000).toFixed(1)}s
                       </span>
                     </div>
 
@@ -368,12 +337,12 @@ export default function WorkflowsStudioPage() {
                   {isRunningWorkflow ? (
                     <>
                       <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                      <span>Executing Swarm Pipeline...</span>
+                      <span>Loading steps...</span>
                     </>
                   ) : (
                     <>
                       <Play className="h-3.5 w-3.5 fill-current" />
-                      <span>Execute {activeWf ? activeWf.name : "Workflow"}</span>
+                      <span>Show the steps</span>
                     </>
                   )}
                 </button>
@@ -388,19 +357,9 @@ export default function WorkflowsStudioPage() {
 
               {/* Execution Summary Banner */}
               {workflowRunSummary && (
-                <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-950/15 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                    <div>
-                      <span className="font-semibold text-emerald-300">Run Complete:</span>{" "}
-                      <span className="text-zinc-300">{workflowRunSummary.summary}</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400 shrink-0 pl-4">
-                    <span>{(workflowRunSummary.durationMs / 1000).toFixed(2)}s</span>
-                    <span className="text-emerald-400/80">{workflowRunSummary.attestation}</span>
-                  </div>
-                </div>
+                <p className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-200">
+                  {workflowRunSummary.summary}
+                </p>
               )}
             </div>
           </section>
@@ -416,17 +375,9 @@ export default function WorkflowsStudioPage() {
                   Tri-Model Council Studio
                 </h2>
                 <p className="text-xs text-zinc-400 mt-0.5">
-                  Multi-perspective consensus engine pairing Claude Sonnet 5.5 (Anthropic) vs Gemini 4 Argon (Google) vs GPT-6.1 Sol (OpenAI).
+                  Designed to put one question to Claude, Gemini and GPT and compare the answers. This demo does not ask them.
                 </p>
               </div>
-              {councilResult && (
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-xs font-mono">
-                  <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-                  <span className="text-indigo-300 font-semibold">
-                    {councilResult.agreementIndex}% Consensus
-                  </span>
-                </div>
-              )}
             </div>
 
             {/* Prompt Formulation & Presets */}
@@ -455,12 +406,12 @@ export default function WorkflowsStudioPage() {
                   {isEvaluatingCouncil ? (
                     <>
                       <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                      <span>Convening Council...</span>
+                      <span>Loading...</span>
                     </>
                   ) : (
                     <>
                       <Scale className="h-3.5 w-3.5" />
-                      <span>Convene Council</span>
+                      <span>Show the council</span>
                     </>
                   )}
                 </button>
@@ -488,67 +439,15 @@ export default function WorkflowsStudioPage() {
             {/* Council Synthesis & Comparison Results */}
             {councilResult && (
               <div className="space-y-4">
-                {/* Executive Consensus Card */}
-                <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/15 p-4.5 space-y-3">
-                  <div className="flex items-center justify-between border-b border-indigo-500/20 pb-2.5">
-                    <span className="flex items-center gap-2 text-xs font-mono text-indigo-300 font-semibold">
-                      <Sparkles className="h-4 w-4 text-indigo-400" />
-                      Synthesized Council Finding ({councilResult.agreementIndex}% Concordance)
-                    </span>
-                    <span className="text-[11px] font-mono text-zinc-400">
-                      {councilResult.attestation}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-zinc-200 leading-relaxed">
-                    {councilResult.consensusText}
-                  </p>
-
-                  <div className="p-3 rounded-lg border border-indigo-500/20 bg-black/40 text-xs">
-                    <span className="font-semibold text-indigo-300">Operational Recommendation:</span>{" "}
-                    <span className="text-zinc-300">{councilResult.recommendation}</span>
-                  </div>
-
-                  {/* Points of Agreement & Divergences Accordion */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                    <div className="p-3 rounded-lg border border-white/[0.06] bg-black/30 space-y-2">
-                      <h4 className="text-xs font-mono text-emerald-400 font-semibold flex items-center gap-1.5">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Unanimous Agreements
-                      </h4>
-                      <ul className="space-y-1.5 text-[11px] text-zinc-300">
-                        {councilResult.agreements.map((item, i) => (
-                          <li key={i} className="flex items-start gap-1.5">
-                            <span className="text-emerald-400 font-bold shrink-0">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="p-3 rounded-lg border border-white/[0.06] bg-black/30 space-y-2">
-                      <h4 className="text-xs font-mono text-amber-400 font-semibold flex items-center gap-1.5">
-                        <Sliders className="h-3.5 w-3.5" />
-                        Distinct Model Emphases
-                      </h4>
-                      <ul className="space-y-1.5 text-[11px] text-zinc-300">
-                        {councilResult.divergences.map((item, i) => (
-                          <li key={i} className="flex items-start gap-1.5">
-                            <span className="text-amber-400 font-bold shrink-0">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
+                <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+                  {councilResult.summary}
+                </p>
 
                 {/* Side-by-Side Model Viewpoints Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   {councilResult.viewpoints.map((vp) => {
                     const isAnthropic = vp.provider === "anthropic";
                     const isGoogle = vp.provider === "google";
-                    const isOpenAI = vp.provider === "openai";
 
                     const badgeColor = isAnthropic
                       ? "text-purple-400 border-purple-500/30 bg-purple-500/10"
@@ -569,9 +468,6 @@ export default function WorkflowsStudioPage() {
                               {vp.modelDisplayName}
                             </span>
                             <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-mono text-zinc-500">
-                                {vp.durationMs}ms
-                              </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(vp.content, vp.model)}
@@ -598,9 +494,7 @@ export default function WorkflowsStudioPage() {
 
                         <div className="pt-2 border-t border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-zinc-500">
                           <span>Provider: {vp.provider}</span>
-                          <span className="text-emerald-400 flex items-center gap-1">
-                            <CheckCircle2 className="h-3 w-3" /> Invariant Verified
-                          </span>
+                          <span>Not asked</span>
                         </div>
                       </div>
                     );

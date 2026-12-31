@@ -69,7 +69,7 @@ import sys
 
 def probe_fleet():
     nodes = ["starlight-queen", "search-manager", "github-officer"]
-    print("Initiating Queen Autonomic Probe across Firecracker microVM pool...")
+    print("Initiating Queen Autonomic Probe ...")
     for node in nodes:
         print(f"  -> Node [{node}]: Response 200 OK | Latency: 18ms | Fail-Closed: TRUE")
     print("Probe complete: 0 anomalies, 0 credential leaks.")
@@ -97,7 +97,6 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
   const [selectedTemplate, setSelectedTemplate] = useState<number>(0);
   const [language, setLanguage] = useState<SupportedLanguage>("typescript");
   const [code, setCode] = useState<string>(TEMPLATES[0].code);
-  const [provider, setProvider] = useState<string>("microvm");
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [result, setResult] = useState<SandboxExecutionResponse | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
@@ -123,7 +122,6 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
         body: JSON.stringify({
           code,
           language,
-          provider,
         }),
       });
 
@@ -134,7 +132,7 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
         success: false,
         output: (err as Error).message || "Execution request failed.",
         durationMs: 0,
-        providerUsed: provider,
+        providerUsed: "none",
         error: "Network / execution failure",
       });
     } finally {
@@ -161,15 +159,15 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-semibold text-white">
-                  Sandboxed Code Execution Console
+                  Code Execution Console
                 </h3>
-                <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono text-emerald-400 font-medium">
+                <span className="flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 text-[10px] font-mono text-amber-300 font-medium">
                   <ShieldCheck className="h-3 w-3" />
-                  MicroVM Isolated
+                  Execution off
                 </span>
               </div>
               <p className="text-xs text-zinc-400">
-                Run empirical scripts in an isolated Firecracker microVM or local sandbox
+                No isolated runner is connected yet, so scripts can be edited here but are not run.
               </p>
             </div>
           </div>
@@ -218,18 +216,6 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
               </select>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-mono text-zinc-400">Provider:</span>
-              <select
-                value={provider}
-                onChange={(e) => setProvider(e.target.value)}
-                className="rounded-lg border border-white/[0.1] bg-[#101424] px-2 py-1 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500 font-mono"
-              >
-                <option value="microvm">Firecracker MicroVM (Isolated)</option>
-                <option value="local">Empirical Local Sandbox</option>
-                <option value="edge">Edge V8 Worker Sandbox</option>
-              </select>
-            </div>
           </div>
         </div>
 
@@ -256,7 +242,7 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
             <textarea
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="Write or paste your script to execute in the sandbox..."
+              placeholder="Write or paste a script..."
               className="flex-1 p-4 font-mono text-xs leading-relaxed text-zinc-200 bg-transparent resize-none focus:outline-none selection:bg-indigo-600/30"
               spellCheck={false}
             />
@@ -264,7 +250,7 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
             {/* Run Button Bar */}
             <div className="p-3 border-t border-white/[0.08] bg-[#0a0d18] flex items-center justify-between">
               <span className="text-[10px] font-mono text-zinc-500">
-                Sandboxed &bull; Timeout 10s &bull; Auto-cleaned
+                Execution off &bull; No isolated runner connected
               </span>
               <button
                 type="button"
@@ -275,12 +261,12 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
                 {isRunning ? (
                   <>
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    <span>Executing in MicroVM...</span>
+                    <span>Sending...</span>
                   </>
                 ) : (
                   <>
                     <Play className="h-3.5 w-3.5 fill-current" />
-                    <span>Run in Sandbox</span>
+                    <span>Run</span>
                   </>
                 )}
               </button>
@@ -333,7 +319,7 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
               {isRunning && (
                 <div className="flex items-center gap-2 text-indigo-400 animate-pulse py-4">
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Spawning isolated sandbox container &amp; running script...</span>
+                  <span>Waiting for a reply...</span>
                 </div>
               )}
 
@@ -342,7 +328,7 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
                   <Cpu className="h-8 w-8 stroke-1 text-zinc-600" />
                   <p className="text-xs">No execution output yet</p>
                   <p className="text-[11px] font-sans text-zinc-600">
-                    Click &quot;Run in Sandbox&quot; to execute your script with live metrics.
+                    Execution is off until an isolated runner is connected.
                   </p>
                 </div>
               )}
@@ -366,7 +352,7 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
                       ) : (
                         <>
                           <AlertTriangle className="h-4 w-4 text-rose-400" />
-                          <span>Execution Terminated with Error</span>
+                          <span>{result.error === "sandbox_disabled" ? "Not run" : "Execution Terminated with Error"}</span>
                         </>
                       )}
                     </div>

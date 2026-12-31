@@ -13,7 +13,7 @@ export async function GET() {
       title: "Starlight Intelligence System (SIS) API",
       version: "8.5.2",
       description:
-        "Machine-readable OpenAPI schema for Starlight autonomous teammates, Firecracker microVM sandboxes, 6-vault memory substrate, governance approval gates, and genius execution paths.",
+        "Machine-readable OpenAPI schema for Starlight autonomous teammates, 6-vault memory substrate, governance approval gates, and genius execution paths.",
       contact: {
         name: "Starlight Intelligence Systems",
         url: "https://starlightintelligence.org",
@@ -35,7 +35,7 @@ export async function GET() {
     ],
     tags: [
       { name: "Teammates", description: "Autonomous digital workers and model router" },
-      { name: "Sandbox", description: "Isolated Firecracker microVM & empirical execution" },
+      { name: "Sandbox", description: "Code execution. Turned off: no isolated runner is connected." },
       { name: "Vaults", description: "6-Vault sovereign memory substrate" },
       { name: "Genius", description: "Genius Profile and Freedom Path evaluation" },
       { name: "System", description: "Telemetry, autonomic heartbeat and OpenAPI docs" },
@@ -72,7 +72,7 @@ export async function GET() {
         },
         post: {
           summary: "Dispatch task to autonomous teammate",
-          description: "Dispatches a prompt to a teammate with frontier model routing, sanitization, and fail-closed governance checks.",
+          description: "Demo. Returns the steps a connected teammate would take. No model is called and no tool runs.",
           operationId: "dispatchTeammate",
           tags: ["Teammates"],
           requestBody: {
@@ -105,6 +105,7 @@ export async function GET() {
                     type: "object",
                     properties: {
                       success: { type: "boolean" },
+                      simulated: { type: "boolean", enum: [true] },
                       message: {
                         type: "object",
                         properties: {
@@ -131,7 +132,7 @@ export async function GET() {
       "/api/teammates/stream": {
         post: {
           summary: "Stream teammate execution traces via SSE",
-          description: "Initiates real-time Server-Sent Events stream delivering step updates, microVM output, and final message chunks.",
+          description: "Demo. Streams the same simulated steps as Server-Sent Events. Every event carries `simulated: true`.",
           operationId: "streamTeammate",
           tags: ["Teammates"],
           requestBody: {
@@ -165,8 +166,8 @@ export async function GET() {
       },
       "/api/teammates/heartbeat": {
         get: {
-          summary: "Autonomic system telemetry and heartbeat",
-          description: "Returns 1Hz autonomic cadence status, active workflows, latency, memory pressure, and subsystem diagnostics.",
+          summary: "Server heartbeat",
+          description: "Reports that the server answers and how long it has been up. No teammate subsystem is connected.",
           operationId: "getHeartbeat",
           tags: ["System"],
           responses: {
@@ -179,9 +180,9 @@ export async function GET() {
                     properties: {
                       success: { type: "boolean" },
                       tick: { type: "integer" },
-                      status: { type: "string", enum: ["healthy", "degraded", "evaluating"] },
-                      latencyMs: { type: "number" },
-                      pulse: { type: "string", enum: ["active", "pulsing", "idle"] },
+                      simulated: { type: "boolean", enum: [true] },
+                      status: { type: "string", enum: ["demo"] },
+                      pulse: { type: "string", enum: ["active"] },
                       lastHeartbeat: { type: "string" },
                       pendingApprovalsCount: { type: "integer" },
                       activeWorkflowsCount: { type: "integer" },
@@ -196,8 +197,8 @@ export async function GET() {
       },
       "/api/teammates/sandbox": {
         get: {
-          summary: "List supported sandbox environments",
-          description: "Returns available microVM execution engines and language runners.",
+          summary: "Report whether code execution is available",
+          description: "Currently reports `disabled` with no runners or languages.",
           operationId: "getSandboxInfo",
           tags: ["Sandbox"],
           responses: {
@@ -231,8 +232,8 @@ export async function GET() {
           },
         },
         post: {
-          summary: "Execute code in isolated sandbox",
-          description: "Executes code securely inside isolated Firecracker microVM or empirical sandbox with resource caps and security scrub.",
+          summary: "Execute code (turned off)",
+          description: "Always answers 503 and runs nothing: this site has no isolated runner.",
           operationId: "executeSandbox",
           tags: ["Sandbox"],
           requestBody: {
@@ -248,12 +249,6 @@ export async function GET() {
                       enum: ["javascript", "typescript", "python", "bash"],
                       default: "javascript",
                     },
-                    provider: {
-                      type: "string",
-                      enum: ["microvm", "firecracker", "local", "edge"],
-                      default: "microvm",
-                    },
-                    timeoutMs: { type: "integer", default: 10000 },
                   },
                   required: ["code"],
                 },
@@ -261,8 +256,8 @@ export async function GET() {
             },
           },
           responses: {
-            "200": {
-              description: "Execution result with stdout, stderr, and duration",
+            "503": {
+              description: "Code execution is turned off; nothing was run",
               content: {
                 "application/json": {
                   schema: {
@@ -284,7 +279,7 @@ export async function GET() {
       "/api/teammates/approve": {
         post: {
           summary: "Resolve governance approval gate",
-          description: "Resolves a pending human approval gate (financial transaction, git merge, or deployment).",
+          description: "Demo. Echoes the decision. It is not recorded and triggers nothing.",
           operationId: "resolveApproval",
           tags: ["Teammates"],
           requestBody: {
@@ -314,7 +309,8 @@ export async function GET() {
                       requestId: { type: "string" },
                       status: { type: "string", enum: ["approved", "rejected"] },
                       timestamp: { type: "string" },
-                      receipt: { type: "string" },
+                      simulated: { type: "boolean", enum: [true] },
+                      notice: { type: "string" },
                     },
                   },
                 },
@@ -426,7 +422,7 @@ export async function GET() {
             id: { type: "string" },
             summary: { type: "string" },
             durationMs: { type: "number" },
-            status: { type: "string", enum: ["success", "running", "error", "pending"] },
+            status: { type: "string", enum: ["success", "running", "error", "pending", "simulated"] },
             command: { type: "string" },
             tool: { type: "string" },
             output: { type: "string" },

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import type { Metadata } from "next";
+import { SimulationBanner } from "@/components/teammates/SimulationBanner";
 import { TeammateSidebar } from "@/components/teammates/TeammateSidebar";
 import { TeammateWorkspace } from "@/components/teammates/TeammateWorkspace";
 import type {
@@ -46,7 +46,7 @@ const INITIAL_TEAMMATES: Teammate[] = [
     avatarColor: "indigo",
     status: "waiting_approval",
     unreadCount: 1,
-    lastActive: "Just now",
+    lastActive: "Demo",
     modelTier: "standard",
     connectedTools: ["starlight-memory", "github", "vercel", "refero", "browseros-neo"],
     activeVaults: ["operational", "wisdom", "strategic", "technical"],
@@ -54,62 +54,44 @@ const INITIAL_TEAMMATES: Teammate[] = [
       {
         id: "msg-1",
         sender: "teammate",
-        content: `Welcome back, Creator. I completed the scheduled Monday morning sweep across your estate (GitHub, Vercel, Linear, and Search Console).
+        content: `This is a sample of the weekly brief I would write:
 
-Here is your weekly brief and the 3 high-leverage moves ready for action:
+1. **Offer packaging:** a draft of the advisory package, ready for you to review.
+2. **Deploys:** the state of each preview, with a link.
+3. **Memory:** what changed in your vaults this week.
 
-1. **Offer Packaging:** Staged the Starlight Architecture Advisory package draft with pricing and tier structure.
-2. **Cloudflare Deploy:** The BrandDesk worker preview is verified healthy on Cloudflare Pages.
-3. **SIP Attestation Audit:** All 6 memory vaults synchronized with zero merge conflicts.
-
-I have staged the advisory offer PR and require your signature before opening the merge to main.`,
-        timestamp: "09:00 AM",
+I would then ask you to approve any change before it is merged. Send me a request to see the steps I would take.`,
+        timestamp: "Sample",
         executionTree: [
           {
             id: "step-1",
-            summary: "Scanned 14 repositories for stale branches and security updates",
-            durationMs: 1420,
-            status: "success",
-            command: "starlight repo-audit --deep --all-harnesses",
+            summary: "Would check your repositories for stale branches and security updates",
+            durationMs: 0,
+            status: "simulated",
             tool: "github",
-            output: "Audit complete. 14 repos checked. Clean git trees on 13. Stale draft found on agent/claude/sb-reflect.",
           },
           {
             id: "step-2",
-            summary: "Queried Refero MCP for pricing and advisory layout references",
-            durationMs: 860,
-            status: "success",
-            command: "refero_search_screens query='SaaS advisory package pricing table' platform='web'",
+            summary: "Would look up pricing page references",
+            durationMs: 0,
+            status: "simulated",
             tool: "refero",
-            output: "Found 4 high-converting patterns (Linear, Dock.us, Supabase). Applied high-contrast dark layout.",
           },
           {
             id: "step-3",
-            summary: "Generated offer landing page draft and committed to branch",
-            durationMs: 2310,
-            status: "success",
-            command: "git checkout -b agent/queen/offer-v1 && git commit -m 'feat(offers): advisory workshop draft'",
+            summary: "Would draft the offer page on its own branch",
+            durationMs: 0,
+            status: "simulated",
             tool: "git",
-            diff: `+ export const AdvisoryOffer = {
-+   title: "Starlight Sovereign Architecture Advisory",
-+   tier: "Executive Immersion",
-+   pricing: "$4,500 / workshop",
-+   deliverables: ["SIP Substrate Setup", "6 Vaults Hydration", "Swarm Commissioning"]
-+ };`,
           },
         ],
         approvalRequest: {
           id: "appr-1",
           type: "GIT_MERGE",
-          title: "Merge Starlight Advisory Workshop Offer into main",
-          description: "Starlight Queen has prepared and validated the commercial offer page, pricing tables, and Stripe/Polar checkout hooks.",
-          consequences: "Merges branch 'agent/queen/offer-v1' into main and triggers live Vercel production deployment.",
-          details: {
-            "Branch": "agent/queen/offer-v1",
-            "Target": "main",
-            "Files Changed": "3 files (+184, -2)",
-            "Safety Scan": "Passed (The Veil Secret Check: 0 credentials detected)",
-          },
+          title: "Approve a merge (demo)",
+          description: "A teammate asks before it merges. This card shows what that looks like.",
+          consequences: "Nothing happens in this demo. With a connected repository, this would merge and deploy.",
+          details: { Branch: "agent/queen/offer-v1 (example)", Target: "main" },
           status: "pending",
         },
       },
@@ -124,7 +106,7 @@ I have staged the advisory offer PR and require your signature before opening th
     avatarColor: "cyan",
     status: "idle",
     unreadCount: 0,
-    lastActive: "12m ago",
+    lastActive: "Demo",
     modelTier: "light",
     connectedTools: ["perplexity-api", "browseros-neo", "starlight-memory"],
     activeVaults: ["strategic", "wisdom"],
@@ -132,8 +114,8 @@ I have staged the advisory offer PR and require your signature before opening th
       {
         id: "msg-sm-1",
         sender: "teammate",
-        content: "Search Manager ready. Currently monitoring new AI model releases, frontier agent benchmarks, and competitor feature drops across the web.",
-        timestamp: "08:45 AM",
+        content: "I would track AI model releases, agent benchmarks and competitor launches. Send me a request to see the steps I would take.",
+        timestamp: "Sample",
       },
     ],
   },
@@ -144,9 +126,9 @@ I have staged the advisory offer PR and require your signature before opening th
     domain: "safety",
     voice: "sentinel",
     avatarColor: "emerald",
-    status: "running",
+    status: "idle",
     unreadCount: 0,
-    lastActive: "Active now",
+    lastActive: "Demo",
     modelTier: "standard",
     connectedTools: ["github", "starlight-memory", "sentinel-audit"],
     activeVaults: ["technical", "operational"],
@@ -154,8 +136,8 @@ I have staged the advisory offer PR and require your signature before opening th
       {
         id: "msg-gh-1",
         sender: "teammate",
-        content: "Running Sentinel static analysis sweep across active branches. No credential leaks detected across the workspace.",
-        timestamp: "09:05 AM",
+        content: "I would review branches for code quality and leaked credentials. Send me a request to see the steps I would take.",
+        timestamp: "Sample",
       },
     ],
   },
@@ -168,7 +150,7 @@ I have staged the advisory offer PR and require your signature before opening th
     avatarColor: "violet",
     status: "idle",
     unreadCount: 0,
-    lastActive: "1h ago",
+    lastActive: "Demo",
     modelTier: "light",
     connectedTools: ["discord", "starlight-memory"],
     activeVaults: ["creative", "wisdom"],
@@ -176,8 +158,8 @@ I have staged the advisory offer PR and require your signature before opening th
       {
         id: "msg-cl-1",
         sender: "teammate",
-        content: "Community Lead standing by. All new member welcome sequences delivered.",
-        timestamp: "07:30 AM",
+        content: "I would welcome new members and summarise what they ask about. Send me a request to see the steps I would take.",
+        timestamp: "Sample",
       },
     ],
   },
@@ -190,7 +172,7 @@ I have staged the advisory offer PR and require your signature before opening th
     avatarColor: "amber",
     status: "idle",
     unreadCount: 0,
-    lastActive: "Yesterday",
+    lastActive: "Demo",
     modelTier: "frontier",
     connectedTools: ["foundry-compiler", "starlight-memory"],
     activeVaults: ["technical", "wisdom"],
@@ -198,8 +180,8 @@ I have staged the advisory offer PR and require your signature before opening th
       {
         id: "msg-tb-1",
         sender: "teammate",
-        content: "Teammate Builder ready. Describe a new role, domain, or tool integration to generate a typed teammate specification.",
-        timestamp: "Yesterday",
+        content: "I would turn a role you describe into a teammate specification. Send me a request to see the steps I would take.",
+        timestamp: "Sample",
       },
     ],
   },
@@ -447,36 +429,11 @@ export default function TeammatesPage() {
         // Local offline fallback
       }
 
-      const MODEL_NAME_MAP: Record<string, string> = {
-        "claude-sonnet-5-5": "Claude Sonnet 5.5",
-        "gemini-4-argon": "Gemini 4 Argon",
-        "claude-opus-5-5": "Claude Opus 5.5",
-        "gpt-6-1-sol": "GPT-6.1 Sol",
-      };
-
-      const modelName =
-        (modelId && MODEL_NAME_MAP[modelId]) ||
-        (activeTier === "frontier"
-          ? "Claude Opus 5.5"
-          : activeTier === "standard"
-          ? "Claude Sonnet 5.5"
-          : "Gemini 4 Argon");
-
       const fallbackReply: TeammateMessage = {
         id: streamMsgId,
         sender: "teammate",
-        content: `Acknowledged: "${content}". Executed via ${activeTier} tier (${modelName}). All 6 vaults updated with offline fallback receipt.`,
+        content: "The demo could not be reached, so there are no steps to show. Nothing was run.",
         timestamp: "Just now",
-        executionTree: [
-          {
-            id: `step-fallback-${Date.now()}`,
-            summary: `Executed offline fallback via ${modelName}`,
-            durationMs: 220,
-            status: "success",
-            tool: "starlight-memory",
-            output: "Offline execution completed safely.",
-          },
-        ],
       };
 
       setTeammates((prev) =>
@@ -554,7 +511,9 @@ export default function TeammatesPage() {
   };
 
   return (
-    <div className="flex h-[calc(100dvh-4rem)] w-full overflow-hidden bg-[#06080e]">
+    <div className="flex h-[calc(100dvh-4rem)] w-full flex-col overflow-hidden bg-[#06080e]">
+      <SimulationBanner />
+      <div className="flex min-h-0 flex-1">
       {/* Sidebar: Teammates & Projects */}
       <TeammateSidebar
         teammates={teammates}
@@ -578,6 +537,7 @@ export default function TeammatesPage() {
           onRejectAction={handleRejectAction}
         />
       </main>
+      </div>
     </div>
   );
 }

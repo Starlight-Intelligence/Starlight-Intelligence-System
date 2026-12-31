@@ -96,7 +96,7 @@ describe("Foundry upstream Agent Plugins conformance", () => {
     );
     assert.equal(
       lock.openai.rules.sha256,
-      sha256(join(ROOT, "foundry", "validators", "openai", "plugin-rules.v2026-11-04.json")),
+      sha256(join(ROOT, "foundry", "validators", "openai", "plugin-rules.v2026-12-31.json")),
     );
   });
 
@@ -378,6 +378,75 @@ describe("Foundry OpenAI docs-derived package preflight", () => {
     }
   });
 
+  it("rejects lifecycle hooks and portable MCP configuration in skills-only packages", () => {
+    const manifestFile = join(".codex-plugin", "plugin.json");
+    const cases = [
+      { failing: [], mutate: () => {} },
+      {
+        failing: ["skills-only-manifest-forbids-hooks"],
+        mutate: (root: string) => {
+          const path = join(root, manifestFile);
+          const manifest = JSON.parse(readFileSync(path, "utf8"));
+          manifest.hooks = "./hooks/session.json";
+          writeFileSync(path, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+        },
+      },
+      {
+        failing: ["skills-only-forbids-hooks/hooks.json"],
+        mutate: (root: string) => {
+          mkdirSync(join(root, "hooks"));
+          writeFileSync(join(root, "hooks", "hooks.json"), '{"hooks":{}}\n', "utf8");
+        },
+      },
+      {
+        failing: ["skills-only-forbids-mcp.json"],
+        mutate: (root: string) => {
+          writeFileSync(join(root, "mcp.json"), '{"mcpServers":{}}\n', "utf8");
+        },
+      },
+    ];
+    for (const { failing, mutate } of cases) {
+      const temp = tempDirectory();
+      try {
+        cpSync(PLUGIN, temp, { recursive: true });
+        rmSync(join(temp, "submission"), { recursive: true, force: true });
+        mutate(temp);
+        const result = validateOpenAIPluginPackage(temp, { evaluationDate: "2026-12-31" });
+        assert.deepEqual(
+          result.checks.filter((check: any) => check.status === "fail").map((check: any) => check.id),
+          failing,
+        );
+        assert.equal(result.status, failing.length === 0 ? "pass" : "fail");
+      } finally {
+        rmSync(temp, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it("accepts only the documented MCP dependency transport in skill metadata", () => {
+    const temp = tempDirectory();
+    try {
+      cpSync(PLUGIN, temp, { recursive: true });
+      rmSync(join(temp, "submission"), { recursive: true, force: true });
+      const metadataPath = join(temp, "skills", "agent-forge", "agents", "openai.yaml");
+      for (const [transport, expected] of [["streamable_http", "pass"], ["sse", "fail"]]) {
+        writeFileSync(
+          metadataPath,
+          `interface:\n  display_name: "Agent Forge"\n  short_description: "Create a durable and bounded agent design."\n  default_prompt: "Use $agent-forge to design this actor."\ndependencies:\n  tools:\n    - type: "mcp"\n      value: "creator"\n      description: "Creator MCP server"\n      transport: "${transport}"\n      url: "https://example.com/mcp"\n`,
+          "utf8",
+        );
+        const result = validateOpenAIPluginPackage(temp, { evaluationDate: "2026-12-31" });
+        assert.equal(
+          result.checks.find((check: any) => check.id === "skill-openai-metadata")?.status,
+          expected,
+          transport,
+        );
+      }
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
   it("accepts multiline descriptions but rejects tabbed prompts after conservative normalization", () => {
     const temp = tempDirectory();
     try {
@@ -505,7 +574,7 @@ describe("Foundry OpenAI docs-derived package preflight", () => {
       writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
       unlinkSync(join(temp, "assets", "logo.svg"));
 
-      const result = validateOpenAIPluginPackage(temp, { evaluationDate: "2026-12-05" });
+      const result = validateOpenAIPluginPackage(temp, { evaluationDate: "2027-01-31" });
       assert.equal(result.status, "fail");
       for (const id of ["rules-freshness", "short-description", "starter-prompts", "logo"]) {
         assert.equal(result.checks.find((check: any) => check.id === id)?.status, "fail", id);

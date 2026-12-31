@@ -175,13 +175,13 @@ export function TeammateSidebar({
         <div className="flex items-center justify-between mb-1">
           <span className="text-zinc-400 flex items-center gap-1">
             <Cpu className="h-3 w-3 text-cyan-400" />
-            Operator Mode
+            Mode
           </span>
-          <span className="text-[10px] font-mono text-emerald-400">Autonomous</span>
+          <span className="text-[10px] font-mono text-amber-300">Demo</span>
         </div>
         <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
           <Compass className="h-3 w-3" />
-          <span>6 Vaults Active &bull; The Veil On</span>
+          <span>No vaults connected</span>
         </div>
       </div>
     </aside>
