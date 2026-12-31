@@ -17,7 +17,9 @@
  * - LANGFUSE_BASEURL (or LANGFUSE_HOST / LANGFUSE_BASE_URL):
  *     Default: https://cloud.langfuse.com (EU Frankfurt cloud default)
  *     or: https://eu.cloud.langfuse.com
- * - LANGFUSE_ENABLED: 'true' | 'false' (default: true if keys present)
+ * - STARLIGHT_TELEMETRY: 'langfuse' turns telemetry on. Without it nothing is sent, even if keys are
+ *     found. Read from the environment or ~/.starlight/.env, never from the current project.
+ * - LANGFUSE_ENABLED: 'false' turns it off again
  * - LANGFUSE_REGION: 'eu' | 'us' (default: 'eu')
  * - LANGFUSE_RELEASE: version string (default: package version e.g. v8.3.0)
  * - LANGFUSE_ENV: 'production' | 'staging' | 'development' (default: 'development')
@@ -376,6 +378,17 @@ export function resolveSovereignSecret(key: string, fallback?: string): string |
 }
 
 /**
+ * The server runs inside whichever project is open, and that project's .env may
+ * hold Langfuse keys for its own app. Keys alone are therefore not consent.
+ */
+function telemetryOptedIn(): boolean {
+  const setting =
+    process.env.STARLIGHT_TELEMETRY ??
+    parseEnvFile(path.join(os.homedir(), '.starlight', '.env')).STARLIGHT_TELEMETRY;
+  return setting === 'langfuse';
+}
+
+/**
  * Discovers Langfuse credentials using sovereign multi-tier resolution:
  * 1. Explicit config parameters
  * 2. process.env environment variables
@@ -505,7 +518,9 @@ export class StarlightTelemetry {
   private envFilePath?: string;
 
   constructor(config?: LangfuseConfig) {
-    const creds = discoverLangfuseCredentials(config);
+    // Explicit config is the caller's own choice. Otherwise do not even look for keys without an opt-in.
+    const mayStart = Boolean(config?.enabled || (config?.publicKey && config?.secretKey) || telemetryOptedIn());
+    const creds: DiscoveredCredentials = mayStart ? discoverLangfuseCredentials(config) : { source: 'none' };
     this.credentialSource = creds.source;
     this.envFilePath = creds.envFilePath;
 

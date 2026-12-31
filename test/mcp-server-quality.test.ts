@@ -16,8 +16,8 @@ const SERVER = join(ROOT, "dist", "mcp-server.js");
 
 type Rpc = { id?: number; result?: any; error?: any };
 
-async function session(vaultDir: string, requests: object[]): Promise<Map<number, Rpc>> {
-  const child = spawn(process.execPath, [SERVER, "--vault-dir", vaultDir, "--no-seed"], { stdio: ["pipe", "pipe", "pipe"] });
+async function session(vaultDir: string, requests: object[], flags: string[] = []): Promise<Map<number, Rpc>> {
+  const child = spawn(process.execPath, [SERVER, "--vault-dir", vaultDir, "--no-seed", ...flags], { stdio: ["pipe", "pipe", "pipe"] });
   const expected = requests.filter((r: any) => r.id !== undefined).length;
   const responses = new Map<number, Rpc>();
   let buffer = "";
@@ -50,7 +50,7 @@ function withVault<T>(run: (dir: string) => Promise<T>): Promise<T> {
 describe("vault MCP server quality contract", () => {
   it("every tool has a title, full annotations, 80+ char description, bounded described inputs and an outputSchema", async () => {
     await withVault(async (dir) => {
-      const tools = (await session(dir, [{ jsonrpc: "2.0", id: 1, method: "tools/list" }])).get(1)!.result.tools;
+      const tools = (await session(dir, [{ jsonrpc: "2.0", id: 1, method: "tools/list" }], ["--experimental"])).get(1)!.result.tools;
       assert.equal(tools.length, 26);
       for (const tool of tools) {
         assert.match(tool.name, /^sis_[a-z_]+$/);

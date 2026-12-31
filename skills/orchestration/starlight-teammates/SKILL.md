@@ -12,7 +12,7 @@ type: orchestration
 
 - Task involves autonomous digital teammates or workers ("teammate", "teammates", "queen teammate", "search manager", "github officer", "community lead", "computer teams", "dispatch teammate")
 - User runs `starlight teammates` CLI commands or interacts with `/teammates` cockpit route
-- Invocations of MCP tools: `sis_teammates_list`, `sis_teammates_dispatch`, `sis_teammates_approve`
+- Invocations of MCP tools: `sis_teammates_list`, `sis_teammates_dispatch`, `sis_teammates_approve` (the server offers them only with `--experimental`)
 - When coordinating high-autonomy background work across sandbox environments (Firecracker / E2B / BrowserOS Neo)
 
 ---

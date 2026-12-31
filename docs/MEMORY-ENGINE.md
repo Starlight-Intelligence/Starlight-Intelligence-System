@@ -68,7 +68,7 @@ The `@arcanea/starlight-intelligence-system/runtime-bridge` export provides `Con
 - Review requests bind the repository, revision, policy and distinct maker/checker providers. Receipts record reported commands, findings and limitations. They are not cryptographically signed or independent proof that those commands ran.
 - Jev requests (`src/runtime-bridge/jev-router.ts`) require a host-approved public classification and current model pool. Returned metadata is an untrusted provider report. Policy preparation alone does not prove data classification, routing or billed cost, and post-response checks cannot undo transmission.
 
-The source recovery changes require a subsequent root release. Published root `8.5.1` is immutable; merging source does not update its registry archive.
+The source recovery changes ship in root `8.5.2`. Published root `8.5.1` is immutable and does not have them.
 
 ## Local persistence and recovery limits
 

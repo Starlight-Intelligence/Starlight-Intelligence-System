@@ -105,6 +105,11 @@ To make agents use it without being asked, add this to your `CLAUDE.md` or `AGEN
 |---|---|
 | `--vault-dir <path>` | Use another vault folder. Give the full path, such as `/home/ada/work-vaults` |
 | `--no-seed` | Do not create vaults on first start |
+| `--experimental` | Offer the [experimental tools](#experimental-tools) as well. From 8.5.2 |
+
+### Telemetry
+
+Telemetry is off, and your memories stay on your machine. If you use [Langfuse](https://langfuse.com) and want traces of tool calls, including what you save and search for, set `STARLIGHT_TELEMETRY=langfuse` in the server's `env` or in `~/.starlight/.env`, together with your Langfuse keys. Keys found in a project's `.env` never turn it on.
 
 ### Run it from source
 
@@ -120,38 +125,43 @@ claude mcp add starlight -s user -- node "$PWD/dist/mcp-server.js"
 
 ## Tools
 
-"npm" means the tool is in the published 8.5.1 package. "Source" means you need a source build until the next release.
+| Tool | What it does |
+|---|---|
+| `sis_search` | Ranked keyword search with a tag boost. Hides expired entries and lowers ones unconfirmed for 30 days |
+| `sis_vault_search` | Plain word-overlap search |
+| `sis_recent_entries` | The newest entries, from one vault or all |
+| `sis_stats` | Entry counts per vault |
+| `sis_entry_types` | Accepted vaults, categories and confidence levels |
+| `sis_append_entry` | Save a memory. It does not check for duplicates |
+| `sis_confirm` | Mark an entry as still true today |
+| `sis_invalidate` | Mark an entry as no longer true. It stays on disk |
+| `sis_contradict` | Record that two entries disagree |
+| `sis_stale` | Entries nobody has confirmed recently, oldest first |
+| `sis_goal_status` | The active goal, its checklist and log |
+| `sis_goal_update` | Change the status of one goal task |
+| `sis_goal_log` | Add a line to the goal log |
+| `sis_continuity_status` | Work recovered from imported sessions |
+| `sis_continuity_import` | Verify and import one session bundle |
 
-| Tool | What it does | Available in |
-|---|---|---|
-| `sis_search` | Ranked keyword search with a tag boost. Hides expired entries and lowers ones unconfirmed for 30 days | npm |
-| `sis_vault_search` | Plain word-overlap search | npm |
-| `sis_recent_entries` | The newest entries, from one vault or all | npm |
-| `sis_stats` | Entry counts per vault | npm |
-| `sis_entry_types` | Accepted vaults, categories and confidence levels | npm |
-| `sis_append_entry` | Save a memory. It does not check for duplicates | npm |
-| `sis_confirm` | Mark an entry as still true today | npm |
-| `sis_invalidate` | Mark an entry as no longer true. It stays on disk | npm |
-| `sis_contradict` | Record that two entries disagree | npm |
-| `sis_stale` | Entries nobody has confirmed recently, oldest first | npm |
-| `sis_goal_status` | The active goal, its checklist and log | npm |
-| `sis_goal_update` | Change the status of one goal task | npm |
-| `sis_goal_log` | Add a line to the goal log | npm |
-| `sis_continuity_status` | Work recovered from imported sessions | npm |
-| `sis_continuity_import` | Verify and import one session bundle | npm |
-| `sis_queen_agent_inspect` | List terminal agent sessions on this machine | Source |
-| `sis_queen_agent_save` | Save a session's prompts and replies as a handover document, with secrets redacted | Source |
-| `sis_queen_agent_resume` | Write a prompt that continues a session | Source |
-| `sis_queen_agent_stop` | Stop a session's processes. Only reports what it would do unless you pass `dryRun: false` | Source |
-| `sis_queen_autonomic_cycle` | Run Queen's health sweep, maintenance checks and memory consolidation | Source |
-| `sis_teammates_list` | List teammate agents and their state | Source |
-| `sis_teammates_dispatch` | Send a task to a teammate agent | Source |
-| `sis_teammates_approve` | Approve or reject a waiting teammate action | Source |
-| `sis_marketplace_list` | List capability packs in the catalog | Source |
-| `sis_durability_anchor` | Produce a Merkle root receipt for vault entries | Source |
-| `sis_robot_continuity_dispatch` | Check a robot command against declared hazard zones and dispatch it | Source |
+### Experimental tools
 
-`test/mcp-server-smoke.test.ts` fails if this table and the running server disagree.
+From 8.5.2, `--experimental` adds eleven more. They go beyond memory, and several return modelled results. Read the descriptions before you turn them on.
+
+| Tool | What it does |
+|---|---|
+| `sis_queen_agent_inspect` | List terminal agent sessions on this machine |
+| `sis_queen_agent_save` | Save a session's prompts and replies as a handover document, with secrets redacted |
+| `sis_queen_agent_resume` | Write a prompt that continues a session |
+| `sis_queen_agent_stop` | Stop a session's processes. Only reports what it would do unless you pass `dryRun: false` |
+| `sis_queen_autonomic_cycle` | Return a sample report from the counts you pass in. It contacts nothing and leaves memory alone |
+| `sis_teammates_list` | List teammate roles and their state |
+| `sis_teammates_dispatch` | Send a task to a model provider if you have a key set, and possibly run code from the reply on your machine. Without a key, the reply is made up and marked synthetic |
+| `sis_teammates_approve` | Approve or reject a waiting teammate action |
+| `sis_marketplace_list` | List capability packs in the catalog |
+| `sis_durability_anchor` | Compute a Merkle receipt locally. Nothing is uploaded or anchored |
+| `sis_robot_continuity_dispatch` | Run a robot command through a safety model. No robot is connected |
+
+`test/mcp-server-smoke.test.ts` fails if these tables and the running server disagree.
 
 ## Fix a problem
 
@@ -178,4 +188,4 @@ done
 
 Check that your memories appear in a search before you delete anything. When you do delete the old folder, keep the quotes and the `./`, because `rm -r ~` would delete your home folder.
 
-The source after 8.5.1 expands `~` itself and tells you at startup when it finds one of these folders.
+From 8.5.2 the server expands `~` itself and tells you at startup when it finds one of these folders.

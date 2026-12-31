@@ -77,7 +77,7 @@ Open a different tool in a different folder and ask:
 
 OpenClaw, Hermes, source installs and fixes for common problems are in the [setup guide](docs/guides/MCP-SETUP-GUIDE.md).
 
-> **Used an older config with `"--vault-dir", "~/.starlight/vaults"`?** Remove those two arguments. Versions up to 8.5.1 read `~` literally and keep a separate memory in each project, in a folder named `~`. The [setup guide](docs/guides/MCP-SETUP-GUIDE.md#recover-memories-from-a-folder-named-) shows how to get those entries back.
+> **Used an older config with `"--vault-dir", "~/.starlight/vaults"`?** Remove those two arguments. Versions before 8.5.2 read `~` literally and keep a separate memory in each project, in a folder named `~`. The [setup guide](docs/guides/MCP-SETUP-GUIDE.md#recover-memories-from-a-folder-named-) shows how to get those entries back.
 
 ## What your agents remember
 
@@ -138,7 +138,7 @@ npm test
 
 Fixes, adapters, docs and protocol ideas are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Agents working in this repo should read [AGENTS.md](AGENTS.md) or [CLAUDE.md](CLAUDE.md) first.
 
-This repository is the home for issues, pull requests and releases. It moved from `frankxai/Starlight-Intelligence-System` in November 2026, and the old address redirects here. The source is at 8.5.2, which is not on npm yet. [CHANGELOG.md](CHANGELOG.md) lists what changed.
+This repository is the home for issues, pull requests and releases. It moved from `frankxai/Starlight-Intelligence-System` in November 2026, and the old address redirects here. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## License
 

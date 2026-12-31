@@ -25,37 +25,44 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createInterface } from "node:readline";
 import { repoRootFromTestFile } from "./_lib/repo.js";
+// `npm test` lists files in package.json, which the Foundry lock pins. Importing runs these there too.
+import "./telemetry-opt-in.test.js";
 
 const REPO_ROOT = repoRootFromTestFile(import.meta.url);
 const SERVER = join(REPO_ROOT, "src", "mcp-server.ts");
 
-const EXPECTED_TOOLS = [
+/** Offered by default: memory, goals and session continuity. */
+const DEFAULT_TOOLS = [
   "sis_append_entry",
   "sis_confirm",
   "sis_continuity_import",
   "sis_continuity_status",
   "sis_contradict",
-  "sis_durability_anchor",
   "sis_entry_types",
   "sis_goal_log",
   "sis_goal_status",
   "sis_goal_update",
   "sis_invalidate",
+  "sis_recent_entries",
+  "sis_search",
+  "sis_stale",
+  "sis_stats",
+  "sis_vault_search",
+].sort();
+
+/** Offered only with --experimental. */
+const EXPERIMENTAL_TOOLS = [
+  "sis_durability_anchor",
   "sis_marketplace_list",
   "sis_queen_agent_inspect",
   "sis_queen_agent_resume",
   "sis_queen_agent_save",
   "sis_queen_agent_stop",
   "sis_queen_autonomic_cycle",
-  "sis_recent_entries",
   "sis_robot_continuity_dispatch",
-  "sis_search",
-  "sis_stale",
-  "sis_stats",
   "sis_teammates_approve",
   "sis_teammates_dispatch",
   "sis_teammates_list",
-  "sis_vault_search",
 ].sort();
 
 interface RpcResponse {
@@ -71,12 +78,13 @@ interface RpcResponse {
 function driveServer(
   requests: Array<Record<string, unknown>>,
   expectedIds: number[],
+  flags: string[] = [],
 ): Promise<Map<number, RpcResponse>> {
   return new Promise((resolve, reject) => {
     const vaultDir = mkdtempSync(join(tmpdir(), "sis-mcp-smoke-"));
     const child = spawn(
       process.execPath,
-      ["--import", "tsx", SERVER, "--vault-dir", vaultDir],
+      ["--import", "tsx", SERVER, "--vault-dir", vaultDir, ...flags],
       { cwd: REPO_ROOT, stdio: ["pipe", "pipe", "pipe"] },
     );
 
@@ -141,14 +149,22 @@ describe("operational MCP server (dist/mcp-server.js) — end-to-end", () => {
     const names = (list?.result?.tools ?? []).map((t) => t.name).sort();
     assert.deepEqual(
       names,
-      EXPECTED_TOOLS,
+      DEFAULT_TOOLS,
       `tools/list did not return the documented sis_* tools (got ${names.length})`,
     );
   });
 
+  it("adds the experimental tools only with --experimental", async () => {
+    const responses = await driveServer([{ jsonrpc: "2.0", id: 1, method: "tools/list" }], [1], ["--experimental"]);
+    const names = (responses.get(1)?.result?.tools ?? []).map((t) => t.name).sort();
+    assert.deepEqual(names, [...DEFAULT_TOOLS, ...EXPERIMENTAL_TOOLS].sort());
+  });
+
   it("setup guide lists exactly the tools the server offers", () => {
     const guide = readFileSync(join(REPO_ROOT, "docs", "guides", "MCP-SETUP-GUIDE.md"), "utf8");
-    const documented = [...guide.matchAll(/^\| `(sis_[a-z_]+)` \|/gm)].map((m) => m[1]).sort();
-    assert.deepEqual(documented, EXPECTED_TOOLS);
+    const [standard, experimental] = guide.split("### Experimental tools");
+    const listed = (text: string) => [...text.matchAll(/^\| `(sis_[a-z_]+)` \|/gm)].map((m) => m[1]).sort();
+    assert.deepEqual(listed(standard), DEFAULT_TOOLS);
+    assert.deepEqual(listed(experimental ?? ""), EXPERIMENTAL_TOOLS);
   });
 });

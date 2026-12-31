@@ -30,7 +30,7 @@
    ```
    Then reconcile the doc footers to the new version (the guards above tell you
    exactly which file drifted if you miss one):
-   - README "Build it with us": the sentence that gives the source version and whether npm has it (the npm badge updates itself)
+   - README and `docs/guides/MCP-SETUP-GUIDE.md`: both ship or are linked from the package, so say "from X.Y.Z", never "not on npm yet"
    - `CLAUDE.md` footer (`*Starlight Intelligence System vX.Y.Z*`)
    - `AGENTS.md` footer + `@arcanea/starlight-intelligence-system vX.Y.Z` line
 3. **Add a `CHANGELOG.md` entry** at the top (`## vX.Y.Z — <ISO date>`).
@@ -51,8 +51,9 @@
    `RELEASE-NOTES.md`.
 6. **Merge**, then publish from a clean checkout of `main`:
    ```bash
-   npm ci
-   npm run build
+   npm install --global pnpm@11.5.0
+   pnpm install --frozen-lockfile
+   pnpm run build:core
    npm publish --access public
    ```
    `prepublishOnly` (`npm run build && npm run test:substrate`) runs
@@ -61,6 +62,9 @@
    ```bash
    npm view @arcanea/starlight-intelligence-system version   # == package.json::version
    ```
+   Then update the pages that name the npm version, together with the check that
+   pins them (`site/scripts/check-public-install-contract.mjs`): `site/public/llms.txt`,
+   `site/src/app/docs/page.tsx` and `site/src/app/quickstart/page.tsx`.
 8. **Tag the release** on GitHub (`vX.Y.Z`) so the release notes have a permanent link
    and `.github/workflows/sip-starter-release.yml` uploads the SIP starter
    release assets.

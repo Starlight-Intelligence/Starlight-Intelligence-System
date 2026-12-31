@@ -13,7 +13,7 @@ export function expandHome(path: string, home: string = homedir()): string {
 }
 
 /**
- * Published versions up to 8.5.1 take `~` literally and write vaults to `<cwd>/~/.starlight/vaults`.
+ * Versions before 8.5.2 take `~` literally and write vaults to `<cwd>/~/.starlight/vaults`.
  * Return that folder if it exists, so its owner can move the entries.
  */
 export function findStrayVaultDir(cwd: string = process.cwd()): string | null {
