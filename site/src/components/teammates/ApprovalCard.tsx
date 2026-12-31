@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { ShieldAlert, GitPullRequest, DollarSign, Rocket, Check, X, Eye } from "lucide-react";
 import type { ApprovalRequest } from "./types";
 
@@ -14,9 +14,12 @@ export function ApprovalCard({ request, onApprove, onReject }: ApprovalCardProps
   const [status, setStatus] = useState<"pending" | "approved" | "rejected">(request.status);
   const [showDetails, setShowDetails] = useState(false);
 
-  React.useEffect(() => {
+  // Adjust during render when the request changes, so the old status never paints.
+  const [requestStatus, setRequestStatus] = useState(request.status);
+  if (requestStatus !== request.status) {
+    setRequestStatus(request.status);
     setStatus(request.status);
-  }, [request.status]);
+  }
 
   const handleApprove = () => {
     setStatus("approved");
@@ -121,7 +124,7 @@ export function ApprovalCard({ request, onApprove, onReject }: ApprovalCardProps
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 active:scale-[0.98] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <Check className="h-3.5 w-3.5" />
-            Approve &amp; Execute
+            Approve (demo)
           </button>
 
           {request.details && (
@@ -131,7 +134,7 @@ export function ApprovalCard({ request, onApprove, onReject }: ApprovalCardProps
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10 active:scale-[0.98] transition"
             >
               <Eye className="h-3.5 w-3.5" />
-              {showDetails ? "Hide Details" : "Inspect Diff"}
+              {showDetails ? "Hide details" : "Show details"}
             </button>
           )}
 
@@ -141,18 +144,18 @@ export function ApprovalCard({ request, onApprove, onReject }: ApprovalCardProps
             className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/5 px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/10 active:scale-[0.98] transition"
           >
             <X className="h-3.5 w-3.5" />
-            Reject Plan
+            Reject (demo)
           </button>
         </div>
       ) : status === "approved" ? (
         <div className="flex items-center gap-2 text-xs font-medium text-emerald-400">
           <Check className="h-4 w-4" />
-          Operator Approved &bull; Executing in secure Firecracker microVM
+          Approved in the demo &bull; Nothing was run
         </div>
       ) : (
         <div className="flex items-center gap-2 text-xs font-medium text-rose-400">
           <X className="h-4 w-4" />
-          Plan Rejected &bull; Rollback to safe checkpoint confirmed
+          Rejected in the demo &bull; Nothing was changed
         </div>
       )}
     </div>

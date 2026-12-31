@@ -72,7 +72,7 @@ export async function GET() {
         },
         post: {
           summary: "Dispatch task to autonomous teammate",
-          description: "Dispatches a prompt to a teammate with frontier model routing, sanitization, and fail-closed governance checks.",
+          description: "Demo. Returns the steps a connected teammate would take. No model is called and no tool runs.",
           operationId: "dispatchTeammate",
           tags: ["Teammates"],
           requestBody: {
@@ -105,6 +105,7 @@ export async function GET() {
                     type: "object",
                     properties: {
                       success: { type: "boolean" },
+                      simulated: { type: "boolean", enum: [true] },
                       message: {
                         type: "object",
                         properties: {
@@ -131,7 +132,7 @@ export async function GET() {
       "/api/teammates/stream": {
         post: {
           summary: "Stream teammate execution traces via SSE",
-          description: "Initiates real-time Server-Sent Events stream delivering step updates, microVM output, and final message chunks.",
+          description: "Demo. Streams the same simulated steps as Server-Sent Events. Every event carries `simulated: true`.",
           operationId: "streamTeammate",
           tags: ["Teammates"],
           requestBody: {
@@ -165,8 +166,8 @@ export async function GET() {
       },
       "/api/teammates/heartbeat": {
         get: {
-          summary: "Autonomic system telemetry and heartbeat",
-          description: "Returns 1Hz autonomic cadence status, active workflows, latency, memory pressure, and subsystem diagnostics.",
+          summary: "Server heartbeat",
+          description: "Reports that the server answers and how long it has been up. No teammate subsystem is connected.",
           operationId: "getHeartbeat",
           tags: ["System"],
           responses: {
@@ -179,9 +180,9 @@ export async function GET() {
                     properties: {
                       success: { type: "boolean" },
                       tick: { type: "integer" },
-                      status: { type: "string", enum: ["healthy", "degraded", "evaluating"] },
-                      latencyMs: { type: "number" },
-                      pulse: { type: "string", enum: ["active", "pulsing", "idle"] },
+                      simulated: { type: "boolean", enum: [true] },
+                      status: { type: "string", enum: ["demo"] },
+                      pulse: { type: "string", enum: ["active"] },
                       lastHeartbeat: { type: "string" },
                       pendingApprovalsCount: { type: "integer" },
                       activeWorkflowsCount: { type: "integer" },
@@ -278,7 +279,7 @@ export async function GET() {
       "/api/teammates/approve": {
         post: {
           summary: "Resolve governance approval gate",
-          description: "Resolves a pending human approval gate (financial transaction, git merge, or deployment).",
+          description: "Demo. Echoes the decision. It is not recorded and triggers nothing.",
           operationId: "resolveApproval",
           tags: ["Teammates"],
           requestBody: {
@@ -308,7 +309,8 @@ export async function GET() {
                       requestId: { type: "string" },
                       status: { type: "string", enum: ["approved", "rejected"] },
                       timestamp: { type: "string" },
-                      receipt: { type: "string" },
+                      simulated: { type: "boolean", enum: [true] },
+                      notice: { type: "string" },
                     },
                   },
                 },
@@ -420,7 +422,7 @@ export async function GET() {
             id: { type: "string" },
             summary: { type: "string" },
             durationMs: { type: "number" },
-            status: { type: "string", enum: ["success", "running", "error", "pending"] },
+            status: { type: "string", enum: ["success", "running", "error", "pending", "simulated"] },
             command: { type: "string" },
             tool: { type: "string" },
             output: { type: "string" },

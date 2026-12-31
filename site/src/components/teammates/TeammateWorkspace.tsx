@@ -55,9 +55,15 @@ export const FRONTIER_MODELS: FrontierModelDef[] = [
     provider: "OpenAI",
     tier: "frontier",
     contextWindow: "128k tokens",
-    description: "Autonomous tool execution, microVM script runner & agent synthesis",
+    description: "Tool use and agent synthesis",
   },
 ];
+
+function defaultModelFor(tier: ModelTier): FrontierModelId {
+  if (tier === "light") return "gemini-4-argon";
+  if (tier === "frontier") return "claude-opus-5-5";
+  return "claude-sonnet-5-5";
+}
 
 interface TeammateWorkspaceProps {
   teammate: Teammate;
@@ -75,35 +81,31 @@ export function TeammateWorkspace({
   isStreaming = false,
 }: TeammateWorkspaceProps) {
   const [inputMessage, setInputMessage] = useState("");
-  const [selectedModelId, setSelectedModelId] = useState<FrontierModelId>(() => {
-    if (teammate.modelTier === "light") return "gemini-4-argon";
-    if (teammate.modelTier === "frontier") return "claude-opus-5-5";
-    return "claude-sonnet-5-5";
-  });
+  const [selectedModelId, setSelectedModelId] = useState<FrontierModelId>(() =>
+    defaultModelFor(teammate.modelTier)
+  );
   const [selectedTier, setSelectedTier] = useState<ModelTier>(teammate.modelTier);
   const [showSidecar, setShowSidecar] = useState(true);
   const [isSandboxOpen, setIsSandboxOpen] = useState(false);
   const [isModelDropdownOpen, setIsModelDropdownOpen] = useState(false);
-  const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const messagesRef = React.useRef<HTMLDivElement>(null);
 
   const activeModel =
     FRONTIER_MODELS.find((m) => m.id === selectedModelId) || FRONTIER_MODELS[0];
 
-  React.useEffect(() => {
-    if (teammate.modelTier === "light") {
-      setSelectedModelId("gemini-4-argon");
-      setSelectedTier("light");
-    } else if (teammate.modelTier === "frontier") {
-      setSelectedModelId("claude-opus-5-5");
-      setSelectedTier("frontier");
-    } else {
-      setSelectedModelId("claude-sonnet-5-5");
-      setSelectedTier("standard");
-    }
-  }, [teammate.id, teammate.modelTier]);
+  // Reset the model choice during render when another teammate, or tier, is shown.
+  const teammateKey = `${teammate.id}:${teammate.modelTier}`;
+  const [shownKey, setShownKey] = useState(teammateKey);
+  if (shownKey !== teammateKey) {
+    setShownKey(teammateKey);
+    setSelectedModelId(defaultModelFor(teammate.modelTier));
+    setSelectedTier(teammate.modelTier);
+  }
 
   React.useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll the message list only: scrollIntoView would also move the page.
+    const list = messagesRef.current;
+    list?.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
   }, [teammate.messages, teammate.status, isStreaming]);
 
   const handleModelSelect = (model: FrontierModelDef) => {
@@ -255,7 +257,7 @@ export function TeammateWorkspace({
         </header>
 
         {/* Message Stream */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        <div ref={messagesRef} className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
           {teammate.messages.map((message) => {
             const isUser = message.sender === "user";
 
@@ -284,7 +286,7 @@ export function TeammateWorkspace({
                   ) : (
                     <div className="flex items-center gap-2 text-indigo-300 font-mono text-xs py-1">
                       <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-400 shrink-0" />
-                      <span>Evaluating context &amp; dispatching microVM execution...</span>
+                      <span>Preparing the simulated steps...</span>
                     </div>
                   )}
 
@@ -313,15 +315,14 @@ export function TeammateWorkspace({
               <div className="flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin text-indigo-400 shrink-0" />
                 <span className="font-medium">
-                  {teammate.name} executing in Firecracker microVM via {activeModel.name}
+                  Simulating how {teammate.name} would work with {activeModel.name}
                 </span>
               </div>
               <span className="text-[10px] font-mono text-indigo-400/80">
-                SSE Step Stream Active
+                Demo
               </span>
             </div>
           )}
-          <div ref={messagesEndRef} />
         </div>
 
         {/* Bottom Input Composer */}
@@ -363,7 +364,7 @@ export function TeammateWorkspace({
                   <Mic className="h-3.5 w-3.5" />
                 </button>
                 <span className="text-[10px] font-mono text-zinc-500 hidden sm:inline">
-                  Routing via <span className="text-indigo-400 font-medium">{activeModel.name}</span> ({activeModel.tier} tier)
+                  Would use <span className="text-indigo-400 font-medium">{activeModel.name}</span> ({activeModel.tier} tier)
                 </span>
               </div>
 
@@ -375,7 +376,7 @@ export function TeammateWorkspace({
                 {teammate.status === "running" || isStreaming ? (
                   <>
                     <Loader2 className="h-3 w-3 animate-spin" />
-                    <span>Executing...</span>
+                    <span>Simulating...</span>
                   </>
                 ) : (
                   <>
@@ -400,7 +401,7 @@ export function TeammateWorkspace({
               <Database className="h-3.5 w-3.5 text-indigo-400" />
               Active Intelligence Context
             </span>
-            <span className="text-[10px] font-mono text-zinc-500">Live</span>
+            <span className="text-[10px] font-mono text-zinc-500">Example</span>
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
@@ -408,7 +409,7 @@ export function TeammateWorkspace({
             <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
-                  Active Model
+                  Selected model
                 </span>
                 <span className="rounded bg-indigo-500/20 text-indigo-400 px-1.5 py-0.5 text-[9px] font-mono uppercase">
                   {activeModel.tier}
@@ -426,7 +427,7 @@ export function TeammateWorkspace({
             {/* Active Vaults */}
             <div>
               <h4 className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider mb-2">
-                Bound Memory Vaults
+                Vaults it would use
               </h4>
               <div className="space-y-1.5">
                 {teammate.activeVaults.map((vault) => (
@@ -435,7 +436,7 @@ export function TeammateWorkspace({
                     className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-zinc-300 font-mono text-[11px]"
                   >
                     <span className="capitalize">{vault} Vault</span>
-                    <CheckCircle className="h-3.5 w-3.5 text-emerald-400" />
+                    <span className="text-[10px] text-zinc-500">not connected</span>
                   </div>
                 ))}
               </div>
@@ -444,7 +445,7 @@ export function TeammateWorkspace({
             {/* Connected MCP Tools */}
             <div>
               <h4 className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider mb-2">
-                Mounted MCP Servers
+                Tools it would use
               </h4>
               <div className="space-y-1.5">
                 {teammate.connectedTools.map((tool) => (
@@ -453,7 +454,7 @@ export function TeammateWorkspace({
                     className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-zinc-300 font-mono text-[11px]"
                   >
                     <span>{tool}</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="text-[10px] text-zinc-500">not connected</span>
                   </div>
                 ))}
               </div>
@@ -466,7 +467,7 @@ export function TeammateWorkspace({
                 <span>Fail-Closed Governance</span>
               </div>
               <p className="text-[11px] text-zinc-400 leading-relaxed">
-                Financial transfers and live production deployments are physically blocked without 1-click human signature.
+                By design, payments and production releases wait for a person to approve them. This demo can do neither.
               </p>
             </div>
           </div>

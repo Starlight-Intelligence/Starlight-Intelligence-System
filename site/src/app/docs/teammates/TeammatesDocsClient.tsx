@@ -40,7 +40,7 @@ const API_SNIPPETS: Record<ApiEndpoint, { title: string; method: string; path: s
     title: "Dispatch Autonomous Teammate",
     method: "POST",
     path: "/api/teammates",
-    desc: "Dispatches a task prompt to an autonomous teammate. Evaluates intent, applies The Veil sanitization, and routes to the designated model tier.",
+    desc: "Dispatches a task prompt to an autonomous teammate. Demo: returns the steps a connected teammate would take, marked `simulated: true`. No model is called.",
     snippets: {
       typescript: `// TypeScript: Dispatch task to Starlight Queen
 const response = await fetch("https://sis.starlightintelligence.org/api/teammates", {
@@ -89,7 +89,7 @@ with httpx.Client() as client:
     title: "Server-Sent Events (SSE) Stream",
     method: "POST",
     path: "/api/teammates/stream",
-    desc: "Real-time execution stream yielding status, step progress, token output, and approval requests as the teammate reasons and acts in the microVM.",
+    desc: "Streams the same simulated steps one at a time, with an approval request where a connected teammate would ask for one.",
     snippets: {
       typescript: `// TypeScript: Consume SSE Execution Stream
 const res = await fetch("/api/teammates/stream", {
@@ -164,7 +164,7 @@ print(httpx.get("https://starlightintelligence.org/api/teammates/sandbox").json(
     title: "Governance Invariant Gate Approval",
     method: "POST",
     path: "/api/teammates/approve",
-    desc: "Resolves a fail-closed governance hold (e.g. financial transaction or main branch merge). Generates cryptographic SIP receipt.",
+    desc: "Resolves a fail-closed governance hold (e.g. financial transaction or main branch merge). Demo: echoes your decision, records nothing and issues no receipt.",
     snippets: {
       typescript: `// TypeScript: Approve a pending governance gate
 const res = await fetch("/api/teammates/approve", {
@@ -176,9 +176,9 @@ const res = await fetch("/api/teammates/approve", {
   }),
 });
 
-const receipt = await res.json();
-console.log("Approved with receipt:", receipt.receipt);`,
-      curl: `# cURL: Approve gate with receipt
+const decision = await res.json();
+console.log("Decision:", decision.status, decision.simulated);`,
+      curl: `# cURL: Approve a gate
 curl -X POST https://sis.starlightintelligence.org/api/teammates/approve \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -194,22 +194,21 @@ res = httpx.post("https://sis.starlightintelligence.org/api/teammates/approve", 
 })
 
 data = res.json()
-print("Receipt:", data["receipt"])`,
+print("Decision:", data["status"], data["simulated"])`,
     },
   },
   heartbeat: {
     title: "Autonomic Health & Telemetry",
     method: "GET",
     path: "/api/teammates/heartbeat",
-    desc: "1-second autonomic cadence pulse. Returns system latency jitter, active workflow states, sandbox memory pressure, and pending approvals.",
+    desc: "Reports that the server answers and how long it has been up. Every teammate subsystem reads \"Not connected\".",
     snippets: {
       typescript: `// TypeScript: Query autonomic heartbeat
 const res = await fetch("/api/teammates/heartbeat");
 const telemetry = await res.json();
 
 console.log("Pulse:", telemetry.pulse);
-console.log("Latency:", telemetry.latencyMs, "ms");
-console.log("Active Workflows:", telemetry.activeWorkflowsCount);`,
+console.log("Server up for:", telemetry.telemetry.uptimeSeconds, "seconds");`,
       curl: `# cURL: Query autonomic telemetry
 curl -X GET https://sis.starlightintelligence.org/api/teammates/heartbeat`,
       python: `# Python: Query autonomic pulse
@@ -217,7 +216,7 @@ import httpx
 
 res = httpx.get("https://sis.starlightintelligence.org/api/teammates/heartbeat")
 health = res.json()
-print(f"Status: {health['status']} | Latency: {health['latencyMs']}ms")`,
+print(f"Status: {health['status']} | Up: {health['telemetry']['uptimeSeconds']}s")`,
     },
   },
 };
@@ -296,8 +295,8 @@ export function TeammatesDocsClient() {
             <span className="rounded-full border border-white/[0.06] bg-white/[0.02] px-3 py-1 text-slate-400">
               SIP Protocol v8.3
             </span>
-            <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-emerald-400">
-              Production Verified
+            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-amber-200">
+              Interactive demo
             </span>
           </div>
 
@@ -372,9 +371,9 @@ export function TeammatesDocsClient() {
           </h2>
           <p className="text-[15px] leading-relaxed text-slate-400">
             Unlike ephemeral chat bots that forget everything when a browser tab closes,
-            <strong className="text-slate-200"> Starlight Teammates</strong> are persistent, stateful swarm nodes
-            anchored directly into the 6 Starlight semantic memory vaults. They reason autonomously, execute code in isolated
-            MicroVMs, and respect strict fail-closed governance invariants designed to protect your code, data, and finances.
+            <strong className="text-slate-200"> Starlight Teammates</strong> are designed as persistent, stateful swarm
+            nodes that work from the 6 Starlight memory vaults and stop for your approval before they touch money or production.
+            This page describes that design. On this site the endpoints are simulated: they show the steps and run none.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
@@ -424,7 +423,7 @@ export function TeammatesDocsClient() {
           </h2>
           <p className="text-[15px] leading-relaxed text-slate-400">
             Interact with teammates programmatically via HTTP REST endpoints or real-time Server-Sent Events (SSE).
-            All responses provide structured execution trees and emit cryptographic SIP receipts.
+            Every answer lists its steps and carries <code className="text-slate-300">simulated: true</code>.
           </p>
 
           {/* Endpoint Selector Tabs */}
@@ -576,7 +575,7 @@ export function TeammatesDocsClient() {
           </div>
         </section>
 
-        {/* SECTION: MicroVM & Sandbox Security */}
+        {/* SECTION: Sandbox status */}
         <section id="sandbox-security" className="scroll-mt-8 space-y-6">
           <div className="flex items-center gap-2.5 font-mono text-[12px] text-emerald-400 uppercase tracking-wider">
             <Shield className="h-4 w-4" />
@@ -597,7 +596,7 @@ export function TeammatesDocsClient() {
                 The Veil: Local-First Credential & PII Scrubbing
               </h3>
               <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                All prompt text, tool invocations, and memory exports pass through <strong>The Veil</strong> prior to model dispatch.
+                By design, prompts, tool calls and memory exports pass through <strong>The Veil</strong> before a model sees them. The demo here calls no model.
                 High-entropy strings matching API tokens (Stripe, GitHub, AWS, Anthropic, OpenAI) are replaced with opaque cryptographic
                 digests. Private memory folders (<code className="text-slate-300">private/</code>, <code className="text-slate-300">memory/_audit/</code>)
                 are strictly excluded from network boundaries.
@@ -626,7 +625,7 @@ export function TeammatesDocsClient() {
             SIP Protocol Governance Invariants
           </h2>
           <p className="text-[15px] leading-relaxed text-slate-400">
-            Autonomy without safety is reckless. Starlight enforces non-waivable governance invariants per SIP § 5.
+            Autonomy without safety is reckless. SIP § 5 defines governance invariants that cannot be waived.
             Whenever a teammate attempts high-stakes state changes, execution pauses cleanly and awaits operator verification.
           </p>
 
@@ -699,7 +698,7 @@ export function TeammatesDocsClient() {
               </span>
               <h3 className="mt-1 font-mono text-[16px] font-bold text-white">AUTOMATE</h3>
               <p className="mt-2 text-[12px] text-slate-400 leading-relaxed">
-                Systemic digital workflows with verifiable contracts. Delegated to Starlight Teammates in MicroVMs.
+                Systemic digital workflows with verifiable contracts. Designed to be delegated to Starlight Teammates.
               </p>
             </div>
 
@@ -749,8 +748,7 @@ export function TeammatesDocsClient() {
                 <span className="font-mono text-[11px] text-cyan-400">docs/community/TEAMMATES_FIELD_MANUAL.md</span>
                 <h3 className="mt-1 font-mono text-[15px] font-semibold text-white">Teammates Field Manual</h3>
                 <p className="mt-2 text-[13px] text-slate-400 leading-relaxed">
-                  Complete operator manual for deploying autonomous digital workers, sandbox microVMs,
-                  autonomic telemetry, and fail-closed security.
+                  The design for autonomous digital workers, isolated execution and approval gates.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between">
@@ -780,8 +778,7 @@ export function TeammatesDocsClient() {
         <section className="rounded-2xl border border-violet-500/20 bg-gradient-to-r from-violet-950/30 via-slate-900/40 to-indigo-950/30 p-8 text-center space-y-4">
           <h2 className="font-serif text-2xl font-semibold text-white">Ready to Command Your Fleet?</h2>
           <p className="max-w-xl mx-auto text-[14px] text-slate-400">
-            Open the live Starlight Teammates workspace to dispatch real-time tasks, inspect execution trees,
-            and monitor your autonomic heartbeat.
+            Open the demo to send a request and see the steps a connected teammate would take.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link

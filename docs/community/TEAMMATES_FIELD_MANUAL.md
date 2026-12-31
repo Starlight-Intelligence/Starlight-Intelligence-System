@@ -5,6 +5,8 @@
 > **Substrate Attestation:** Built on SIP (Starlight Intelligence Protocol) § 3 & § 5  
 > **Target Audience:** Systems Architects, Fleet Operators, Sovereign Creators, Technical Founders
 
+> **Status: design.** This manual describes how Teammates are meant to work. The Teammates pages and API on the website are an interactive demo: no model is called, no tool runs and nothing is saved. Every answer is marked `simulated: true`.
+
 ---
 
 ## 1. Executive Architecture & Mission

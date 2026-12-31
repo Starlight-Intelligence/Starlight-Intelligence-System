@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, ChevronRight, Clock, Terminal, AlertCircle, Loader2, FileCode } from "lucide-react";
+import { CheckCircle2, ChevronRight, Clock, Terminal, AlertCircle, Loader2, FileCode, CircleDashed } from "lucide-react";
 import type { ExecutionStep } from "./types";
 
 interface AgentExecutionTreeProps {
@@ -17,15 +17,19 @@ export function AgentExecutionTree({ steps }: AgentExecutionTreeProps) {
 
   if (!steps || steps.length === 0) return null;
 
+  const isSimulated = steps.some((step) => step.status === "simulated");
+
   return (
     <div className="my-4 rounded-xl border border-white/[0.08] bg-[#0c0e17] overflow-hidden text-sm">
       <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-4 py-2 text-xs font-mono text-zinc-400">
         <span className="flex items-center gap-2">
           <Terminal className="h-3.5 w-3.5 text-indigo-400" />
-          Autonomous Run Trace ({steps.length} {steps.length === 1 ? "step" : "steps"})
+          {isSimulated ? "Simulated steps" : "Autonomous Run Trace"} ({steps.length} {steps.length === 1 ? "step" : "steps"})
         </span>
         <span className="text-[11px] text-zinc-500">
-          {(steps.reduce((acc, s) => acc + s.durationMs, 0) / 1000).toFixed(2)}s total
+          {isSimulated
+            ? "nothing ran"
+            : `${(steps.reduce((acc, s) => acc + s.durationMs, 0) / 1000).toFixed(2)}s total`}
         </span>
       </div>
 
@@ -64,6 +68,9 @@ export function AgentExecutionTree({ steps }: AgentExecutionTreeProps) {
                   {step.status === "pending" && (
                     <Clock className="h-4 w-4 shrink-0 text-zinc-600" />
                   )}
+                  {step.status === "simulated" && (
+                    <CircleDashed className="h-4 w-4 shrink-0 text-amber-300" />
+                  )}
                   <span className="text-zinc-200 truncate">{step.summary}</span>
                 </div>
 
@@ -73,7 +80,7 @@ export function AgentExecutionTree({ steps }: AgentExecutionTreeProps) {
                       {step.tool}
                     </span>
                   )}
-                  <span>{(step.durationMs / 1000).toFixed(1)}s</span>
+                  <span>{step.status === "simulated" ? "simulated" : `${(step.durationMs / 1000).toFixed(1)}s`}</span>
                 </div>
               </button>
 

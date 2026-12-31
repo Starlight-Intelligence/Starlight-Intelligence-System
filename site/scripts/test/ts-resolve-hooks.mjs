@@ -4,7 +4,8 @@
  *
  * resolve  lets a test import the extensionless relative specifiers that
  *          Next's bundler expects ("./provider") by trying the TypeScript
- *          file next to them.
+ *          file next to them, and Next's own entry points ("next/server"),
+ *          whose package lists no exports for plain Node to find.
  * load     turns a .ts or .tsx file into JavaScript with the TypeScript
  *          compiler the site already has as a devDependency
  *          (transpileModule: types removed, nothing type-checked). Node 20
@@ -19,6 +20,7 @@ import ts from "typescript";
 const SUFFIXES = [".ts", ".tsx", "/index.ts"];
 
 export async function resolve(specifier, context, next) {
+  if (/^next\/[a-z]+$/.test(specifier)) return next(`${specifier}.js`, context);
   if (!specifier.startsWith(".")) return next(specifier, context);
   try {
     return await next(specifier, context);
