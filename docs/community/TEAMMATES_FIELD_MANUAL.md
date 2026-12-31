@@ -116,6 +116,8 @@ Before any prompt or memory record reaches an external model provider or runner:
 - Personal Identifiable Information (PII) including emails, phone numbers, and private paths are masked.
 - Substrate-private directories (`private/`, `memory/_audit/`, `memory/mempalace/`) are dropped from outward exports.
 
+> **Status: design only.** The website has no isolated runner, so `/api/teammates/sandbox` answers 503 and runs nothing. Sections 4.2 to 4.4 describe the intended design, not current behavior.
+
 ### 4.2 Sandboxed Execution Providers
 The sandbox router supports three execution backends:
 

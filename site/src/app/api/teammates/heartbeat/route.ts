@@ -113,7 +113,7 @@ export async function GET() {
     },
     subsystems: {
       memoryVaults: "6/6 Connected (Strategic, Technical, Creative, Operational, Wisdom, Horizon)",
-      sandboxRouter: "Online (Firecracker MicroVM Pool)",
+      sandboxRouter: "Off (no isolated runner connected)",
       governanceGate: "Fail-Closed § 5 Active (1 pending signature)",
       sentinelWatcher: "Active (0 credential leaks detected)",
     },
