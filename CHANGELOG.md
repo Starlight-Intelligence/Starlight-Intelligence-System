@@ -13,6 +13,13 @@ All notable releases. Dates in ISO 8601. Substrate (SIP) version tracked separat
 - **Tests:** `test/v93-alexandria.test.ts` (`.github/workflows/alexandria.yml`; `npm test` picks it up at the next toolchain relock); `alexandria` added to v79 declared-live sub-stacks.
 - **Known placeholders:** Similarweb and Firecrawl Trends capability paths are unreconciled (provider agreements unavailable at fetch time); they carry `status: unreconciled`, are left out of routing and refused by the router; recorded in `verticals/alexandria/MEMORY.md`.
 
+## Unreleased: one memory in every project
+
+- **Fix:** `starlight-mcp` and `starlight init --vaults` expand `~` in `--vault-dir`. MCP clients pass it through as text, so the config this repo documented created a folder named `~` in each project and gave each one a separate memory. Published versions up to 8.5.1 still do this; leave the flag out, or give a full path.
+- The server names any such folder it finds in the working directory at startup. It does not read or change it. The setup guide shows how to copy the entries across.
+- **Docs:** new README and memory server setup guide, with commands tested against the published package. The setup guide had described nine tools and an HTTP mode that do not exist; a test now compares its tool list with the running server. Engine and recovery details moved to `docs/MEMORY-ENGINE.md`.
+- **Root:** `DEPLOY.md`, `ENGINEERING.md` and `STARLIGHT_MANIFEST.md` moved to `docs/`; the finished swarm planning notes moved to `docs/ops/plan/swarm-expansion/`; two one-off image-copy scripts removed.
+
 ## 8.5.2 (prepared)
 
 - Redact Supabase `sb_secret_` server keys and `supabase_secret_key` / `supabase_service_role_key` context values in System sanitization.

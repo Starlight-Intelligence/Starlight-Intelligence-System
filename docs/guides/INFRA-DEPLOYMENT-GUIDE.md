@@ -1,6 +1,8 @@
 # Infrastructure Deployment Guide
 ## Starlight Intelligence System · June 2026
 
+> **Check tool names before you copy from this guide.** It was written in June 2026 and describes a planned version of the memory server. The server has no `sis_read`, `sis_write`, `sis_attest`, `sis_council`, `sis_harvest`, `sis_validate`, `sis_skill_check`, `sis_cost_tick` or `sis_yolo_scope` tool, and it ignores `--port` and `--transport`, so it cannot be hosted over HTTP. Use `sis_search` to read and `sis_append_entry` to write. For a setup that has been tested, follow the [memory server setup guide](MCP-SETUP-GUIDE.md).
+
 > Vercel + Railway + VPS + Local Machine + Phone — the complete 5-surface deployment topology.
 
 ---

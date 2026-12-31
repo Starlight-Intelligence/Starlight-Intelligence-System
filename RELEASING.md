@@ -30,7 +30,7 @@
    ```
    Then reconcile the doc footers to the new version (the guards above tell you
    exactly which file drifted if you miss one):
-   - README badge (`img.shields.io/badge/version-X.Y.Z`) + README footer line
+   - README "Build it with us": the sentence that gives the source version and whether npm has it (the npm badge updates itself)
    - `CLAUDE.md` footer (`*Starlight Intelligence System vX.Y.Z*`)
    - `AGENTS.md` footer + `@arcanea/starlight-intelligence-system vX.Y.Z` line
 3. **Add a `CHANGELOG.md` entry** at the top (`## vX.Y.Z — <ISO date>`).
@@ -61,7 +61,7 @@
    ```bash
    npm view @arcanea/starlight-intelligence-system version   # == package.json::version
    ```
-8. **Tag the release** on GitHub (`vX.Y.Z`) so the README badge link resolves
+8. **Tag the release** on GitHub (`vX.Y.Z`) so the release notes have a permanent link
    and `.github/workflows/sip-starter-release.yml` uploads the SIP starter
    release assets.
 9. **Check the canonical download page** at
