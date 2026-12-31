@@ -1,0 +1,36 @@
+{
+  "name": "starlight-studio",
+  "interface": {
+    "displayName": "Starlight Studio"
+  },
+  "plugins": [
+    {
+      "name": "starlight-department-lab",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Starlight-Intelligence/starlight-academy-plugin.git",
+        "path": "./plugins/starlight-department-lab",
+        "sha": "fe04ae41c11c43755827e5de884f4460c5d2cf38"
+      },
+      "category": "Education"
+    },
+    {
+      "name": "marketing-team",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Starlight-Intelligence/marketing-intelligence.git",
+        "sha": "dd11bdc2cf87182ea3292ea1ba9ed2a954f802f1"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "starlight-design-intelligence",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Starlight-Intelligence/starlight-design-intelligence.git",
+        "sha": "9a5c2897ca4f4117dd652c063f62a932410ca7f6"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

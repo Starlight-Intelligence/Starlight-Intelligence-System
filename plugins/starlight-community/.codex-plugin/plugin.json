@@ -7,12 +7,15 @@
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Starlight community",
+    "displayName": "Starlight Community",
     "shortDescription": "Turn a shared goal into a week of making.",
     "longDescription": "A workflow skill for small creation cells: scope a quest, agree on commitments, review artifacts, and prepare a reflection. Produces drafts; external sends and member data access require separate authorization and tools.",
     "developerName": "Frank Riemer",
     "category": "Productivity",
     "capabilities": [],
-    "defaultPrompt": "Help our creation cell choose one useful artifact for this week, with a realistic commitment and a Friday reflection."
-  }
+    "defaultPrompt": [
+      "Help our creation cell choose one useful artifact for this week, with a realistic commitment and a Friday reflection."
+    ]
+  },
+  "repository": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System"
 }
