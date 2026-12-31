@@ -352,7 +352,7 @@ export function SandboxConsoleDrawer({ isOpen, onClose }: SandboxConsoleDrawerPr
                       ) : (
                         <>
                           <AlertTriangle className="h-4 w-4 text-rose-400" />
-                          <span>Execution Terminated with Error</span>
+                          <span>{result.error === "sandbox_disabled" ? "Not run" : "Execution Terminated with Error"}</span>
                         </>
                       )}
                     </div>
