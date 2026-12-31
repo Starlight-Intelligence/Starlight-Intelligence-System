@@ -25,8 +25,8 @@
       "implementationPath": "tools/foundry/lib/upstream-conformance.mjs",
       "implementationSha256": "195f68ad4546108c78fc1006ea7597063281dbe79461f356fbda13426bc76365",
       "sourceClosure": {
-        "pnpm-lock.yaml": "52a9eb4de8015f07bbcbe9e2712515fe11bdf8dfe5a72df193c2e7f1d48d3f67",
-        "package.json": "ec3391cc3c6e8d1640d32aeef08f01bb8a0fbb81c7ababd7e9a10e0493e09851",
+        "pnpm-lock.yaml": "29cb7dfcd5c51c3af0d2170b8e20c44ecee57c570232f461781f2b5ae7d64dd5",
+        "package.json": "60805ca5daf761ec807dc649765df7b75240d4a935e032ae19a4fc7e16e54e09",
         "tools/foundry/lib/dependency-lock.mjs": "f958ff7a2dd17c41734590c5db2085131dce2693675fd848c412b092e99dce91",
         "tools/foundry/lib/io.mjs": "0cbb6aada3bd9072dac68e74f9b0b25f01fcd0e0aa3d502190348afb38b16718",
         "tools/foundry/lib/upstream-conformance.mjs": "195f68ad4546108c78fc1006ea7597063281dbe79461f356fbda13426bc76365"
@@ -44,8 +44,8 @@
         "implementationSha256": "b58fa1e31182d7705ca8e22d2d134248f5a2d7ee92f564c32970fe6d913c0978",
         "sourceClosure": {
           "foundry/contracts/openai-submission-profile.schema.json": "67aecad66f6faa969b766eb6aa00a1864aaccb4560f283a39166b35167c66038",
-          "pnpm-lock.yaml": "52a9eb4de8015f07bbcbe9e2712515fe11bdf8dfe5a72df193c2e7f1d48d3f67",
-          "package.json": "ec3391cc3c6e8d1640d32aeef08f01bb8a0fbb81c7ababd7e9a10e0493e09851",
+          "pnpm-lock.yaml": "29cb7dfcd5c51c3af0d2170b8e20c44ecee57c570232f461781f2b5ae7d64dd5",
+          "package.json": "60805ca5daf761ec807dc649765df7b75240d4a935e032ae19a4fc7e16e54e09",
           "tools/foundry/lib/dependency-lock.mjs": "f958ff7a2dd17c41734590c5db2085131dce2693675fd848c412b092e99dce91",
           "tools/foundry/lib/io.mjs": "0cbb6aada3bd9072dac68e74f9b0b25f01fcd0e0aa3d502190348afb38b16718",
           "tools/foundry/lib/openai-preflight.mjs": "b58fa1e31182d7705ca8e22d2d134248f5a2d7ee92f564c32970fe6d913c0978",
@@ -55,16 +55,16 @@
       },
       "implementation": {
         "semver": {
-          "version": "7.8.5",
-          "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA=="
+          "version": "7.8.6",
+          "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
         },
         "yaml": {
           "version": "2.9.0",
           "integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA=="
         },
         "fast-xml-parser": {
-          "version": "5.11.1",
-          "integrity": "sha512-TBw6K/fxoQGGjCmZDw9w/ZwP3uDcnTM4YH/g+PFRWr8sbe5idXtxNN6vITh4+1ruCZaho6uBFurElsA7F0zzgw=="
+          "version": "5.12.2",
+          "integrity": "sha512-41m7UgssYJpDLS/25I6IS+4ESRp3Qc4MJUKhTKM/nRw9mBvSvu+/VkwAFW7rSrpMNF9ZrEZC3zcZMf7wsgd65Q=="
         }
       }
     },
