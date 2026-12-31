@@ -5,17 +5,18 @@
  * Exposes vault operations as MCP tools over stdio transport.
  * Uses raw JSON-RPC 2.0 over stdin/stdout — zero external dependencies.
  *
- * Usage: node dist/mcp-server.js [--vault-dir ~/.starlight/vaults]
+ * Usage: node dist/mcp-server.js [--vault-dir ~/.starlight/vaults] [--no-seed] [--experimental]
  */
 import { createInterface } from 'node:readline';
 import { readFileSync, writeFileSync, appendFileSync, readdirSync, existsSync, mkdirSync, lstatSync, realpathSync } from 'node:fs';
-import { join, basename } from 'node:path';
+import { join, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import type { TemporalMeta, ContradictionRecord } from './types.js';
 import { getPackageVersion } from './version.js';
 import { seedVaults, vaultsAreEmpty } from './seed.js';
+import { expandHome, findStrayVaultDir } from './vault-dir.js';
 import { GoalOrchestrator } from './goal.js';
 import { telemetry } from './telemetry/index.js';
 import { continuityStatus, importContinuityBundle } from './continuity-import.js';
@@ -344,11 +345,12 @@ export class StarlightMcpServer {
   private vaultDir: string;
   private lifecycleManager: AgentLifecycleManager;
 
-  constructor(vaultDir: string) {
+  constructor(vaultDir: string, options: { experimental?: boolean } = {}) {
     this.vaultDir = vaultDir;
     ensureDir(this.vaultDir);
     this.lifecycleManager = new AgentLifecycleManager();
     this.registerTools();
+    if (options.experimental) this.registerExperimentalTools();
   }
 
   private reg(def: McpTool, handler: (p: Record<string, unknown>) => Record<string, unknown> | Promise<Record<string, unknown>>, legacyText?: string): void {
@@ -675,12 +677,18 @@ export class StarlightMcpServer {
       orchestrator.addLog(type, message);
       return { success: true, message, type };
     });
+  }
 
+  /**
+   * Off unless the server starts with --experimental. These go beyond memory: some
+   * read or stop other processes, and some only return modelled results.
+   */
+  private registerExperimentalTools(): void {
     // 14. sis_durability_anchor
     this.reg({
       name: 'sis_durability_anchor',
-      title: 'Anchor vault entries to decentralized storage',
-      description: 'Anchor vault entries to decentralized blockchain storage (Arweave/IPFS) and generate a verified Merkle root proof-of-state receipt',
+      title: 'Compute a Merkle receipt for vault entries',
+      description: 'Experimental. Compute a Merkle root over the entries you pass in and return a receipt. Runs locally: nothing is uploaded or anchored, and the content identifier in the receipt does not resolve on any network.',
       inputSchema: input({
         items: {
           type: 'array',
@@ -722,8 +730,8 @@ export class StarlightMcpServer {
     // 15. sis_robot_continuity_dispatch
     this.reg({
       name: 'sis_robot_continuity_dispatch',
-      title: 'Dispatch robot actuator command',
-      description: 'Dispatch an actuator command to robot fleet (ROS2/Zenoh) with fail-closed safety checking against declared hazard zones',
+      title: 'Check a robot command (model only)',
+      description: 'Experimental. Run a robot command through the safety check in an in-memory model and return the decision. No robot, middleware or hazard map is connected, so nothing moves and no real hazard is checked.',
       inputSchema: input({
         robotId: { type: 'string', minLength: 1, maxLength: 200, description: 'Unique identifier of the robot hardware or virtual node.' },
         action: { type: 'string', enum: ['navigate', 'manipulate', 'capture_sensor', 'hold', 'emergency_stop'], description: 'Actuator action to execute (navigate, manipulate, capture_sensor, hold, emergency_stop).' },
@@ -770,8 +778,8 @@ export class StarlightMcpServer {
     // 16. sis_queen_autonomic_cycle
     this.reg({
       name: 'sis_queen_autonomic_cycle',
-      title: 'Trigger Starlight Queen autonomic sweep',
-      description: 'Trigger Starlight Queen autonomic health sweep, maintenance checks, and memory consolidation loop across all active nodes',
+      title: 'Return a sample Queen cycle report',
+      description: 'Experimental. Return a Queen cycle report built from the counts you pass in. It does not contact any node, and it does not read or change memory.',
       inputSchema: input({
         nodesCount: { type: 'number', description: 'Number of active swarm nodes to poll during the health sweep.' },
         memoryEntries: { type: 'number', description: 'Number of candidate memory entries to evaluate for consolidation.' },
@@ -909,8 +917,8 @@ export class StarlightMcpServer {
     // 23. sis_teammates_dispatch
     this.reg({
       name: 'sis_teammates_dispatch',
-      title: 'Dispatch task to autonomous teammate',
-      description: 'Dispatch an instruction or task to an autonomous teammate node. Sanitizes inputs, routes dynamically to frontier models (Sonnet 5.5, Gemini 4 Argon, Opus 5.5), and halts execution at fail-closed financial/deployment governance gates.',
+      title: 'Send a task to a teammate',
+      description: 'Experimental. Send a task to a teammate role. With a model provider key set, the prompt goes to that provider and code in the reply may run on this machine; without one, the reply is made up locally and marked synthetic. Prompts that mention payments, deploys or releases wait for approval.',
       inputSchema: input({
         teammateId: { type: 'string', minLength: 1, maxLength: 100, description: 'ID or alias of the teammate (e.g. starlight-queen, queen, search-manager, github-officer).' },
         prompt: { type: 'string', minLength: 1, maxLength: 50000, description: 'Task instruction or prompt to execute.' },
@@ -1083,9 +1091,11 @@ function main(): void {
   const args = process.argv.slice(2);
   let vaultDir = join(homedir(), '.starlight', 'vaults');
   let noSeed = false;
+  let experimental = false;
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--vault-dir' && args[i + 1]) { vaultDir = args[++i]; }
+    if (args[i] === '--vault-dir' && args[i + 1]) { vaultDir = expandHome(args[++i]); }
     else if (args[i] === '--no-seed') { noSeed = true; }
+    else if (args[i] === '--experimental') { experimental = true; }
   }
   // First-run experience: a fresh install has no vault directory, so the very
   // first sis_vault_search would return nothing and look broken. Seed the six
@@ -1098,7 +1108,14 @@ function main(): void {
       `${seeded.usedExamples ? ' (with public examples)' : ''}\n`,
     );
   }
-  const server = new StarlightMcpServer(vaultDir);
+  const stray = findStrayVaultDir();
+  if (stray && resolve(vaultDir) !== stray) {
+    process.stderr.write(
+      `[starlight-sis] an older version saved vaults in ${stray}. ` +
+      `They are not being read; move any entries you want to keep into ${vaultDir}.\n`,
+    );
+  }
+  const server = new StarlightMcpServer(vaultDir, { experimental });
   server.start();
 }
 

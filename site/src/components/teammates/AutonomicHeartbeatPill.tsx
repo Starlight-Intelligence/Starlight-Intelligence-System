@@ -13,7 +13,7 @@ export function AutonomicHeartbeatPill({
   className = "",
   compact = false,
 }: AutonomicHeartbeatPillProps) {
-  const [data, setData] = useState<AutonomicHeartbeatData | null>({
+  const [data, setData] = useState<AutonomicHeartbeatData | null>(() => ({
     tick: Math.floor(Date.now() / 1000),
     status: "healthy",
     latencyMs: 22,
@@ -30,7 +30,7 @@ export function AutonomicHeartbeatPill({
       memoryPressure: "low",
       substrate: "SIP v8.3 — Sovereign Engine",
     },
-  });
+  }));
 
   const [isOpen, setIsOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -49,9 +49,12 @@ export function AutonomicHeartbeatPill({
   };
 
   useEffect(() => {
-    fetchHeartbeat();
+    const first = setTimeout(fetchHeartbeat, 0);
     const interval = setInterval(fetchHeartbeat, 6000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(first);
+      clearInterval(interval);
+    };
   }, []);
 
   const handleManualRefresh = async (e: React.MouseEvent) => {

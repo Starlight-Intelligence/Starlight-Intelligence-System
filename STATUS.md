@@ -37,7 +37,7 @@
 | Temporal reasoning (confidence half-life) | ✅ | `src/temporal.ts`, `src/temporal.test.ts` |
 | Contradiction detection | ✅ | `src/contradiction.ts` |
 | Dreaming (background transcript processing) | ✅ | `src/dreaming.ts`, `test/dreaming-vault-md-support.test.ts` |
-| Operational MCP server — 10 `sis_*` tools | ✅ | `src/mcp-server.ts`, `test/mcp-server-smoke.test.ts` (end-to-end JSON-RPC) |
+| Operational MCP server — `sis_*` tools ([list](docs/guides/MCP-SETUP-GUIDE.md#tools)) | ✅ | `src/mcp-server.ts`, `test/mcp-server-smoke.test.ts` (end-to-end JSON-RPC) |
 | v0.1 MCP server — 13 `sis.*` tools | ✅ | `src/mcp-server-v01.ts`, `test/v01-mcp-tools.test.ts` |
 | Platform adapters (Claude/Cursor/Codex/Gemini/OpenCode) | ✅ | `src/adapters/`, `test/v80-platform-prompts.test.ts` |
 | Agents (count derived from `agents/*.md`) | ✅ | `agents/AGENT_REGISTRY.md`, `test/v76.test.ts` |

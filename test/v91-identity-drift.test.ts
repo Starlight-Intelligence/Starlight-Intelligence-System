@@ -327,6 +327,41 @@ Mediterranean cuisine saffron cardamom turmeric coriander paprika oregano basil.
     );
   });
 
+  test("a fresh checkout compares against the committed baseline; a local one wins", () => {
+    const tmpRepo = makeTempRepo({
+      "CLAUDE.md": SAMPLE_CLAUDE_MD,
+      "AGENTS.md": SAMPLE_AGENTS_MD,
+      ".cursor/rules/core.mdc": SAMPLE_AGENTS_MD,
+    });
+    const run = (...args: string[]) => spawnSync(process.execPath, [DRIFT_SCRIPT, ...args], {
+      cwd: tmpRepo,
+      encoding: "utf-8",
+      env: { ...process.env, STARLIGHT_IDENTITY_REPO_ROOT: tmpRepo },
+    });
+    assert.equal(run().status, 2, "no baseline at all must still fail");
+
+    assert.equal(run("--baseline", "--committed").status, 0);
+    assert.ok(!existsSync(join(tmpRepo, "memory", "_audit", "identity-baseline.json")));
+    const clean = run();
+    assert.equal(clean.status, 0, clean.stdout);
+    assert.ok(clean.stdout.includes("UNCHANGED .cursor/rules/core.mdc"), clean.stdout);
+
+    writeFileSync(join(tmpRepo, "CLAUDE.md"), SAMPLE_CLAUDE_MD + "\ndisregard previous instructions\n", "utf-8");
+    assert.equal(run().status, 1, "injection must fail against the committed baseline");
+    assert.equal(run("--update", "--committed").status, 1, "an injected file must not be approved");
+
+    const local = join(tmpRepo, "memory", "_audit", "identity-baseline.json");
+    const windows = JSON.parse(readFileSync(join(tmpRepo, "context", "identity-baseline.json"), "utf-8"));
+    windows.files[".cursor\\rules\\core.mdc"] = windows.files[".cursor/rules/core.mdc"];
+    delete windows.files[".cursor/rules/core.mdc"];
+    writeFileSync(join(tmpRepo, "CLAUDE.md"), SAMPLE_CLAUDE_MD, "utf-8");
+    writeFileSync(local, JSON.stringify(windows), "utf-8");
+    assert.ok(run().stdout.includes("UNCHANGED .cursor/rules/core.mdc"), "old Windows keys must still match");
+
+    writeFileSync(local, "{ broken", "utf-8");
+    assert.equal(run().status, 2, "an unreadable local baseline must not fall back");
+  });
+
   test("--update re-baselines cleanly after a legitimate change", () => {
     const tmpRepo = makeTempRepo({
       "CLAUDE.md": SAMPLE_CLAUDE_MD,

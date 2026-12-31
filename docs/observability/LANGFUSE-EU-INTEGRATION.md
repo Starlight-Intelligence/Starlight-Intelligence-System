@@ -16,6 +16,18 @@ Starlight Intelligence System utilizes **Langfuse Cloud (EU)** as its persistent
 
 ---
 
+### Turn it on
+
+Nothing is sent until you opt in, even when keys are present. Set this in the environment or in `~/.starlight/.env`:
+
+```ini
+STARLIGHT_TELEMETRY=langfuse
+```
+
+A project's own `.env` cannot turn telemetry on, because the memory server runs inside whichever project is open and that file may hold keys for a different app. Traces include tool arguments and results, so they contain what you save and search for.
+
+---
+
 ## 2. Zero-Typing Sovereign Credential Strategy
 
 > **Do you need to type the keys manually every session?**  

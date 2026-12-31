@@ -1,7 +1,7 @@
 {
   "schemaVersion": "starlight.specialist-catalog.v1",
   "projection": "operational; original profiles and Foundry ontology IDs remain authoritative for their existing consumers",
-  "sourceDigest": "7d35ac2471cb4f6fa9b9b853b639dcdc2b1bbec1d24fc23ac06189db360c4d0b",
+  "sourceDigest": "87540d1c95f11875c4acb6bcdaf99dd0f5da28ec0e9ef7036b462f16ad87e69c",
   "count": 154,
   "naming": {
     "default": "descriptive-role",
@@ -920,7 +920,7 @@
     },
     {
       "path": "skills/orchestration/starlight-teammates/SKILL.md",
-      "sha256": "4bc84b580911677e401caa0dcce17cdc34fc861bb6f4c530ad3e7ce33d89bb78"
+      "sha256": "f64ad2febc7c3ad514e6de06d7ffab4f8fb4a081558a43b62515faf7a9a06c80"
     },
     {
       "path": "skills/orchestration/workflow-design/SKILL.md",
@@ -4844,7 +4844,7 @@
           "id": "orchestration/starlight-teammates",
           "source": {
             "path": "skills/orchestration/starlight-teammates/SKILL.md",
-            "sha256": "4bc84b580911677e401caa0dcce17cdc34fc861bb6f4c530ad3e7ce33d89bb78"
+            "sha256": "f64ad2febc7c3ad514e6de06d7ffab4f8fb4a081558a43b62515faf7a9a06c80"
           }
         },
         {
@@ -13456,7 +13456,7 @@
           "id": "orchestration/starlight-teammates",
           "source": {
             "path": "skills/orchestration/starlight-teammates/SKILL.md",
-            "sha256": "4bc84b580911677e401caa0dcce17cdc34fc861bb6f4c530ad3e7ce33d89bb78"
+            "sha256": "f64ad2febc7c3ad514e6de06d7ffab4f8fb4a081558a43b62515faf7a9a06c80"
           }
         },
         {
@@ -14372,7 +14372,7 @@
           "id": "orchestration/starlight-teammates",
           "source": {
             "path": "skills/orchestration/starlight-teammates/SKILL.md",
-            "sha256": "4bc84b580911677e401caa0dcce17cdc34fc861bb6f4c530ad3e7ce33d89bb78"
+            "sha256": "f64ad2febc7c3ad514e6de06d7ffab4f8fb4a081558a43b62515faf7a9a06c80"
           }
         },
         {
@@ -16503,7 +16503,7 @@
           "id": "orchestration/starlight-teammates",
           "source": {
             "path": "skills/orchestration/starlight-teammates/SKILL.md",
-            "sha256": "4bc84b580911677e401caa0dcce17cdc34fc861bb6f4c530ad3e7ce33d89bb78"
+            "sha256": "f64ad2febc7c3ad514e6de06d7ffab4f8fb4a081558a43b62515faf7a9a06c80"
           }
         },
         {

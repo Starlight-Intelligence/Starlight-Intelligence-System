@@ -1,6 +1,8 @@
 # Starlight Intelligence System — Architecture Guide
 ## June 2026 Reference Build
 
+> **Check tool names before you copy from this guide.** It was written in June 2026 and describes a planned version of the memory server. The server has no `sis_read`, `sis_write`, `sis_attest`, `sis_council`, `sis_harvest`, `sis_validate`, `sis_skill_check`, `sis_cost_tick` or `sis_yolo_scope` tool, and it ignores `--port` and `--transport`, so it cannot be hosted over HTTP. Use `sis_search` to read and `sis_append_entry` to write. For a setup that has been tested, follow the [memory server setup guide](guides/MCP-SETUP-GUIDE.md).
+
 > **Who this is for:** Solution architects, AI engineers, and operators building on the SIS stack. This document covers how all pieces fit together — from your phone to your VPS to your local machine to Vercel and Railway. Read this before touching config files.
 
 ---
@@ -350,8 +352,7 @@ SIS ships its own MCP server (`@arcanea/starlight-intelligence-system`). This is
     "starlight": {
       "command": "node",
       "args": [
-        "node_modules/@arcanea/starlight-intelligence-system/dist/mcp-server.js",
-        "--vault-dir", "~/.starlight/vaults"
+        "node_modules/@arcanea/starlight-intelligence-system/dist/mcp-server.js"
       ]
     }
   }
@@ -720,8 +721,7 @@ cp cost-plane-config.template.json private/cost-plane-config.json
   "mcpServers": {
     "starlight": {
       "command": "node",
-      "args": ["node_modules/@arcanea/starlight-intelligence-system/dist/mcp-server.js",
-               "--vault-dir", "~/.starlight/vaults"]
+      "args": ["node_modules/@arcanea/starlight-intelligence-system/dist/mcp-server.js"]
     }
   }
 }

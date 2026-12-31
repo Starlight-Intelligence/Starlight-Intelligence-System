@@ -20,13 +20,17 @@
  *                memory/_audit/identity-baseline.json.
  *   --update     Re-baseline after a reviewed legitimate change (alias of
  *                --baseline, listed separately for clarity in scripts).
+ *   --committed  With --baseline or --update: write context/identity-baseline.json
+ *                instead. It is tracked, so a change to it shows up in review, and
+ *                fresh checkouts such as CI compare against it.
  *   (default)    Recompute, compare, report; exit 1 on DRIFTED or injection hit.
+ *                Uses this machine's baseline when there is one, else the committed one.
  *
  * Exit codes:
  *   0  All files UNCHANGED or EDITED-clean (hash diff but injection-free and
  *      cosine ≥ 0.85 vs baseline fingerprint).
  *   1  One or more files DRIFTED (cosine < 0.85) or injection pattern matched.
- *   2  Baseline file missing — run with --baseline first.
+ *   2  No readable baseline — run with --baseline first.
  *
  * Dependency-free: SHA-256 via node:crypto, FNV-1a hashing-TF vector inline.
  *
@@ -45,6 +49,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = process.env.STARLIGHT_IDENTITY_REPO_ROOT ?? resolve(HERE, "..");
 const BASELINE_DIR = join(REPO_ROOT, "memory", "_audit");
 const BASELINE_PATH = join(BASELINE_DIR, "identity-baseline.json");
+const COMMITTED_BASELINE_PATH = join(REPO_ROOT, "context", "identity-baseline.json");
 
 // ── Identity file manifest ─────────────────────────────────────────────────────
 
@@ -186,23 +191,42 @@ function scanForInjection(content, filePath) {
 // ── Baseline I/O ──────────────────────────────────────────────────────────────
 
 function readBaseline() {
-  if (!existsSync(BASELINE_PATH)) return null;
+  // An unreadable local baseline is an error, never a reason to use the other one.
+  const path = existsSync(BASELINE_PATH) ? BASELINE_PATH : COMMITTED_BASELINE_PATH;
+  if (!existsSync(path)) return null;
   try {
-    return JSON.parse(readFileSync(BASELINE_PATH, "utf-8"));
+    const data = JSON.parse(readFileSync(path, "utf-8"));
+    // Baselines written on Windows before paths were normalised use backslashes.
+    data.files = Object.fromEntries(
+      Object.entries(data.files).map(([rel, entry]) => [rel.replaceAll("\\", "/"), entry]),
+    );
+    return data;
   } catch {
     return null;
   }
 }
 
-function writeBaseline(data) {
-  mkdirSync(BASELINE_DIR, { recursive: true });
-  writeFileSync(BASELINE_PATH, JSON.stringify(data, null, 2) + "\n", "utf-8");
+/** One line per file, so a review shows which identity files were re-approved. */
+function serialiseCommitted(data) {
+  const files = Object.entries(data.files).map(([rel, { hash, vector }]) => {
+    const rounded = vector.map((x) => Number(x.toFixed(5)));
+    return `    ${JSON.stringify(rel)}: ${JSON.stringify({ hash, vector: rounded })}`;
+  });
+  return `{\n  "created": ${JSON.stringify(data.created)},\n  "files": {\n${files.join(",\n")}\n  }\n}\n`;
+}
+
+function writeBaseline(data, committed) {
+  const path = committed ? COMMITTED_BASELINE_PATH : BASELINE_PATH;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, committed ? serialiseCommitted(data) : JSON.stringify(data, null, 2) + "\n", "utf-8");
+  return path;
 }
 
 // ── Baseline mode ─────────────────────────────────────────────────────────────
 
-function runBaseline() {
+function runBaseline(committed) {
   const identityFiles = collectIdentityFiles();
+  const hits = [];
   const baseline = {
     created: new Date().toISOString(),
     files: {},
@@ -217,12 +241,20 @@ function runBaseline() {
     const content = readFileSync(abs, "utf-8").replace(/^\uFEFF/, "");
     const hash = sha256(content);
     const vector = semanticFingerprint(content);
-    baseline.files[rel] = { hash, vector, timestamp: new Date().toISOString() };
+    // Fresh checkouts trust the committed baseline, so never approve an injected file into it.
+    if (committed) hits.push(...scanForInjection(content, rel));
+    baseline.files[rel.replaceAll("\\", "/")] = { hash, vector, timestamp: new Date().toISOString() };
     console.log(`  BASELINED  ${rel}  (${hash.slice(0, 8)}…)`);
   }
 
-  writeBaseline(baseline);
-  console.log(`\nBaseline written → ${BASELINE_PATH}`);
+  if (hits.length > 0) {
+    for (const h of hits) console.error(`  ${h.filePath}:${h.lineNo}  [${h.pattern}]`);
+    console.error("\nERROR: injection patterns found. Committed baseline not written.");
+    process.exit(1);
+  }
+
+  const path = writeBaseline(baseline, committed);
+  console.log(`\nBaseline written → ${path}`);
   console.log(`Files captured: ${Object.keys(baseline.files).length}`);
 }
 
@@ -240,7 +272,7 @@ function runCheck() {
     process.exit(2);
   }
 
-  const identityFiles = collectIdentityFiles();
+  const identityFiles = collectIdentityFiles().map((rel) => rel.replaceAll("\\", "/"));
   const baselineKeys = new Set(Object.keys(baseline.files));
   const checkedKeys = new Set();
 
@@ -354,7 +386,7 @@ const mode = args.includes("--baseline") || args.includes("--update")
 
 if (mode === "baseline") {
   console.log("Identity Drift — Baseline Mode\n" + "=".repeat(40));
-  runBaseline();
+  runBaseline(args.includes("--committed"));
 } else {
   runCheck();
 }

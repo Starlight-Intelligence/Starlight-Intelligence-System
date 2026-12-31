@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { ShieldAlert, GitPullRequest, DollarSign, Rocket, Check, X, Eye } from "lucide-react";
 import type { ApprovalRequest } from "./types";
 
@@ -14,9 +14,12 @@ export function ApprovalCard({ request, onApprove, onReject }: ApprovalCardProps
   const [status, setStatus] = useState<"pending" | "approved" | "rejected">(request.status);
   const [showDetails, setShowDetails] = useState(false);
 
-  React.useEffect(() => {
+  // Adjust during render when the request changes, so the old status never paints.
+  const [requestStatus, setRequestStatus] = useState(request.status);
+  if (requestStatus !== request.status) {
+    setRequestStatus(request.status);
     setStatus(request.status);
-  }, [request.status]);
+  }
 
   const handleApprove = () => {
     setStatus("approved");

@@ -73,7 +73,7 @@ file-contract files listed above), follow the normal flow:
 3. Add tests for new behavior (`node --import tsx --test path/to/file.test.ts`).
 4. Run `npm test` locally before pushing — must be 100% green.
 5. Run `npm run lint` (which is `tsc --noEmit`) — must be 0 errors.
-6. Squash-merge once CI is green and reviewers are happy.
+6. Squash-merge once CI is green and reviewers are happy. [docs/ENGINEERING.md](docs/ENGINEERING.md) has the full merge gate.
 
 ### Coding conventions
 

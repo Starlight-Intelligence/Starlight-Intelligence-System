@@ -1,6 +1,8 @@
 # Hermes + Claude Code + OpenClaw — Integration Guide
 ## Starlight Intelligence System · June 2026
 
+> **Check tool names before you copy from this guide.** It was written in June 2026 and describes a planned version of the memory server. The server has no `sis_read`, `sis_write`, `sis_attest`, `sis_council`, `sis_harvest`, `sis_validate`, `sis_skill_check`, `sis_cost_tick` or `sis_yolo_scope` tool, and it ignores `--port` and `--transport`, so it cannot be hosted over HTTP. Use `sis_search` to read and `sis_append_entry` to write. For a setup that has been tested, follow the [memory server setup guide](MCP-SETUP-GUIDE.md).
+
 > The complete dual-stack setup: Hermes on VPS as always-on orchestrator, Claude Code on local machine as precision coder, OpenClaw on Railway as event gateway. One phone, three runtimes, one SIS brain.
 
 ---
@@ -298,8 +300,7 @@ systemctl status hermes
     "starlight": {
       "command": "node",
       "args": [
-        "/path/to/Starlight-Intelligence-System/node_modules/@arcanea/starlight-intelligence-system/dist/mcp-server.js",
-        "--vault-dir", "~/.starlight/vaults"
+        "/path/to/Starlight-Intelligence-System/node_modules/@arcanea/starlight-intelligence-system/dist/mcp-server.js"
       ],
       "description": "SIS vaults — read/write memory, council, attestation. Call sis_search before any major task."
     }

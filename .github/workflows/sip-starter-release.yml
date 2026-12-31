@@ -54,6 +54,13 @@ jobs:
           npm install --global pnpm@11.5.0
           pnpm install --frozen-lockfile
           pnpm run build:core
+          # `npm run verify` lints and builds these two; each has its own lockfile.
+          (cd site && npx --yes pnpm@10.33.0 install --frozen-lockfile)
+          (cd console && pnpm install --frozen-lockfile)
+
+      # The MCP server tests run dist/, and `npm run verify` tests before it builds.
+      - name: Build
+        run: npm run build
 
       - name: Verify repository
         run: npm run verify

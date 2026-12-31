@@ -2,7 +2,30 @@
 
 All notable releases. Dates in ISO 8601. Substrate (SIP) version tracked separately from package version.
 
-## Unreleased — Starlight Alexandria (domain sub-stack v0.1)
+## 8.5.2 (prepared, not yet published)
+
+The first npm release since 8.5.1. Set the date when it is published.
+
+### One memory in every project
+
+- **Fix:** `starlight-mcp` and `starlight init --vaults` expand `~` in `--vault-dir`. MCP clients pass it through as text, so the config this repo documented created a folder named `~` in each project and gave each one a separate memory. Versions before 8.5.2 do this; on those, leave the flag out or give a full path.
+- The server names any such folder it finds in the working directory at startup. It does not read or change it. The setup guide shows how to copy the entries across.
+- **Docs:** new README and memory server setup guide, with commands tested against the published package. The setup guide had described nine tools and an HTTP mode that do not exist; a test now compares its tool list with the running server. Engine and recovery details moved to `docs/MEMORY-ENGINE.md`.
+- **Root:** `DEPLOY.md`, `ENGINEERING.md` and `STARLIGHT_MANIFEST.md` moved to `docs/`; the finished swarm planning notes moved to `docs/ops/plan/swarm-expansion/`; two one-off image-copy scripts removed.
+
+### Privacy and safety
+
+- **Telemetry is opt-in.** After 8.5.1 the source gained Langfuse tracing that started as soon as it found keys, including keys in the open project's `.env`, and sent tool arguments and results. It now needs `STARLIGHT_TELEMETRY=langfuse` in the environment or `~/.starlight/.env`. 8.5.1 has no telemetry. If you ran from source with Langfuse keys, add that setting to keep your traces.
+- **Eleven tools moved behind `--experimental`:** Queen sessions and cycle, teammates, marketplace, durability anchor and robot dispatch. `starlight-mcp` offers the same 15 tools as 8.5.1 by default. Their descriptions now say where a result is modelled: the anchor uploads nothing, and no robot is connected.
+- Redact Supabase `sb_secret_` server keys and `supabase_secret_key` / `supabase_service_role_key` context values in System sanitization. Candidate qualification checks all three cases against the installed legacy and organization packages.
+
+### Also new since 8.5.1
+
+- Commands: `starlight council`, `genius`, `pack`, `queen`, `skills`, `teammates` and `workflow`. New bin `starlight-genius-mcp`.
+- Library modules for orchestration, Queen, runtime bridge, telemetry, durability, robotics and marketplace.
+- **Node 22 or 24 is now required.** 8.5.1 declared Node 18 or later. `langfuse` is a new dependency.
+
+### Starlight Alexandria (domain sub-stack v0.1)
 
 **Catalogued intelligence with receipts: `verticals/alexandria/` + `src/alexandria/`, built to `dist/alexandria/`. A package `exports` entry is deferred because package.json is digest-pinned by the Foundry toolchain lock.**
 
@@ -13,14 +36,7 @@ All notable releases. Dates in ISO 8601. Substrate (SIP) version tracked separat
 - **Tests:** `test/v93-alexandria.test.ts` (`.github/workflows/alexandria.yml`; `npm test` picks it up at the next toolchain relock); `alexandria` added to v79 declared-live sub-stacks.
 - **Known placeholders:** Similarweb and Firecrawl Trends capability paths are unreconciled (provider agreements unavailable at fetch time); they carry `status: unreconciled`, are left out of routing and refused by the router; recorded in `verticals/alexandria/MEMORY.md`.
 
-## 8.5.2 (prepared)
-
-- Redact Supabase `sb_secret_` server keys and `supabase_secret_key` / `supabase_service_role_key` context values in System sanitization.
-- Verify all three cases against actual installed legacy and organization packages during candidate qualification.
-
-This patch includes the accepted sanitizer repair. Publication and registry verification remain separate release steps.
-
-## Unreleased — vault MCP server hardening
+## 8.5.1 — 2026-10-10: vault MCP server hardening
 
 **`dist/mcp-server.js` (the `starlight-mcp` bin): vault names can no longer escape the vault directory, and the 13 `sis_*` tools meet the mcp-doctor quality bar (21% → 93%).**
 
