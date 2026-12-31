@@ -1,13 +1,14 @@
 /**
  * Operational MCP server — end-to-end JSON-RPC smoke test.
  *
- * The README's #1 install path is `node dist/mcp-server.js` exposing thirteen
+ * The README's main install path is this server exposing its
  * `sis_*` tools over JSON-RPC 2.0 stdio. That path previously had NO automated
  * end-to-end proof (the v0.1 server in mcp-server-v01.ts is a different
  * `sis.*`-tool surface). This test spawns the operational server, drives the
  * real stdin/stdout protocol, and asserts:
  *   - `initialize` returns serverInfo
- *   - `tools/list` returns exactly the thirteen documented `sis_*` tools
+ *   - `tools/list` returns exactly the `sis_*` tools below, and the
+ *     setup guide documents the same set
  *
  * The server is spawned from src/ via the tsx loader so the test does not
  * depend on build order within `npm test`; src/mcp-server.ts is the exact code
@@ -19,7 +20,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createInterface } from "node:readline";
@@ -143,5 +144,11 @@ describe("operational MCP server (dist/mcp-server.js) — end-to-end", () => {
       EXPECTED_TOOLS,
       `tools/list did not return the documented sis_* tools (got ${names.length})`,
     );
+  });
+
+  it("setup guide lists exactly the tools the server offers", () => {
+    const guide = readFileSync(join(REPO_ROOT, "docs", "guides", "MCP-SETUP-GUIDE.md"), "utf8");
+    const documented = [...guide.matchAll(/^\| `(sis_[a-z_]+)` \|/gm)].map((m) => m[1]).sort();
+    assert.deepEqual(documented, EXPECTED_TOOLS);
   });
 });

@@ -38,6 +38,7 @@ import { registerProject, listProjects, syncAllProjects } from "./multi-sync.js"
 import { inspectMemoryHealth, updateVaultConsolidationStamps } from "./memory-health.js";
 import { runMemoryEval } from "./memory-eval.js";
 import { seedVaults } from "./seed.js";
+import { expandHome } from "./vault-dir.js";
 import { AgentOpsLedger, ApprovalGateRequiredError, readRecentAgentEvents } from "./ledgers.js";
 import { listModules, setModuleEnabled } from "./modules.js";
 import {
@@ -379,7 +380,7 @@ function cmdInit(): void {
  */
 function cmdInitVaults(vaultDirArg?: string, force = false): void {
   const vaultDir = vaultDirArg
-    ? resolve(vaultDirArg)
+    ? resolve(expandHome(vaultDirArg))
     : join(homedir(), ".starlight", "vaults");
 
   const result = seedVaults(vaultDir, { force });

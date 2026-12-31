@@ -20,15 +20,19 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { createInterface } from "node:readline";
 import { repoRootFromTestFile } from "./_lib/repo.js";
 import { seedVaults, VAULT_NAMES, vaultsAreEmpty } from "../src/seed.js";
+import { expandHome, findStrayVaultDir } from "../src/vault-dir.js";
 
 const REPO_ROOT = repoRootFromTestFile(import.meta.url);
 const SERVER = join(REPO_ROOT, "src", "mcp-server.ts");
+const TSX = pathToFileURL(createRequire(import.meta.url).resolve("tsx")).href;
 
 interface RpcResponse {
   id: number | null;
@@ -163,4 +167,74 @@ describe("quick-start smoke — seed, boot, write, search", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+});
+
+/*
+ * MCP clients launch the server without a shell, so a config that says
+ * `--vault-dir ~/.starlight/vaults` passes the tilde through as text. Taken
+ * literally it creates a folder named `~` in each project, and agents that
+ * should share one memory each get their own.
+ */
+/** Start the server from `cwd` with `home` as the home folder; resolve with its startup log. */
+function startupLog(cwd: string, home: string, args: string[]): Promise<string> {
+  return new Promise((done, fail) => {
+    const child = spawn(process.execPath, ["--import", TSX, SERVER, ...args], {
+      cwd,
+      env: { ...process.env, HOME: home, USERPROFILE: home },
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    let log = "";
+    const timer = setTimeout(() => { child.kill(); fail(new Error(`no startup line: ${log}`)); }, 15_000);
+    child.stderr.on("data", (chunk) => {
+      log += String(chunk);
+      if (log.includes("MCP server started")) { clearTimeout(timer); child.kill(); }
+    });
+    child.on("error", fail);
+    child.on("exit", () => { clearTimeout(timer); done(log); });
+  });
+}
+
+function withDirs(run: (project: string, home: string) => Promise<void>): Promise<void> {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "sis-vault-dir-")));
+  const project = join(root, "project");
+  const home = join(root, "home");
+  mkdirSync(project);
+  mkdirSync(home);
+  return run(project, home).finally(() => rmSync(root, { recursive: true, force: true }));
+}
+
+describe("vault directory", () => {
+  it("expands a leading tilde and leaves every other path alone", () => {
+    const home = resolve("/people/ada");
+    assert.equal(expandHome("~", home), home);
+    assert.equal(expandHome("~/.starlight/vaults", home), join(home, ".starlight", "vaults"));
+    assert.equal(expandHome("~\\vaults", home), join(home, "vaults"));
+    assert.equal(expandHome("/srv/~/vaults", home), "/srv/~/vaults");
+    assert.equal(expandHome("vaults", home), "vaults");
+    assert.equal(expandHome("~ada/vaults", home), "~ada/vaults");
+  });
+
+  it("a tilde in an MCP config reaches the home vaults from any project folder", () =>
+    withDirs(async (project, home) => {
+      const log = await startupLog(project, home, ["--vault-dir", "~/.starlight/vaults"]);
+      assert.ok(log.includes(join(home, ".starlight", "vaults")), log);
+      assert.ok(existsSync(join(home, ".starlight", "vaults", "technical.jsonl")));
+      assert.equal(existsSync(join(project, "~")), false, "created a folder named ~ in the project");
+    }));
+
+  it("names a stray vault left by an older version and does not touch it", () =>
+    withDirs(async (project, home) => {
+      const stray = join(project, "~", ".starlight", "vaults");
+      mkdirSync(stray, { recursive: true });
+      assert.equal(findStrayVaultDir(project), stray);
+      const log = await startupLog(project, home, []);
+      assert.ok(log.includes(stray), log);
+      assert.ok(existsSync(stray));
+    }));
+
+  it("stays quiet when there is no stray vault", () =>
+    withDirs(async (project, home) => {
+      assert.equal(findStrayVaultDir(project), null);
+      assert.doesNotMatch(await startupLog(project, home, []), /older version/);
+    }));
 });

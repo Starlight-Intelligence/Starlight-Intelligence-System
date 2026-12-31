@@ -9,13 +9,14 @@
  */
 import { createInterface } from 'node:readline';
 import { readFileSync, writeFileSync, appendFileSync, readdirSync, existsSync, mkdirSync, lstatSync, realpathSync } from 'node:fs';
-import { join, basename } from 'node:path';
+import { join, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import type { TemporalMeta, ContradictionRecord } from './types.js';
 import { getPackageVersion } from './version.js';
 import { seedVaults, vaultsAreEmpty } from './seed.js';
+import { expandHome, findStrayVaultDir } from './vault-dir.js';
 import { GoalOrchestrator } from './goal.js';
 import { telemetry } from './telemetry/index.js';
 import { continuityStatus, importContinuityBundle } from './continuity-import.js';
@@ -1084,7 +1085,7 @@ function main(): void {
   let vaultDir = join(homedir(), '.starlight', 'vaults');
   let noSeed = false;
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--vault-dir' && args[i + 1]) { vaultDir = args[++i]; }
+    if (args[i] === '--vault-dir' && args[i + 1]) { vaultDir = expandHome(args[++i]); }
     else if (args[i] === '--no-seed') { noSeed = true; }
   }
   // First-run experience: a fresh install has no vault directory, so the very
@@ -1096,6 +1097,13 @@ function main(): void {
     process.stderr.write(
       `[starlight-sis] seeded ${seeded.created.length} vaults in ${vaultDir}` +
       `${seeded.usedExamples ? ' (with public examples)' : ''}\n`,
+    );
+  }
+  const stray = findStrayVaultDir();
+  if (stray && resolve(vaultDir) !== stray) {
+    process.stderr.write(
+      `[starlight-sis] an older version saved vaults in ${stray}. ` +
+      `They are not being read; move any entries you want to keep into ${vaultDir}.\n`,
     );
   }
   const server = new StarlightMcpServer(vaultDir);
