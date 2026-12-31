@@ -8,6 +8,7 @@ import { MemoryManager } from "../src/memory.js";
 import { inspectMemoryHealth, updateVaultConsolidationStamps } from "../src/memory-health.js";
 import { RetrievalIndex } from "../src/retrieval.js";
 import type { AgentDefinition } from "../src/types.js";
+import "./mesh-generate.test.ts";
 
 function withTempDir<T>(prefix: string, fn: (dir: string) => T): T {
   const dir = mkdtempSync(join(tmpdir(), prefix));

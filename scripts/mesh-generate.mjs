@@ -38,8 +38,9 @@
  * SKILL_REGISTRY.md and README.md fall out, and it reproduces the counts that
  * check-agent-harness.mjs already asserts.
  *
- * Ignored everywhere: node_modules, .git, build output, and any path segment
- * named `template`/`templates` — a scaffold is not a shipped definition.
+ * Ignored everywhere: node_modules, .git, build output, files Git ignores, and
+ * any path segment named `template`/`templates` — a scaffold is not a shipped
+ * definition.
  *
  * Skill layout is not uniform — SKILL.md lives under `skills/` in SIS,
  * `free-skills/` and `packs/` in claude-skills-library, and bare category
@@ -95,6 +96,7 @@
  *
  * Built on SIP — operational tier (drift-defense harness).
  */
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
@@ -163,12 +165,32 @@ function walkMarkdown(dir, out = [], trail = []) {
 }
 
 /**
+ * Markdown under repoDir/sub, without the files Git ignores. Build output holds
+ * copies of skills, so counting it would make the mesh depend on the machine.
+ * A folder that is not the root of a Git checkout is walked as it is.
+ */
+function repoMarkdown(repoDir, sub = '') {
+  const files = walkMarkdown(path.join(repoDir, sub));
+  if (!files.length || !existsSync(path.join(repoDir, '.git'))) return files;
+  const git = spawnSync(
+    'git',
+    ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.md'],
+    { cwd: repoDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  );
+  if (git.status !== 0) {
+    throw new Error(`git ls-files failed in ${repoDir}: ${git.error?.message ?? git.stderr.trim()}`);
+  }
+  const known = new Set(git.stdout.split('\0'));
+  return files.filter((f) => known.has(path.relative(repoDir, f.file).split(path.sep).join('/')));
+}
+
+/**
  * Skills across a whole repo, bucketed by the surface they live on. Returns
  * {skills, skills_unrooted, installed_skills}. See the counting contract.
  */
 function countSkills(repoDir) {
   const counts = { skills: 0, skills_unrooted: 0, installed_skills: 0 };
-  for (const f of walkMarkdown(repoDir)) {
+  for (const f of repoMarkdown(repoDir)) {
     const segs = f.segments;
     if (segs.length < 2) continue; // a repo-root SKILL.md is the repo's own manifest
 
@@ -208,9 +230,8 @@ function countSkills(repoDir) {
   return counts;
 }
 
-function countDefinitions(rootDir) {
-  if (!existsSync(rootDir)) return 0;
-  return walkMarkdown(rootDir).filter((f) => !isDocFile(f.name)).length;
+function countDefinitions(repoDir, rel) {
+  return repoMarkdown(repoDir, rel).filter((f) => !isDocFile(f.name)).length;
 }
 
 function countSchemas(repoDir) {
@@ -232,7 +253,7 @@ function measureRepo(name) {
     if (n) measured[key] = n;
   }
   for (const [rel, key] of [...AGENT_ROOTS, ...COMMAND_ROOTS]) {
-    const n = countDefinitions(path.join(dir, rel));
+    const n = countDefinitions(dir, rel);
     if (n) measured[key] = n;
   }
   const schemas = countSchemas(dir);
