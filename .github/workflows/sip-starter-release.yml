@@ -58,6 +58,10 @@ jobs:
           (cd site && npx --yes pnpm@10.33.0 install --frozen-lockfile)
           (cd console && pnpm install --frozen-lockfile)
 
+      # The MCP server tests run dist/, and `npm run verify` tests before it builds.
+      - name: Build
+        run: npm run build
+
       - name: Verify repository
         run: npm run verify
 
