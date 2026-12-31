@@ -22,9 +22,7 @@ import {
   FileCode2,
   Workflow,
   Server,
-  Activity,
   UserCheck,
-  Scale,
 } from "lucide-react";
 import { GalaxyField } from "@/components/cinematic/GalaxyField";
 
@@ -145,56 +143,21 @@ with httpx.Client() as client:
     },
   },
   sandbox: {
-    title: "Empirical MicroVM Sandbox Execution",
+    title: "Code Execution (turned off)",
     method: "POST",
     path: "/api/teammates/sandbox",
-    desc: "Run untrusted code in an ephemeral Firecracker MicroVM or local isolated runner with automatic process tree-killing and path confinement.",
+    desc: "Turned off. This site has no isolated runner, so the endpoint answers 503 and runs nothing.",
     snippets: {
-      typescript: `// TypeScript: Execute sandboxed script in MicroVM
-const res = await fetch("/api/teammates/sandbox", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    language: "typescript", // "javascript" | "typescript" | "python" | "bash"
-    provider: "microvm",    // "microvm" | "local" | "edge"
-    code: \`
-      import { cpus } from "node:os";
-      console.log("MicroVM Core count:", cpus().length);
-      console.log("SIP Invariant Check: PASSED");
-    \`,
-    timeoutMs: 8000,
-  }),
-});
-
-const sandboxRun = await res.json();
-console.log("Output:", sandboxRun.output);
-console.log("Duration:", sandboxRun.durationMs, "ms");`,
-      curl: `# cURL: Execute code in isolated MicroVM
-curl -X POST https://sis.starlightintelligence.org/api/teammates/sandbox \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "language": "python",
-    "provider": "microvm",
-    "code": "import sys\\nprint(f\\\"Python {sys.version} in Starlight Sandbox\\\")",
-    "timeoutMs": 5000
-  }'`,
-      python: `# Python: Run remote code in Starlight Sandbox
+      typescript: `// TypeScript: check whether code execution is available
+const res = await fetch("/api/teammates/sandbox");
+const { status, reason } = await res.json();
+console.log(status, reason); // "disabled"`,
+      curl: `# cURL: check whether code execution is available
+curl https://starlightintelligence.org/api/teammates/sandbox`,
+      python: `# Python: check whether code execution is available
 import httpx
 
-code_to_test = """
-def calculate_vault_entropy():
-    return [x**2 for x in range(5)]
-print("Entropy values:", calculate_vault_entropy())
-"""
-
-res = httpx.post("https://sis.starlightintelligence.org/api/teammates/sandbox", json={
-    "language": "python",
-    "provider": "microvm",
-    "code": code_to_test,
-    "timeoutMs": 5000,
-})
-
-print(res.json()["output"])`,
+print(httpx.get("https://starlightintelligence.org/api/teammates/sandbox").json()["status"])`,
     },
   },
   approve: {
@@ -343,7 +306,7 @@ export function TeammatesDocsClient() {
           </h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-slate-400">
             The definitive developer & architectural reference for autonomous digital workers,
-            multi-model frontier orchestration, MicroVM sandboxes, and sovereign creator freedom paths.
+            multi-model frontier orchestration, and sovereign creator freedom paths.
           </p>
 
           {/* Quick Actions & Live Cockpit Jump */}
@@ -379,7 +342,7 @@ export function TeammatesDocsClient() {
               { label: "Overview", id: "overview" },
               { label: "REST & SSE API", id: "api-reference" },
               { label: "Frontier Models", id: "model-engine" },
-              { label: "MicroVM Security", id: "sandbox-security" },
+              { label: "Sandbox Status", id: "sandbox-security" },
               { label: "Fail-Closed Governance", id: "fail-closed" },
               { label: "AI Genius Framework", id: "freedom-path" },
               { label: "Field Manuals", id: "field-manuals" },
@@ -470,7 +433,7 @@ export function TeammatesDocsClient() {
               [
                 { id: "dispatch", label: "POST /api/teammates", badge: "Task Dispatch" },
                 { id: "stream", label: "POST /api/teammates/stream", badge: "SSE Stream" },
-                { id: "sandbox", label: "POST /api/teammates/sandbox", badge: "MicroVM Runner" },
+                { id: "sandbox", label: "POST /api/teammates/sandbox", badge: "Turned off" },
                 { id: "approve", label: "POST /api/teammates/approve", badge: "Gate Resolve" },
                 { id: "heartbeat", label: "GET /api/teammates/heartbeat", badge: "Autonomic Pulse" },
               ] as const
@@ -617,14 +580,14 @@ export function TeammatesDocsClient() {
         <section id="sandbox-security" className="scroll-mt-8 space-y-6">
           <div className="flex items-center gap-2.5 font-mono text-[12px] text-emerald-400 uppercase tracking-wider">
             <Shield className="h-4 w-4" />
-            04 / Sandbox Security & Isolation
+            04 / Sandbox Status & Credential Scrubbing
           </div>
           <h2 className="font-serif text-3xl font-semibold text-white tracking-tight">
-            MicroVM Containment & The Veil
+            Code Execution & The Veil
           </h2>
           <p className="text-[15px] leading-relaxed text-slate-400">
-            Autonomous teammates require airtight security boundaries. Starlight deploys a multi-layered
-            isolation sandbox to ensure code execution never endangers the host operating system or leaks secrets.
+            Teammates cannot run code on this site today. Execution stays off until there is a runner on a separate
+            machine that holds no site secrets.
           </p>
 
           <div className="space-y-4">
@@ -644,36 +607,10 @@ export function TeammatesDocsClient() {
             <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
               <h3 className="font-mono text-[14px] font-semibold text-white flex items-center gap-2">
                 <Server className="h-4 w-4 text-cyan-400" />
-                MicroVM Ephemeral Disks & Zero-Trace Teardown
+                Code Execution Is Turned Off
               </h3>
               <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                Code dispatched via <code className="text-slate-300">/api/teammates/sandbox</code> runs inside ephemeral Firecracker MicroVMs
-                or isolated local jail directories created via <code className="text-slate-300">mkdtempSync()</code>. Upon script completion,
-                all scratch files, disk layers, and temporary outputs are unmounted and wiped recursively.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-              <h3 className="font-mono text-[14px] font-semibold text-white flex items-center gap-2">
-                <Activity className="h-4 w-4 text-purple-400" />
-                Process Tree-Killing & Timeout Enforcement
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                Long-running processes or infinite loops are terminated automatically after the specified timeout (default 10,000ms; max 15,000ms).
-                A recursive tree-killer issues <code className="text-slate-300">SIGKILL</code> to child and subchild processes, preventing
-                zombie tasks from consuming host CPU cycles.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-              <h3 className="font-mono text-[14px] font-semibold text-white flex items-center gap-2">
-                <Scale className="h-4 w-4 text-amber-400" />
-                Path Traversal & Environment Sanitization
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-                Child processes do not inherit the host environment variables. Sensitive variables (<code className="text-slate-300">ANTHROPIC_API_KEY</code>, <code className="text-slate-300">DATABASE_URL</code>)
-                are stripped. Arguments containing path traversal escape sequences (<code className="text-slate-300">../</code>, <code className="text-slate-300">/etc/passwd</code>)
-                are rejected at the input boundary.
+                <code className="text-slate-300">/api/teammates/sandbox</code> answers 503 to every submitted script and runs nothing.
               </p>
             </div>
           </div>
