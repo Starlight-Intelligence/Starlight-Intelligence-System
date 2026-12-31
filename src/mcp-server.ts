@@ -681,7 +681,7 @@ export class StarlightMcpServer {
 
   /**
    * Off unless the server starts with --experimental. These go beyond memory: some
-   * read or stop other processes, and some return modelled results, not real effects.
+   * read or stop other processes, and some only return modelled results.
    */
   private registerExperimentalTools(): void {
     // 14. sis_durability_anchor
