@@ -234,11 +234,11 @@ export function TeammateWorkspace({
             <button
               type="button"
               onClick={() => setIsSandboxOpen(true)}
-              title="Launch Sandboxed Code Execution Console"
+              title="Open the code console (execution is off)"
               className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-mono text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/50 transition shadow-sm active:scale-[0.98]"
             >
               <Terminal className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">MicroVM Sandbox</span>
+              <span className="hidden sm:inline">Code Console</span>
             </button>
 
             {/* Context Sidecar Toggle */}

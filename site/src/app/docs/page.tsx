@@ -39,7 +39,7 @@ export default function DocsPage() {
             Starlight Teammates & AI Genius Architecture
           </p>
           <p className="text-[13px] text-slate-400">
-            REST & SSE Streaming APIs, Frontier Model Engine, MicroVM Sandboxes, and Creator Freedom Path.
+            REST & SSE Streaming APIs, Frontier Model Engine, and Creator Freedom Path.
           </p>
         </div>
         <Link

@@ -13,8 +13,7 @@ on:
   pull_request:
     paths:
       - "site/src/lib/desk/**"
-      - "site/src/app/api/desk/**"
-      - "site/src/app/desk/**"
+      - "site/src/app/**"
       - "site/scripts/test/**"
       - "site/package.json"
       - "site/pnpm-lock.yaml"
@@ -23,8 +22,7 @@ on:
     branches: [main]
     paths:
       - "site/src/lib/desk/**"
-      - "site/src/app/api/desk/**"
-      - "site/src/app/desk/**"
+      - "site/src/app/**"
       - "site/scripts/test/**"
       - "site/package.json"
       - "site/pnpm-lock.yaml"
@@ -73,4 +71,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:desk
       - run: pnpm run test:vault-fetch
+      # No page or API route may run submitted code on the web server.
+      - run: node --import ./scripts/test/register.mjs --test src/app/api/teammates/sandbox/route.test.mjs
       - run: pnpm exec tsc --noEmit
