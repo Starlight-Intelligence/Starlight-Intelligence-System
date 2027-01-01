@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "name": "Interior Architecture Studio",
+      "owner": "Grok Bot Templates Lead",
+      "line": "family business (private)",
+      "status": "template in build (unpublished)",
+      "created": "2027-01-02",
+      "skills": [
+        "design-brief",
+        "concept-options",
+        "ffe-schedule",
+        "lighting-schedule",
+        "boq-budget",
+        "builder-handover",
+        "weekly-studio-review",
+        "getting-started"
+      ],
+      "description": "One seat that classifies each interior-design request and activates only the specialist roles it needs (lead interior architect, space planning, materials and FF&E, lighting, visualization, technical detailing, procurement and cost, styling and guest experience); drafts only, with no ordering, purchasing, outbound messages or structural, electrical or legal sign-off."
+    }
+  ]
+}
