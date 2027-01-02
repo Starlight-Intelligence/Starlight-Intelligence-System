@@ -137,3 +137,7 @@ tools/arena/out/
 
 # agent-hygiene pack — diverged copies set aside by install.sh
 .claude/skills/.replaced/
+
+# Cloudflare build (pnpm build:cloudflare)
+site/.vinext/
+site/.wrangler/

@@ -70,6 +70,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // vinext streams the title and description into the body, where a reader without JavaScript
+  // misses them. Treating every visitor like such a reader puts them in the head.
+  ...(process.env.CLOUDFLARE_BUILD ? { htmlLimitedBots: /.*/ } : {}),
   async headers() {
     return [
       {
