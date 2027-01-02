@@ -119,6 +119,17 @@ describe("STELLAR scope and privacy", () => {
     });
     assert.equal(reasonFor(edge, "unlabelled"), "privacy-boundary");
   });
+
+  it("rejects missing and unknown target boundaries before serialization", () => {
+    const secret = atom({ id: "secret", content: "local only", privacy: "secret" });
+
+    assert.throws(
+      () => compileStellarPacket([secret], { budgetTokens: 10_000, now: NOW }),
+      /targetBoundary/,
+    );
+    assert.throws(() => compile([secret], { targetBoundary: undefined }), /targetBoundary/);
+    assert.throws(() => compile([secret], { targetBoundary: "public" }), /targetBoundary/);
+  });
 });
 
 describe("STELLAR link and bi-temporal validity", () => {
@@ -172,6 +183,42 @@ describe("STELLAR link and bi-temporal validity", () => {
     assert.equal(reasonFor(packet, "v1"), "superseded");
     assert.equal(reasonFor(packet, "v2"), "superseded");
     assert.equal(packet.text, "third");
+  });
+
+  it("rejects duplicate atom ids in either input order", () => {
+    const first = atom({ id: "duplicate", content: "first", supersedes: "v1" });
+    const second = atom({ id: "duplicate", content: "second" });
+    const target = atom({ id: "v1", content: "target" });
+
+    for (const atoms of [
+      [target, first, second],
+      [target, second, first],
+    ]) {
+      assert.throws(() => compile(atoms), /duplicate atom id/i);
+    }
+  });
+
+  it("rejects duplicate ids even when one copy would fail privacy filtering", () => {
+    const publicCopy = atom({ id: "duplicate", content: "public", privacy: "public" });
+    const secretCopy = atom({ id: "duplicate", content: "secret", privacy: "secret" });
+
+    for (const atoms of [
+      [publicCopy, secretCopy],
+      [secretCopy, publicCopy],
+    ]) {
+      assert.throws(() => compile(atoms, { targetBoundary: "public-edge" }), /duplicate atom id/i);
+    }
+  });
+
+  it("rejects an invalid explicit now instead of falling back to wall time", () => {
+    for (const now of ["not-a-date", "2027-02-30", new Date(Number.NaN)]) {
+      assert.throws(() => compile([atom({ id: "clocked" })], { now }), /now/i);
+    }
+
+    const wallClock = compile([atom({ id: "clocked", validFrom: "2999-01-01" })], {
+      now: undefined,
+    });
+    assert.equal(reasonFor(wallClock, "clocked"), "not-yet-valid");
   });
 
   it("terminates on supersession cycles and fails closed", () => {
@@ -366,7 +413,11 @@ describe("auditContextFootprint", () => {
         lastCompactedAt: "2027-01-01T00:00:00Z",
       },
     ],
-    forget: true,
+    forget: {
+      supported: true,
+      projections: ["mem0", "vectorize"],
+      receipt: "rcpt_clean",
+    },
     now: NOW,
   };
 
@@ -464,16 +515,33 @@ describe("auditContextFootprint", () => {
     const finding = missing.findings.find((entry) => entry.code === "forget-propagation-missing");
     assert.ok(finding);
     assert.equal(finding.severity, "critical");
+  });
 
-    const unproven = auditContextFootprint({
-      ...clean,
-      forget: { supported: true, projections: [], receipt: "" },
-    });
-    assert.ok(unproven.findings.some((entry) => entry.code === "forget-propagation-missing"));
+  it("treats a boolean forget claim as unproven without projections and a receipt", () => {
+    for (const forget of [
+      true,
+      { supported: true, projections: [], receipt: "rcpt_123" },
+      { supported: true, projections: ["mem0"], receipt: "" },
+      { supported: true, projections: ["mem0"], receipt: "   " },
+      { supported: true, projections: ["   "], receipt: "rcpt_123" },
+      { supported: false, projections: ["mem0"], receipt: "rcpt_123" },
+    ]) {
+      const report = auditContextFootprint({ ...clean, forget });
+      const finding = report.findings.find((entry) => entry.code === "forget-propagation-missing");
+      assert.ok(finding, JSON.stringify(forget));
+      assert.equal(finding.severity, "critical");
+      assert.equal(report.ok, false);
+    }
+  });
 
+  it("accepts forget propagation only with nonblank projections and receipt evidence", () => {
     const proven = auditContextFootprint({
       ...clean,
-      forget: { supported: true, projections: ["mem0", "vectorize"], receipt: "rcpt_123" },
+      forget: {
+        supported: true,
+        projections: ["mem0", "vectorize"],
+        receipt: "rcpt_123",
+      },
     });
     assert.equal(
       proven.findings.some((entry) => entry.code === "forget-propagation-missing"),

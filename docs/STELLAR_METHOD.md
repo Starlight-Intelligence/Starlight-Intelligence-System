@@ -67,7 +67,7 @@ The privacy lattice only widens by explicit class. It never widens by omission.
 | `secret`      | allow   | deny           | deny          |
 | `regulated`   | allow   | deny           | deny          |
 
-A denied atom is excluded with reason `privacy-boundary` and a detail naming the class and boundary. An unknown boundary value fails closed to `local`.
+A denied atom is excluded with reason `privacy-boundary` and a detail naming the class and boundary. A missing or unknown boundary value is rejected before serialization; the compiler never falls back to the more permissive `local` boundary.
 
 ### T — Tier
 
@@ -98,7 +98,9 @@ The token estimator is `ceil(text.length / 4)` over UTF-16 code units. It is del
 Facts are bi-temporal. `validFrom` is inclusive, `validTo` is exclusive.
 
 - Both fields are parsed as strict ISO 8601. Date-only values are read as UTC midnight. Datetimes without a zone are read as UTC.
+- An explicit `now` must also be a valid ISO 8601 instant (or `Date`). An invalid supplied clock is rejected. Only an omitted `now` uses the wall clock.
 - An unparseable `validTo` is treated as **expired**. An unparseable `validFrom` is treated as **not yet valid**. Neither is ever treated as permanent.
+- Atom ids must be unique. Duplicate ids are rejected before eligibility filtering or supersession so input order cannot decide which fact survives.
 - Supersession is explicit: atom B with `supersedes: A.id` replaces A. Chains collapse to the active winner, so `C -> B -> A` keeps only C.
 - Supersession is resolved only among atoms that pass privacy and validity checks. An expired replacement does not suppress a valid atom.
 - Cycles fail closed. Every atom on a supersession cycle is excluded with reason `supersession-cycle`.
@@ -123,7 +125,7 @@ A packet carries its own evidence:
 - `packetSha256` is a SHA-256 digest over normalized included metadata, normalized excluded metadata, and the rendered text. The same atoms and options produce the same digest regardless of input order.
 - Each included atom records its source, trust tier, privacy class, salience, and serialized token cost.
 - Each excluded atom records a reason: `privacy-boundary`, `expired`, `not-yet-valid`, `superseded`, `supersession-cycle`, `over-budget`, or `empty-content`.
-- `forget()` is a receipted fan-out. Deleting an atom from `local_core` emits a receipt that names every projection the deletion reached. A deletion that stops at one store is an open finding, not a completed operation.
+- `forget()` is a receipted fan-out. Deleting an atom from `local_core` emits a receipt that names every projection the deletion reached. A deletion that stops at one store is an open finding, not a completed operation. `forget: true` is only a claim; the audit requires `supported: true`, at least one nonblank projection name, and a nonblank receipt before it clears `forget-propagation-missing`.
 
 ### R — Route
 
@@ -179,12 +181,15 @@ Ranking is deterministic: `0.5 * salience + 0.3 * queryOverlap + 0.2 * recency`,
 | `vault-unbounded`                     | high     | A vault has no `maxBytes`                              |
 | `vault-over-budget`                   | high     | Vault size exceeds `maxBytes`                          |
 | `vault-stale`                         | medium   | Compaction is missing, unparseable, or past its window |
-| `forget-propagation-missing`          | critical | No receipted deletion fan-out is configured            |
+| `forget-propagation-missing`          | critical | Fan-out is missing, false, boolean-only, or unproven   |
 
 ## Failure modes and invariants
 
 | Failure mode                       | Invariant                                       | Enforced behavior                         |
 | ---------------------------------- | ----------------------------------------------- | ----------------------------------------- |
+| Missing or unknown boundary        | No implicit fallback to `local`                 | Compilation rejects the boundary          |
+| Invalid explicit clock             | Wall time is only an omitted-`now` default      | Compilation rejects `now`                 |
+| Duplicate atom id                  | Input order cannot choose the surviving fact    | Compilation rejects the duplicate id      |
 | Unparseable expiry                 | An unreadable date is never permanent           | Excluded as `expired` or `not-yet-valid`  |
 | Privacy leakage by omission        | Unlabelled atoms default to `private`           | Blocked from `public-edge`                |
 | Secret routed to cloud             | `secret` and `regulated` are local only         | Excluded with `privacy-boundary`          |

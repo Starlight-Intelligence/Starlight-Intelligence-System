@@ -158,7 +158,10 @@ export interface ContextFootprintInput {
   mcpServers?: McpServerFootprint[];
   untrustedSources?: UntrustedSourceFootprint[];
   vaults?: VaultFootprint[];
-  /** true means propagation is configured; an object must prove it. */
+  /**
+   * A boolean is only a claim. The object form must prove supported fan-out
+   * with nonblank projections and receipt evidence.
+   */
   forget?: boolean | ForgetPropagationFootprint;
   /** Evaluation time for vault staleness. Defaults to the current clock. */
   now?: string;

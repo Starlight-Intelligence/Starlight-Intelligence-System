@@ -187,9 +187,15 @@ function normalizeAtom(atom: StellarAtom): NormalizedAtom {
   };
 }
 
-function normalizeTargetBoundary(value: TargetBoundary | undefined): TargetBoundary {
-  if (value === undefined) return "local";
-  return TARGET_BOUNDARIES.includes(value) ? value : "local";
+function normalizeTargetBoundary(value: unknown): TargetBoundary {
+  if (typeof value === "string") {
+    for (const boundary of TARGET_BOUNDARIES) {
+      if (boundary === value) return boundary;
+    }
+  }
+  throw new RangeError(
+    `targetBoundary must be one of: ${TARGET_BOUNDARIES.join(", ")}; missing or unknown values fail closed.`,
+  );
 }
 
 function normalizeBudget(value: number | undefined): number {
@@ -198,14 +204,18 @@ function normalizeBudget(value: number | undefined): number {
 }
 
 function resolveNow(value: string | Date | undefined): number {
+  if (value === undefined) return Date.now();
   if (value instanceof Date) {
     const ms = value.getTime();
-    return Number.isFinite(ms) ? ms : Date.now();
+    if (Number.isFinite(ms)) return ms;
+    throw new RangeError("now must be a valid Date instant.");
   }
   if (typeof value === "string") {
-    return parseIsoTimestamp(value) ?? Date.now();
+    const parsed = parseIsoTimestamp(value);
+    if (parsed !== null) return parsed;
+    throw new RangeError("now must be a valid ISO 8601 instant.");
   }
-  return Date.now();
+  throw new RangeError("now must be an ISO 8601 string or a valid Date.");
 }
 
 /** Privacy lattice: a class may only travel to boundaries that accept it. */
@@ -308,6 +318,11 @@ function sortExcluded(a: ExcludedAtom, b: ExcludedAtom): number {
  * Compile atoms into a budgeted, attested context packet.
  *
  * Fail-closed rules:
+ * - a missing or unknown targetBoundary is rejected before serialization;
+ *   it never falls back to the more permissive local boundary.
+ * - an invalid explicitly supplied `now` is rejected. Only an omitted `now`
+ *   uses the wall clock.
+ * - duplicate atom ids are rejected before eligibility or supersession.
  * - secret and regulated atoms never leave local; private atoms never reach
  *   a public edge.
  * - an unparseable validFrom is treated as not yet valid; an unparseable
@@ -329,10 +344,19 @@ export function compileStellarPacket(
   const excluded: ExcludedAtom[] = [];
   const eligible: NormalizedAtom[] = [];
   const input = Array.isArray(atoms) ? atoms : [];
+  const normalizedInput = input.map((atom) => normalizeAtom(atom));
+  const seenAtomIds = new Set<string>();
 
-  for (const raw of input) {
-    const atom = normalizeAtom(raw);
+  for (const atom of normalizedInput) {
+    if (seenAtomIds.has(atom.id)) {
+      throw new RangeError(
+        `Duplicate atom id ${JSON.stringify(atom.id)}; atom ids must be unique.`,
+      );
+    }
+    seenAtomIds.add(atom.id);
+  }
 
+  for (const atom of normalizedInput) {
     if (atom.content.trim().length === 0) {
       excluded.push({ id: atom.id, reason: "empty-content" });
       continue;

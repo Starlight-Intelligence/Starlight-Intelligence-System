@@ -178,7 +178,7 @@ function auditVaults(vaults: VaultFootprint[], nowMs: number): AuditFinding[] {
 function isForgetPropagationProven(forget: ForgetPropagationFootprint): boolean {
   const projections = Array.isArray(forget.projections)
     ? forget.projections.filter(
-        (projection) => typeof projection === "string" && projection.length > 0,
+        (projection) => typeof projection === "string" && projection.trim().length > 0,
       )
     : [];
   const receipt = typeof forget.receipt === "string" ? forget.receipt.trim() : "";
@@ -186,8 +186,10 @@ function isForgetPropagationProven(forget: ForgetPropagationFootprint): boolean 
 }
 
 function auditForget(forget: ContextFootprintInput["forget"]): AuditFinding[] {
-  if (forget === true) return [];
-  if (forget !== undefined && forget !== false && isForgetPropagationProven(forget)) return [];
+  // A boolean claim carries no evidence. Only a receipted fan-out can clear it.
+  if (typeof forget === "object" && forget !== null && isForgetPropagationProven(forget)) {
+    return [];
+  }
 
   return [
     {
