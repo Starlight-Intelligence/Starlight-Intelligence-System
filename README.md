@@ -145,6 +145,15 @@ See [CHANGELOG.md](CHANGELOG.md) for history.
 
 [![Built on SIP](https://starlightintelligence.org/badge/v1.1.1)](https://starlightintelligence.org/protocol)
 
+## STELLAR method for context engineering
+
+The [STELLAR method](docs/STELLAR_METHOD.md) is the context contract for this repo: scope a request by privacy class and target boundary, tier memory from an 8 KiB Turn-0 spine to a sovereign `local_core` vault, evict and compact deterministically, link bi-temporal facts, localize retrieval behind an untrusted-data envelope, attest every packet, and route one packet to every harness.
+The reference compiler lives in [`src/stellar/`](src/stellar/) and is pure TypeScript with zero runtime dependencies.
+It fails closed on privacy boundaries, unparseable validity dates, supersession cycles, and token budgets that include separators and envelope wrappers.
+`compileStellarPacket()` returns the rendered text, per-atom inclusion decisions, and a deterministic SHA-256 `packetSha256`; `auditContextFootprint()` reports Turn-0 bloat, duplicate memory servers, unguarded sources, stale vaults, and missing `forget()` propagation.
+The deterministic suite in [`test/stellar-context.test.mjs`](test/stellar-context.test.mjs) covers privacy denial, supersession cycles, validity parsing, budget ceilings, envelope escaping, digest stability, and footprint audits.
+Try the interactive simulator at [frankx.ai/starlight](https://www.frankx.ai/starlight).
+
 ---
 
 ## Why It Matters
