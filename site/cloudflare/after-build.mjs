@@ -12,13 +12,19 @@ const lines = rule.headers.map(({ key, value }) => `  ${key}: ${value}`);
 appendFileSync("dist/client/_headers", ["", "/*", ...lines, "  Strict-Transport-Security: max-age=63072000", ""].join("\n"));
 
 // 2. vinext serves pictures unresized without a paid optimizer. Make the WebP copies next/image
-// asks for; cloudflare/worker.ts answers /_next/image with them. Only pictures named in files that use next/image.
+// asks for; cloudflare/worker.ts answers /_next/image with them. Pages also take paths from data
+// files and build them from an id, so read every source file and match `${id}` as a wildcard.
 const widths = [32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840];
-const sources = readdirSync("src", { recursive: true })
-  .filter((file) => file.endsWith(".tsx"))
+const source = readdirSync("src", { recursive: true })
+  .filter((file) => /\.tsx?$/.test(file))
   .map((file) => readFileSync(`src/${file}`, "utf8"))
-  .filter((text) => text.includes('from "next/image"'));
-const pictures = new Set(sources.flatMap((text) => text.match(/(?<=["'`])\/[\w./-]+\.(?:jpe?g|png|webp)(?=["'`])/gi) ?? []));
+  .join("\n");
+const named = (source.match(/(?<=["'`])\/(?:[\w./-]|\$\{[^}]+\})+\.(?:jpe?g|png|webp)(?=["'`])/gi) ?? []).map(
+  (path) => new RegExp(`^${path.replace(/\$\{[^}]+\}/g, "*").replace(/[.+?^()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]+")}$`),
+);
+const pictures = readdirSync("public", { recursive: true })
+  .map((file) => `/${file.replaceAll("\\", "/")}`)
+  .filter((file) => named.some((path) => path.test(file)));
 for (const picture of pictures) {
   for (const width of widths) {
     const out = `dist/client/_resized${picture}.${width}.webp`;
@@ -26,4 +32,4 @@ for (const picture of pictures) {
     await sharp(`public${picture}`).resize({ width, withoutEnlargement: true }).webp({ quality: 75 }).toFile(out);
   }
 }
-console.log(`resized ${pictures.size} pictures`);
+console.log(`resized ${pictures.length} pictures`);
