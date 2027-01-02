@@ -1,0 +1,15 @@
+{
+  // starlightintelligence.org on Workers. vinext writes the deployable config to dist/server/wrangler.json.
+  // See docs/cloudflare-move.md.
+  "name": "starlightintelligence-org",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // Variables set in the dashboard survive a deploy.
+  "keep_vars": true,
+  "assets": {
+    "not_found_handling": "none",
+    "binding": "ASSETS"
+  }
+}
