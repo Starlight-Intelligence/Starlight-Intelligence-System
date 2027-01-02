@@ -11,6 +11,7 @@ ignoredBuiltDependencies:
 overrides:
   "postcss": "8.5.29"
   "sharp": "^0.35.5"
+  "cross-spawn": "^7.1.1"
   "brace-expansion@1": "^1.1.18"
   "brace-expansion@5": "^5.0.9"
   "browserslist": "^4.28.7"
